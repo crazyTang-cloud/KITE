@@ -1,0 +1,17 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,9 +1,7 @@
+-    Mono<Map<MappingSource, Mappings>> getAllMappings() {
++    public Flux<Pair<MappingSource, Mapping>> getAllMappings() {
+         return executor.executeReactor(retrieveAllMappingsStatement.bind())
+-            .map(resultSet -> cassandraUtils.convertToStream(resultSet)
+-                .map(row -> new UserMapping(MappingSource.fromUser(row.getString(USER), row.getString(DOMAIN)), row.getString(MAPPING)))
+-                .collect(Guavate.toImmutableMap(
+-                    UserMapping::getSource,
+-                    UserMapping::toMapping,
+-                    Mappings::union)));
++            .flatMapMany(Flux::fromIterable)
++            .map(row -> Pair.of(
++                MappingSource.fromUser(row.getString(USER), row.getString(DOMAIN)),
++                Mapping.of(row.getString(MAPPING))));
+     }

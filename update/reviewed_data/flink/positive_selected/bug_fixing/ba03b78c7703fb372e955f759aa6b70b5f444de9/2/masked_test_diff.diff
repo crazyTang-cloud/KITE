@@ -1,0 +1,121 @@
+diff --git a/flink-runtime/src/test/java/org/apache/flink/runtime/taskexecutor/TaskExecutorTest.java b/flink-runtime/src/test/java/org/apache/flink/runtime/taskexecutor/TaskExecutorTest.java
+index 0000000..1111111 100644
+--- a/flink-runtime/src/test/java/org/apache/flink/runtime/taskexecutor/TaskExecutorTest.java
++++ b/flink-runtime/src/test/java/org/apache/flink/runtime/taskexecutor/TaskExecutorTest.java
+ import org.apache.flink.runtime.jobgraph.tasks.AbstractInvokable;
+ import org.apache.flink.runtime.jobmaster.JMTMRegistrationSuccess;
+ import org.apache.flink.runtime.jobmaster.JobMasterGateway;
++import org.apache.flink.runtime.jobmaster.JobMasterId;
+ import org.apache.flink.runtime.leaderelection.TestingLeaderRetrievalService;
+ import org.apache.flink.runtime.leaderretrieval.LeaderRetrievalService;
+ import org.apache.flink.runtime.memory.MemoryManager;
+@@ -190,7 +191,6 @@
+ 		when(jobMasterGateway.registerTaskManager(
+ 				any(String.class),
+ 				eq(taskManagerLocation),
+-				eq(jmLeaderId),
+ 				any(Time.class)
+ 		)).thenReturn(CompletableFuture.completedFuture(new JMTMRegistrationSuccess(jmResourceId, blobPort)));
+ 		when(jobMasterGateway.getAddress()).thenReturn(jobMasterAddress);
+@@ -228,7 +228,7 @@
+ 
+ 			// register task manager success will trigger monitoring heartbeat target between tm and jm
+ 			verify(jobMasterGateway, Mockito.timeout(timeout.toMilliseconds())).registerTaskManager(
+-					eq(taskManager.getAddress()), eq(taskManagerLocation), eq(jmLeaderId), any(Time.class));
++					eq(taskManager.getAddress()), eq(taskManagerLocation), any(Time.class));
+ 
+ 			// the timeout should trigger disconnecting from the JobManager
+ 			verify(jobMasterGateway, timeout(heartbeatTimeout * 50L)).disconnectTaskManager(eq(taskManagerLocation.getResourceID()), any(TimeoutException.class));
+@@ -657,7 +657,7 @@
+ 		final TaskManagerConfiguration taskManagerConfiguration = TaskManagerConfiguration.fromConfiguration(configuration);
+ 		final JobID jobId = new JobID();
+ 		final AllocationID allocationId = new AllocationID();
+-		final UUID jobManagerLeaderId = UUID.randomUUID();
++		final JobMasterId jobMasterId = JobMasterId.generate();
+ 		final JobVertexID jobVertexId = new JobVertexID();
+ 
+ 		JobInformation jobInformation = new JobInformation(
+@@ -694,11 +694,13 @@
+ 		final LibraryCacheManager libraryCacheManager = mock(LibraryCacheManager.class);
+ 		when(libraryCacheManager.getClassLoader(any(JobID.class))).thenReturn(ClassLoader.getSystemClassLoader());
+ 
++		final JobMasterGateway jobMasterGateway = mock(JobMasterGateway.class);
++		when(jobMasterGateway.getFencingToken()).thenReturn(jobMasterId);
++
+ 		final JobManagerConnection jobManagerConnection = new JobManagerConnection(
+ 			jobId,
+ 			ResourceID.generate(),
+-			mock(JobMasterGateway.class),
+-			jobManagerLeaderId,
++			jobMasterGateway,
+ 			mock(TaskManagerActions.class),
+ 			mock(CheckpointResponder.class),
+ 			mock(BlobCache.class),
+@@ -755,7 +757,7 @@
+ 
+ 			final TaskExecutorGateway tmGateway = taskManager.getSelfGateway(TaskExecutorGateway.class);
+ 
+-			tmGateway.submitTask(tdd, jobManagerLeaderId, timeout);
++			tmGateway.submitTask(tdd, jobMasterId, timeout);
+ 
+ 			CompletableFuture<Boolean> completionFuture = TestInvokable.completableFuture;
+ 
+@@ -833,14 +835,12 @@
+ 		when(jobMasterGateway.registerTaskManager(
+ 				any(String.class),
+ 				eq(taskManagerLocation),
+-				eq(jobManagerLeaderId),
+ 				any(Time.class)
+ 		)).thenReturn(CompletableFuture.completedFuture(new JMTMRegistrationSuccess(jmResourceId, blobPort)));
+ 		when(jobMasterGateway.getHostname()).thenReturn(jobManagerAddress);
+ 		when(jobMasterGateway.offerSlots(
+ 			any(ResourceID.class),
+ 			any(Iterable.class),
+-			any(UUID.class),
+ 			any(Time.class))).thenReturn(mock(CompletableFuture.class, RETURNS_MOCKS));
+ 
+ 		rpc.registerGateway(resourceManagerAddress, resourceManagerGateway);
+@@ -894,7 +894,6 @@
+ 			verify(jobMasterGateway, Mockito.timeout(timeout.toMilliseconds())).offerSlots(
+ 					any(ResourceID.class),
+ 					(Iterable<SlotOffer>)Matchers.argThat(contains(slotOffer)),
+-					eq(jobManagerLeaderId),
+ 					any(Time.class));
+ 
+ 			// check if a concurrent error occurred
+@@ -958,13 +957,12 @@
+ 		when(jobMasterGateway.registerTaskManager(
+ 				any(String.class),
+ 				eq(taskManagerLocation),
+-				eq(jobManagerLeaderId),
+ 				any(Time.class)
+ 		)).thenReturn(CompletableFuture.completedFuture(new JMTMRegistrationSuccess(jmResourceId, blobPort)));
+ 		when(jobMasterGateway.getHostname()).thenReturn(jobManagerAddress);
+ 
+ 		when(jobMasterGateway.offerSlots(
+-				any(ResourceID.class), any(Iterable.class), eq(jobManagerLeaderId), any(Time.class)))
++				any(ResourceID.class), any(Iterable.class), any(Time.class)))
+ 			.thenReturn(CompletableFuture.completedFuture((Collection<SlotOffer>)Collections.singleton(offer1)));
+ 
+ 		rpc.registerGateway(resourceManagerAddress, resourceManagerGateway);
+@@ -1167,7 +1165,6 @@
+ 		final JobID jobId = new JobID();
+ 		final JobMasterGateway jobMasterGateway = mock(JobMasterGateway.class);
+ 		when(jobMasterGateway.getHostname()).thenReturn("localhost");
+-		final UUID jobLeaderId = UUID.randomUUID();
+ 		final JMTMRegistrationSuccess registrationMessage = new JMTMRegistrationSuccess(ResourceID.generate(), 1);
+ 		final JobManagerTable jobManagerTableMock = spy(new JobManagerTable());
+ 
+@@ -1198,10 +1195,10 @@
+ 
+ 			JobLeaderListener taskExecutorListener = jobLeaderListenerArgumentCaptor.getValue();
+ 
+-			taskExecutorListener.jobManagerGainedLeadership(jobId, jobMasterGateway, jobLeaderId, registrationMessage);
++			taskExecutorListener.jobManagerGainedLeadership(jobId, jobMasterGateway, registrationMessage);
+ 
+ 			// duplicate job manager gained leadership message
+-			taskExecutorListener.jobManagerGainedLeadership(jobId, jobMasterGateway, jobLeaderId, registrationMessage);
++			taskExecutorListener.jobManagerGainedLeadership(jobId, jobMasterGateway, registrationMessage);
+ 
+ 			ArgumentCaptor<JobManagerConnection> jobManagerConnectionArgumentCaptor = ArgumentCaptor.forClass(JobManagerConnection.class);
+ 

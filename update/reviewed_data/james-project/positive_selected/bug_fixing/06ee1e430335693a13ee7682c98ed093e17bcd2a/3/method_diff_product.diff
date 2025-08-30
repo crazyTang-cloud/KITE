@@ -1,0 +1,12 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,6 +1,6 @@
+-    public CompletableFuture<Optional<MessageUid>> retrieveFirstUnread(CassandraId cassandraId) {
+-        return cassandraAsyncExecutor.executeSingleRow(
++    public Mono<MessageUid> retrieveFirstUnread(CassandraId cassandraId) {
++        return cassandraAsyncExecutor.executeSingleRowReactor(
+             readStatement.bind()
+                 .setUUID(MAILBOX_ID, cassandraId.asUuid()))
+-            .thenApply(optional -> optional.map(row -> MessageUid.of(row.getLong(UID))));
++            .map(row -> MessageUid.of(row.getLong(UID)));
+     }

@@ -1,0 +1,90 @@
+
+============================================================
+Round 0 - outdated test method
+============================================================
+    public void testUnmodifiableKeys() {
+        resetFull();
+        Bag<K> keys = getMap().keys();
+        try {
+            keys.add((K) "four");
+            fail();
+        } catch (UnsupportedOperationException e) {
+        }
+
+        try {
+            keys.remove("four");
+            fail();
+        } catch (UnsupportedOperationException e) {
+        }
+
+        try {
+            keys.clear();
+            fail();
+        } catch (UnsupportedOperationException e) {
+        }
+
+        Iterator<K> it = keys.iterator();
+        try {
+            it.remove();
+            fail();
+        } catch (UnsupportedOperationException e) {
+        }
+    }
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+public void testUnmodifiableKeys() {
+        resetFull();
+        MultiSet<K> keys = getMap().keys();
+        try {
+            keys.add((K) "four");
+            fail();
+        } catch (UnsupportedOperationException e) {
+        }
+
+        try {
+            keys.remove("four");
+            fail();
+        } catch (UnsupportedOperationException e) {
+        }
+
+        try {
+            keys.clear();
+            fail();
+        } catch (UnsupportedOperationException e) {
+        }
+
+        Iterator<K> it = keys.iterator();
+        try {
+            it.remove();
+            fail();
+        } catch (UnsupportedOperationException e) {
+        }
+    }
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+1. Identified main change points:
+   - The return type of the `keys()` method in the production code has changed from `Bag<K>` to `MultiSet<K>`.
+   - The method now returns an `UnmodifiableMultiSet` instead of an `UnmodifiableBag`.
+
+2. Corresponding test update strategy:
+   - Update the type of the `keys` variable in the test function to match the new return type `MultiSet<K>`.
+   - Ensure that the test still verifies the unmodifiable nature of the returned collection, as the core functionality remains unchanged.
+
+3. Specific content description of updates:
+   - Changed the type of the `keys` variable from `Bag<K>` to `MultiSet<K>` to align with the updated production function.
+   - No changes were needed for the logic testing the unmodifiable nature of the collection, as the operations tested (add, remove, clear, iterator remove) are still relevant for `MultiSet<K>`.
+============================================================
+

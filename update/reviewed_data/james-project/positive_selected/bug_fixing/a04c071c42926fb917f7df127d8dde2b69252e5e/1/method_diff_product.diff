@@ -1,0 +1,20 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,12 +1,7 @@
+-    public Mail build(MetaDataWithContent message, Message jmapMessage) throws MessagingException, IOException {
+-        MailAddress sender = jmapMessage.getFrom()
+-                .map(this::emailerToMailAddress)
+-                .orElseThrow(() -> new RuntimeException("Sender is mandatory"));
+-        Set<MailAddress> to = emailersToMailAddressSet(jmapMessage.getTo());
+-        Set<MailAddress> cc = emailersToMailAddressSet(jmapMessage.getCc());
+-        Set<MailAddress> bcc = emailersToMailAddressSet(jmapMessage.getBcc());
++    public Mail build(MetaDataWithContent message, Envelope envelope) throws MessagingException, IOException {
+         ImmutableSet<MailAddress> recipients = Sets.union(
+-                Sets.union(to, cc),
+-                bcc).immutableCopy();
+-        return new MailImpl(jmapMessage.getId().serialize(), sender, recipients, message.getContent());
++            Sets.union(envelope.getTo(), envelope.getCc()),
++                envelope.getBcc()).immutableCopy();
++        return new MailImpl(message.getMessageId().serialize(),
++            envelope.getFrom(), recipients, message.getContent());
+     }

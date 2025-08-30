@@ -1,0 +1,61 @@
+diff --git a/streams/src/test/java/org/apache/kafka/streams/processor/internals/assignment/ClientStateTest.java b/streams/src/test/java/org/apache/kafka/streams/processor/internals/assignment/ClientStateTest.java
+index 0000000..1111111 100644
+--- a/streams/src/test/java/org/apache/kafka/streams/processor/internals/assignment/ClientStateTest.java
++++ b/streams/src/test/java/org/apache/kafka/streams/processor/internals/assignment/ClientStateTest.java
+         final Map<TaskId, Long> taskOffsetSums = Collections.emptyMap();
+         final Map<TaskId, Long> allTaskEndOffsetSums = Collections.singletonMap(taskId01, 500L);
+         client.addPreviousTasksAndOffsetSums(taskOffsetSums);
+-        client.computeTaskLags(allTaskEndOffsetSums);
++        client.computeTaskLags(null, allTaskEndOffsetSums);
+         assertThat(client.lagFor(taskId01), equalTo(500L));
+     }
+ 
+@@ -205,7 +205,7 @@
+         final Map<TaskId, Long> taskOffsetSums = Collections.singletonMap(taskId01, Task.LATEST_OFFSET);
+         final Map<TaskId, Long> allTaskEndOffsetSums = Collections.singletonMap(taskId01, 500L);
+         client.addPreviousTasksAndOffsetSums(taskOffsetSums);
+-        client.computeTaskLags(allTaskEndOffsetSums);
++        client.computeTaskLags(null, allTaskEndOffsetSums);
+         assertThat(client.lagFor(taskId01), equalTo(Task.LATEST_OFFSET));
+     }
+ 
+@@ -214,24 +214,25 @@
+         final Map<TaskId, Long> taskOffsetSums = Collections.singletonMap(taskId01, UNKNOWN_OFFSET_SUM);
+         final Map<TaskId, Long> allTaskEndOffsetSums = Collections.singletonMap(taskId01, 500L);
+         client.addPreviousTasksAndOffsetSums(taskOffsetSums);
+-        client.computeTaskLags(allTaskEndOffsetSums);
++        client.computeTaskLags(null, allTaskEndOffsetSums);
+         assertThat(client.lagFor(taskId01), equalTo(UNKNOWN_OFFSET_SUM));
+     }
+ 
+     @Test
+-    public void shouldThrowIllegalStateExceptionIfOffsetSumIsGreaterThanEndOffsetSum() {
++    public void shouldReturnEndOffsetSumIfOffsetSumIsGreaterThanEndOffsetSum() {
+         final Map<TaskId, Long> taskOffsetSums = Collections.singletonMap(taskId01, 5L);
+         final Map<TaskId, Long> allTaskEndOffsetSums = Collections.singletonMap(taskId01, 1L);
+         client.addPreviousTasksAndOffsetSums(taskOffsetSums);
+-        assertThrows(IllegalStateException.class, () -> client.computeTaskLags(allTaskEndOffsetSums));
++        client.computeTaskLags(null, allTaskEndOffsetSums);
++        assertThat(client.lagFor(taskId01), equalTo(1L));
+     }
+ 
+     @Test
+     public void shouldThrowIllegalStateExceptionIfTaskLagsMapIsNotEmpty() {
+         final Map<TaskId, Long> taskOffsetSums = Collections.singletonMap(taskId01, 5L);
+         final Map<TaskId, Long> allTaskEndOffsetSums = Collections.singletonMap(taskId01, 1L);
+-        client.computeTaskLags(taskOffsetSums);
+-        assertThrows(IllegalStateException.class, () -> client.computeTaskLags(allTaskEndOffsetSums));
++        client.computeTaskLags(null, taskOffsetSums);
++        assertThrows(IllegalStateException.class, () -> client.computeTaskLags(null, allTaskEndOffsetSums));
+     }
+ 
+     @Test
+@@ -239,7 +240,7 @@
+         final Map<TaskId, Long> taskOffsetSums = Collections.singletonMap(taskId01, 0L);
+         final Map<TaskId, Long> allTaskEndOffsetSums = Collections.singletonMap(taskId01, 500L);
+         client.addPreviousTasksAndOffsetSums(taskOffsetSums);
+-        client.computeTaskLags(allTaskEndOffsetSums);
++        client.computeTaskLags(null, allTaskEndOffsetSums);
+         assertThrows(IllegalStateException.class, () -> client.lagFor(taskId02));
+     }
+ 

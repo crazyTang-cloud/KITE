@@ -1,0 +1,18 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,9 +1,10 @@
+-    public Mailbox create(MailboxPath mailboxPath, UidValidity uidValidity) throws MailboxException {
++    public Mono<Mailbox> create(MailboxPath mailboxPath, UidValidity uidValidity) {
+         CassandraId cassandraId = CassandraId.timeBased();
+         Mailbox mailbox = new Mailbox(mailboxPath, uidValidity, cassandraId);
+ 
+-        if (!tryCreate(mailbox, cassandraId).block()) {
+-            throw new MailboxExistsException(mailbox.generateAssociatedPath().asString());
+-        }
+-        return mailbox;
++        return mailboxPathV2DAO.save(mailbox.generateAssociatedPath(), cassandraId)
++            .filter(isCreated -> isCreated)
++            .flatMap(mailboxHasCreated -> persistMailboxEntity(mailbox)
++                .thenReturn(mailbox))
++            .switchIfEmpty(Mono.error(() -> new MailboxExistsException(mailbox.generateAssociatedPath().asString())));
+     }

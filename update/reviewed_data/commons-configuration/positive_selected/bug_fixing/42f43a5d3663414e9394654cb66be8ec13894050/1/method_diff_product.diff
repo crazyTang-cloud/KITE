@@ -1,0 +1,20 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,8 +1,12 @@
+-    public void setURL(URL url)
++    public void setURL(final URL url)
+     {
+-        synchronized (fileSpec)
++        new Updater()
+         {
+-            initFileSpecWithURL(fileSpec, url);
+-        }
+-        fireLocationChangedEvent();
++            @Override
++            protected void updateBuilder(FileLocatorBuilder builder)
++            {
++                builder.sourceURL(url);
++                builder.basePath(null).fileName(null);
++            }
++        }.update();
+     }

@@ -1,0 +1,1459 @@
+================================================================================
+JAVA FILE CHANGE AST NODE SIMPLIFIED REPORT
+================================================================================
+Old commit: 90fa81a0f93478d98a531d31f2789d70051f6e21
+New commit: ebcb09a0c7b9910be06ae9ffbd3ad74df679ee65
+Files with AST changes: 64
+
+
+============================================================
+File: mailbox/api/src/main/java/org/apache/james/mailbox/exception/OverQuotaException.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.exception
+Class: OverQuotaException
+
+Change statistics:
+  Added[ADD]: 6 members
+  Deleted[DELETE]: 6 members
+
+Changed AST nodes:
+  FIELDS:
+    private long max [DELETE]
+    private long used [DELETE]
+    private QuotaValue used [ADD]
+    private QuotaValue max [ADD]
+  CONSTRUCTORS:
+    public OverQuotaException(String msg, QuotaValue max, QuotaValue used) [ADD]
+    public OverQuotaException(long max, long used) [DELETE]
+    public OverQuotaException(String msg, long max, long used) [DELETE]
+    public OverQuotaException(QuotaValue max, QuotaValue used) [ADD]
+  METHODS:
+    public QuotaValue getMax() [ADD]
+    public long getUsed() [DELETE]
+    public long getMax() [DELETE]
+    public QuotaValue getUsed() [ADD]
+
+============================================================
+File: mailbox/api/src/main/java/org/apache/james/mailbox/model/Quota.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.model
+Class: Quota
+
+Change statistics:
+  Added[ADD]: 8 members
+  Deleted[DELETE]: 11 members
+
+Changed AST nodes:
+  FIELDS:
+    public static final long UNLIMITED [DELETE]
+    public static final long UNKNOWN [DELETE]
+    private final long max [DELETE]
+    private final Optional used [ADD]
+    private long used [DELETE]
+    private static final Quota UNLIMITED_QUOTA [DELETE]
+    private final T max [ADD]
+  CONSTRUCTORS:
+    private Quota(Optional used, T max) [ADD]
+    private Quota(long used, long max) [DELETE]
+  METHODS:
+    public void addValueToQuota(long value) [DELETE]
+    public T getMax() [ADD]
+    public static Quota quota(long used, long max) [DELETE]
+    public long getUsed() [DELETE]
+    public long getMax() [DELETE]
+    public Quota addValueToQuota(T value) [ADD]
+    public static Quota unlimited() [DELETE]
+    public Optional getUsed() [ADD]
+    public static Quota unknownUsedQuota(T max) [ADD]
+    public static Quota quota(T used, T max) [ADD]
+
+============================================================
+File: mailbox/api/src/main/java/org/apache/james/mailbox/quota/CurrentQuotaManager.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.quota
+Class: CurrentQuotaManager
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 2 members
+
+Changed AST nodes:
+  METHODS:
+    package QuotaCount getCurrentMessageCount(QuotaRoot quotaRoot) [ADD]
+    package QuotaSize getCurrentStorage(QuotaRoot quotaRoot) [ADD]
+    package long getCurrentMessageCount(QuotaRoot quotaRoot) [DELETE]
+    package long getCurrentStorage(QuotaRoot quotaRoot) [DELETE]
+
+============================================================
+File: mailbox/api/src/main/java/org/apache/james/mailbox/quota/MaxQuotaManager.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.quota
+Class: MaxQuotaManager
+
+Change statistics:
+  Added[ADD]: 12 members
+  Deleted[DELETE]: 8 members
+
+Changed AST nodes:
+  METHODS:
+    package void setDefaultMaxStorage(long defaultMaxStorage) [DELETE]
+    package void setMaxMessage(QuotaRoot quotaRoot, long maxMessageCount) [DELETE]
+    package Optional getMaxMessage(QuotaRoot quotaRoot) [ADD]
+    package Optional getMaxStorage(QuotaRoot quotaRoot) [ADD]
+    package Optional getDefaultMaxMessage() [ADD]
+    package void setMaxStorage(QuotaRoot quotaRoot, long maxStorageQuota) [DELETE]
+    package void removeMaxStorage(QuotaRoot quotaRoot) [ADD]
+    package void removeMaxMessage(QuotaRoot quotaRoot) [ADD]
+    package void setDefaultMaxMessage(long defaultMaxMessageCount) [DELETE]
+    package void setMaxMessage(QuotaRoot quotaRoot, QuotaCount maxMessageCount) [ADD]
+    package void removeDefaultMaxMessage() [ADD]
+    package long getDefaultMaxStorage() [DELETE]
+    package long getMaxMessage(QuotaRoot quotaRoot) [DELETE]
+    package long getMaxStorage(QuotaRoot quotaRoot) [DELETE]
+    package long getDefaultMaxMessage() [DELETE]
+    package Optional getDefaultMaxStorage() [ADD]
+    package void setMaxStorage(QuotaRoot quotaRoot, QuotaSize maxStorageQuota) [ADD]
+    package void setDefaultMaxStorage(QuotaSize defaultMaxStorage) [ADD]
+    package void removeDefaultMaxStorage() [ADD]
+    package void setDefaultMaxMessage(QuotaCount defaultMaxMessageCount) [ADD]
+
+============================================================
+File: mailbox/api/src/main/java/org/apache/james/mailbox/quota/QuotaCount.java
+============================================================
+Status: New file
+Package: org.apache.james.mailbox.quota
+Class: QuotaCount
+
+Change statistics:
+  Added[ADD]: 12 members
+  Deleted[DELETE]: 0 members
+
+Changed AST nodes:
+  FIELDS:
+    private final Optional value [ADD]
+  CONSTRUCTORS:
+    private QuotaCount(Optional value) [ADD]
+  METHODS:
+    public long asLong() [ADD]
+    public QuotaCount add(QuotaCount additionalValue) [ADD]
+    public boolean isGreaterThan(QuotaCount other) [ADD]
+    public final int hashCode() [ADD]
+    public static QuotaCount count(long value) [ADD]
+    public static QuotaCount unlimited() [ADD]
+    public boolean isLimited() [ADD]
+    public QuotaCount add(long additionalValue) [ADD]
+    public final boolean equals(Object o) [ADD]
+    public String toString() [ADD]
+
+============================================================
+File: mailbox/api/src/main/java/org/apache/james/mailbox/quota/QuotaSize.java
+============================================================
+Status: New file
+Package: org.apache.james.mailbox.quota
+Class: QuotaSize
+
+Change statistics:
+  Added[ADD]: 13 members
+  Deleted[DELETE]: 0 members
+
+Changed AST nodes:
+  FIELDS:
+    public static final QuotaSize QUOTA_SIZE [ADD]
+    private final Optional value [ADD]
+  CONSTRUCTORS:
+    private QuotaSize(Optional value) [ADD]
+  METHODS:
+    public long asLong() [ADD]
+    public QuotaSize add(long additionalValue) [ADD]
+    public final int hashCode() [ADD]
+    public static QuotaSize size(long value) [ADD]
+    public boolean isLimited() [ADD]
+    public final boolean equals(Object o) [ADD]
+    public static QuotaSize unlimited() [ADD]
+    public boolean isGreaterThan(QuotaSize other) [ADD]
+    public QuotaSize add(QuotaSize additionalValue) [ADD]
+    public String toString() [ADD]
+
+============================================================
+File: mailbox/api/src/main/java/org/apache/james/mailbox/quota/QuotaValue.java
+============================================================
+Status: New file
+Package: org.apache.james.mailbox.quota
+Class: QuotaValue
+
+Change statistics:
+  Added[ADD]: 6 members
+  Deleted[DELETE]: 0 members
+
+Changed AST nodes:
+  METHODS:
+    package T add(T additionalValue) [ADD]
+    package T add(long additionalValue) [ADD]
+    package default boolean isUnlimited() [ADD]
+    package boolean isGreaterThan(T other) [ADD]
+    package long asLong() [ADD]
+    package boolean isLimited() [ADD]
+
+============================================================
+File: mailbox/api/src/test/java/org/apache/james/mailbox/quota/QuotaCountTest.java
+============================================================
+Status: New file
+Package: org.apache.james.mailbox.quota
+Class: QuotaCountTest
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 0 members
+
+Changed AST nodes:
+  METHODS:
+    public QuotaCount unlimited() [ADD]
+    public QuotaCount instance(long value) [ADD]
+    public void shouldRespectBeanContract() [ADD]
+
+============================================================
+File: mailbox/api/src/test/java/org/apache/james/mailbox/quota/QuotaSizeTest.java
+============================================================
+Status: New file
+Package: org.apache.james.mailbox.quota
+Class: QuotaSizeTest
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 0 members
+
+Changed AST nodes:
+  METHODS:
+    public QuotaSize instance(long value) [ADD]
+    public QuotaSize unlimited() [ADD]
+    public void shouldRespectBeanContract() [ADD]
+
+============================================================
+File: mailbox/api/src/test/java/org/apache/james/mailbox/quota/QuotaValueTest.java
+============================================================
+Status: New file
+Package: org.apache.james.mailbox.quota
+Class: QuotaValueTest
+
+Change statistics:
+  Added[ADD]: 11 members
+  Deleted[DELETE]: 0 members
+
+Changed AST nodes:
+  METHODS:
+    package default void addShouldReturnSumResult() [ADD]
+    package default void greaterThanShouldReturnTrueWhenFirstGreaterThanSecond() [ADD]
+    package default void greaterThanShouldReturnFalseWhenFirstSmallerThanSecond() [ADD]
+    package default void addShouldReturnUnlimitedWhenBothAre() [ADD]
+    package default void greaterThanShouldReturnFalseWhenFirstEqualToSecond() [ADD]
+    package default void greaterThanShouldReturnTrueWhenFirstIsUnlimitedAndSecondLimited() [ADD]
+    package default void addShouldReturnUnlimitedWhenThisIsUnlimited() [ADD]
+    package T instance(long i) [ADD]
+    package default void greaterThanShouldReturnFalseWhenBothAreUnlimited() [ADD]
+    package default void greaterThanShouldReturnFalseWhenFirstIsLimitedAndSecondUnlimited() [ADD]
+    package T unlimited() [ADD]
+
+============================================================
+File: mailbox/cassandra/src/main/java/org/apache/james/mailbox/cassandra/quota/CassandraCurrentQuotaManager.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.cassandra.quota
+Class: CassandraCurrentQuotaManager
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 2 members
+
+Changed AST nodes:
+  METHODS:
+    public QuotaSize getCurrentStorage(QuotaRoot quotaRoot) [ADD]
+    public QuotaCount getCurrentMessageCount(QuotaRoot quotaRoot) [ADD]
+    public long getCurrentMessageCount(QuotaRoot quotaRoot) [DELETE]
+    public long getCurrentStorage(QuotaRoot quotaRoot) [DELETE]
+
+============================================================
+File: mailbox/cassandra/src/main/java/org/apache/james/mailbox/cassandra/quota/CassandraPerUserMaxQuotaDao.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.cassandra.quota
+Class: CassandraPerUserMaxQuotaDao
+
+Change statistics:
+  Added[ADD]: 16 members
+  Deleted[DELETE]: 4 members
+
+Changed AST nodes:
+  FIELDS:
+    private final PreparedStatement removeDefaultMaxQuotaStatement [ADD]
+    private final PreparedStatement removeMaxStorageStatement [ADD]
+    private final PreparedStatement removeMaxMessageStatement [ADD]
+    private static final long INFINITE [ADD]
+  METHODS:
+    public void removeMaxMessage(QuotaRoot quotaRoot) [ADD]
+    public void setDefaultMaxStorage(QuotaSize defaultMaxStorage) [ADD]
+    private Long quotaValueToLong(QuotaValue value) [ADD]
+    public void removeDefaultMaxMessage() [ADD]
+    public void setMaxMessage(QuotaRoot quotaRoot, long maxMessageCount) [DELETE]
+    public void removeMaxStorage(QuotaRoot quotaRoot) [ADD]
+    public void setDefaultMaxMessage(long defaultMaxMessageCount) [DELETE]
+    private Optional longToQuotaCount(Long value) [ADD]
+    public void setMaxStorage(QuotaRoot quotaRoot, long maxStorageQuota) [DELETE]
+    private Optional longToQuotaValue(Long value, T infiniteValue, Function quotaFactory) [ADD]
+    public void setDefaultMaxMessage(QuotaCount defaultMaxMessageCount) [ADD]
+    public void setDefaultMaxStorage(long defaultMaxStorage) [DELETE]
+    public void setMaxMessage(QuotaRoot quotaRoot, QuotaCount maxMessageCount) [ADD]
+    public void removeDefaultMaxStorage() [ADD]
+    public void setMaxStorage(QuotaRoot quotaRoot, QuotaSize maxStorageQuota) [ADD]
+    private Optional longToQuotaSize(Long value) [ADD]
+
+============================================================
+File: mailbox/cassandra/src/main/java/org/apache/james/mailbox/cassandra/quota/CassandraPerUserMaxQuotaManager.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.cassandra.quota
+Class: CassandraPerUserMaxQuotaManager
+
+Change statistics:
+  Added[ADD]: 12 members
+  Deleted[DELETE]: 8 members
+
+Changed AST nodes:
+  METHODS:
+    public Optional getMaxMessage(QuotaRoot quotaRoot) [ADD]
+    public void removeMaxMessage(QuotaRoot quotaRoot) [ADD]
+    public void setDefaultMaxStorage(QuotaSize defaultMaxStorage) [ADD]
+    public void removeDefaultMaxMessage() [ADD]
+    public void setMaxMessage(QuotaRoot quotaRoot, long maxMessageCount) [DELETE]
+    public void removeMaxStorage(QuotaRoot quotaRoot) [ADD]
+    public void setDefaultMaxMessage(long defaultMaxMessageCount) [DELETE]
+    public void setMaxStorage(QuotaRoot quotaRoot, long maxStorageQuota) [DELETE]
+    public Optional getDefaultMaxMessage() [ADD]
+    public long getDefaultMaxMessage() [DELETE]
+    public void setDefaultMaxMessage(QuotaCount defaultMaxMessageCount) [ADD]
+    public void setDefaultMaxStorage(long defaultMaxStorage) [DELETE]
+    public Optional getDefaultMaxStorage() [ADD]
+    public long getDefaultMaxStorage() [DELETE]
+    public void setMaxMessage(QuotaRoot quotaRoot, QuotaCount maxMessageCount) [ADD]
+    public void removeDefaultMaxStorage() [ADD]
+    public long getMaxMessage(QuotaRoot quotaRoot) [DELETE]
+    public void setMaxStorage(QuotaRoot quotaRoot, QuotaSize maxStorageQuota) [ADD]
+    public Optional getMaxStorage(QuotaRoot quotaRoot) [ADD]
+    public long getMaxStorage(QuotaRoot quotaRoot) [DELETE]
+
+============================================================
+File: mailbox/jpa/src/main/java/org/apache/james/mailbox/jpa/quota/JPAPerUserMaxQuotaDAO.java
+============================================================
+Status: New file
+Package: org.apache.james.mailbox.jpa.quota
+Class: JPAPerUserMaxQuotaDAO
+
+Change statistics:
+  Added[ADD]: 19 members
+  Deleted[DELETE]: 0 members
+
+Changed AST nodes:
+  FIELDS:
+    private final EntityManager entityManager [ADD]
+    private static final long INFINITE [ADD]
+  CONSTRUCTORS:
+    public JPAPerUserMaxQuotaDAO(EntityManagerFactory entityManagerFactory) [ADD]
+  METHODS:
+    private MaxUserStorage getMaxUserStorageEntity(QuotaRoot quotaRoot, Optional maxStorageQuota) [ADD]
+    public Optional getMaxMessage(QuotaRoot quotaRoot) [ADD]
+    public void setDefaultMaxMessage(Optional defaultMaxMessageCount) [ADD]
+    private MaxDefaultStorage getDefaultMaxStorageEntity(Optional maxSizeQuota) [ADD]
+    private Optional longToQuotaCount(Long value) [ADD]
+    private MaxDefaultMessageCount getDefaultMaxMessageEntity(Optional maxMessageQuota) [ADD]
+    public Optional getDefaultMaxMessage() [ADD]
+    public void setMaxStorage(QuotaRoot quotaRoot, Optional maxStorageQuota) [ADD]
+    private Optional longToQuotaValue(Long value, T infiniteValue, Function quotaFactory) [ADD]
+    public void setMaxMessage(QuotaRoot quotaRoot, Optional maxMessageCount) [ADD]
+    public void setDefaultMaxStorage(Optional defaultMaxStorage) [ADD]
+    private Long quotaValueToLong(Optional maxStorageQuota) [ADD]
+    private MaxUserMessageCount getMaxUserMessageEntity(QuotaRoot quotaRoot, Optional maxMessageQuota) [ADD]
+    public Optional getDefaultMaxStorage() [ADD]
+    public Optional getMaxStorage(QuotaRoot quotaRoot) [ADD]
+    private Optional longToQuotaSize(Long value) [ADD]
+
+============================================================
+File: mailbox/jpa/src/main/java/org/apache/james/mailbox/jpa/quota/JPAPerUserMaxQuotaManager.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.jpa.quota
+Class: JPAPerUserMaxQuotaManager
+
+Change statistics:
+  Added[ADD]: 14 members
+  Deleted[DELETE]: 10 members
+
+Changed AST nodes:
+  FIELDS:
+    private final JPAPerUserMaxQuotaDAO dao [ADD]
+    private final EntityManager entityManager [DELETE]
+  CONSTRUCTORS:
+    public JPAPerUserMaxQuotaManager(EntityManagerFactory entityManagerFactory) [DELETE]
+    public JPAPerUserMaxQuotaManager(JPAPerUserMaxQuotaDAO dao) [ADD]
+  METHODS:
+    public Optional getMaxMessage(QuotaRoot quotaRoot) [ADD]
+    public void removeMaxMessage(QuotaRoot quotaRoot) [ADD]
+    public void setDefaultMaxStorage(QuotaSize defaultMaxStorage) [ADD]
+    public void removeDefaultMaxMessage() [ADD]
+    public void setMaxMessage(QuotaRoot quotaRoot, long maxMessageCount) [DELETE]
+    public void removeMaxStorage(QuotaRoot quotaRoot) [ADD]
+    public void setDefaultMaxMessage(long defaultMaxMessageCount) [DELETE]
+    public void setMaxStorage(QuotaRoot quotaRoot, long maxStorageQuota) [DELETE]
+    public Optional getDefaultMaxMessage() [ADD]
+    public long getDefaultMaxMessage() [DELETE]
+    public void setDefaultMaxMessage(QuotaCount defaultMaxMessageCount) [ADD]
+    public void setDefaultMaxStorage(long defaultMaxStorage) [DELETE]
+    public Optional getDefaultMaxStorage() [ADD]
+    public long getDefaultMaxStorage() [DELETE]
+    public void setMaxMessage(QuotaRoot quotaRoot, QuotaCount maxMessageCount) [ADD]
+    public void removeDefaultMaxStorage() [ADD]
+    public long getMaxMessage(QuotaRoot quotaRoot) [DELETE]
+    public void setMaxStorage(QuotaRoot quotaRoot, QuotaSize maxStorageQuota) [ADD]
+    public Optional getMaxStorage(QuotaRoot quotaRoot) [ADD]
+    public long getMaxStorage(QuotaRoot quotaRoot) [DELETE]
+
+============================================================
+File: mailbox/jpa/src/main/java/org/apache/james/mailbox/jpa/quota/JpaCurrentQuotaManager.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.jpa.quota
+Class: JpaCurrentQuotaManager
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 2 members
+
+Changed AST nodes:
+  METHODS:
+    public QuotaSize getCurrentStorage(QuotaRoot quotaRoot) [ADD]
+    public QuotaCount getCurrentMessageCount(QuotaRoot quotaRoot) [ADD]
+    public long getCurrentMessageCount(QuotaRoot quotaRoot) [DELETE]
+    public long getCurrentStorage(QuotaRoot quotaRoot) [DELETE]
+
+============================================================
+File: mailbox/jpa/src/main/java/org/apache/james/mailbox/jpa/quota/model/MaxDefaultMessageCount.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.jpa.quota.model
+Class: MaxDefaultMessageCount
+
+Change statistics:
+  Added[ADD]: 4 members
+  Deleted[DELETE]: 3 members
+
+Changed AST nodes:
+  FIELDS:
+    private long value [DELETE]
+    private Long value [ADD]
+  CONSTRUCTORS:
+    public MaxDefaultMessageCount(Long value) [ADD]
+    public MaxDefaultMessageCount(long value) [DELETE]
+  METHODS:
+    public Long getValue() [ADD]
+    public void setValue(Long value) [ADD]
+    public long getValue() [DELETE]
+
+============================================================
+File: mailbox/jpa/src/main/java/org/apache/james/mailbox/jpa/quota/model/MaxDefaultStorage.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.jpa.quota.model
+Class: MaxDefaultStorage
+
+Change statistics:
+  Added[ADD]: 4 members
+  Deleted[DELETE]: 3 members
+
+Changed AST nodes:
+  FIELDS:
+    private long value [DELETE]
+    private Long value [ADD]
+  CONSTRUCTORS:
+    public MaxDefaultStorage(Long value) [ADD]
+    public MaxDefaultStorage(long value) [DELETE]
+  METHODS:
+    public Long getValue() [ADD]
+    public void setValue(Long value) [ADD]
+    public long getValue() [DELETE]
+
+============================================================
+File: mailbox/jpa/src/main/java/org/apache/james/mailbox/jpa/quota/model/MaxUserMessageCount.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.jpa.quota.model
+Class: MaxUserMessageCount
+
+Change statistics:
+  Added[ADD]: 4 members
+  Deleted[DELETE]: 3 members
+
+Changed AST nodes:
+  FIELDS:
+    private long value [DELETE]
+    private Long value [ADD]
+  CONSTRUCTORS:
+    public MaxUserMessageCount(String quotaRoot, Long value) [ADD]
+    public MaxUserMessageCount(String quotaRoot, long value) [DELETE]
+  METHODS:
+    public void setValue(Long value) [ADD]
+    public Long getValue() [ADD]
+    public long getValue() [DELETE]
+
+============================================================
+File: mailbox/jpa/src/main/java/org/apache/james/mailbox/jpa/quota/model/MaxUserStorage.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.jpa.quota.model
+Class: MaxUserStorage
+
+Change statistics:
+  Added[ADD]: 4 members
+  Deleted[DELETE]: 3 members
+
+Changed AST nodes:
+  FIELDS:
+    private long value [DELETE]
+    private Long value [ADD]
+  CONSTRUCTORS:
+    public MaxUserStorage(String quotaRoot, long value) [DELETE]
+    public MaxUserStorage(String quotaRoot, Long value) [ADD]
+  METHODS:
+    public long getValue() [DELETE]
+    public Long getValue() [ADD]
+    public void setValue(Long value) [ADD]
+
+============================================================
+File: mailbox/memory/src/main/java/org/apache/james/mailbox/inmemory/quota/InMemoryCurrentQuotaManager.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.inmemory.quota
+Class: InMemoryCurrentQuotaManager
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 2 members
+
+Changed AST nodes:
+  METHODS:
+    public QuotaSize getCurrentStorage(QuotaRoot quotaRoot) [ADD]
+    public QuotaCount getCurrentMessageCount(QuotaRoot quotaRoot) [ADD]
+    public long getCurrentMessageCount(QuotaRoot quotaRoot) [DELETE]
+    public long getCurrentStorage(QuotaRoot quotaRoot) [DELETE]
+
+============================================================
+File: mailbox/memory/src/main/java/org/apache/james/mailbox/inmemory/quota/InMemoryPerUserMaxQuotaManager.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.inmemory.quota
+Class: InMemoryPerUserMaxQuotaManager
+
+Change statistics:
+  Added[ADD]: 14 members
+  Deleted[DELETE]: 10 members
+
+Changed AST nodes:
+  FIELDS:
+    private long maxStorage [DELETE]
+    private long maxMessage [DELETE]
+    private Optional maxStorage [ADD]
+    private Optional maxMessage [ADD]
+  METHODS:
+    public Optional getMaxMessage(QuotaRoot quotaRoot) [ADD]
+    public void removeMaxMessage(QuotaRoot quotaRoot) [ADD]
+    public void setDefaultMaxMessage(QuotaCount maxMessage) [ADD]
+    public void removeDefaultMaxMessage() [ADD]
+    public void setMaxMessage(QuotaRoot quotaRoot, long maxMessageCount) [DELETE]
+    public void setDefaultMaxMessage(long maxMessage) [DELETE]
+    public void removeMaxStorage(QuotaRoot quotaRoot) [ADD]
+    public void setDefaultMaxStorage(QuotaSize maxStorage) [ADD]
+    public Optional getDefaultMaxMessage() [ADD]
+    public void setMaxStorage(QuotaRoot user, QuotaSize maxStorageQuota) [ADD]
+    public long getMaxStorage(QuotaRoot quotaRoot) [DELETE]
+    public long getDefaultMaxMessage() [DELETE]
+    public Optional getDefaultMaxStorage() [ADD]
+    public long getDefaultMaxStorage() [DELETE]
+    public void setMaxStorage(QuotaRoot user, long maxStorageQuota) [DELETE]
+    public void setMaxMessage(QuotaRoot quotaRoot, QuotaCount maxMessageCount) [ADD]
+    public void removeDefaultMaxStorage() [ADD]
+    public long getMaxMessage(QuotaRoot quotaRoot) [DELETE]
+    public Optional getMaxStorage(QuotaRoot quotaRoot) [ADD]
+    public void setDefaultMaxStorage(long maxStorage) [DELETE]
+
+============================================================
+File: mailbox/store/src/main/java/org/apache/james/mailbox/store/mail/model/SerializableQuota.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.store.mail.model
+Class: SerializableQuota
+
+Change statistics:
+  Added[ADD]: 8 members
+  Deleted[DELETE]: 5 members
+
+Changed AST nodes:
+  FIELDS:
+    private final Long used [ADD]
+    private final Long max [ADD]
+    public static final long UNLIMITED [ADD]
+    private final long used [DELETE]
+    private final long max [DELETE]
+  CONSTRUCTORS:
+    public SerializableQuota(long max, long used) [DELETE]
+    public SerializableQuota(Long max, Long used) [ADD]
+  METHODS:
+    private Long encodeAsLong(T quota) [ADD]
+    private Long getUsed(Optional quota) [ADD]
+    public long getUsed() [DELETE]
+    public long getMax() [DELETE]
+    public Long getUsed() [ADD]
+    public Long encodeAsLong() [ADD]
+
+============================================================
+File: mailbox/store/src/main/java/org/apache/james/mailbox/store/probe/QuotaProbe.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.store.probe
+Class: QuotaProbe
+
+Change statistics:
+  Added[ADD]: 8 members
+  Deleted[DELETE]: 8 members
+
+Changed AST nodes:
+  METHODS:
+    package void setDefaultMaxMessageCount(QuotaCount maxDefaultMessageCount) [ADD]
+    package Optional getDefaultMaxMessageCount() [ADD]
+    package Optional getMaxMessageCount(String quotaRoot) [ADD]
+    package void setDefaultMaxMessageCount(long maxDefaultMessageCount) [DELETE]
+    package Optional getDefaultMaxStorage() [ADD]
+    package void setMaxStorage(String quotaRoot, QuotaSize maxSize) [ADD]
+    package void setMaxMessageCount(String quotaRoot, long maxMessageCount) [DELETE]
+    package void setMaxMessageCount(String quotaRoot, QuotaCount maxMessageCount) [ADD]
+    package Optional getMaxStorage(String quotaRoot) [ADD]
+    package long getMaxStorage(String quotaRoot) [DELETE]
+    package void setMaxStorage(String quotaRoot, long maxSize) [DELETE]
+    package void setDefaultMaxStorage(QuotaSize maxDefaultSize) [ADD]
+    package long getMaxMessageCount(String quotaRoot) [DELETE]
+    package long getDefaultMaxMessageCount() [DELETE]
+    package void setDefaultMaxStorage(long maxDefaultSize) [DELETE]
+    package long getDefaultMaxStorage() [DELETE]
+
+============================================================
+File: mailbox/store/src/main/java/org/apache/james/mailbox/store/quota/FixedMaxQuotaManager.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.store.quota
+Class: FixedMaxQuotaManager
+
+Change statistics:
+  Added[ADD]: 14 members
+  Deleted[DELETE]: 10 members
+
+Changed AST nodes:
+  FIELDS:
+    private long maxStorage [DELETE]
+    private long maxMessage [DELETE]
+    private Optional maxStorage [ADD]
+    private Optional maxMessage [ADD]
+  METHODS:
+    public void removeMaxMessage(QuotaRoot quotaRoot) [ADD]
+    public Optional getMaxMessage(QuotaRoot quotaRoot) [ADD]
+    public void setDefaultMaxStorage(QuotaSize defaultMaxStorage) [ADD]
+    public void removeDefaultMaxMessage() [ADD]
+    public void setMaxMessage(QuotaRoot quotaRoot, long maxMessageCount) [DELETE]
+    public void removeMaxStorage(QuotaRoot quotaRoot) [ADD]
+    public void setDefaultMaxMessage(long defaultMaxMessageCount) [DELETE]
+    public void setMaxStorage(QuotaRoot quotaRoot, long maxStorageQuota) [DELETE]
+    public Optional getDefaultMaxMessage() [ADD]
+    public long getDefaultMaxMessage() [DELETE]
+    public void setDefaultMaxMessage(QuotaCount defaultMaxMessageCount) [ADD]
+    public void setDefaultMaxStorage(long defaultMaxStorage) [DELETE]
+    public Optional getDefaultMaxStorage() [ADD]
+    public long getDefaultMaxStorage() [DELETE]
+    public void setMaxMessage(QuotaRoot quotaRoot, QuotaCount maxMessageCount) [ADD]
+    public void removeDefaultMaxStorage() [ADD]
+    public long getMaxMessage(QuotaRoot quotaRoot) [DELETE]
+    public void setMaxStorage(QuotaRoot quotaRoot, QuotaSize maxStorageQuota) [ADD]
+    public Optional getMaxStorage(QuotaRoot quotaRoot) [ADD]
+    public long getMaxStorage(QuotaRoot quotaRoot) [DELETE]
+
+============================================================
+File: mailbox/store/src/main/java/org/apache/james/mailbox/store/quota/NoMaxQuotaManager.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.store.quota
+Class: NoMaxQuotaManager
+
+Change statistics:
+  Added[ADD]: 12 members
+  Deleted[DELETE]: 8 members
+
+Changed AST nodes:
+  METHODS:
+    public Optional getMaxMessage(QuotaRoot quotaRoot) [ADD]
+    public void removeMaxMessage(QuotaRoot quotaRoot) [ADD]
+    public void setDefaultMaxStorage(QuotaSize defaultMaxStorage) [ADD]
+    public void removeDefaultMaxMessage() [ADD]
+    public void setMaxMessage(QuotaRoot quotaRoot, long maxMessageCount) [DELETE]
+    public void removeMaxStorage(QuotaRoot quotaRoot) [ADD]
+    public void setDefaultMaxMessage(long defaultMaxMessageCount) [DELETE]
+    public void setMaxStorage(QuotaRoot quotaRoot, long maxStorageQuota) [DELETE]
+    public Optional getDefaultMaxMessage() [ADD]
+    public long getDefaultMaxMessage() [DELETE]
+    public void setDefaultMaxMessage(QuotaCount defaultMaxMessageCount) [ADD]
+    public void setDefaultMaxStorage(long defaultMaxStorage) [DELETE]
+    public Optional getDefaultMaxStorage() [ADD]
+    public long getDefaultMaxStorage() [DELETE]
+    public void setMaxMessage(QuotaRoot quotaRoot, QuotaCount maxMessageCount) [ADD]
+    public void removeDefaultMaxStorage() [ADD]
+    public long getMaxMessage(QuotaRoot quotaRoot) [DELETE]
+    public void setMaxStorage(QuotaRoot quotaRoot, QuotaSize maxStorageQuota) [ADD]
+    public Optional getMaxStorage(QuotaRoot quotaRoot) [ADD]
+    public long getMaxStorage(QuotaRoot quotaRoot) [DELETE]
+
+============================================================
+File: mailbox/store/src/main/java/org/apache/james/mailbox/store/quota/QuotaChecker.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.store.quota
+Class: QuotaChecker
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 2 members
+
+Changed AST nodes:
+  METHODS:
+    private void trySizeAddition(long size) [ADD]
+    public boolean tryAddition(long count, long size) [DELETE]
+    public void tryAddition(long count, long size) [ADD]
+    private boolean check() [DELETE]
+    private void tryCountAddition(long count) [ADD]
+
+============================================================
+File: mailbox/store/src/test/java/org/apache/james/mailbox/store/quota/GenericMaxQuotaManagerTest.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.store.quota
+Class: GenericMaxQuotaManagerTest
+
+Change statistics:
+  Added[ADD]: 6 members
+  Deleted[DELETE]: 2 members
+
+Changed AST nodes:
+  METHODS:
+    public void getMaxMessageShouldReturnUnlimitedWhenNoDefaultValue() [DELETE]
+    public void deleteDefaultMaxStorageShouldRemoveCurrentValue() [ADD]
+    public void getMaxStorageShouldReturnEmptyWhenNoDefaultValue() [ADD]
+    public void deleteDefaultMaxMessageShouldRemoveCurrentValue() [ADD]
+    public void deleteMaxStorageShouldRemoveCurrentValue() [ADD]
+    public void getMaxStorageShouldReturnUnlimitedWhenNoDefaultValue() [DELETE]
+    public void deleteMaxMessageShouldRemoveCurrentValue() [ADD]
+    public void getMaxMessageShouldReturnEmptyWhenNoDefaultValue() [ADD]
+
+============================================================
+File: mpt/core/src/main/java/org/apache/james/mpt/api/ImapHostSystem.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mpt.api
+Class: ImapHostSystem
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+Changed AST nodes:
+  METHODS:
+    package void setQuotaLimits(QuotaCount maxMessageQuota, QuotaSize maxStorageQuota) [ADD]
+    package void setQuotaLimits(long maxMessageQuota, long maxStorageQuota) [DELETE]
+
+============================================================
+File: mpt/core/src/main/java/org/apache/james/mpt/host/ExternalHostSystem.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mpt.host
+Class: ExternalHostSystem
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+Changed AST nodes:
+  METHODS:
+    public void setQuotaLimits(QuotaCount maxMessageQuota, QuotaSize maxStorageQuota) [ADD]
+    public void setQuotaLimits(long maxMessageQuota, long maxStorageQuota) [DELETE]
+
+============================================================
+File: mpt/impl/imap-mailbox/cassandra/src/test/java/org/apache/james/mpt/imapmailbox/cassandra/host/CassandraHostSystem.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mpt.imapmailbox.cassandra.host
+Class: CassandraHostSystem
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+Changed AST nodes:
+  METHODS:
+    public void setQuotaLimits(QuotaCount maxMessageQuota, QuotaSize maxStorageQuota) [ADD]
+    public void setQuotaLimits(long maxMessageQuota, long maxStorageQuota) [DELETE]
+
+============================================================
+File: mpt/impl/imap-mailbox/core/src/main/java/org/apache/james/mpt/imapmailbox/suite/QuotaTest.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mpt.imapmailbox.suite
+Class: QuotaTest
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 2 members
+
+Changed AST nodes:
+  FIELDS:
+    private static final QuotaCount MAX_MESSAGE_QUOTA [ADD]
+    private static final long MAX_STORAGE_QUOTA [DELETE]
+    private static final QuotaSize MAX_STORAGE_QUOTA [ADD]
+    private static final int MAX_MESSAGE_QUOTA [DELETE]
+
+============================================================
+File: mpt/impl/imap-mailbox/cyrus/src/test/java/org/apache/james/mpt/imapmailbox/cyrus/host/CyrusHostSystem.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mpt.imapmailbox.cyrus.host
+Class: CyrusHostSystem
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+Changed AST nodes:
+  METHODS:
+    public void setQuotaLimits(QuotaCount maxMessageQuota, QuotaSize maxStorageQuota) [ADD]
+    public void setQuotaLimits(long maxMessageQuota, long maxStorageQuota) [DELETE]
+
+============================================================
+File: mpt/impl/imap-mailbox/elasticsearch/src/test/java/org/apache/james/mpt/imapmailbox/elasticsearch/host/ElasticSearchHostSystem.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mpt.imapmailbox.elasticsearch.host
+Class: ElasticSearchHostSystem
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+Changed AST nodes:
+  METHODS:
+    public void setQuotaLimits(QuotaCount maxMessageQuota, QuotaSize maxStorageQuota) [ADD]
+    public void setQuotaLimits(long maxMessageQuota, long maxStorageQuota) [DELETE]
+
+============================================================
+File: mpt/impl/imap-mailbox/external-james/src/test/java/org/apache/james/mpt/imapmailbox/external/james/host/ExternalJamesHostSystem.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mpt.imapmailbox.external.james.host
+Class: ExternalJamesHostSystem
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+Changed AST nodes:
+  METHODS:
+    public void setQuotaLimits(QuotaCount maxMessageQuota, QuotaSize maxStorageQuota) [ADD]
+    public void setQuotaLimits(long maxMessageQuota, long maxStorageQuota) [DELETE]
+
+============================================================
+File: mpt/impl/imap-mailbox/hbase/src/test/java/org/apache/james/mpt/imapmailbox/hbase/host/HBaseHostSystem.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mpt.imapmailbox.hbase.host
+Class: HBaseHostSystem
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+Changed AST nodes:
+  METHODS:
+    public void setQuotaLimits(QuotaCount maxMessageQuota, QuotaSize maxStorageQuota) [ADD]
+    public void setQuotaLimits(long maxMessageQuota, long maxStorageQuota) [DELETE]
+
+============================================================
+File: mpt/impl/imap-mailbox/inmemory/src/test/java/org/apache/james/mpt/imapmailbox/inmemory/host/InMemoryHostSystem.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mpt.imapmailbox.inmemory.host
+Class: InMemoryHostSystem
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+Changed AST nodes:
+  METHODS:
+    public void setQuotaLimits(QuotaCount maxMessageQuota, QuotaSize maxStorageQuota) [ADD]
+    public void setQuotaLimits(long maxMessageQuota, long maxStorageQuota) [DELETE]
+
+============================================================
+File: mpt/impl/imap-mailbox/jcr/src/test/java/org/apache/james/mpt/imapmailbox/jcr/host/JCRHostSystem.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mpt.imapmailbox.jcr.host
+Class: JCRHostSystem
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+Changed AST nodes:
+  METHODS:
+    public void setQuotaLimits(QuotaCount maxMessageQuota, QuotaSize maxStorageQuota) [ADD]
+    public void setQuotaLimits(long maxMessageQuota, long maxStorageQuota) [DELETE]
+
+============================================================
+File: mpt/impl/imap-mailbox/jpa/src/test/java/org/apache/james/mpt/imapmailbox/jpa/host/JPAHostSystem.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mpt.imapmailbox.jpa.host
+Class: JPAHostSystem
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+Changed AST nodes:
+  METHODS:
+    public void setQuotaLimits(QuotaCount maxMessageQuota, QuotaSize maxStorageQuota) [ADD]
+    public void setQuotaLimits(long maxMessageQuota, long maxStorageQuota) [DELETE]
+
+============================================================
+File: mpt/impl/imap-mailbox/lucenesearch/src/test/java/org/apache/james/mpt/imapmailbox/lucenesearch/host/LuceneSearchHostSystem.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mpt.imapmailbox.lucenesearch.host
+Class: LuceneSearchHostSystem
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+Changed AST nodes:
+  METHODS:
+    public void setQuotaLimits(QuotaCount maxMessageQuota, QuotaSize maxStorageQuota) [ADD]
+    public void setQuotaLimits(long maxMessageQuota, long maxStorageQuota) [DELETE]
+
+============================================================
+File: mpt/impl/imap-mailbox/maildir/src/test/java/org/apache/james/mpt/imapmailbox/maildir/host/MaildirHostSystem.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mpt.imapmailbox.maildir.host
+Class: MaildirHostSystem
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+Changed AST nodes:
+  METHODS:
+    public void setQuotaLimits(QuotaCount maxMessageQuota, QuotaSize maxStorageQuota) [ADD]
+    public void setQuotaLimits(long maxMessageQuota, long maxStorageQuota) [DELETE]
+
+============================================================
+File: protocols/imap/src/main/java/org/apache/james/imap/encode/QuotaResponseEncoder.java
+============================================================
+Status: Modified file
+Package: org.apache.james.imap.encode
+Class: QuotaResponseEncoder
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 0 members
+
+Changed AST nodes:
+  METHODS:
+    private void writeMessagesCount(ImapResponseComposer composer, Quota quota) [ADD]
+    private void writeMessagesSize(ImapResponseComposer composer, Quota quota) [ADD]
+
+============================================================
+File: server/container/cli/src/main/java/org/apache/james/cli/ServerCmd.java
+============================================================
+Status: Modified file
+Package: org.apache.james.cli
+Class: ServerCmd
+
+Change statistics:
+  Added[ADD]: 4 members
+  Deleted[DELETE]: 2 members
+
+Changed AST nodes:
+  METHODS:
+    private String formatMessageValue(Optional value) [ADD]
+    private String formatMessageValue(long value) [DELETE]
+    private String formatStorageValue(Long value) [ADD]
+    private String formatStorageValue(Optional value) [ADD]
+    private String formatStorageValue(long value) [DELETE]
+    private String formatMessageValue(Long value) [ADD]
+
+============================================================
+File: server/container/cli/src/main/java/org/apache/james/cli/probe/impl/JmxQuotaProbe.java
+============================================================
+Status: Modified file
+Package: org.apache.james.cli.probe.impl
+Class: JmxQuotaProbe
+
+Change statistics:
+  Added[ADD]: 8 members
+  Deleted[DELETE]: 8 members
+
+Changed AST nodes:
+  METHODS:
+    public Optional getMaxStorage(String quotaRoot) [ADD]
+    public void setDefaultMaxMessageCount(QuotaCount maxDefaultMessageCount) [ADD]
+    public long getMaxStorage(String quotaRoot) [DELETE]
+    public void setMaxStorage(String quotaRoot, QuotaSize maxSize) [ADD]
+    public Optional getMaxMessageCount(String quotaRoot) [ADD]
+    public void setDefaultMaxStorage(QuotaSize maxDefaultSize) [ADD]
+    public void setMaxMessageCount(String quotaRoot, QuotaCount maxMessageCount) [ADD]
+    public void setDefaultMaxStorage(long maxDefaultSize) [DELETE]
+    public Optional getDefaultMaxStorage() [ADD]
+    public Optional getDefaultMaxMessageCount() [ADD]
+    public long getDefaultMaxStorage() [DELETE]
+    public void setMaxStorage(String quotaRoot, long maxSize) [DELETE]
+    public long getDefaultMaxMessageCount() [DELETE]
+    public void setDefaultMaxMessageCount(long maxDefaultMessageCount) [DELETE]
+    public long getMaxMessageCount(String quotaRoot) [DELETE]
+    public void setMaxMessageCount(String quotaRoot, long maxMessageCount) [DELETE]
+
+============================================================
+File: server/container/cli/src/main/java/org/apache/james/cli/utils/ValueWithUnit.java
+============================================================
+Status: Modified file
+Package: org.apache.james.cli.utils
+Class: ValueWithUnit
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 0 members
+
+Changed AST nodes:
+  FIELDS:
+    public static final long UNLIMITED_VALUE [ADD]
+    public static final long UNKNOWN_VALUE [ADD]
+
+============================================================
+File: server/container/guice/mailbox/src/main/java/org/apache/james/modules/QuotaProbesImpl.java
+============================================================
+Status: Modified file
+Package: org.apache.james.modules
+Class: QuotaProbesImpl
+
+Change statistics:
+  Added[ADD]: 8 members
+  Deleted[DELETE]: 8 members
+
+Changed AST nodes:
+  METHODS:
+    public Optional getMaxStorage(String quotaRoot) [ADD]
+    public void setDefaultMaxMessageCount(QuotaCount maxDefaultMessageCount) [ADD]
+    public long getMaxStorage(String quotaRoot) [DELETE]
+    public void setMaxStorage(String quotaRoot, QuotaSize maxSize) [ADD]
+    public Optional getMaxMessageCount(String quotaRoot) [ADD]
+    public void setDefaultMaxStorage(QuotaSize maxDefaultSize) [ADD]
+    public void setMaxMessageCount(String quotaRoot, QuotaCount maxMessageCount) [ADD]
+    public void setDefaultMaxStorage(long maxDefaultSize) [DELETE]
+    public Optional getDefaultMaxStorage() [ADD]
+    public Optional getDefaultMaxMessageCount() [ADD]
+    public long getDefaultMaxStorage() [DELETE]
+    public void setMaxStorage(String quotaRoot, long maxSize) [DELETE]
+    public long getDefaultMaxMessageCount() [DELETE]
+    public void setDefaultMaxMessageCount(long maxDefaultMessageCount) [DELETE]
+    public long getMaxMessageCount(String quotaRoot) [DELETE]
+    public void setMaxMessageCount(String quotaRoot, long maxMessageCount) [DELETE]
+
+============================================================
+File: server/container/mailbox-adapter/src/main/java/org/apache/james/adapter/mailbox/QuotaManagement.java
+============================================================
+Status: Modified file
+Package: org.apache.james.adapter.mailbox
+Class: QuotaManagement
+
+Change statistics:
+  Added[ADD]: 8 members
+  Deleted[DELETE]: 8 members
+
+Changed AST nodes:
+  METHODS:
+    public Optional getMaxStorage(String quotaRoot) [ADD]
+    public void setDefaultMaxMessageCount(QuotaCount maxDefaultMessageCount) [ADD]
+    public long getMaxStorage(String quotaRoot) [DELETE]
+    public void setMaxStorage(String quotaRoot, QuotaSize maxSize) [ADD]
+    public Optional getMaxMessageCount(String quotaRoot) [ADD]
+    public void setDefaultMaxStorage(QuotaSize maxDefaultSize) [ADD]
+    public void setMaxMessageCount(String quotaRoot, QuotaCount maxMessageCount) [ADD]
+    public void setDefaultMaxStorage(long maxDefaultSize) [DELETE]
+    public Optional getDefaultMaxStorage() [ADD]
+    public Optional getDefaultMaxMessageCount() [ADD]
+    public long getDefaultMaxStorage() [DELETE]
+    public void setMaxStorage(String quotaRoot, long maxSize) [DELETE]
+    public long getDefaultMaxMessageCount() [DELETE]
+    public void setDefaultMaxMessageCount(long maxDefaultMessageCount) [DELETE]
+    public long getMaxMessageCount(String quotaRoot) [DELETE]
+    public void setMaxMessageCount(String quotaRoot, long maxMessageCount) [DELETE]
+
+============================================================
+File: server/container/mailbox-adapter/src/main/java/org/apache/james/adapter/mailbox/QuotaManagementMBean.java
+============================================================
+Status: Modified file
+Package: org.apache.james.adapter.mailbox
+Class: QuotaManagementMBean
+
+Change statistics:
+  Added[ADD]: 8 members
+  Deleted[DELETE]: 8 members
+
+Changed AST nodes:
+  METHODS:
+    package void setDefaultMaxMessageCount(QuotaCount maxDefaultMessageCount) [ADD]
+    package Optional getDefaultMaxMessageCount() [ADD]
+    package Optional getMaxMessageCount(String quotaRoot) [ADD]
+    package void setDefaultMaxMessageCount(long maxDefaultMessageCount) [DELETE]
+    package Optional getDefaultMaxStorage() [ADD]
+    package void setMaxStorage(String quotaRoot, QuotaSize maxSize) [ADD]
+    package void setMaxMessageCount(String quotaRoot, long maxMessageCount) [DELETE]
+    package void setMaxMessageCount(String quotaRoot, QuotaCount maxMessageCount) [ADD]
+    package Optional getMaxStorage(String quotaRoot) [ADD]
+    package long getMaxStorage(String quotaRoot) [DELETE]
+    package void setMaxStorage(String quotaRoot, long maxSize) [DELETE]
+    package void setDefaultMaxStorage(QuotaSize maxDefaultSize) [ADD]
+    package long getMaxMessageCount(String quotaRoot) [DELETE]
+    package long getDefaultMaxMessageCount() [DELETE]
+    package void setDefaultMaxStorage(long maxDefaultSize) [DELETE]
+    package long getDefaultMaxStorage() [DELETE]
+
+============================================================
+File: server/protocols/webadmin/webadmin-core/src/main/java/org/apache/james/webadmin/utils/JsonExtractor.java
+============================================================
+Status: Modified file
+Package: org.apache.james.webadmin.utils
+Class: JsonExtractor
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 1 members
+
+Changed AST nodes:
+  CONSTRUCTORS:
+    public JsonExtractor(Class type, List modules) [ADD]
+    public JsonExtractor(Class type) [DELETE]
+    public JsonExtractor(Class type, Module modules) [ADD]
+
+============================================================
+File: server/protocols/webadmin/webadmin-core/src/main/java/org/apache/james/webadmin/utils/JsonTransformer.java
+============================================================
+Status: Modified file
+Package: org.apache.james.webadmin.utils
+Class: JsonTransformer
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 1 members
+
+Changed AST nodes:
+  CONSTRUCTORS:
+    public JsonTransformer() [DELETE]
+    public JsonTransformer(Set jsonTransformerModules) [ADD]
+    private JsonTransformer(Collection modules) [ADD]
+    public JsonTransformer(JsonTransformerModule modules) [ADD]
+
+============================================================
+File: server/protocols/webadmin/webadmin-core/src/main/java/org/apache/james/webadmin/utils/JsonTransformerModule.java
+============================================================
+Status: New file
+Package: org.apache.james.webadmin.utils
+Class: JsonTransformerModule
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 0 members
+
+Changed AST nodes:
+  METHODS:
+    package Module asJacksonModule() [ADD]
+
+============================================================
+File: server/protocols/webadmin/webadmin-mailbox/src/main/java/org/apache/james/webadmin/dto/QuotaDTO.java
+============================================================
+Status: Modified file
+Package: org.apache.james.webadmin.dto
+Class: QuotaDTO
+
+Change statistics:
+  Added[ADD]: 8 members
+  Deleted[DELETE]: 5 members
+
+Changed AST nodes:
+  FIELDS:
+    private final Optional size [ADD]
+    private final Optional count [ADD]
+    private final long count [DELETE]
+    private final long size [DELETE]
+  CONSTRUCTORS:
+    private QuotaDTO(long count, long size) [DELETE]
+    private QuotaDTO(Optional count, Optional size) [ADD]
+  METHODS:
+    public boolean equals(Object o) [ADD]
+    public long getCount() [DELETE]
+    public Optional getCount() [ADD]
+    public Optional getSize() [ADD]
+    public int hashCode() [ADD]
+    public long getSize() [DELETE]
+    public String toString() [ADD]
+
+============================================================
+File: server/protocols/webadmin/webadmin-mailbox/src/main/java/org/apache/james/webadmin/dto/QuotaValueDeserializer.java
+============================================================
+Status: New file
+Package: org.apache.james.webadmin.dto
+Class: QuotaValueDeserializer
+
+Change statistics:
+  Added[ADD]: 5 members
+  Deleted[DELETE]: 0 members
+
+Changed AST nodes:
+  FIELDS:
+    private final Function quotaFactory [ADD]
+    private final T unlimited [ADD]
+  CONSTRUCTORS:
+    public QuotaValueDeserializer(T unlimited, Function quotaFactory) [ADD]
+  METHODS:
+    private T deserialize(Long value) [ADD]
+    public T deserialize(JsonParser parser, DeserializationContext ctxt) [ADD]
+
+============================================================
+File: server/protocols/webadmin/webadmin-mailbox/src/main/java/org/apache/james/webadmin/dto/QuotaValueSerializer.java
+============================================================
+Status: New file
+Package: org.apache.james.webadmin.dto
+Class: QuotaValueSerializer
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 0 members
+
+Changed AST nodes:
+  METHODS:
+    private long serialize(T value) [ADD]
+    public void serialize(T value, JsonGenerator generator, SerializerProvider serializers) [ADD]
+
+============================================================
+File: server/protocols/webadmin/webadmin-mailbox/src/main/java/org/apache/james/webadmin/jackson/QuotaModule.java
+============================================================
+Status: New file
+Package: org.apache.james.webadmin.jackson
+Class: QuotaModule
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 0 members
+
+Changed AST nodes:
+  FIELDS:
+    private final SimpleModule simpleModule [ADD]
+  CONSTRUCTORS:
+    public QuotaModule() [ADD]
+  METHODS:
+    public Module asJacksonModule() [ADD]
+
+============================================================
+File: server/protocols/webadmin/webadmin-mailbox/src/main/java/org/apache/james/webadmin/routes/GlobalQuotaRoutes.java
+============================================================
+Status: Modified file
+Package: org.apache.james.webadmin.routes
+Class: GlobalQuotaRoutes
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 0 members
+
+Changed AST nodes:
+  METHODS:
+    private QuotaSize getQuotaSize(Request request, Response response) [ADD]
+    private QuotaCount getQuotaCount(Request request, Response response) [ADD]
+
+============================================================
+File: server/protocols/webadmin/webadmin-mailbox/src/main/java/org/apache/james/webadmin/routes/UserQuotaRoutes.java
+============================================================
+Status: Modified file
+Package: org.apache.james.webadmin.routes
+Class: UserQuotaRoutes
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+Changed AST nodes:
+  CONSTRUCTORS:
+    public UserQuotaRoutes(UsersRepository usersRepository, UserQuotaService userQuotaService, JsonTransformer jsonTransformer, Set modules) [ADD]
+    public UserQuotaRoutes(UsersRepository usersRepository, UserQuotaService userQuotaService, JsonTransformer jsonTransformer) [DELETE]
+
+============================================================
+File: server/protocols/webadmin/webadmin-mailbox/src/main/java/org/apache/james/webadmin/service/GlobalQuotaService.java
+============================================================
+Status: Modified file
+Package: org.apache.james.webadmin.service
+Class: GlobalQuotaService
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 2 members
+
+Changed AST nodes:
+  METHODS:
+    public Long getMaxSizeQuota() [DELETE]
+    public Optional getMaxSizeQuota() [ADD]
+    public Long getMaxCountQuota() [DELETE]
+    public Optional getMaxCountQuota() [ADD]
+
+============================================================
+File: server/protocols/webadmin/webadmin-mailbox/src/main/java/org/apache/james/webadmin/service/UserQuotaService.java
+============================================================
+Status: Modified file
+Package: org.apache.james.webadmin.service
+Class: UserQuotaService
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 2 members
+
+Changed AST nodes:
+  METHODS:
+    public Optional getMaxSizeQuota(String user) [ADD]
+    public Long getMaxCountQuota(String user) [DELETE]
+    public Optional getMaxCountQuota(String user) [ADD]
+    public Long getMaxSizeQuota(String user) [DELETE]
+
+============================================================
+File: server/protocols/webadmin/webadmin-mailbox/src/main/java/org/apache/james/webadmin/validation/Quotas.java
+============================================================
+Status: New file
+Package: org.apache.james.webadmin.validation
+Class: Quotas
+
+Change statistics:
+  Added[ADD]: 5 members
+  Deleted[DELETE]: 0 members
+
+Changed AST nodes:
+  METHODS:
+    public static QuotaSize quotaSize(String serialized) [ADD]
+    private static Optional minusOneToEmpty(long value) [ADD]
+    public static QuotaCount quotaCount(String serialized) [ADD]
+    private static long parseToLong(String serialized) [ADD]
+    private static ErrorResponder generateInvalidInputError() [ADD]
+
+============================================================
+File: server/protocols/webadmin/webadmin-mailbox/src/test/java/org/apache/james/webadmin/dto/QuotaValueDeserializerTest.java
+============================================================
+Status: New file
+Package: org.apache.james.webadmin.dto
+Class: QuotaValueDeserializerTest
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 0 members
+
+Changed AST nodes:
+  METHODS:
+    public void objectDeserializeShouldContainGivenValues() [ADD]
+
+============================================================
+File: server/protocols/webadmin/webadmin-mailbox/src/test/java/org/apache/james/webadmin/routes/GlobalQuotaRoutesTest.java
+============================================================
+Status: Modified file
+Package: org.apache.james.webadmin.routes
+Class: GlobalQuotaRoutesTest
+
+Change statistics:
+  Added[ADD]: 12 members
+  Deleted[DELETE]: 6 members
+
+Changed AST nodes:
+  METHODS:
+    public void getCountQuotaCountShouldReturnUnlimitedByDefault() [DELETE]
+    public void getQuotaShouldReturnOnlySizeWhenNoCount() [ADD]
+    public void getQuotaCountShouldReturnNoContentWhenUndefined() [ADD]
+    public void getSizeQuotaCountShouldReturnUnlimitedByDefault() [DELETE]
+    public void getQuotaShouldReturnBothWhenNoSize() [DELETE]
+    public void putQuotaShouldBeAbleToRemoveBothQuota() [DELETE]
+    public void getQuotaSizeShouldReturnNothingByDefault() [ADD]
+    public void getQuotaShouldReturnOnlyCountWhenNoSize() [ADD]
+    public void putQuotaShouldUnsetSizeWhenNull() [ADD]
+    public void getQuotaShouldReturnBothWhenNoCount() [DELETE]
+    public void putSizeShouldHandleMinusOneAsInfinite() [ADD]
+    public void putQuotaShouldUnsetCountWhenAbsent() [ADD]
+    public void getQuotaShouldReturnNothingWhenNothingSet() [ADD]
+    public void getQuotaShouldReturnBothDefaultValues() [DELETE]
+    public void putQuotaShouldUnsetCountWhenNull() [ADD]
+    public void putQuotaShouldSetBothQuotaToInfinite() [ADD]
+    public void putQuotaShouldUnsetSizeWhenAbsent() [ADD]
+    public void putCountShouldHandleMinusOneAsInfinite() [ADD]
+
+============================================================
+File: server/protocols/webadmin/webadmin-mailbox/src/test/java/org/apache/james/webadmin/routes/UserQuotaRoutesTest.java
+============================================================
+Status: Modified file
+Package: org.apache.james.webadmin.routes
+Class: UserQuotaRoutesTest
+
+Change statistics:
+  Added[ADD]: 10 members
+  Deleted[DELETE]: 8 members
+
+Changed AST nodes:
+  METHODS:
+    public void deleteCountShouldSetQuotaToUnlimited() [DELETE]
+    public void getSizeShouldReturnUnlimitedByDefault() [DELETE]
+    public void getQuotaShouldReturnBothEmptyWhenDefaultValues() [ADD]
+    public void putCountShouldRejectNegative() [DELETE]
+    public void putSizeShouldRejectNegativeOtherThanMinusOne() [ADD]
+    public void putSizeShouldSetToInfiniteWhenMinusOne() [ADD]
+    public void putCountShouldSetToInfiniteWhenMinusOne() [ADD]
+    public void putSizeShouldRejectNegative() [DELETE]
+    public void getQuotaShouldReturnBothWhenNoCount() [DELETE]
+    public void putCountShouldRejectNegativeOtherThanMinusOne() [ADD]
+    public void getQuotaShouldReturnSizeWhenNoCount() [ADD]
+    public void getSizeShouldReturnNoContentByDefault() [ADD]
+    public void getQuotaShouldReturnBothDefaultValues() [DELETE]
+    public void deleteSizeShouldSetQuotaToUnlimited() [DELETE]
+    public void deleteSizeShouldSetQuotaToEmpty() [ADD]
+    public void getCountShouldReturnNoContentByDefault() [ADD]
+    public void getCountShouldReturnUnlimitedByDefault() [DELETE]
+    public void deleteCountShouldSetQuotaToEmpty() [ADD]
+
+============================================================
+File: server/protocols/webadmin/webadmin-mailbox/src/test/java/org/apache/james/webadmin/validation/QuotaValueTest.java
+============================================================
+Status: Modified file
+Package: org.apache.james.webadmin.validation
+Class: QuotaValueTest
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 0 members
+
+Changed AST nodes:
+  METHODS:
+    public void quotaCountShouldBeUnlimitedOnMinusOne() [ADD]
+    public void quotaSizeShouldBeUnlimitedOnMinusOne() [ADD]

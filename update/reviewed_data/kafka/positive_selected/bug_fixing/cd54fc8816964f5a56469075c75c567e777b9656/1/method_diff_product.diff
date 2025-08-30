@@ -1,0 +1,13 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,7 +1,6 @@
+-    public LinkedHashMap<String, ByteBuffer> metadata() {
+-        LinkedHashMap<String, ByteBuffer> metadata = new LinkedHashMap<>();
++    public List<ProtocolMetadata> metadata() {
+         configSnapshot = configStorage.snapshot();
+         ConnectProtocol.WorkerState workerState = new ConnectProtocol.WorkerState(restUrl, configSnapshot.offset());
+-        metadata.put(DEFAULT_SUBPROTOCOL, ConnectProtocol.serializeMetadata(workerState));
+-        return metadata;
++        ByteBuffer metadata = ConnectProtocol.serializeMetadata(workerState);
++        return Collections.singletonList(new ProtocolMetadata(DEFAULT_SUBPROTOCOL, metadata));
+     }

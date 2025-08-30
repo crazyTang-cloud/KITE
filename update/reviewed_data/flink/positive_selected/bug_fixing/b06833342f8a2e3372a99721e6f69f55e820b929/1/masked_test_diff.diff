@@ -1,0 +1,39 @@
+diff --git a/sopremo/sopremo-common/src/test/java/eu/stratosphere/sopremo/testing/SopremoTestPlanTest.java b/sopremo/sopremo-common/src/test/java/eu/stratosphere/sopremo/testing/SopremoTestPlanTest.java
+index 0000000..1111111 100644
+--- a/sopremo/sopremo-common/src/test/java/eu/stratosphere/sopremo/testing/SopremoTestPlanTest.java
++++ b/sopremo/sopremo-common/src/test/java/eu/stratosphere/sopremo/testing/SopremoTestPlanTest.java
+ import org.junit.Test;
+ import org.junit.internal.ArrayComparisonFailure;
+ 
+-import eu.stratosphere.pact.common.type.Key;
+-import eu.stratosphere.pact.common.type.KeyValuePair;
+-import eu.stratosphere.pact.common.type.Value;
+ import eu.stratosphere.pact.common.type.base.PactNull;
+ import eu.stratosphere.pact.common.type.base.PactString;
+-import eu.stratosphere.pact.testing.TestPairs;
++import eu.stratosphere.pact.testing.TestRecords;
+ import eu.stratosphere.sopremo.ElementaryOperator;
+ import eu.stratosphere.sopremo.InputCardinality;
+ import eu.stratosphere.sopremo.JsonUtil;
+@@ -117,9 +114,9 @@
+ 	protected void initVerifier(final EqualsVerifier<SopremoTestPlan> equalVerifier) {
+ 		super.initVerifier(equalVerifier);
+ 		equalVerifier.
+-			withPrefabValues(TestPairs.class,
+-				new TestPairs().add(PactNull.getInstance(), new PactString("red")),
+-				new TestPairs().add(PactNull.getInstance(), new PactString("black"))).
++			withPrefabValues(TestRecords.class,
++				new TestRecords().add(PactNull.getInstance(), new PactString("red")),
++				new TestRecords().add(PactNull.getInstance(), new PactString("black"))).
+ 			withPrefabValues(SopremoTestPlan.ActualOutput.class,
+ 				new SopremoTestPlan.ActualOutput(0).addValue(0),
+ 				new SopremoTestPlan.ActualOutput(1).addValue(1)).
+@@ -163,7 +160,7 @@
+ 		public static class Implementation extends SopremoCross {
+ 			@Override
+ 			protected void cross(final JsonNode value1, final JsonNode value2, final JsonCollector out) {
+-				out.collect(JsonUtil.asArray(key1, key2), JsonUtil.asArray(value1, value2));
++				out.collect(JsonUtil.asArray(value1, value2));
+ 			}
+ 		}
+ 	}

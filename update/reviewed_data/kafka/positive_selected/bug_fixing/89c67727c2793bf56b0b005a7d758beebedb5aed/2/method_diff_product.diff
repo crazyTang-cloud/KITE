@@ -1,0 +1,18 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,12 +1,13 @@
+-    public Response createConnector(final CreateConnectorRequest createRequest) throws Throwable {
++    public Response createConnector(final @QueryParam("forward") Boolean forward,
++                                    final CreateConnectorRequest createRequest) throws Throwable {
+         String name = createRequest.name();
+         Map<String, String> configs = createRequest.config();
+         if (!configs.containsKey(ConnectorConfig.NAME_CONFIG))
+             configs.put(ConnectorConfig.NAME_CONFIG, name);
+ 
+         FutureCallback<Herder.Created<ConnectorInfo>> cb = new FutureCallback<>();
+         herder.putConnectorConfig(name, configs, false, cb);
+         Herder.Created<ConnectorInfo> info = completeOrForwardRequest(cb, "/connectors", "POST", createRequest,
+-                new TypeReference<ConnectorInfo>() { }, new CreatedConnectorInfoTranslator());
++                new TypeReference<ConnectorInfo>() { }, new CreatedConnectorInfoTranslator(), forward);
+         return Response.created(URI.create("/connectors/" + name)).entity(info.result()).build();
+     }

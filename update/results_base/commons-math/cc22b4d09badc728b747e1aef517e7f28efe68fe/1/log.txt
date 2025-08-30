@@ -1,0 +1,72 @@
+
+============================================================
+Round 0 - outdated test method
+============================================================
+    public void testWikipedia() {
+        // this test corresponds to the example from Wikipedia page:
+        // http://en.wikipedia.org/wiki/Hermite_interpolation
+        HermiteInterpolator interpolator = new HermiteInterpolator();
+        interpolator.addSamplePoint(-1, new double[] { 2 }, new double[] { -8 }, new double[] { 56 });
+        interpolator.addSamplePoint( 0, new double[] { 1 }, new double[] {  0 }, new double[] {  0 });
+        interpolator.addSamplePoint( 1, new double[] { 2 }, new double[] {  8 }, new double[] { 56 });
+        for (double x = -1.0; x <= 1.0; x += 0.125) {
+            double x2 = x * x;
+            double x4 = x2 * x2;
+            double x8 = x4 * x4;
+            Assert.assertEquals(x8 + 1, interpolator.value(x)[0], 1.0e-15);
+            Assert.assertEquals(8 * x4 * x2 * x, interpolator.derivative(x)[0], 1.0e-15);
+        }
+        checkPolynomial(new PolynomialFunction(new double[] { 1, 0, 0, 0, 0, 0, 0, 0, 1 }),
+                        interpolator.getPolynomials()[0]);
+    }
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+public void testWikipedia() {
+    // this test corresponds to the example from Wikipedia page:
+    // http://en.wikipedia.org/wiki/Hermite_interpolation
+    HermiteInterpolator interpolator = new HermiteInterpolator();
+    interpolator.addSamplePoint(-1, new double[] { 2 }, new double[] { -8 }, new double[] { 56 });
+    interpolator.addSamplePoint( 0, new double[] { 1 }, new double[] {  0 }, new double[] {  0 });
+    interpolator.addSamplePoint( 1, new double[] { 2 }, new double[] {  8 }, new double[] { 56 });
+    for (double x = -1.0; x <= 1.0; x += 0.125) {
+        DerivativeStructure dsX = new DerivativeStructure(1, 1, 0, x);
+        DerivativeStructure[] result = interpolator.value(dsX);
+        double x2 = x * x;
+        double x4 = x2 * x2;
+        double x8 = x4 * x4;
+        Assert.assertEquals(x8 + 1, result[0].getValue(), 1.0e-15);
+        Assert.assertEquals(8 * x4 * x2 * x, result[0].getPartialDerivative(1), 1.0e-15);
+    }
+    checkPolynomial(new PolynomialFunction(new double[] { 1, 0, 0, 0, 0, 0, 0, 0, 1 }),
+                    interpolator.getPolynomials()[0]);
+}
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+1. Identified main change points:
+   - The production function `value` now takes a `DerivativeStructure` as input instead of a `double`.
+   - The return type of the function has changed from `double[]` to `DerivativeStructure[]`.
+   - The function now includes a safety check and uses `DerivativeStructure` operations.
+
+2. Corresponding test update strategy:
+   - Update the test to create and use `DerivativeStructure` objects for input.
+   - Adjust the assertions to extract values and derivatives from the `DerivativeStructure` results.
+
+3. Specific content description of updates:
+   - Replaced the `double x` input with a `DerivativeStructure dsX` to match the new function signature.
+   - Updated the call to `interpolator.value` to use `dsX`.
+   - Changed the assertions to use `result[0].getValue()` for the function value and `result[0].getPartialDerivative(1)` for the derivative, reflecting the new return type and structure.
+============================================================
+

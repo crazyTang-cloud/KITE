@@ -1,0 +1,21 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,11 +1,12 @@
+-    public <K, V> KStream<K, V> stream(final Topology.AutoOffsetReset offsetReset,
+-                                       final TimestampExtractor timestampExtractor,
+-                                       final Serde<K> keySerde,
+-                                       final Serde<V> valSerde,
+-                                       final Pattern topicPattern) {
++    public <K, V> KStream<K, V> stream(final Pattern topicPattern, final ConsumedInternal<K, V> consumed) {
+         final String name = newName(KStreamImpl.SOURCE_NAME);
+ 
+-        internalTopologyBuilder.addSource(offsetReset, name, timestampExtractor, keySerde == null ? null : keySerde.deserializer(), valSerde == null ? null : valSerde.deserializer(), topicPattern);
++        internalTopologyBuilder.addSource(consumed.offsetResetPolicy(),
++                                          name,
++                                          consumed.timestampExtractor(),
++                                          consumed.keySerde() == null ? null : consumed.keySerde().deserializer(),
++                                          consumed.valueSerde() == null ? null : consumed.valueSerde().deserializer(),
++                                          topicPattern);
+ 
+         return new KStreamImpl<>(this, name, Collections.singleton(name), false);
+     }

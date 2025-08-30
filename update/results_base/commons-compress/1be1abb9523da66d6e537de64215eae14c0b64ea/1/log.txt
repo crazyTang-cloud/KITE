@@ -1,0 +1,58 @@
+
+============================================================
+Round 0 - outdated test method
+============================================================
+    public void methodConfigurationMattersInEquals() {
+        final SevenZArchiveEntry z1 = new SevenZArchiveEntry();
+        final SevenZArchiveEntry z2 = new SevenZArchiveEntry();
+        final SevenZArchiveEntry z3 = new SevenZArchiveEntry();
+        z1.setContentMethods(Arrays.asList(new SevenZMethodConfiguration(SevenZMethod.LZMA2, 1)));
+        z2.setContentMethods(Arrays.asList(new SevenZMethodConfiguration(SevenZMethod.LZMA2, 2)));
+        z3.setContentMethods(Arrays.asList(new SevenZMethodConfiguration(SevenZMethod.LZMA2, 2)));
+        assertNotEquals(z1, z2);
+        assertNotEquals(z2, z1);
+        assertEquals(z3, z2);
+        assertEquals(z2, z3);
+    }
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+public void methodConfigurationMattersInEquals() {
+    final SevenZArchiveEntry z1 = new SevenZArchiveEntry();
+    final SevenZArchiveEntry z2 = new SevenZArchiveEntry();
+    final SevenZArchiveEntry z3 = new SevenZArchiveEntry();
+    z1.setContentMethods(new SevenZMethodConfiguration(SevenZMethod.LZMA2, 1));
+    z2.setContentMethods(new SevenZMethodConfiguration(SevenZMethod.LZMA2, 2));
+    z3.setContentMethods(new SevenZMethodConfiguration(SevenZMethod.LZMA2, 2));
+    assertNotEquals(z1, z2);
+    assertNotEquals(z2, z1);
+    assertEquals(z3, z2);
+    assertEquals(z2, z3);
+}
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+1. Identified main change points:
+   - The production function `setContentMethods` was changed from accepting an `Iterable` to accepting a variable number of `SevenZMethodConfiguration` arguments (varargs).
+   - The internal logic now directly calls another `setContentMethods` method with a list created from the varargs.
+
+2. Corresponding test update strategy:
+   - Update the test function to use the new varargs method signature instead of passing a list to `setContentMethods`.
+   - Ensure that the test still verifies the equality and inequality of `SevenZArchiveEntry` objects based on their method configurations.
+
+3. Specific content description of updates:
+   - Changed the calls to `setContentMethods` in the test function to pass `SevenZMethodConfiguration` objects directly as arguments, rather than wrapping them in `Arrays.asList`.
+   - This aligns the test with the updated method signature in the production code, ensuring that the test accurately reflects the new usage pattern.
+============================================================
+

@@ -1,0 +1,422 @@
+================================================================================
+JAVA FILE COMMIT DIFFERENCE ANALYSIS REPORT
+================================================================================
+Old commit: cbc97395f12b73442d3e4ac0aa84da0d555a48ee
+New commit: 14071d9788cdcf4e6673f657c138c74955421b0c
+Scanned file count: 6
+Files with AST changes: 4
+
+============================================================
+File: nephele/nephele-common/src/main/java/eu/stratosphere/nephele/services/iomanager/BlockChannelAccess.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 0 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: eu.stratosphere.nephele.services.iomanager
+Class: final class SegmentWriteRequest implements WriteRequest
+
+OVERVIEW:
+  Total Fields: 8
+  Total Constructors: 3
+  Total Methods: 8
+    - Public: 7
+    - Private: 0
+    - Protected: 1
+    - Package: 0
+
+FIELDS:
+  protected final Object closeLock
+  protected final AtomicInteger requestsNotReturned
+  protected final C returnBuffers
+  protected volatile boolean closed
+  private final BlockChannelAccess channel
+  private final MemorySegment segment
+  private final BlockChannelAccess channel
+  private final MemorySegment segment
+
+CONSTRUCTORS:
+  [protected BlockChannelAccess(Channel channelID, RequestQueue requestQueue, C returnQueue, boolean writeEnabled)]
+  [protected SegmentReadRequest(BlockChannelAccess targetChannel, MemorySegment segment)]
+  [protected SegmentWriteRequest(BlockChannelAccess targetChannel, MemorySegment segment)]
+
+PUBLIC METHODS:
+  [public boolean isClosed()]
+  [public void close()]
+  [public void closeAndDelete()]
+  [public void read()]
+  [public void requestDone(IOException ioex)]
+  [public void write()]
+  [public void requestDone(IOException ioex)]
+
+PROTECTED METHODS:
+  [protected void returnBuffer(MemorySegment buffer)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: eu.stratosphere.nephele.services.iomanager
+Class: final class SegmentWriteRequest implements WriteRequest
+
+OVERVIEW:
+  Total Fields: 8
+  Total Constructors: 3
+  Total Methods: 9
+    - Public: 8
+    - Private: 0
+    - Protected: 1
+    - Package: 0
+
+FIELDS:
+  protected final Object closeLock
+  protected final AtomicInteger requestsNotReturned
+  protected final C returnBuffers
+  protected volatile boolean closed
+  private final BlockChannelAccess channel
+  private final MemorySegment segment
+  private final BlockChannelAccess channel
+  private final MemorySegment segment
+
+CONSTRUCTORS:
+  [protected BlockChannelAccess(Channel channelID, RequestQueue requestQueue, C returnQueue, boolean writeEnabled)]
+  [protected SegmentReadRequest(BlockChannelAccess targetChannel, MemorySegment segment)]
+  [protected SegmentWriteRequest(BlockChannelAccess targetChannel, MemorySegment segment)]
+
+PUBLIC METHODS:
+  [public C getReturnQueue()] [ADD]
+  [public boolean isClosed()]
+  [public void close()]
+  [public void closeAndDelete()]
+  [public void read()]
+  [public void requestDone(IOException ioex)]
+  [public void write()]
+  [public void requestDone(IOException ioex)]
+
+PROTECTED METHODS:
+  [protected void returnBuffer(MemorySegment buffer)]
+
+
+============================================================
+File: nephele/nephele-server/src/main/java/eu/stratosphere/nephele/services/memorymanager/spi/DefaultMemorySegment.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: eu.stratosphere.nephele.services.memorymanager.spi
+Class: public final class DefaultMemorySegment extends MemorySegment
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 1
+  Total Methods: 2
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 2
+
+FIELDS:
+  private MemorySegmentDescriptor descriptor
+
+CONSTRUCTORS:
+  [public DefaultMemorySegment(MemorySegmentDescriptor descriptor, DataInputView inputView, DataOutputView outputView)] [DELETE]
+
+PACKAGE METHODS:
+  [package MemorySegmentDescriptor getSegmentDescriptor()]
+  [package void clearMemoryReferences()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: eu.stratosphere.nephele.services.memorymanager.spi
+Class: public final class DefaultMemorySegment extends MemorySegment
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 1
+  Total Methods: 2
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 2
+
+FIELDS:
+  private MemorySegmentDescriptor descriptor
+
+CONSTRUCTORS:
+  [package DefaultMemorySegment(MemorySegmentDescriptor descriptor, DataInputView inputView, DataOutputView outputView)] [ADD]
+
+PACKAGE METHODS:
+  [package MemorySegmentDescriptor getSegmentDescriptor()]
+  [package void clearMemoryReferences()]
+
+
+============================================================
+File: pact/pact-runtime/src/main/java/eu/stratosphere/pact/runtime/hash/HashJoin.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: eu.stratosphere.pact.runtime.hash
+Class: public class HashJoin
+
+OVERVIEW:
+  Total Fields: 47
+  Total Constructors: 2
+  Total Methods: 22
+    - Public: 11
+    - Private: 3
+    - Protected: 8
+    - Package: 0
+
+FIELDS:
+  private final static Log LOG
+  private final static int MIN_NUM_MEMORY_SEGMENTS
+  private final static int MAX_NUM_PARTITIONS
+  private final static int DEFAULT_RECORD_LEN
+  private final static int HASH_CODE_LEN
+  private final static int POINTER_LEN
+  private final static int RECORD_TABLE_BYTES
+  private final static int RECORD_OVERHEAD_BYTES
+  private final static int NUM_INTRA_BUCKET_BITS
+  private final static int HASH_BUCKET_SIZE
+  private final static int BUCKET_HEADER_LENGTH
+  private final static int NUM_ENTRIES_PER_BUCKET
+  private final static int BUCKET_POINTER_START_OFFSET
+  private final static int HEADER_PARTITION_OFFSET
+  private final static int HEADER_STATUS_OFFSET
+  private final static int HEADER_COUNT_OFFSET
+  private final static int HEADER_FORWARD_OFFSET
+  private final static long BUCKET_FORWARD_POINTER_NOT_SET
+  private final static byte BUCKET_STATUS_SPILLED [DELETE]
+  private final static byte BUCKET_STATUS_IN_MEMORY
+  private final static int PARTITION_BLOCK_HEADER_LEN
+  private final static int PARTITION_BLOCK_SIZE_OFFSET
+  private final Iterator buildSideInput
+  private final Iterator probeSideInput
+  private final SerializationFactory keySerialization
+  private final SerializationFactory valueSerialization
+  private final List availableMemory
+  private final LinkedBlockingQueue writeBehindBuffers
+  private final IOManager ioManager
+  private final Object closeLock
+  private final int segmentSize
+  private final int totalNumBuffers
+  private final int numWriteBehindBuffers
+  private final int bucketsPerSegmentMask
+  private final int bucketsPerSegmentBits
+  private final int avgRecordLen
+  private final ArrayList partitionsBeingBuilt
+  private final ArrayList partitionsPending
+  private HashBucketIterator bucketIterator
+  private ProbeSideIterator probeIterator
+  private BlockChannelReader currentSpilledProbeSide
+  private Channel currentEnumerator
+  private MemorySegment buckets
+  private int numBuckets
+  private int writeBehindBuffersAvailable
+  private int currentRecursionDepth
+  private volatile boolean closed
+
+CONSTRUCTORS:
+  [public HashJoin(Iterator buildSideInput, Iterator probeSideInput, SerializationFactory keySerialization, SerializationFactory valueSerialization, List memorySegments, IOManager ioManager)]
+  [public HashJoin(Iterator buildSideInput, Iterator probeSideInput, SerializationFactory keySerialization, SerializationFactory valueSerialization, List memorySegments, IOManager ioManager, int avgRecordLen)]
+
+PUBLIC METHODS:
+  [public void open()]
+  [public boolean nextKey()]
+  [public Iterator getProbeSideIterator()]
+  [public HashBucketIterator getBuildSideIterator()]
+  [public void close()]
+  [public final static int getNumWriteBehindBuffers(int numBuffers)]
+  [public final static int getPartitioningFanOutNoEstimates(int numBuffers)]
+  [public final static int getInitialTableSize(int numBuffers, int bufferSize, int numPartitions, int recordLenBytes)]
+  [public final static byte assignPartition(int bucket, byte maxParts)]
+  [public final static int hash(int code, int level)]
+  [public final static int log2floor(int value)]
+
+PROTECTED METHODS:
+  [protected void buildInitialTable(Iterator input)]
+  [protected void buildTableFromSpilledPartition(Partition p)]
+  [protected final void insertIntoTable(KeyValuePair pair, int hashCode)]
+  [protected void createPartitions(int numPartitions, int recursionLevel)]
+  [protected void clearPartitions()]
+  [protected void initTable(int numBuckets, byte numPartitions)]
+  [protected void releaseTable()]
+  [protected int spillPartition()]
+
+PRIVATE METHODS:
+  [private final void insertBucketEntry(Partition p, MemorySegment bucket, int bucketInSegmentPos, int hashCode, long pointer)]
+  [private final void ensureNumBuffersReturned(int minRequiredAvailable)]
+  [private final MemorySegment getNextBuffer()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: eu.stratosphere.pact.runtime.hash
+Class: public class HashJoin
+
+OVERVIEW:
+  Total Fields: 48
+  Total Constructors: 2
+  Total Methods: 22
+    - Public: 11
+    - Private: 3
+    - Protected: 8
+    - Package: 0
+
+FIELDS:
+  private final static Log LOG
+  private final static boolean DEBUG_CHECKS [ADD]
+  private final static int MAX_RECURSION_DEPTH [ADD]
+  private final static int MIN_NUM_MEMORY_SEGMENTS
+  private final static int MAX_NUM_PARTITIONS
+  private final static int DEFAULT_RECORD_LEN
+  private final static int HASH_CODE_LEN
+  private final static int POINTER_LEN
+  private final static int RECORD_TABLE_BYTES
+  private final static int RECORD_OVERHEAD_BYTES
+  private final static int NUM_INTRA_BUCKET_BITS
+  private final static int HASH_BUCKET_SIZE
+  private final static int BUCKET_HEADER_LENGTH
+  private final static int NUM_ENTRIES_PER_BUCKET
+  private final static int BUCKET_POINTER_START_OFFSET
+  private final static int HEADER_PARTITION_OFFSET
+  private final static int HEADER_STATUS_OFFSET
+  private final static int HEADER_COUNT_OFFSET
+  private final static int HEADER_FORWARD_OFFSET
+  private final static long BUCKET_FORWARD_POINTER_NOT_SET
+  private final static byte BUCKET_STATUS_IN_MEMORY
+  private final static int PARTITION_BLOCK_HEADER_LEN
+  private final static int PARTITION_BLOCK_SIZE_OFFSET
+  private final Iterator buildSideInput
+  private final Iterator probeSideInput
+  private final SerializationFactory keySerialization
+  private final SerializationFactory valueSerialization
+  private final List availableMemory
+  private final LinkedBlockingQueue writeBehindBuffers
+  private final IOManager ioManager
+  private final Object closeLock
+  private final int segmentSize
+  private final int totalNumBuffers
+  private final int numWriteBehindBuffers
+  private final int bucketsPerSegmentMask
+  private final int bucketsPerSegmentBits
+  private final int avgRecordLen
+  private final ArrayList partitionsBeingBuilt
+  private final ArrayList partitionsPending
+  private HashBucketIterator bucketIterator
+  private ProbeSideIterator probeIterator
+  private BlockChannelReader currentSpilledProbeSide
+  private Channel currentEnumerator
+  private MemorySegment buckets
+  private int numBuckets
+  private int writeBehindBuffersAvailable
+  private int currentRecursionDepth
+  private volatile boolean closed
+
+CONSTRUCTORS:
+  [public HashJoin(Iterator buildSideInput, Iterator probeSideInput, SerializationFactory keySerialization, SerializationFactory valueSerialization, List memorySegments, IOManager ioManager)]
+  [public HashJoin(Iterator buildSideInput, Iterator probeSideInput, SerializationFactory keySerialization, SerializationFactory valueSerialization, List memorySegments, IOManager ioManager, int avgRecordLen)]
+
+PUBLIC METHODS:
+  [public void open()]
+  [public boolean nextKey()]
+  [public Iterator getProbeSideIterator()]
+  [public HashBucketIterator getBuildSideIterator()]
+  [public void close()]
+  [public final static int getNumWriteBehindBuffers(int numBuffers)]
+  [public final static int getPartitioningFanOutNoEstimates(int numBuffers)]
+  [public final static int getInitialTableSize(int numBuffers, int bufferSize, int numPartitions, int recordLenBytes)]
+  [public final static byte assignPartition(int bucket, byte maxParts)]
+  [public final static int hash(int code, int level)]
+  [public final static int log2floor(int value)]
+
+PROTECTED METHODS:
+  [protected void buildInitialTable(Iterator input)]
+  [protected void buildTableFromSpilledPartition(Partition p)]
+  [protected final void insertIntoTable(KeyValuePair pair, int hashCode)]
+  [protected void createPartitions(int numPartitions, int recursionLevel)]
+  [protected void clearPartitions()]
+  [protected void initTable(int numBuckets, byte numPartitions)]
+  [protected void releaseTable()]
+  [protected int spillPartition()]
+
+PRIVATE METHODS:
+  [private final void insertBucketEntry(Partition p, MemorySegment bucket, int bucketInSegmentPos, int hashCode, long pointer)]
+  [private final void ensureNumBuffersReturned(int minRequiredAvailable)]
+  [private final MemorySegment getNextBuffer()]
+
+
+============================================================
+File: pact/pact-runtime/src/test/java/eu/stratosphere/pact/runtime/hash/HashJoinTest.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 4 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: eu.stratosphere.pact.runtime.hash
+Class: public class HashJoinTest
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 0
+  Total Methods: 4
+    - Public: 4
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final static AbstractInvokable MEM_OWNER
+
+PUBLIC METHODS:
+  [public void testIOBufferCountComputation()]
+  [public void testLog2Computation()]
+  [public void testInMemoryHashJoin()]
+  [public void testSpillingHashJoinOneRecursion()] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: eu.stratosphere.pact.runtime.hash
+Class: public class HashJoinTest
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 0
+  Total Methods: 7
+    - Public: 7
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final static AbstractInvokable MEM_OWNER
+
+PUBLIC METHODS:
+  [public void testIOBufferCountComputation()]
+  [public void testLog2Computation()]
+  [public void testInMemoryHashJoin()]
+  [public void testSpillingHashJoinOneRecursionPerformance()] [ADD]
+  [public void testSpillingHashJoinOneRecursionValidity()] [ADD]
+  [public void testSpillingHashJoinWithMassiveCollisions()] [ADD]
+  [public void testSpillingHashJoinWithTwoRecursions()] [ADD]
+

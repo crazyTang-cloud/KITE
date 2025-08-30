@@ -1,0 +1,61 @@
+
+============================================================
+Round 0 - outdated test method
+============================================================
+    public void testMaxFileSize(){
+        TarArchiveEntry t = new TarArchiveEntry("");
+        t.setSize(0);
+        t.setSize(1);
+        try {
+            t.setSize(-1);
+            fail("Should have generated IllegalArgumentException");
+        } catch (IllegalArgumentException expected) {
+        }
+        t.setSize(077777777777L);
+        try {
+            t.setSize(0100000000000L);
+            fail("Should have generated IllegalArgumentException");
+        } catch (IllegalArgumentException expected) {
+        }
+    }
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+public void testMaxFileSize(){
+        TarArchiveEntry t = new TarArchiveEntry("");
+        t.setSize(0);
+        t.setSize(1);
+        try {
+            t.setSize(-1);
+            fail("Should have generated IllegalArgumentException");
+        } catch (IllegalArgumentException expected) {
+        }
+        t.setSize(077777777777L);
+        t.setSize(0100000000000L);
+    }
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+1. Identified main change points:
+   - The production function `setSize` no longer checks for a maximum size limit. The condition `size > MAXSIZE` has been removed, meaning the function will only throw an exception for negative sizes.
+
+2. Corresponding test update strategy:
+   - Since the maximum size check has been removed, the test function should no longer expect an `IllegalArgumentException` for sizes exceeding the previous maximum limit. The test should focus on verifying that negative sizes still throw an exception.
+
+3. Specific content description of updates:
+   - Removed the try-catch block that checks for an `IllegalArgumentException` when setting the size to `0100000000000L`, as this condition is no longer valid in the updated production function.
+   - Retained the check for negative size, as this condition still results in an exception.
+   - Ensured the test function still verifies that valid sizes (including large positive values) are set without exceptions.
+============================================================
+

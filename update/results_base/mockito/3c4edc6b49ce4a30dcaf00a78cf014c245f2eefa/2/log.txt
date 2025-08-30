@@ -1,0 +1,129 @@
+
+============================================================
+Round 0 - outdated test method
+============================================================
+    public void shouldCaptureArguments() {
+        //given
+        InvocationMarker marker = new InvocationMarker();
+        Invocation i = new InvocationBuilder().toInvocation();
+        final ObjectBox box = new ObjectBox();
+        CapturesArgumentsFromInvocation c = new CapturesArgumentsFromInvocation() {
+            public void captureArgumentsFrom(Invocation i) {
+                box.put(i);
+            }};
+        
+        //when
+        marker.markVerified(Arrays.asList(i), c);
+        
+        //then
+        assertEquals(i, box.getObject());
+    }
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+public void shouldCaptureArguments() {
+    //given
+    Invocation i = new InvocationBuilder().toInvocation();
+    final ObjectBox box = new ObjectBox();
+    CapturesArgumentsFromInvocation c = new CapturesArgumentsFromInvocation() {
+        public void captureArgumentsFrom(Invocation i) {
+            box.put(i);
+        }};
+    
+    //when
+    markVerified(i, c);
+    
+    //then
+    assertEquals(i, box.getObject());
+}
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+1. Identified main change points:
+   - The production function `markVerified` was changed from an instance method to a static method. This requires the test function to call `markVerified` statically.
+   
+2. Corresponding test update strategy:
+   - Remove the instantiation of `InvocationMarker` since the method is now static and does not require an object instance to be called.
+   - Update the method call to `markVerified` to be static, directly using the method name without an object reference.
+
+3. Specific content description of updates:
+   - Removed the line `InvocationMarker marker = new InvocationMarker();` as it is no longer needed.
+   - Changed the method call from `marker.markVerified(Arrays.asList(i), c);` to `markVerified(i, c);` to reflect the static nature of the updated production function.
+============================================================
+
+
+============================================================
+Round 1 - error message
+============================================================
+:compileTestJavaD:\identification_update\update\repository\mockito\src\test\java\org\mockito\internal\invocation\InvocationMarkerTest.java:42: 错误: 找不到符号
+    markVerified(i, c);
+    ^
+  符号:   方法 markVerified(Invocation,CapturesArgumentsFromInvocation)
+  位置: 类 InvocationMarkerTest
+注: 某些输入文件使用或覆盖了已过时的 API。
+注: 有关详细信息, 请使用 -Xlint:deprecation 重新编译。
+注: 某些输入文件使用了未经检查或不安全的操作。
+注: 有关详细信息, 请使用 -Xlint:unchecked 重新编译。
+1 个错误
+ FAILED
+FAILURE: Build failed with an exception.
+* What went wrong:
+Execution failed for task ':compileTestJava'.
+> Compilation failed; see the compiler error output for details.
+* Try:
+Run with --stacktrace option to get the stack trace. Run with --info or --debug option to get more log output. Run with --scan to get full insights.
+* Get more help at https://help.gradle.org
+BUILD FAILED in 0s
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 2 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 2 - updated test method
+============================================================
+public void shouldCaptureArguments() {
+    //given
+    Invocation i = new InvocationBuilder().toInvocation();
+    final ObjectBox box = new ObjectBox();
+    CapturesArgumentsFromInvocation c = new CapturesArgumentsFromInvocation() {
+        public void captureArgumentsFrom(Invocation i) {
+            box.put(i);
+        }};
+    
+    //when
+    InvocationMarker.markVerified(i, c);
+    
+    //then
+    assertEquals(i, box.getObject());
+}
+============================================================
+
+
+============================================================
+Round 2 - explanation of update
+============================================================
+1. Identified main change points:
+   - The production function `markVerified` was changed to a static method, which requires it to be called using the class name `InvocationMarker`.
+
+2. Corresponding test update strategy:
+   - Ensure the static method `markVerified` is called with the class name `InvocationMarker` to resolve the "symbol not found" error.
+
+3. Specific content description of updates:
+   - Updated the method call from `markVerified(i, c);` to `InvocationMarker.markVerified(i, c);` to correctly reference the static method using the class name.
+============================================================
+

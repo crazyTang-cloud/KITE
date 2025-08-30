@@ -1,0 +1,20 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,11 +1,12 @@
+-    List<MailAddress> handleMappings(Mappings mappings, Mail mail, MailAddress recipient, MimeMessage message) throws MessagingException {
+-        ImmutableList<MailAddress> mailAddresses = mappings.asStream()
++    List<MailAddress> handleMappings(Mappings mappings, Mail mail, MailAddress recipient) {
++        boolean isLocal = true;
++        Map<Boolean, List<MailAddress>> mailAddressSplit = mappings.asStream()
+             .map(mapping -> mapping.appendDomainIfNone(defaultDomainSupplier))
+             .map(Mapping::asMailAddress)
+             .flatMap(OptionalUtils::toStream)
+-            .collect(Guavate.toImmutableList());
++            .collect(Collectors.partitioningBy(mailAddress -> mailetContext.isLocalServer(mailAddress.getDomain())));
+ 
+-        forwardToRemoteAddress(mail, recipient, message, mailAddresses);
++        forwardToRemoteAddress(mail, recipient, mailAddressSplit.get(!isLocal));
+ 
+-        return getLocalAddresses(mailAddresses);
++        return mailAddressSplit.get(isLocal);
+     }

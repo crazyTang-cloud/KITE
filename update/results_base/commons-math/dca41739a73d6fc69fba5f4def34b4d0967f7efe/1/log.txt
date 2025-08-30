@@ -1,0 +1,78 @@
+
+============================================================
+Round 0 - outdated test method
+============================================================
+    public void testQuinticMin() {
+        // The quintic function has zeros at 0, +-0.5 and +-1.
+        // The function has extrema (first derivative is zero) at 0.27195613 and 0.82221643,
+        UnivariateFunction f = new QuinticFunction();
+        UnivariateRealOptimizer underlying = new BrentOptimizer(1e-9, 1e-14);
+        JDKRandomGenerator g = new JDKRandomGenerator();
+        g.setSeed(4312000053L);
+        UnivariateMultiStartOptimizer<UnivariateFunction> optimizer =
+            new UnivariateMultiStartOptimizer<UnivariateFunction>(underlying, 5, g);
+
+        UnivariateRealPointValuePair optimum
+            = optimizer.optimize(300, f, GoalType.MINIMIZE, -0.3, -0.2);
+        Assert.assertEquals(-0.2719561293, optimum.getPoint(), 1e-9);
+        Assert.assertEquals(-0.0443342695, optimum.getValue(), 1e-9);
+
+        UnivariateRealPointValuePair[] optima = optimizer.getOptima();
+        for (int i = 0; i < optima.length; ++i) {
+            Assert.assertEquals(f.value(optima[i].getPoint()), optima[i].getValue(), 1e-9);
+        }
+        Assert.assertTrue(optimizer.getEvaluations() >= 50);
+        Assert.assertTrue(optimizer.getEvaluations() <= 100);
+    }
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+public void testQuinticMin() {
+    // The quintic function has zeros at 0, +-0.5 and +-1.
+    // The function has extrema (first derivative is zero) at 0.27195613 and 0.82221643,
+    UnivariateFunction f = new QuinticFunction();
+    UnivariateRealOptimizer underlying = new BrentOptimizer(1e-9, 1e-14);
+    JDKRandomGenerator g = new JDKRandomGenerator();
+    g.setSeed(4312000053L);
+    UnivariateMultiStartOptimizer<UnivariateFunction> optimizer =
+        new UnivariateMultiStartOptimizer<UnivariateFunction>(underlying, 5, g);
+
+    UnivariatePointValuePair optimum
+        = optimizer.optimize(300, f, GoalType.MINIMIZE, -0.3, -0.2);
+    Assert.assertEquals(-0.2719561293, optimum.getPoint(), 1e-9);
+    Assert.assertEquals(-0.0443342695, optimum.getValue(), 1e-9);
+
+    UnivariatePointValuePair[] optima = optimizer.getOptima();
+    for (int i = 0; i < optima.length; ++i) {
+        Assert.assertEquals(f.value(optima[i].getPoint()), optima[i].getValue(), 1e-9);
+    }
+    Assert.assertTrue(optimizer.getEvaluations() >= 50);
+    Assert.assertTrue(optimizer.getEvaluations() <= 100);
+}
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+1. Identified main change points:
+   - The return type of the `getOptima` method in the production code changed from `UnivariateRealPointValuePair[]` to `UnivariatePointValuePair[]`.
+
+2. Corresponding test update strategy:
+   - Update the test function to use the new return type `UnivariatePointValuePair` instead of the old `UnivariateRealPointValuePair`.
+
+3. Specific content description of updates:
+   - Changed the type of the `optimum` variable from `UnivariateRealPointValuePair` to `UnivariatePointValuePair`.
+   - Changed the type of the `optima` array from `UnivariateRealPointValuePair[]` to `UnivariatePointValuePair[]`.
+   - Updated the loop that iterates over `optima` to use the new type `UnivariatePointValuePair`.
+   - These changes ensure that the test function is compatible with the updated production code and can verify the functionality correctly.
+============================================================
+

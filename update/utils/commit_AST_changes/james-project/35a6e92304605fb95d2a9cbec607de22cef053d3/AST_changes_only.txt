@@ -1,0 +1,247 @@
+================================================================================
+JAVA FILE CHANGE AST NODE SIMPLIFIED REPORT
+================================================================================
+Old commit: 5f8f0d59bda76c9ee2451b694fc848d7f33f0c54
+New commit: 35a6e92304605fb95d2a9cbec607de22cef053d3
+Files with AST changes: 13
+
+
+============================================================
+File: server/protocols/jmap-integration-testing/jmap-integration-testing-common/src/test/java/org/apache/james/jmap/methods/integration/SetMessagesMethodTest.java
+============================================================
+Status: Modified file
+Package: org.apache.james.jmap.methods.integration
+Class: SetMessagesMethodTest
+
+Change statistics:
+  Added[ADD]: 6 members
+  Deleted[DELETE]: 0 members
+
+Changed AST nodes:
+  METHODS:
+    public void setMessagesShouldReturnErrorWhenTryingToChangeDraftFlagAmongOthers() [ADD]
+    public void setMessagesShouldMarkAsDraftWhenIsDraftPassed() [ADD]
+    public void setMessagesShouldUpdateFlagsWhenSomeAreAlreadySet() [ADD]
+    public void setMessagesShouldCreateMessageWithFlagsWhenFlagsAttributesAreGiven() [ADD]
+    public void setMessagesShouldNotModifyTheMessageWhenTryingToChangeDraftFlagAmongOthers() [ADD]
+    public void setMessagesShouldRemoveFlagsWhenAskedFor() [ADD]
+
+============================================================
+File: server/protocols/jmap-integration-testing/jmap-integration-testing-common/src/test/java/org/apache/james/jmap/methods/integration/cucumber/SetMessagesMethodStepdefs.java
+============================================================
+Status: Modified file
+Package: org.apache.james.jmap.methods.integration.cucumber
+Class: SetMessagesMethodStepdefs
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 0 members
+
+Changed AST nodes:
+  METHODS:
+    public void flag(String username, String message) [ADD]
+
+============================================================
+File: server/protocols/jmap/src/main/java/org/apache/james/jmap/methods/MessageAppender.java
+============================================================
+Status: Modified file
+Package: org.apache.james.jmap.methods
+Class: MessageAppender
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 0 members
+
+Changed AST nodes:
+  METHODS:
+    private Flags getFlags(CreationMessage message) [ADD]
+    private Keywords keywordsOrDefault(CreationMessage message) [ADD]
+
+============================================================
+File: server/protocols/jmap/src/main/java/org/apache/james/jmap/methods/SetMessagesCreationProcessor.java
+============================================================
+Status: Modified file
+Package: org.apache.james.jmap.methods
+Class: SetMessagesCreationProcessor
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 3 members
+
+Changed AST nodes:
+  METHODS:
+    private Boolean isDraft(CreationMessageEntry entry) [DELETE]
+    private void assertDraftKeywords(CreationMessage creationMessage) [ADD]
+    private Boolean isDraft(CreationMessage creationMessage) [ADD]
+    private void assertNoDraftKeywords(CreationMessageEntry entry) [DELETE]
+    private void assertNoDraftKeywords(CreationMessage creationMessage) [ADD]
+    private void assertDraftKeywords(CreationMessageEntry entry) [DELETE]
+
+============================================================
+File: server/protocols/jmap/src/main/java/org/apache/james/jmap/methods/SetMessagesUpdateProcessor.java
+============================================================
+Status: Modified file
+Package: org.apache.james.jmap.methods
+Class: SetMessagesUpdateProcessor
+
+Change statistics:
+  Added[ADD]: 4 members
+  Deleted[DELETE]: 0 members
+
+Changed AST nodes:
+  METHODS:
+    private ImmutableList flagsFromKeywords(List messagesToBeUpdated, UpdateMessagePatch updateMessagePatch) [ADD]
+    private List flagsFromOldKeyword(List messagesToBeUpdated, OldKeyword oldKeyword) [ADD]
+    private Flags firstFlagsFromOldKeyword(List messagesToBeUpdated, OldKeyword oldKeyword) [ADD]
+    private Flags newState(MessageResult messageResult, UpdateMessagePatch updateMessagePatch) [ADD]
+
+============================================================
+File: server/protocols/jmap/src/main/java/org/apache/james/jmap/model/CreationMessage.java
+============================================================
+Status: Modified file
+Package: org.apache.james.jmap.model
+Class: CreationMessage
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 1 members
+
+Changed AST nodes:
+  FIELDS:
+    private final Optional oldKeyword [ADD]
+  CONSTRUCTORS:
+    package CreationMessage(ImmutableList mailboxIds, Optional inReplyToMessageId, ImmutableMap headers, Optional from, ImmutableList to, ImmutableList cc, ImmutableList bcc, ImmutableList replyTo, String subject, ZonedDateTime date, Optional textBody, Optional htmlBody, ImmutableList attachments, ImmutableMap attachedMessages, Optional keywords, Optional oldKeyword) [ADD]
+    package CreationMessage(ImmutableList mailboxIds, Optional inReplyToMessageId, ImmutableMap headers, Optional from, ImmutableList to, ImmutableList cc, ImmutableList bcc, ImmutableList replyTo, String subject, ZonedDateTime date, Optional textBody, Optional htmlBody, ImmutableList attachments, ImmutableMap attachedMessages, Optional keywords) [DELETE]
+  METHODS:
+    public Optional getOldKeyword() [ADD]
+
+============================================================
+File: server/protocols/jmap/src/main/java/org/apache/james/jmap/model/Keywords.java
+============================================================
+Status: Modified file
+Package: org.apache.james.jmap.model
+Class: Keywords
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 1 members
+
+Changed AST nodes:
+  FIELDS:
+    private final Optional oldKeyword [ADD]
+  CONSTRUCTORS:
+    private Keywords(ImmutableSet keywords) [DELETE]
+    private Keywords(ImmutableSet keywords, Optional oldKeyword) [ADD]
+
+============================================================
+File: server/protocols/jmap/src/main/java/org/apache/james/jmap/model/OldKeyword.java
+============================================================
+Status: Modified file
+Package: org.apache.james.jmap.model
+Class: OldKeyword
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 0 members
+
+Changed AST nodes:
+  METHODS:
+    public Flags asFlags() [ADD]
+    public Flags applyToState(Flags currentFlags) [ADD]
+
+============================================================
+File: server/protocols/jmap/src/main/java/org/apache/james/jmap/model/UpdateMessagePatch.java
+============================================================
+Status: Modified file
+Package: org.apache.james.jmap.model
+Class: UpdateMessagePatch
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 1 members
+
+Changed AST nodes:
+  FIELDS:
+    private final Optional oldKeywords [ADD]
+  CONSTRUCTORS:
+    package UpdateMessagePatch(Optional mailboxIds, Optional keywords, Optional oldKeywords, ImmutableList validationResults) [ADD]
+    package UpdateMessagePatch(Optional mailboxIds, Optional keywords, ImmutableList validationResults) [DELETE]
+  METHODS:
+    public Optional getOldKeyword() [ADD]
+
+============================================================
+File: server/protocols/jmap/src/test/java/org/apache/james/jmap/model/CreationMessageTest.java
+============================================================
+Status: Modified file
+Package: org.apache.james.jmap.model
+Class: CreationMessageTest
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 0 members
+
+Changed AST nodes:
+  METHODS:
+    public void buildShouldThrowWhenBothMapAndOldKeyword() [ADD]
+
+============================================================
+File: server/protocols/jmap/src/test/java/org/apache/james/jmap/model/KeywordsTest.java
+============================================================
+Status: Modified file
+Package: org.apache.james.jmap.model
+Class: KeywordsTest
+
+Change statistics:
+  Added[ADD]: 0 members
+  Deleted[DELETE]: 12 members
+
+Changed AST nodes:
+  METHODS:
+    public void fromOldKeywordsShouldReturnKeywordsFromIsUnread() [DELETE]
+    public void fromOldKeywordsShouldReturnKeywordsFromIsAnswered() [DELETE]
+    public void fromOldKeywordsShouldReturnKeywordsFromIsFlagged() [DELETE]
+    public void fromOldKeywordsShouldReturnKeywordsFromIsFlag() [DELETE]
+    public void fromMapOrOldKeywordShouldReturnKeywordsFromMap() [DELETE]
+    public void fromOldKeywordsShouldReturnKeywordsFromIsForwarded() [DELETE]
+    public void fromMapOrOldKeywordShouldThrownWhenBothMapAndOldKeyword() [DELETE]
+    public void fromMapOrOldKeywordShouldReturnKeywordsWhenOldKeyword() [DELETE]
+    public void fromMapOrOldKeywordShouldReturnKeywordsFromOldKeyword() [DELETE]
+    public void fromMapOrOldKeywordShouldReturnKeywordsWhenMap() [DELETE]
+    public void fromMapOrOldKeywordShouldReturnEmptyWhenBothAreEmpty() [DELETE]
+    public void fromOldKeywordsShouldReturnKeywordsFromIsDraft() [DELETE]
+
+============================================================
+File: server/protocols/jmap/src/test/java/org/apache/james/jmap/model/OldKeywordTest.java
+============================================================
+Status: Modified file
+Package: org.apache.james.jmap.model
+Class: OldKeywordTest
+
+Change statistics:
+  Added[ADD]: 4 members
+  Deleted[DELETE]: 0 members
+
+Changed AST nodes:
+  METHODS:
+    public void applyStateShouldRemoveFlaggedWhenEmptyIsFlaggedOnFlaggedMessage() [ADD]
+    public void applyStateShouldSetFlaggedOnlyWhenIsFlagged() [ADD]
+    public void applyStateShouldReturnUnreadFlagWhenUnreadSetOnSeenMessage() [ADD]
+    public void applyStateShouldReturnSeenWhenPatchSetsSeenOnSeenMessage() [ADD]
+
+============================================================
+File: server/protocols/jmap/src/test/java/org/apache/james/jmap/model/UpdateMessagePatchTest.java
+============================================================
+Status: Modified file
+Package: org.apache.james.jmap.model
+Class: UpdateMessagePatchTest
+
+Change statistics:
+  Added[ADD]: 0 members
+  Deleted[DELETE]: 4 members
+
+Changed AST nodes:
+  METHODS:
+    public void applyStateShouldRemoveFlaggedWhenEmptyIsFlaggedOnFlaggedMessage() [DELETE]
+    public void applyStateShouldSetFlaggedOnlyWhenIsFlagged() [DELETE]
+    public void applyStateShouldReturnUnreadFlagWhenUnreadSetOnSeenMessage() [DELETE]
+    public void applyStateShouldReturnSeenWhenPatchSetsSeenOnSeenMessage() [DELETE]

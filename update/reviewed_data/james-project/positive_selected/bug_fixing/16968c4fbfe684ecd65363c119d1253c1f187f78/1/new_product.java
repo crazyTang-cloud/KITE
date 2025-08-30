@@ -1,0 +1,4 @@
+    public ParsedContent extractContent(InputStream inputStream, String contentType) throws Exception {
+        ContentAndMetadata contentAndMetadata = convert(tikaHttpClient.rmetaAsJson(inputStream, contentType));
+        return new ParsedContent(contentAndMetadata.getContent(), contentAndMetadata.getMetadata());
+    }

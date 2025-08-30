@@ -1,0 +1,67 @@
+diff --git a/src/main/java/org/apache/commons/math/optimization/univariate/UnivariateMultiStartOptimizer.java b/src/main/java/org/apache/commons/math/optimization/univariate/UnivariateMultiStartOptimizer.java
+index 0448eb1c26..4223a5f08f 100644
+--- a/src/main/java/org/apache/commons/math/optimization/univariate/UnivariateMultiStartOptimizer.java
++++ b/src/main/java/org/apache/commons/math/optimization/univariate/UnivariateMultiStartOptimizer.java
+@@ -55,7 +55,7 @@ public class UnivariateMultiStartOptimizer<FUNC extends UnivariateFunction>
+     /** Random generator for multi-start. */
+     private RandomGenerator generator;
+     /** Found optima. */
+-    private UnivariateRealPointValuePair[] optima;
++    private UnivariatePointValuePair[] optima;
+ 
+     /**
+      * Create a multi-start optimizer from a single-start optimizer.
+@@ -88,7 +88,7 @@ public UnivariateMultiStartOptimizer(final BaseUnivariateOptimizer<FUNC> optimiz
+     /**
+      * {@inheritDoc}
+      */
+-    public ConvergenceChecker<UnivariateRealPointValuePair> getConvergenceChecker() {
++    public ConvergenceChecker<UnivariatePointValuePair> getConvergenceChecker() {
+         return optimizer.getConvergenceChecker();
+     }
+ 
+@@ -129,7 +129,7 @@ public int getEvaluations() {
+      * #optimize(int,UnivariateFunction,GoalType,double,double) optimize}
+      * has not been called.
+      */
+-    public UnivariateRealPointValuePair[] getOptima() {
++    public UnivariatePointValuePair[] getOptima() {
+         if (optima == null) {
+             throw new MathIllegalStateException(LocalizedFormats.NO_OPTIMUM_COMPUTED_YET);
+         }
+@@ -137,19 +137,19 @@ public UnivariateRealPointValuePair[] getOptima() {
+     }
+ 
+     /** {@inheritDoc} */
+-    public UnivariateRealPointValuePair optimize(int maxEval, final FUNC f,
++    public UnivariatePointValuePair optimize(int maxEval, final FUNC f,
+                                                  final GoalType goal,
+                                                  final double min, final double max) {
+         return optimize(maxEval, f, goal, min, max, min + 0.5 * (max - min));
+     }
+ 
+     /** {@inheritDoc} */
+-    public UnivariateRealPointValuePair optimize(int maxEval, final FUNC f,
++    public UnivariatePointValuePair optimize(int maxEval, final FUNC f,
+                                                  final GoalType goal,
+                                                  final double min, final double max,
+                                                  final double startValue) {
+         RuntimeException lastException = null;
+-        optima = new UnivariateRealPointValuePair[starts];
++        optima = new UnivariatePointValuePair[starts];
+         totalEvaluations = 0;
+ 
+         // Multi-start loop.
+@@ -183,9 +183,9 @@ public UnivariateRealPointValuePair optimize(int maxEval, final FUNC f,
+      * @param goal Goal type.
+      */
+     private void sortPairs(final GoalType goal) {
+-        Arrays.sort(optima, new Comparator<UnivariateRealPointValuePair>() {
+-                public int compare(final UnivariateRealPointValuePair o1,
+-                                   final UnivariateRealPointValuePair o2) {
++        Arrays.sort(optima, new Comparator<UnivariatePointValuePair>() {
++                public int compare(final UnivariatePointValuePair o1,
++                                   final UnivariatePointValuePair o2) {
+                     if (o1 == null) {
+                         return (o2 == null) ? 0 : 1;
+                     } else if (o2 == null) {

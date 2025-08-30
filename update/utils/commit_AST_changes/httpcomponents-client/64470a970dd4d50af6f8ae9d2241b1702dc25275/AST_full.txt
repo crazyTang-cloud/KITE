@@ -1,0 +1,203 @@
+================================================================================
+JAVA FILE COMMIT DIFFERENCE ANALYSIS REPORT
+================================================================================
+Old commit: 160bac0cbb2b388018c4e794c120ba719ddd2887
+New commit: 64470a970dd4d50af6f8ae9d2241b1702dc25275
+Scanned file count: 5
+Files with AST changes: 2
+
+============================================================
+File: httpclient5/src/main/java/org/apache/hc/client5/http/impl/IdleConnectionEvictor.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl
+Class: public final class IdleConnectionEvictor
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 3
+  Total Methods: 4
+    - Public: 4
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final ThreadFactory threadFactory
+  private final Thread thread
+
+CONSTRUCTORS:
+  [public IdleConnectionEvictor(ConnPoolControl connectionManager, ThreadFactory threadFactory, TimeValue sleepTime, TimeValue maxIdleTime)]
+  [public IdleConnectionEvictor(ConnPoolControl connectionManager, TimeValue sleepTime, TimeValue maxIdleTime)]
+  [public IdleConnectionEvictor(ConnPoolControl connectionManager, TimeValue maxIdleTime)]
+
+PUBLIC METHODS:
+  [public void start()]
+  [public void shutdown()]
+  [public boolean isRunning()]
+  [public void awaitTermination(long time, TimeUnit timeUnit)] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl
+Class: public final class IdleConnectionEvictor
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 3
+  Total Methods: 4
+    - Public: 4
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final ThreadFactory threadFactory
+  private final Thread thread
+
+CONSTRUCTORS:
+  [public IdleConnectionEvictor(ConnPoolControl connectionManager, ThreadFactory threadFactory, TimeValue sleepTime, TimeValue maxIdleTime)]
+  [public IdleConnectionEvictor(ConnPoolControl connectionManager, TimeValue sleepTime, TimeValue maxIdleTime)]
+  [public IdleConnectionEvictor(ConnPoolControl connectionManager, TimeValue maxIdleTime)]
+
+PUBLIC METHODS:
+  [public void start()]
+  [public void shutdown()]
+  [public boolean isRunning()]
+  [public void awaitTermination(Timeout timeout)] [ADD]
+
+
+============================================================
+File: httpclient5/src/main/java/org/apache/hc/client5/http/impl/io/BasicHttpClientConnectionManager.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.io
+Class: public class BasicHttpClientConnectionManager implements HttpClientConnectionManager
+
+OVERVIEW:
+  Total Fields: 11
+  Total Constructors: 5
+  Total Methods: 18
+    - Public: 11
+    - Private: 4
+    - Protected: 0
+    - Package: 3
+
+FIELDS:
+  private final Logger log
+  private final HttpClientConnectionOperator connectionOperator
+  private final HttpConnectionFactory connFactory
+  private ManagedHttpClientConnection conn
+  private HttpRoute route
+  private Object state
+  private long updated
+  private long expiry
+  private boolean leased
+  private SocketConfig socketConfig
+  private final AtomicBoolean closed
+
+CONSTRUCTORS:
+  [public BasicHttpClientConnectionManager(Lookup socketFactoryRegistry, HttpConnectionFactory connFactory, SchemePortResolver schemePortResolver, DnsResolver dnsResolver)]
+  [public BasicHttpClientConnectionManager(HttpClientConnectionOperator httpClientConnectionOperator, HttpConnectionFactory connFactory)]
+  [public BasicHttpClientConnectionManager(Lookup socketFactoryRegistry, HttpConnectionFactory connFactory)]
+  [public BasicHttpClientConnectionManager(Lookup socketFactoryRegistry)]
+  [public BasicHttpClientConnectionManager()]
+
+PUBLIC METHODS:
+  [public void close()]
+  [public void close(CloseMode closeMode)]
+  [public synchronized SocketConfig getSocketConfig()]
+  [public synchronized void setSocketConfig(SocketConfig socketConfig)]
+  [public LeaseRequest lease(HttpRoute route, Object state)]
+  [public LeaseRequest lease(HttpRoute route, Timeout requestTimeout, Object state)]
+  [public synchronized void release(ConnectionEndpoint endpoint, Object state, TimeValue keepAlive)]
+  [public void connect(ConnectionEndpoint endpoint, TimeValue connectTimeout, HttpContext context)]
+  [public void upgrade(ConnectionEndpoint endpoint, HttpContext context)]
+  [public synchronized void closeExpired()]
+  [public synchronized void closeIdle(long idletime, TimeUnit timeUnit)] [DELETE]
+
+PACKAGE METHODS:
+  [package HttpRoute getRoute()]
+  [package Object getState()]
+  [package synchronized ManagedHttpClientConnection getConnection(HttpRoute route, Object state)]
+
+PRIVATE METHODS:
+  [private static Registry getDefaultRegistry()]
+  [private synchronized void closeConnection(CloseMode closeMode)]
+  [private void checkExpiry()]
+  [private InternalConnectionEndpoint cast(ConnectionEndpoint endpoint)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.io
+Class: public class BasicHttpClientConnectionManager implements HttpClientConnectionManager
+
+OVERVIEW:
+  Total Fields: 11
+  Total Constructors: 5
+  Total Methods: 18
+    - Public: 11
+    - Private: 4
+    - Protected: 0
+    - Package: 3
+
+FIELDS:
+  private final Logger log
+  private final HttpClientConnectionOperator connectionOperator
+  private final HttpConnectionFactory connFactory
+  private ManagedHttpClientConnection conn
+  private HttpRoute route
+  private Object state
+  private long updated
+  private long expiry
+  private boolean leased
+  private SocketConfig socketConfig
+  private final AtomicBoolean closed
+
+CONSTRUCTORS:
+  [public BasicHttpClientConnectionManager(Lookup socketFactoryRegistry, HttpConnectionFactory connFactory, SchemePortResolver schemePortResolver, DnsResolver dnsResolver)]
+  [public BasicHttpClientConnectionManager(HttpClientConnectionOperator httpClientConnectionOperator, HttpConnectionFactory connFactory)]
+  [public BasicHttpClientConnectionManager(Lookup socketFactoryRegistry, HttpConnectionFactory connFactory)]
+  [public BasicHttpClientConnectionManager(Lookup socketFactoryRegistry)]
+  [public BasicHttpClientConnectionManager()]
+
+PUBLIC METHODS:
+  [public void close()]
+  [public void close(CloseMode closeMode)]
+  [public synchronized SocketConfig getSocketConfig()]
+  [public synchronized void setSocketConfig(SocketConfig socketConfig)]
+  [public LeaseRequest lease(HttpRoute route, Object state)]
+  [public LeaseRequest lease(HttpRoute route, Timeout requestTimeout, Object state)]
+  [public synchronized void release(ConnectionEndpoint endpoint, Object state, TimeValue keepAlive)]
+  [public void connect(ConnectionEndpoint endpoint, TimeValue connectTimeout, HttpContext context)]
+  [public void upgrade(ConnectionEndpoint endpoint, HttpContext context)]
+  [public synchronized void closeExpired()]
+  [public synchronized void closeIdle(TimeValue idleTime)] [ADD]
+
+PACKAGE METHODS:
+  [package HttpRoute getRoute()]
+  [package Object getState()]
+  [package synchronized ManagedHttpClientConnection getConnection(HttpRoute route, Object state)]
+
+PRIVATE METHODS:
+  [private static Registry getDefaultRegistry()]
+  [private synchronized void closeConnection(CloseMode closeMode)]
+  [private void checkExpiry()]
+  [private InternalConnectionEndpoint cast(ConnectionEndpoint endpoint)]
+

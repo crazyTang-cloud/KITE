@@ -1,0 +1,305 @@
+================================================================================
+JAVA FILE COMMIT DIFFERENCE ANALYSIS REPORT
+================================================================================
+Old commit: 94c184dba021469a38d734f33b8f1beb656b2bde
+New commit: eda5b1f7de012ba60d634c6b22712db04155a7b3
+Scanned file count: 4
+Files with AST changes: 4
+
+============================================================
+File: server/task/src/main/java/org/apache/james/task/MemoryTaskManager.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 0 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.task
+Class: public class MemoryTaskManager implements TaskManager
+
+OVERVIEW:
+  Total Fields: 6
+  Total Constructors: 1
+  Total Methods: 11
+    - Public: 8
+    - Private: 3
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  public final static Duration AWAIT_POLLING_DURATION
+  public final static Duration NOW
+  private final WorkQueue workQueue
+  private final TaskManagerWorker worker
+  private final ConcurrentHashMap idToExecutionDetails
+  private final ConcurrentHashMap tasksResult
+
+CONSTRUCTORS:
+  [public MemoryTaskManager()]
+
+PUBLIC METHODS:
+  [public TaskId submit(Task task)]
+  [public TaskExecutionDetails getExecutionDetails(TaskId id)]
+  [public List list()]
+  [public List list(Status status)]
+  [public Map tasksFiltered(Status status)]
+  [public void cancel(TaskId id)]
+  [public TaskExecutionDetails await(TaskId id)]
+  [public void stop()]
+
+PRIVATE METHODS:
+  [private void listenToWorkQueueEvents(WorkQueue event)]
+  [private void treatTask(TaskWithId task)]
+  [private Consumer updateDetails(TaskId taskId)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.task
+Class: public class MemoryTaskManager implements TaskManager
+
+OVERVIEW:
+  Total Fields: 6
+  Total Constructors: 1
+  Total Methods: 12
+    - Public: 8
+    - Private: 4
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  public final static Duration AWAIT_POLLING_DURATION
+  public final static Duration NOW
+  private final WorkQueue workQueue
+  private final TaskManagerWorker worker
+  private final ConcurrentHashMap idToExecutionDetails
+  private final ConcurrentHashMap tasksResult
+
+CONSTRUCTORS:
+  [public MemoryTaskManager()]
+
+PUBLIC METHODS:
+  [public TaskId submit(Task task)]
+  [public TaskExecutionDetails getExecutionDetails(TaskId id)]
+  [public List list()]
+  [public List list(Status status)]
+  [public Map tasksFiltered(Status status)]
+  [public void cancel(TaskId id)]
+  [public TaskExecutionDetails await(TaskId id)]
+  [public void stop()]
+
+PRIVATE METHODS:
+  [private void listenToWorkQueueEvents(WorkQueue event)]
+  [private void treatTask(TaskWithId task)]
+  [private DetailsUpdater updater(TaskId id)] [ADD]
+  [private Consumer updateDetails(TaskId taskId)]
+
+
+============================================================
+File: server/task/src/main/java/org/apache/james/task/MemoryTaskManagerWorker.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 5 members
+  Deleted[DELETE]: 10 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.task
+Class: public class MemoryTaskManagerWorker implements TaskManagerWorker
+
+OVERVIEW:
+  Total Fields: 5
+  Total Constructors: 0
+  Total Methods: 11
+    - Public: 2
+    - Private: 9
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private static final boolean INTERRUPT_IF_RUNNING
+  private static final Logger LOGGER
+  private static final Duration CHECK_CANCELED_PERIOD
+  private static final int FIRST
+  private final ConcurrentHashMap idToFuture
+
+PUBLIC METHODS:
+  [public Mono executeTask(TaskWithId taskWithId, Consumer updateDetails)] [DELETE]
+  [public void cancelTask(TaskId id, Consumer updateDetails)] [DELETE]
+
+PRIVATE METHODS:
+  [private Task runWithMdc(TaskWithId taskWithId, Consumer updateDetails)] [DELETE]
+  [private Task run(TaskWithId taskWithId, Consumer updateDetails)] [DELETE]
+  [private void requestCancellation(Consumer updateDetails, CompletableFuture future)] [DELETE]
+  [private Flux waitUntilFutureIsCancelled(CompletableFuture future)]
+  [private void effectivelyCancelled(Consumer updateDetails)] [DELETE]
+  [private boolean canBeCancelledEffectively(TaskExecutionDetails details)] [DELETE]
+  [private void success(Consumer updateDetails)] [DELETE]
+  [private void failed(Consumer updateDetails, BiConsumer logOperation)] [DELETE]
+  [private boolean wasCancelled(TaskExecutionDetails details)] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.task
+Class: public class MemoryTaskManagerWorker implements TaskManagerWorker
+
+OVERVIEW:
+  Total Fields: 5
+  Total Constructors: 0
+  Total Methods: 6
+    - Public: 2
+    - Private: 4
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private static final boolean INTERRUPT_IF_RUNNING
+  private static final Logger LOGGER
+  private static final Duration CHECK_CANCELED_PERIOD
+  private static final int FIRST
+  private final ConcurrentHashMap idToFuture
+
+PUBLIC METHODS:
+  [public Mono executeTask(TaskWithId taskWithId, Listener listener)] [ADD]
+  [public void cancelTask(TaskId id, Listener listener)] [ADD]
+
+PRIVATE METHODS:
+  [private Task runWithMdc(TaskWithId taskWithId, Listener listener)] [ADD]
+  [private Task run(TaskWithId taskWithId, Listener listener)] [ADD]
+  [private void requestCancellation(CompletableFuture future)] [ADD]
+  [private Flux waitUntilFutureIsCancelled(CompletableFuture future)]
+
+
+============================================================
+File: server/task/src/main/java/org/apache/james/task/TaskManagerWorker.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 2 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.task
+Class: public interface TaskManagerWorker
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 2
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 2
+
+PACKAGE METHODS:
+  [package Mono executeTask(TaskWithId taskWithId, Consumer updateDetails)] [DELETE]
+  [package void cancelTask(TaskId id, Consumer updateDetails)] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.task
+Class: public interface TaskManagerWorker
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 2
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 2
+
+PACKAGE METHODS:
+  [package Mono executeTask(TaskWithId taskWithId, Listener listener)] [ADD]
+  [package void cancelTask(TaskId id, Listener listener)] [ADD]
+
+
+============================================================
+File: server/task/src/test/java/org/apache/james/task/MemoryTaskManagerWorkerTest.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 5 members
+  Deleted[DELETE]: 15 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.task
+Class: public class MemoryTaskManagerWorkerTest
+
+OVERVIEW:
+  Total Fields: 7
+  Total Constructors: 0
+  Total Methods: 13
+    - Public: 7
+    - Private: 6
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final MemoryTaskManagerWorker worker
+  private final Duration slowPacedPollInterval [DELETE]
+  private final ConditionFactory calmlyAwait [DELETE]
+  private final ConditionFactory awaitAtMostOneSecond [DELETE]
+  private final Task successfulTask
+  private final Task failedTask
+  private final Task throwingTask
+
+PUBLIC METHODS:
+  [public void aSuccessfullTaskShouldCompleteSuccessfully()] [DELETE]
+  [public void aFailedTaskShouldCompleteWithFailedStatus()] [DELETE]
+  [public void aThrowingTaskShouldCompleteWithFailedStatus()] [DELETE]
+  [public void theWorkerShouldReportThatATaskIsInProgress()] [DELETE]
+  [public void theWorkerShouldNotRunATaskRequestedForCancellation()] [DELETE]
+  [public void theWorkerShouldNotRunACancelledTask()] [DELETE]
+  [public void theWorkerShouldCancelAnInProgressTask()] [DELETE]
+
+PRIVATE METHODS:
+  [private void assertThatTaskSucceeded(Task task)] [DELETE]
+  [private void assertThatTaskFailed(Task task)] [DELETE]
+  [private void assertTaskExecutionResultAndStatus(Task task, Task expectedResult, TaskManager expectedStatus)] [DELETE]
+  [private Consumer updateDetails(ConcurrentHashMap idToExecutionDetails, TaskId taskId)] [DELETE]
+  [private void awaitUntilTaskHasStatus(ConcurrentHashMap idToExecutionDetails, TaskId id, TaskManager status)] [DELETE]
+  [private void await(CountDownLatch countDownLatch)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.task
+Class: class MemoryTaskManagerWorkerTest
+
+OVERVIEW:
+  Total Fields: 4
+  Total Constructors: 0
+  Total Methods: 6
+    - Public: 0
+    - Private: 1
+    - Protected: 0
+    - Package: 5
+
+FIELDS:
+  private final MemoryTaskManagerWorker worker
+  private final Task successfulTask
+  private final Task failedTask
+  private final Task throwingTask
+
+PACKAGE METHODS:
+  [package void aSuccessfullTaskShouldCompleteSuccessfully()] [ADD]
+  [package void aFailedTaskShouldCompleteWithFailedStatus()] [ADD]
+  [package void aThrowingTaskShouldCompleteWithFailedStatus()] [ADD]
+  [package void theWorkerShouldReportThatATaskIsInProgress()] [ADD]
+  [package void theWorkerShouldCancelAnInProgressTask()] [ADD]
+
+PRIVATE METHODS:
+  [private void await(CountDownLatch countDownLatch)]
+

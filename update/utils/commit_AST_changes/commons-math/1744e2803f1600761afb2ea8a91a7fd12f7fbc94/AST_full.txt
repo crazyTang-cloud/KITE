@@ -1,0 +1,551 @@
+================================================================================
+JAVA FILE COMMIT DIFFERENCE ANALYSIS REPORT
+================================================================================
+Old commit: b6a5d26e7473ff4ab3a11bd99515e4dbff8193ff
+New commit: 1744e2803f1600761afb2ea8a91a7fd12f7fbc94
+Scanned file count: 8
+Files with AST changes: 8
+
+============================================================
+File: src/main/java/org/apache/commons/math3/stat/descriptive/rank/Median.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 2 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.math3.stat.descriptive.rank
+Class: public class Median extends Percentile implements Serializable
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 3
+  Total Methods: 3
+    - Public: 3
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private static final long serialVersionUID
+  private static final double FIXED_QUANTILE_50
+
+CONSTRUCTORS:
+  [public Median()]
+  [public Median(Median original)]
+  [private Median(EstimationType estimationType, NaNStrategy nanStrategy, PivotingStrategy pivotingStrategy)] [DELETE]
+
+PUBLIC METHODS:
+  [public Median withEstimationType(EstimationType newEstimationType)]
+  [public Median withNaNStrategy(NaNStrategy newNaNStrategy)]
+  [public Median withPivotingStrategy(PivotingStrategy newPivotingStrategy)] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.math3.stat.descriptive.rank
+Class: public class Median extends Percentile implements Serializable
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 3
+  Total Methods: 3
+    - Public: 3
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private static final long serialVersionUID
+  private static final double FIXED_QUANTILE_50
+
+CONSTRUCTORS:
+  [public Median()]
+  [public Median(Median original)]
+  [private Median(EstimationType estimationType, NaNStrategy nanStrategy, KthSelector kthSelector)] [ADD]
+
+PUBLIC METHODS:
+  [public Median withEstimationType(EstimationType newEstimationType)]
+  [public Median withNaNStrategy(NaNStrategy newNaNStrategy)]
+  [public Median withKthSelector(KthSelector newKthSelector)] [ADD]
+
+
+============================================================
+File: src/main/java/org/apache/commons/math3/stat/descriptive/rank/Percentile.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 5 members
+  Deleted[DELETE]: 4 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.math3.stat.descriptive.rank
+Class: public class Percentile extends AbstractUnivariateStatistic implements Serializable
+
+OVERVIEW:
+  Total Fields: 8
+  Total Constructors: 4
+  Total Methods: 22
+    - Public: 16
+    - Private: 4
+    - Protected: 1
+    - Package: 1
+
+FIELDS:
+  private static final long serialVersionUID
+  private static final int MAX_CACHED_LEVELS
+  private static final int PIVOTS_HEAP_LENGTH
+  private final PivotingStrategy pivotingStrategy [DELETE]
+  private final EstimationType estimationType
+  private final NaNStrategy nanStrategy
+  private double quantile
+  private int cachedPivots
+
+CONSTRUCTORS:
+  [public Percentile()]
+  [public Percentile(double quantile)]
+  [public Percentile(Percentile original)]
+  [protected Percentile(double quantile, EstimationType estimationType, NaNStrategy nanStrategy, PivotingStrategy pivotingStrategy)] [DELETE]
+
+PUBLIC METHODS:
+  [public void setData(double values)]
+  [public void setData(double values, int begin, int length)]
+  [public double evaluate(double p)]
+  [public double evaluate(double values, double p)]
+  [public double evaluate(double values, int start, int length)]
+  [public double evaluate(double values, int begin, int length, double p)]
+  [public double getQuantile()]
+  [public void setQuantile(double p)]
+  [public Percentile copy()]
+  [public static void copy(Percentile source, Percentile dest)]
+  [public EstimationType getEstimationType()]
+  [public Percentile withEstimationType(EstimationType newEstimationType)]
+  [public NaNStrategy getNaNStrategy()]
+  [public Percentile withNaNStrategy(NaNStrategy newNaNStrategy)]
+  [public PivotingStrategy getPivotingStrategy()] [DELETE]
+  [public Percentile withPivotingStrategy(PivotingStrategy newPivotingStrategy)] [DELETE]
+
+PROTECTED METHODS:
+  [protected double getWorkArray(double values, int begin, int length)]
+
+PACKAGE METHODS:
+  [package int medianOf3(double work, int begin, int end)]
+
+PRIVATE METHODS:
+  [private static double copyOf(double values, int begin, int length)]
+  [private static double replaceAndSlice(double values, int begin, int length, double original, double replacement)]
+  [private static double removeAndSlice(double values, int begin, int length, double removedValue)]
+  [private int getPivots(double values)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.math3.stat.descriptive.rank
+Class: public class Percentile extends AbstractUnivariateStatistic implements Serializable
+
+OVERVIEW:
+  Total Fields: 8
+  Total Constructors: 4
+  Total Methods: 23
+    - Public: 17
+    - Private: 4
+    - Protected: 1
+    - Package: 1
+
+FIELDS:
+  private static final long serialVersionUID
+  private static final int MAX_CACHED_LEVELS
+  private static final int PIVOTS_HEAP_LENGTH
+  private final KthSelector kthSelector [ADD]
+  private final EstimationType estimationType
+  private final NaNStrategy nanStrategy
+  private double quantile
+  private int cachedPivots
+
+CONSTRUCTORS:
+  [public Percentile()]
+  [public Percentile(double quantile)]
+  [public Percentile(Percentile original)]
+  [protected Percentile(double quantile, EstimationType estimationType, NaNStrategy nanStrategy, KthSelector kthSelector)] [ADD]
+
+PUBLIC METHODS:
+  [public void setData(double values)]
+  [public void setData(double values, int begin, int length)]
+  [public double evaluate(double p)]
+  [public double evaluate(double values, double p)]
+  [public double evaluate(double values, int start, int length)]
+  [public double evaluate(double values, int begin, int length, double p)]
+  [public double getQuantile()]
+  [public void setQuantile(double p)]
+  [public Percentile copy()]
+  [public static void copy(Percentile source, Percentile dest)]
+  [public EstimationType getEstimationType()]
+  [public Percentile withEstimationType(EstimationType newEstimationType)]
+  [public NaNStrategy getNaNStrategy()]
+  [public Percentile withNaNStrategy(NaNStrategy newNaNStrategy)]
+  [public KthSelector getKthSelector()] [ADD]
+  [public PivotingStrategyInterface getPivotingStrategy()] [ADD]
+  [public Percentile withKthSelector(KthSelector newKthSelector)] [ADD]
+
+PROTECTED METHODS:
+  [protected double getWorkArray(double values, int begin, int length)]
+
+PACKAGE METHODS:
+  [package int medianOf3(double work, int begin, int end)]
+
+PRIVATE METHODS:
+  [private static double copyOf(double values, int begin, int length)]
+  [private static double replaceAndSlice(double values, int begin, int length, double original, double replacement)]
+  [private static double removeAndSlice(double values, int begin, int length, double removedValue)]
+  [private int getPivots(double values)]
+
+
+============================================================
+File: src/main/java/org/apache/commons/math3/util/CentralPivotingStrategy.java
+============================================================
+Status: New file
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 0 members
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.math3.util
+Class: public class CentralPivotingStrategy implements PivotingStrategyInterface, Serializable
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 0
+  Total Methods: 1
+    - Public: 1
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private static final long serialVersionUID [ADD]
+
+PUBLIC METHODS:
+  [public int pivotIndex(double work, int begin, int end)] [ADD]
+
+
+============================================================
+File: src/main/java/org/apache/commons/math3/util/KthSelector.java
+============================================================
+Status: New file
+
+Change statistics:
+  Added[ADD]: 8 members
+  Deleted[DELETE]: 0 members
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.math3.util
+Class: public class KthSelector implements Serializable
+
+OVERVIEW:
+  Total Fields: 3
+  Total Constructors: 2
+  Total Methods: 3
+    - Public: 2
+    - Private: 1
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private static final long serialVersionUID [ADD]
+  private static final int MIN_SELECT_SIZE [ADD]
+  private final PivotingStrategyInterface pivotingStrategy [ADD]
+
+CONSTRUCTORS:
+  [public KthSelector()] [ADD]
+  [public KthSelector(PivotingStrategyInterface pivotingStrategy)] [ADD]
+
+PUBLIC METHODS:
+  [public PivotingStrategyInterface getPivotingStrategy()] [ADD]
+  [public double select(double work, int pivotsHeap, int k)] [ADD]
+
+PRIVATE METHODS:
+  [private int partition(double work, int begin, int end, int pivot)] [ADD]
+
+
+============================================================
+File: src/main/java/org/apache/commons/math3/util/MedianOf3PivotingStrategy.java
+============================================================
+Status: New file
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 0 members
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.math3.util
+Class: public class MedianOf3PivotingStrategy implements PivotingStrategyInterface, Serializable
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 0
+  Total Methods: 1
+    - Public: 1
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private static final long serialVersionUID [ADD]
+
+PUBLIC METHODS:
+  [public int pivotIndex(double work, int begin, int end)] [ADD]
+
+
+============================================================
+File: src/main/java/org/apache/commons/math3/util/PivotingStrategyInterface.java
+============================================================
+Status: New file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 0 members
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.math3.util
+Class: public interface PivotingStrategyInterface
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 1
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 1
+
+PACKAGE METHODS:
+  [package int pivotIndex(double work, int begin, int end)] [ADD]
+
+
+============================================================
+File: src/main/java/org/apache/commons/math3/util/RandomPivotingStrategy.java
+============================================================
+Status: New file
+
+Change statistics:
+  Added[ADD]: 4 members
+  Deleted[DELETE]: 0 members
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.math3.util
+Class: public class RandomPivotingStrategy implements PivotingStrategyInterface, Serializable
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 1
+  Total Methods: 1
+    - Public: 1
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private static final long serialVersionUID [ADD]
+  private final RandomGenerator random [ADD]
+
+CONSTRUCTORS:
+  [public RandomPivotingStrategy(RandomGenerator random)] [ADD]
+
+PUBLIC METHODS:
+  [public int pivotIndex(double work, int begin, int end)] [ADD]
+
+
+============================================================
+File: src/test/java/org/apache/commons/math3/stat/descriptive/rank/PercentileTest.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 2 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.math3.stat.descriptive.rank
+Class: public class PercentileTest extends UnivariateStatisticAbstractTest
+
+OVERVIEW:
+  Total Fields: 16
+  Total Constructors: 0
+  Total Methods: 49
+    - Public: 46
+    - Private: 1
+    - Protected: 2
+    - Package: 0
+
+FIELDS:
+  protected Percentile stat
+  private double quantile
+  private Percentile type
+  private NaNStrategy nanStrategy
+  private Percentile pivotingStrategy [DELETE]
+  protected final double DEFAULT_PERCENTILE
+  package static final int TINY
+  package static final int SMALL
+  package static final int NOMINAL
+  package static final int MEDIUM
+  package static final int STANDARD
+  package static final int BIG
+  package static final int VERY_BIG
+  package static final int LARGE
+  package static final int VERY_LARGE
+  package static final int sampleSizes
+
+PUBLIC METHODS:
+  [public void before()]
+  [public Percentile getUnivariateStatistic()]
+  [public double expectedValue()]
+  [public void testHighPercentile()]
+  [public void testLowPercentile()]
+  [public void testPercentile()]
+  [public void testNISTExample()]
+  [public void test5()]
+  [public void testNullEmpty()]
+  [public void testSingleton()]
+  [public void testSpecialValues()]
+  [public void testSetQuantile()]
+  [public void testAllTechniquesHighPercentile()]
+  [public void testAllTechniquesLowPercentile()]
+  [public void checkAllTechniquesPercentile()]
+  [public void testAllTechniquesPercentileUsingMedianOf3Pivoting()]
+  [public void testAllTechniquesPercentileUsingCentralPivoting()]
+  [public void testAllTechniquesPercentileUsingRandomPivoting()]
+  [public void testAllTechniquesNISTExample()]
+  [public void testAllTechniques5()]
+  [public void testAllTechniquesNullEmpty()]
+  [public void testAllTechniquesSingleton()]
+  [public void testAllTechniquesEmpty()]
+  [public void testSetNullPivotingStrategy()] [DELETE]
+  [public void testReplaceNanInRange()]
+  [public void testRemoveNan()]
+  [public void testPercentileCopy()]
+  [public void testAllTechniquesSpecialValues()]
+  [public void testAllTechniquesSetQuantile()]
+  [public void testAllTechniquesEvaluateArraySegmentWeighted()]
+  [public void testAllTechniquesEvaluateArraySegment()]
+  [public void testAllTechniquesWeightedConsistency()]
+  [public void testAllTechniquesEvaluation()]
+  [public void testPercentileWithTechnique()]
+  [public void testStoredVsDirect()]
+  [public void testPercentileWithDataRef()]
+  [public void testMedianOf3()]
+  [public void testNullEstimation()]
+  [public void testAllEstimationTechniquesOnlyLimits()]
+  [public void testAllEstimationTechniquesOnly()]
+  [public void testAllEstimationTechniquesOnlyForAllPivotingStrategies()]
+  [public void testAllEstimationTechniquesOnlyForExtremeIndexes()]
+  [public void testAllEstimationTechniquesOnlyForNullsAndOOR()]
+  [public void testNanStrategySpecific()]
+  [public void testNanStrategyFailed()]
+  [public void testAllTechniquesSpecialValuesWithNaNStrategy()]
+
+PROTECTED METHODS:
+  [protected void testAssertMappedValues(double data, Object map, Double p, Double tolerance)]
+  [protected void testAssertMappedValues(double data, Object map, Double p, Double tolerance, NaNStrategy nanStrategy)]
+
+PRIVATE METHODS:
+  [private void reset(double p, Percentile type)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.math3.stat.descriptive.rank
+Class: public class PercentileTest extends UnivariateStatisticAbstractTest
+
+OVERVIEW:
+  Total Fields: 16
+  Total Constructors: 0
+  Total Methods: 48
+    - Public: 45
+    - Private: 1
+    - Protected: 2
+    - Package: 0
+
+FIELDS:
+  protected Percentile stat
+  private double quantile
+  private Percentile type
+  private NaNStrategy nanStrategy
+  private KthSelector kthSelector [ADD]
+  protected final double DEFAULT_PERCENTILE
+  package static final int TINY
+  package static final int SMALL
+  package static final int NOMINAL
+  package static final int MEDIUM
+  package static final int STANDARD
+  package static final int BIG
+  package static final int VERY_BIG
+  package static final int LARGE
+  package static final int VERY_LARGE
+  package static final int sampleSizes
+
+PUBLIC METHODS:
+  [public void before()]
+  [public Percentile getUnivariateStatistic()]
+  [public double expectedValue()]
+  [public void testHighPercentile()]
+  [public void testLowPercentile()]
+  [public void testPercentile()]
+  [public void testNISTExample()]
+  [public void test5()]
+  [public void testNullEmpty()]
+  [public void testSingleton()]
+  [public void testSpecialValues()]
+  [public void testSetQuantile()]
+  [public void testAllTechniquesHighPercentile()]
+  [public void testAllTechniquesLowPercentile()]
+  [public void checkAllTechniquesPercentile()]
+  [public void testAllTechniquesPercentileUsingMedianOf3Pivoting()]
+  [public void testAllTechniquesPercentileUsingCentralPivoting()]
+  [public void testAllTechniquesPercentileUsingRandomPivoting()]
+  [public void testAllTechniquesNISTExample()]
+  [public void testAllTechniques5()]
+  [public void testAllTechniquesNullEmpty()]
+  [public void testAllTechniquesSingleton()]
+  [public void testAllTechniquesEmpty()]
+  [public void testReplaceNanInRange()]
+  [public void testRemoveNan()]
+  [public void testPercentileCopy()]
+  [public void testAllTechniquesSpecialValues()]
+  [public void testAllTechniquesSetQuantile()]
+  [public void testAllTechniquesEvaluateArraySegmentWeighted()]
+  [public void testAllTechniquesEvaluateArraySegment()]
+  [public void testAllTechniquesWeightedConsistency()]
+  [public void testAllTechniquesEvaluation()]
+  [public void testPercentileWithTechnique()]
+  [public void testStoredVsDirect()]
+  [public void testPercentileWithDataRef()]
+  [public void testMedianOf3()]
+  [public void testNullEstimation()]
+  [public void testAllEstimationTechniquesOnlyLimits()]
+  [public void testAllEstimationTechniquesOnly()]
+  [public void testAllEstimationTechniquesOnlyForAllPivotingStrategies()]
+  [public void testAllEstimationTechniquesOnlyForExtremeIndexes()]
+  [public void testAllEstimationTechniquesOnlyForNullsAndOOR()]
+  [public void testNanStrategySpecific()]
+  [public void testNanStrategyFailed()]
+  [public void testAllTechniquesSpecialValuesWithNaNStrategy()]
+
+PROTECTED METHODS:
+  [protected void testAssertMappedValues(double data, Object map, Double p, Double tolerance)]
+  [protected void testAssertMappedValues(double data, Object map, Double p, Double tolerance, NaNStrategy nanStrategy)]
+
+PRIVATE METHODS:
+  [private void reset(double p, Percentile type)]
+

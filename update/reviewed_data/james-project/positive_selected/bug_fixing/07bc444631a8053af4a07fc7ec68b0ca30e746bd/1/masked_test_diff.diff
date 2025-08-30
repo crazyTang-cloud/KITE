@@ -1,0 +1,225 @@
+diff --git a/mailbox/elasticsearch/src/test/java/org/apache/james/mailbox/elasticsearch/events/ElasticSearchListeningMessageSearchIndexTest.java b/mailbox/elasticsearch/src/test/java/org/apache/james/mailbox/elasticsearch/events/ElasticSearchListeningMessageSearchIndexTest.java
+index 0000000..1111111 100644
+--- a/mailbox/elasticsearch/src/test/java/org/apache/james/mailbox/elasticsearch/events/ElasticSearchListeningMessageSearchIndexTest.java
++++ b/mailbox/elasticsearch/src/test/java/org/apache/james/mailbox/elasticsearch/events/ElasticSearchListeningMessageSearchIndexTest.java
+  ****************************************************************/
+ package org.apache.james.mailbox.elasticsearch.events;
+ 
++import static org.assertj.core.api.Assertions.assertThatThrownBy;
+ import static org.mockito.ArgumentMatchers.any;
++import static org.mockito.ArgumentMatchers.anyLong;
+ import static org.mockito.ArgumentMatchers.eq;
+ import static org.mockito.ArgumentMatchers.refEq;
+ import static org.mockito.Mockito.doThrow;
+@@ -71,7 +73,8 @@
+     private ElasticSearchListeningMessageSearchIndex testee;
+     private MailboxSession session;
+     private List<User> users;
+-    
++    private Mailbox mailbox;
++
+     @Before
+     public void setup() {
+         MailboxSessionMapperFactory mapperFactory = mock(MailboxSessionMapperFactory.class);
+@@ -85,14 +88,14 @@
+             messageToElasticSearchJson, mockSessionProvider);
+         session = MailboxSessionUtil.create(USERNAME);
+         users = ImmutableList.of(User.fromUsername(USERNAME));
++
++        mailbox = mock(Mailbox.class);
++        when(mailbox.getMailboxId()).thenReturn(MAILBOX_ID);
+     }
+     
+     @Test
+     public void addShouldIndex() throws Exception {
+         //Given
+-        Mailbox mailbox = mock(Mailbox.class);
+-        when(mailbox.getMailboxId())
+-            .thenReturn(MAILBOX_ID);
+         MailboxMessage message = mockedMessage(MESSAGE_UID);
+         
+         when(messageToElasticSearchJson.convertToJson(eq(message), eq(users)))
+@@ -108,10 +111,6 @@
+     @Test
+     public void addShouldIndexEmailBodyWhenNotIndexableAttachment() throws Exception {
+         //Given
+-        Mailbox mailbox = mock(Mailbox.class);
+-        when(mailbox.getMailboxId())
+-            .thenReturn(MAILBOX_ID);
+-        
+         MailboxMessage message = mockedMessage(MESSAGE_UID);
+         
+         when(messageToElasticSearchJson.convertToJson(eq(message), eq(users)))
+@@ -127,43 +126,33 @@
+         verify(elasticSearchIndexer).index(eq(ELASTIC_SEARCH_ID), eq(EXPECTED_JSON_CONTENT));
+     }
+ 
+-    private MailboxMessage mockedMessage(MessageUid messageId) {
++    private MailboxMessage mockedMessage(MessageUid uid) {
+         MailboxMessage message = mock(MailboxMessage.class);
+-        when(message.getUid())
+-            .thenReturn(messageId);
++        when(message.getUid()).thenReturn(uid);
+         return message;
+     }
+ 
+     @Test
+-    public void addShouldNotPropagateExceptionWhenExceptionOccurs() throws Exception {
+-        //Given
+-        Mailbox mailbox = mock(Mailbox.class);
+-        when(mailbox.getMailboxId())
+-            .thenReturn(MAILBOX_ID);
++    public void addShouldPropagateExceptionWhenExceptionOccurs() throws Exception {
++        //Given
+         MailboxMessage message = mockedMessage(MESSAGE_UID);
+         
+         when(messageToElasticSearchJson.convertToJson(eq(message), eq(users)))
+             .thenThrow(JsonProcessingException.class);
+ 
++        // When
+         JsonGenerator jsonGenerator = null;
+         when(messageToElasticSearchJson.convertToJsonWithoutAttachment(eq(message), eq(users)))
+             .thenThrow(new JsonGenerationException("expected error", jsonGenerator));
+         
+-        //When
+-        testee.add(session, mailbox, message);
+-        
+-        //Then
+-        //No exception
++        //Then
++        assertThatThrownBy(() -> testee.add(session, mailbox, message)).isInstanceOf(JsonGenerationException.class);
+     }
+ 
+     @Test
+     @SuppressWarnings("unchecked")
+-    public void deleteShouldWork() throws Exception {
+-        //Given
+-        Mailbox mailbox = mock(Mailbox.class);
+-        when(mailbox.getMailboxId())
+-            .thenReturn(MAILBOX_ID);
+-
++    public void deleteShouldWork() {
++        //Given
+         BulkResponse expectedBulkResponse = mock(BulkResponse.class);
+         when(elasticSearchIndexer.delete(any(List.class)))
+             .thenReturn(Optional.of(expectedBulkResponse));
+@@ -177,15 +166,12 @@
+ 
+     @Test
+     @SuppressWarnings("unchecked")
+-    public void deleteShouldWorkWhenMultipleMessageIds() throws Exception {
+-        //Given
+-        Mailbox mailbox = mock(Mailbox.class);
++    public void deleteShouldWorkWhenMultipleMessageIds() {
++        //Given
+         MessageUid messageId2 = MessageUid.of(2);
+         MessageUid messageId3 = MessageUid.of(3);
+         MessageUid messageId4 = MessageUid.of(4);
+         MessageUid messageId5 = MessageUid.of(5);
+-        when(mailbox.getMailboxId())
+-            .thenReturn(MAILBOX_ID);
+ 
+         BulkResponse expectedBulkResponse = mock(BulkResponse.class);
+         when(elasticSearchIndexer.delete(any(List.class)))
+@@ -200,26 +186,19 @@
+ 
+     @Test
+     @SuppressWarnings("unchecked")
+-    public void deleteShouldNotPropagateExceptionWhenExceptionOccurs() throws Exception {
+-        //Given
+-        Mailbox mailbox = mock(Mailbox.class);
+-        when(mailbox.getMailboxId())
+-            .thenReturn(MAILBOX_ID);
+-        
++    public void deleteShouldPropagateExceptionWhenExceptionOccurs() {
++        //Given
+         when(elasticSearchIndexer.delete(any(List.class)))
+             .thenThrow(new ElasticsearchException(""));
+-        
+-        //When
+-        testee.delete(session, mailbox, Lists.newArrayList(MESSAGE_UID));
+-        
+-        //Then
+-        //No exception
++
++        // Then
++        assertThatThrownBy(() -> testee.delete(session, mailbox, Lists.newArrayList(MESSAGE_UID)))
++            .isInstanceOf(ElasticsearchException.class);
+     }
+ 
+     @Test
+     public void updateShouldWork() throws Exception {
+         //Given
+-        Mailbox mailbox = mock(Mailbox.class);
+         Flags flags = new Flags();
+ 
+         UpdatedFlags updatedFlags = UpdatedFlags.builder()
+@@ -229,9 +208,6 @@
+             .newFlags(flags)
+             .build();
+ 
+-        when(mailbox.getMailboxId())
+-            .thenReturn(MAILBOX_ID);
+-
+         when(messageToElasticSearchJson.getUpdatedJsonMessagePart(any(Flags.class), any(Long.class)))
+             .thenReturn("json updated content");
+         
+@@ -244,9 +220,8 @@
+     }
+ 
+     @Test
+-    public void updateShouldNotPropagateExceptionWhenExceptionOccurs() throws Exception {
+-        //Given
+-        Mailbox mailbox = mock(Mailbox.class);
++    public void updateShouldPropagateExceptionWhenExceptionOccurs() throws Exception {
++        //Given
+         Flags flags = new Flags();
+         UpdatedFlags updatedFlags = UpdatedFlags.builder()
+             .uid(MESSAGE_UID)
+@@ -254,28 +229,18 @@
+             .oldFlags(flags)
+             .newFlags(flags)
+             .build();
+-        when(mailbox.getMailboxId())
+-            .thenReturn(MAILBOX_ID);
+-
+-        ImmutableList<UpdatedRepresentation> expectedUpdatedRepresentations = ImmutableList.of(new UpdatedRepresentation(ELASTIC_SEARCH_ID, "json updated content"));
+-        when(elasticSearchIndexer.update(expectedUpdatedRepresentations))
+-            .thenThrow(new ElasticsearchException(""));
+-        
+-        //When
+-        testee.update(session, mailbox, Lists.newArrayList(updatedFlags));
+-        
+-        //Then
+-        //No exception
+-    }
+-
+-    @Test
+-    public void deleteAllShouldWork() throws Exception {
+-        //Given
+-        Mailbox mailbox = mock(Mailbox.class);
+-        when(mailbox.getMailboxId())
+-            .thenReturn(MAILBOX_ID);
+-
+-        //When
++        when(messageToElasticSearchJson.getUpdatedJsonMessagePart(any(), anyLong())).thenReturn("update doc");
++
++        //When
++        when(elasticSearchIndexer.update(any())).thenThrow(new ElasticsearchException(""));
++        
++        //Then
++        assertThatThrownBy(() -> testee.update(session, mailbox, Lists.newArrayList(updatedFlags))).isInstanceOf(ElasticsearchException.class);
++    }
++
++    @Test
++    public void deleteAllShouldWork() {
++        //Given
+         testee.deleteAll(session, mailbox);
+         
+         //Then
+@@ -286,4 +251,4 @@
+     @Test
+     
+ 
+-}
++}

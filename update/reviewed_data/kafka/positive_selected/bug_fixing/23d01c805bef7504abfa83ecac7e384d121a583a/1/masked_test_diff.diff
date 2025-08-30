@@ -1,0 +1,23 @@
+diff --git a/clients/src/test/java/org/apache/kafka/clients/consumer/KafkaConsumerTest.java b/clients/src/test/java/org/apache/kafka/clients/consumer/KafkaConsumerTest.java
+index 0000000..1111111 100644
+--- a/clients/src/test/java/org/apache/kafka/clients/consumer/KafkaConsumerTest.java
++++ b/clients/src/test/java/org/apache/kafka/clients/consumer/KafkaConsumerTest.java
+ import org.apache.kafka.clients.consumer.internals.ConsumerNetworkClient;
+ import org.apache.kafka.clients.consumer.internals.ConsumerProtocol;
+ import org.apache.kafka.clients.consumer.internals.Fetcher;
+-import org.apache.kafka.clients.consumer.internals.NoOpConsumerRebalanceListener;
+ import org.apache.kafka.clients.consumer.internals.PartitionAssignor;
+ import org.apache.kafka.clients.consumer.internals.SubscriptionState;
+ import org.apache.kafka.common.Cluster;
+@@ -191,9 +190,10 @@
+     @Test(expected = IllegalArgumentException.class)
+     public void testSubscriptionOnNullTopicCollection() {
+         KafkaConsumer<byte[], byte[]> consumer = newConsumer();
++        List<String> nullList = null;
+ 
+         try {
+-            consumer.subscribe(null);
++            consumer.subscribe(nullList);
+         } finally {
+             consumer.close();
+         }

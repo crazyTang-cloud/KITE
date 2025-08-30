@@ -1,0 +1,31 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,26 +1,22 @@
+-    public void connect(
+-            final ConnectionEndpoint endpoint,
+-            final long connectTimeout,
+-            final TimeUnit timeUnit,
+-            final HttpContext context) throws IOException {
++    public void connect(final ConnectionEndpoint endpoint, final TimeValue connectTimeout, final HttpContext context) throws IOException {
+         Args.notNull(endpoint, "Endpoint");
+ 
+         final InternalConnectionEndpoint internalEndpoint = cast(endpoint);
+         if (internalEndpoint.isConnected()) {
+             return;
+         }
+         final HttpRoute route = internalEndpoint.getRoute();
+         final HttpHost host;
+         if (route.getProxyHost() != null) {
+             host = route.getProxyHost();
+         } else {
+             host = route.getTargetHost();
+         }
+         this.connectionOperator.connect(
+                 internalEndpoint.getConnection(),
+                 host,
+                 route.getLocalSocketAddress(),
+-                (int) (timeUnit != null ? timeUnit : TimeUnit.MILLISECONDS).toMillis(connectTimeout),
++                connectTimeout,
+                 this.socketConfig,
+                 context);
+     }

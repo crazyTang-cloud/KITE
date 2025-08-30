@@ -1,0 +1,216 @@
+
+============================================================
+Round 0 - outdated test method
+============================================================
+    public void testTargetConnect() throws Exception {
+        final HttpHost target = new HttpHost("somehost", 443, "https");
+        final InetAddress remote = InetAddress.getByAddress(new byte[] {10, 0, 0, 1});
+        final InetAddress local = InetAddress.getByAddress(new byte[] {127, 0, 0, 1});
+        final HttpRoute route = new HttpRoute(target, local, true);
+
+        Mockito.when(connFactory.createConnection(Mockito.<Socket>any())).thenReturn(conn);
+
+        final LeaseRequest connRequest1 = mgr.lease(route, null);
+        final ConnectionEndpoint endpoint1 = connRequest1.get(0, TimeUnit.MILLISECONDS);
+        Assert.assertNotNull(endpoint1);
+
+        final HttpClientContext context = HttpClientContext.create();
+        final SocketConfig sconfig = SocketConfig.custom().build();
+
+        mgr.setSocketConfig(sconfig);
+
+        Mockito.when(dnsResolver.resolve("somehost")).thenReturn(new InetAddress[] {remote});
+        Mockito.when(schemePortResolver.resolve(target)).thenReturn(8443);
+        Mockito.when(socketFactoryRegistry.lookup("https")).thenReturn(plainSocketFactory);
+        Mockito.when(plainSocketFactory.createSocket(Mockito.<HttpContext>any())).thenReturn(socket);
+        Mockito.when(plainSocketFactory.connectSocket(
+                Mockito.<TimeValue>any(),
+                Mockito.eq(socket),
+                Mockito.<HttpHost>any(),
+                Mockito.<InetSocketAddress>any(),
+                Mockito.<InetSocketAddress>any(),
+                Mockito.<HttpContext>any())).thenReturn(socket);
+
+        mgr.connect(endpoint1, TimeValue.ofMillis(123), context);
+
+        Mockito.verify(dnsResolver, Mockito.times(1)).resolve("somehost");
+        Mockito.verify(schemePortResolver, Mockito.times(1)).resolve(target);
+        Mockito.verify(plainSocketFactory, Mockito.times(1)).createSocket(context);
+        Mockito.verify(plainSocketFactory, Mockito.times(1)).connectSocket(TimeValue.ofMillis(123), socket, target,
+                new InetSocketAddress(remote, 8443),
+                new InetSocketAddress(local, 0), context);
+    }
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+public void testTargetConnect() throws Exception {
+    final HttpHost target = new HttpHost("somehost", 443, "https");
+    final InetAddress remote = InetAddress.getByAddress(new byte[] {10, 0, 0, 1});
+    final InetAddress local = InetAddress.getByAddress(new byte[] {127, 0, 0, 1});
+    final HttpRoute route = new HttpRoute(target, local, true);
+
+    Mockito.when(connFactory.createConnection(Mockito.<Socket>any())).thenReturn(conn);
+
+    final LeaseRequest connRequest1 = mgr.lease(route, null);
+    final ConnectionEndpoint endpoint1 = connRequest1.get(Timeout.ofMillis(0));
+    Assert.assertNotNull(endpoint1);
+
+    final HttpClientContext context = HttpClientContext.create();
+    final SocketConfig sconfig = SocketConfig.custom().build();
+
+    mgr.setSocketConfig(sconfig);
+
+    Mockito.when(dnsResolver.resolve("somehost")).thenReturn(new InetAddress[] {remote});
+    Mockito.when(schemePortResolver.resolve(target)).thenReturn(8443);
+    Mockito.when(socketFactoryRegistry.lookup("https")).thenReturn(plainSocketFactory);
+    Mockito.when(plainSocketFactory.createSocket(Mockito.<HttpContext>any())).thenReturn(socket);
+    Mockito.when(plainSocketFactory.connectSocket(
+            Mockito.<TimeValue>any(),
+            Mockito.eq(socket),
+            Mockito.<HttpHost>any(),
+            Mockito.<InetSocketAddress>any(),
+            Mockito.<InetSocketAddress>any(),
+            Mockito.<HttpContext>any())).thenReturn(socket);
+
+    mgr.connect(endpoint1, TimeValue.ofMillis(123), context);
+
+    Mockito.verify(dnsResolver, Mockito.times(1)).resolve("somehost");
+    Mockito.verify(schemePortResolver, Mockito.times(1)).resolve(target);
+    Mockito.verify(plainSocketFactory, Mockito.times(1)).createSocket(context);
+    Mockito.verify(plainSocketFactory, Mockito.times(1)).connectSocket(TimeValue.ofMillis(123), socket, target,
+            new InetSocketAddress(remote, 8443),
+            new InetSocketAddress(local, 0), context);
+}
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+1. Identified main change points:
+   - The production function signature changed from using `long timeout, TimeUnit timeUnit` to using a `Timeout` object.
+   
+2. Corresponding test update strategy:
+   - Update the test function to use the new `Timeout` object instead of the previous `long` and `TimeUnit` parameters. This ensures compatibility with the updated production function signature.
+
+3. Specific content description of updates:
+   - In the test function, the call to `connRequest1.get(0, TimeUnit.MILLISECONDS)` was updated to `connRequest1.get(Timeout.ofMillis(0))` to match the new method signature in the production code.
+   - This change ensures that the test function correctly interacts with the updated production function, verifying that the new `Timeout` parameter is handled as expected.
+============================================================
+
+
+============================================================
+Round 0 - outdated test method
+============================================================
+    public void testTargetConnect() throws Exception {
+        final HttpHost target = new HttpHost("somehost", 443, "https");
+        final InetAddress remote = InetAddress.getByAddress(new byte[] {10, 0, 0, 1});
+        final InetAddress local = InetAddress.getByAddress(new byte[] {127, 0, 0, 1});
+        final HttpRoute route = new HttpRoute(target, local, true);
+
+        Mockito.when(connFactory.createConnection(Mockito.<Socket>any())).thenReturn(conn);
+
+        final LeaseRequest connRequest1 = mgr.lease(route, null);
+        final ConnectionEndpoint endpoint1 = connRequest1.get(0, TimeUnit.MILLISECONDS);
+        Assert.assertNotNull(endpoint1);
+
+        final HttpClientContext context = HttpClientContext.create();
+        final SocketConfig sconfig = SocketConfig.custom().build();
+
+        mgr.setSocketConfig(sconfig);
+
+        Mockito.when(dnsResolver.resolve("somehost")).thenReturn(new InetAddress[] {remote});
+        Mockito.when(schemePortResolver.resolve(target)).thenReturn(8443);
+        Mockito.when(socketFactoryRegistry.lookup("https")).thenReturn(plainSocketFactory);
+        Mockito.when(plainSocketFactory.createSocket(Mockito.<HttpContext>any())).thenReturn(socket);
+        Mockito.when(plainSocketFactory.connectSocket(
+                Mockito.<TimeValue>any(),
+                Mockito.eq(socket),
+                Mockito.<HttpHost>any(),
+                Mockito.<InetSocketAddress>any(),
+                Mockito.<InetSocketAddress>any(),
+                Mockito.<HttpContext>any())).thenReturn(socket);
+
+        mgr.connect(endpoint1, TimeValue.ofMillis(123), context);
+
+        Mockito.verify(dnsResolver, Mockito.times(1)).resolve("somehost");
+        Mockito.verify(schemePortResolver, Mockito.times(1)).resolve(target);
+        Mockito.verify(plainSocketFactory, Mockito.times(1)).createSocket(context);
+        Mockito.verify(plainSocketFactory, Mockito.times(1)).connectSocket(TimeValue.ofMillis(123), socket, target,
+                new InetSocketAddress(remote, 8443),
+                new InetSocketAddress(local, 0), context);
+    }
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+public void testTargetConnect() throws Exception {
+    final HttpHost target = new HttpHost("somehost", 443, "https");
+    final InetAddress remote = InetAddress.getByAddress(new byte[] {10, 0, 0, 1});
+    final InetAddress local = InetAddress.getByAddress(new byte[] {127, 0, 0, 1});
+    final HttpRoute route = new HttpRoute(target, local, true);
+
+    Mockito.when(connFactory.createConnection(Mockito.<Socket>any())).thenReturn(conn);
+
+    final LeaseRequest connRequest1 = mgr.lease(route, null);
+    final ConnectionEndpoint endpoint1 = connRequest1.get(Timeout.ofMillis(0));
+    Assert.assertNotNull(endpoint1);
+
+    final HttpClientContext context = HttpClientContext.create();
+    final SocketConfig sconfig = SocketConfig.custom().build();
+
+    mgr.setSocketConfig(sconfig);
+
+    Mockito.when(dnsResolver.resolve("somehost")).thenReturn(new InetAddress[] {remote});
+    Mockito.when(schemePortResolver.resolve(target)).thenReturn(8443);
+    Mockito.when(socketFactoryRegistry.lookup("https")).thenReturn(plainSocketFactory);
+    Mockito.when(plainSocketFactory.createSocket(Mockito.<HttpContext>any())).thenReturn(socket);
+    Mockito.when(plainSocketFactory.connectSocket(
+            Mockito.<TimeValue>any(),
+            Mockito.eq(socket),
+            Mockito.<HttpHost>any(),
+            Mockito.<InetSocketAddress>any(),
+            Mockito.<InetSocketAddress>any(),
+            Mockito.<HttpContext>any())).thenReturn(socket);
+
+    mgr.connect(endpoint1, TimeValue.ofMillis(123), context);
+
+    Mockito.verify(dnsResolver, Mockito.times(1)).resolve("somehost");
+    Mockito.verify(schemePortResolver, Mockito.times(1)).resolve(target);
+    Mockito.verify(plainSocketFactory, Mockito.times(1)).createSocket(context);
+    Mockito.verify(plainSocketFactory, Mockito.times(1)).connectSocket(TimeValue.ofMillis(123), socket, target,
+            new InetSocketAddress(remote, 8443),
+            new InetSocketAddress(local, 0), context);
+}
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+1. Identified main change points:
+   - The production function signature changed from using `long timeout, TimeUnit timeUnit` to using a `Timeout` object.
+   
+2. Corresponding test update strategy:
+   - Update the test function to use the `Timeout` object instead of separate `long` and `TimeUnit` parameters. This ensures compatibility with the updated production function signature.
+
+3. Specific content description of updates:
+   - Changed the call to `connRequest1.get(0, TimeUnit.MILLISECONDS)` to `connRequest1.get(Timeout.ofMillis(0))` to match the new method signature in the production code.
+   - This update ensures that the test function correctly interacts with the updated production function, verifying that the `Timeout` object is used as intended.
+============================================================
+

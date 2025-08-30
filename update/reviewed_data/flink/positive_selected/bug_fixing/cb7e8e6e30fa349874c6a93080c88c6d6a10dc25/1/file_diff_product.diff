@@ -1,0 +1,46 @@
+diff --git a/nephele/nephele-server/src/main/java/eu/stratosphere/nephele/taskmanager/checkpointing/ChannelCheckpoint.java b/nephele/nephele-server/src/main/java/eu/stratosphere/nephele/taskmanager/checkpointing/ChannelCheckpoint.java
+index 57a3830d1c3b0..693229ffd2199 100644
+--- a/nephele/nephele-server/src/main/java/eu/stratosphere/nephele/taskmanager/checkpointing/ChannelCheckpoint.java
++++ b/nephele/nephele-server/src/main/java/eu/stratosphere/nephele/taskmanager/checkpointing/ChannelCheckpoint.java
+@@ -30,9 +30,10 @@
+ 
+ import eu.stratosphere.nephele.executiongraph.ExecutionVertexID;
+ import eu.stratosphere.nephele.io.channels.ChannelID;
+-import eu.stratosphere.nephele.taskmanager.bytebuffered.ByteBufferedChannelManager;
++import eu.stratosphere.nephele.io.channels.FileBufferManager;
+ import eu.stratosphere.nephele.taskmanager.bytebuffered.IncomingConnection;
+ import eu.stratosphere.nephele.taskmanager.bytebuffered.IncomingConnectionID;
++import eu.stratosphere.nephele.taskmanager.bytebuffered.NetworkConnectionManager;
+ import eu.stratosphere.nephele.taskmanager.bytebuffered.TransferEnvelope;
+ import eu.stratosphere.nephele.taskmanager.bytebuffered.TransferEnvelopeSerializer;
+ 
+@@ -161,7 +162,8 @@ public synchronized void discard() {
+ 		}
+ 	}
+ 
+-	public synchronized void recover(ByteBufferedChannelManager byteBufferedChannelManager) {
++	public synchronized void recover(final NetworkConnectionManager networkConnectionManager,
++			final FileBufferManager fileBufferManager) {
+ 
+ 		if (!this.checkpointFinished) {
+ 			LOG.error("Checkpoint is not finished!");
+@@ -185,7 +187,7 @@ public synchronized void recover(ByteBufferedChannelManager byteBufferedChannelM
+ 
+ 		// Register an external data source at the file buffer manager
+ 		try {
+-			byteBufferedChannelManager.getFileBufferManager().registerExternalDataSourceForChannel(
++			fileBufferManager.registerExternalDataSourceForChannel(
+ 				this.sourceChannelID,
+ 				filename);
+ 		} catch (IOException ioe) {
+@@ -197,8 +199,8 @@ public synchronized void recover(ByteBufferedChannelManager byteBufferedChannelM
+ 		final IncomingConnectionID connectionID = new IncomingConnectionID(filename);
+ 
+ 		// Start recovering
+-		final IncomingConnection incomingConnection = byteBufferedChannelManager
+-			.registerIncomingConnection(connectionID, this.fileChannel);
++		final IncomingConnection incomingConnection = networkConnectionManager.registerIncomingConnection(connectionID,
++			this.fileChannel);
+ 
+ 		try {
+ 			while (true) {

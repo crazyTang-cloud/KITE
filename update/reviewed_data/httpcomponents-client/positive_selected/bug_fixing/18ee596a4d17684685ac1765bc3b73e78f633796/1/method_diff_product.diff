@@ -1,0 +1,51 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,40 +1,38 @@
+-    public void freeEntry(BasicPoolEntry entry) {
++    public void freeEntry(BasicPoolEntry entry, boolean reusable) {
+ 
+         HttpRoute route = entry.getPlannedRoute();
+         if (LOG.isDebugEnabled()) {
+             LOG.debug("Freeing connection" +                                 
+                     " [" + route + "][" + entry.getState() + "]");
+         }
+ 
+         poolLock.lock();
+         try {
+             if (isShutDown) {
+                 // the pool is shut down, release the
+                 // connection's resources and get out of here
+                 closeConnection(entry.getConnection());
+                 return;
+             }
+ 
+             // no longer issued, we keep a hard reference now
+             issuedConnections.remove(entry.getWeakRef());
+ 
+             RouteSpecificPool rospl = getRoutePool(route, true);
+ 
+-            rospl.freeEntry(entry);
+-            freeConnections.add(entry);
+-
+-            if (numConnections == 0) {
+-                // for some reason this pool didn't already exist
+-                LOG.error("Master connection pool not found: " + route);
+-                numConnections = 1;
++            if (reusable) {
++                rospl.freeEntry(entry);
++                freeConnections.add(entry);
++                idleConnHandler.add(entry.getConnection());
++            } else {
++                rospl.dropEntry();
++                numConnections--;
+             }
+-
+-            idleConnHandler.add(entry.getConnection());
+ 
+             notifyWaitingThread(rospl);
+ 
+         } finally {
+             poolLock.unlock();
+         }
+ 
+     } // freeEntry

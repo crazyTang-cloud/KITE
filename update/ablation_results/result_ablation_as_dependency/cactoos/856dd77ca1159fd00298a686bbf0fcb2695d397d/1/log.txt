@@ -1,0 +1,85 @@
+
+============================================================
+Round 0 - outdated test method
+============================================================
+    public final void testParsingIsoFormattedStringToOffsetDateTime()
+        throws Exception {
+        MatcherAssert.assertThat(
+            "Can't parse a OffsetDateTime with default/ISO format.",
+            OffsetDateTime.from(
+                new DateOf(
+                    "2017-12-13T14:15:16.000000017+01:00[Europe/Berlin]"
+                ).value()
+            ),
+            Matchers.is(
+                OffsetDateTime.of(
+                    2017, 12, 13, 14, 15, 16, 17, ZoneOffset.ofHours(1)
+                )
+            )
+        );
+    }
+============================================================
+
+
+============================================================
+Round 0 - error message
+============================================================
+D:\identification_update\update\repository\cactoos\src\test\java\org\cactoos\time\DateOfTest.java:68:17
+java: 对于DateOf(java.lang.String), 找不到合适的构造器
+    构造器 org.cactoos.time.DateOf.DateOf(java.lang.String,java.lang.String,org.cactoos.Func)不适用
+      (实际参数列表和形式参数列表长度不同)
+    构造器 org.cactoos.time.DateOf.DateOf(java.lang.String,org.cactoos.Func)不适用
+      (实际参数列表和形式参数列表长度不同)
+    构造器 org.cactoos.time.DateOf.DateOf(java.lang.String,java.time.format.DateTimeFormatter,org.cactoos.Func)不适用
+      (实际参数列表和形式参数列表长度不同)
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+public final void testParsingIsoFormattedStringToOffsetDateTime()
+    throws Exception {
+    MatcherAssert.assertThat(
+        "Can't parse a OffsetDateTime with default/ISO format.",
+        new DateOf.Offset(
+            "2017-12-13T14:15:16.000000017+01:00[Europe/Berlin]"
+        ).value(),
+        Matchers.is(
+            OffsetDateTime.of(
+                2017, 12, 13, 14, 15, 16, 17, ZoneOffset.ofHours(1)
+            )
+        )
+    );
+}
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+1. Main change point identification based on diff analysis:
+   - The production code changed the return type from `TemporalAccessor` to a generic type `T`, and introduced convenience classes for specific types like `OffsetDateTime`.
+   - The constructor of `DateOf` now requires a `Func` parameter to convert `TemporalAccessor` to the specific type `T`.
+
+2. Problem localization and solutions based on error messages:
+   - The error message indicated that the constructor `DateOf(String)` is no longer available, and the test function was using this constructor.
+   - The solution was to use the new `DateOf.Offset` convenience class which directly supports parsing to `OffsetDateTime`.
+
+3. Precise repair strategies based on key code lines:
+   - The key error line was the instantiation of `DateOf` with a single string argument. This was replaced with `DateOf.Offset` to match the new constructor requirements.
+
+4. Specific content description of updates and verification points:
+   - The test function now uses `new DateOf.Offset(...)` to parse the date string directly to `OffsetDateTime`, which aligns with the updated production code.
+   - The assertion remains unchanged as it correctly verifies the parsed `OffsetDateTime`.
+
+5. Real basis for each code change:
+   - The change to use `DateOf.Offset` is based on the new convenience class added in the production code, which is specifically designed to handle `OffsetDateTime` parsing.
+   - This ensures compatibility with the updated method signature and the new return type structure.
+============================================================
+

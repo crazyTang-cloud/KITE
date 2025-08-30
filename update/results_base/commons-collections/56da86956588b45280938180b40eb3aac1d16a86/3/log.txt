@@ -1,0 +1,110 @@
+
+============================================================
+Round 0 - outdated test method
+============================================================
+    public void testRemoveEmptyTarget() {
+        Consumer<LinkedList<BloomFilter>> underTest = LayerManager.Cleanup.removeEmptyTarget();
+        LinkedList<BloomFilter> list = new LinkedList<>();
+
+        // removes an empty filter
+        BloomFilter bf = new SimpleBloomFilter(shape);
+        list.add(bf);
+        assertEquals(bf, list.get(0));
+        underTest.accept(list);
+        assertTrue(list.isEmpty());
+
+        // does not remove a populated filter.
+        bf.merge(IndexProducer.fromIndexArray(1));
+        list.add(bf);
+        assertEquals(bf, list.get(0));
+        underTest.accept(list);
+        assertEquals(bf, list.get(0));
+
+        // does not remove an empty filter followed by a populated filter.
+        list.clear();
+        list.add(new SimpleBloomFilter(shape));
+        list.add(bf);
+        assertEquals(2, list.size());
+        underTest.accept(list);
+        assertEquals(2, list.size());
+
+        // does not remove multiple empty filters at the end of the list, just the last
+        // one.
+        list.clear();
+        list.add(bf);
+        list.add(new SimpleBloomFilter(shape));
+        list.add(new SimpleBloomFilter(shape));
+        assertEquals(3, list.size());
+        underTest.accept(list);
+        assertEquals(2, list.size());
+        assertEquals(bf, list.get(0));
+
+    }
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+public void testRemoveEmptyTarget() {
+    Consumer<Deque<BloomFilter>> underTest = LayerManager.Cleanup.removeEmptyTarget();
+    Deque<BloomFilter> list = new LinkedList<>();
+
+    // removes an empty filter
+    BloomFilter bf = new SimpleBloomFilter(shape);
+    list.add(bf);
+    assertEquals(bf, list.getFirst());
+    underTest.accept(list);
+    assertTrue(list.isEmpty());
+
+    // does not remove a populated filter.
+    bf.merge(IndexProducer.fromIndexArray(1));
+    list.add(bf);
+    assertEquals(bf, list.getFirst());
+    underTest.accept(list);
+    assertEquals(bf, list.getFirst());
+
+    // does not remove an empty filter followed by a populated filter.
+    list.clear();
+    list.add(new SimpleBloomFilter(shape));
+    list.add(bf);
+    assertEquals(2, list.size());
+    underTest.accept(list);
+    assertEquals(2, list.size());
+
+    // does not remove multiple empty filters at the end of the list, just the last
+    // one.
+    list.clear();
+    list.add(bf);
+    list.add(new SimpleBloomFilter(shape));
+    list.add(new SimpleBloomFilter(shape));
+    assertEquals(3, list.size());
+    underTest.accept(list);
+    assertEquals(2, list.size());
+    assertEquals(bf, list.getFirst());
+}
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+1. Identified main change points:
+   - The production function now uses a generic type `<T extends BloomFilter>` and operates on a `Deque<T>` instead of a `LinkedList<BloomFilter>`.
+   - The condition for removing the last element has been updated to check if the deque is not empty before accessing the last element.
+
+2. Corresponding test update strategy:
+   - Update the test to use `Deque<BloomFilter>` instead of `LinkedList<BloomFilter>` to match the new method signature.
+   - Ensure that the test logic remains the same, as the functional behavior of removing the last element if it is empty remains unchanged.
+
+3. Specific content description of updates:
+   - Changed the type of `underTest` and `list` from `LinkedList<BloomFilter>` to `Deque<BloomFilter>`.
+   - Updated method calls from `list.get(0)` to `list.getFirst()` to reflect the use of `Deque`.
+   - Ensured that the test cases still cover the scenarios of removing an empty filter, not removing a populated filter, and handling multiple empty filters at the end of the deque.
+============================================================
+

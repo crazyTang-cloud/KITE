@@ -1,0 +1,2906 @@
+================================================================================
+JAVA FILE COMMIT DIFFERENCE ANALYSIS REPORT
+================================================================================
+Old commit: 7637761238df5604ccb1c70a784eb8c608832bdb
+New commit: 564537aebc338515ccac30bfd4b4d6248659e5ea
+Scanned file count: 62
+Files with AST changes: 44
+
+============================================================
+File: httpclient5-osgi/src/main/java/org/apache/hc/client5/http/osgi/impl/OSGiHttpRoutePlanner.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.osgi.impl
+Class: final class OSGiHttpRoutePlanner extends DefaultRoutePlanner
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 1
+  Total Methods: 1
+    - Public: 0
+    - Private: 0
+    - Protected: 1
+    - Package: 0
+
+FIELDS:
+  private final List proxyConfigurations
+
+CONSTRUCTORS:
+  [public OSGiHttpRoutePlanner(List proxyConfigurations)]
+
+PROTECTED METHODS:
+  [protected HttpHost determineProxy(HttpHost target, HttpRequest request, HttpContext context)] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.osgi.impl
+Class: final class OSGiHttpRoutePlanner extends DefaultRoutePlanner
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 1
+  Total Methods: 1
+    - Public: 0
+    - Private: 0
+    - Protected: 1
+    - Package: 0
+
+FIELDS:
+  private final List proxyConfigurations
+
+CONSTRUCTORS:
+  [public OSGiHttpRoutePlanner(List proxyConfigurations)]
+
+PROTECTED METHODS:
+  [protected HttpHost determineProxy(HttpHost target, HttpContext context)] [ADD]
+
+
+============================================================
+File: httpclient5/src/main/java/org/apache/hc/client5/http/impl/ConnPoolSupport.java
+============================================================
+Status: New file
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 0 members
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl
+Class: public final class ConnPoolSupport
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 2
+    - Public: 2
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+PUBLIC METHODS:
+  [public static String getId(Object object)] [ADD]
+  [public static String formatStats(Object object, HttpRoute route, Object state, ConnPoolControl connPool)] [ADD]
+
+
+============================================================
+File: httpclient5/src/main/java/org/apache/hc/client5/http/impl/ConnectionShutdownException.java
+============================================================
+Status: New file
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 0 members
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl
+Class: public class ConnectionShutdownException extends IllegalStateException
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 1
+  Total Methods: 0
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final static long serialVersionUID [ADD]
+
+CONSTRUCTORS:
+  [public ConnectionShutdownException()] [ADD]
+
+
+============================================================
+File: httpclient5/src/main/java/org/apache/hc/client5/http/impl/DefaultThreadFactory.java
+============================================================
+Status: New file
+
+Change statistics:
+  Added[ADD]: 8 members
+  Deleted[DELETE]: 0 members
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl
+Class: public class DefaultThreadFactory implements ThreadFactory
+
+OVERVIEW:
+  Total Fields: 4
+  Total Constructors: 3
+  Total Methods: 1
+    - Public: 1
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final String namePrefix [ADD]
+  private final ThreadGroup group [ADD]
+  private final AtomicLong count [ADD]
+  private final boolean daemon [ADD]
+
+CONSTRUCTORS:
+  [public DefaultThreadFactory(String namePrefix, ThreadGroup group, boolean daemon)] [ADD]
+  [public DefaultThreadFactory(String namePrefix)] [ADD]
+  [public DefaultThreadFactory(String namePrefix, boolean daemon)] [ADD]
+
+PUBLIC METHODS:
+  [public Thread newThread(Runnable target)] [ADD]
+
+
+============================================================
+File: httpclient5/src/main/java/org/apache/hc/client5/http/impl/io/BasicHttpClientConnectionManager.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 9 members
+  Deleted[DELETE]: 13 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.io
+Class: public class BasicHttpClientConnectionManager implements HttpClientConnectionManager, Closeable
+
+OVERVIEW:
+  Total Fields: 12
+  Total Constructors: 5
+  Total Methods: 21
+    - Public: 13
+    - Private: 4
+    - Protected: 1
+    - Package: 3
+
+FIELDS:
+  private final Logger log
+  private final HttpClientConnectionOperator connectionOperator
+  private final HttpConnectionFactory connFactory
+  private ManagedHttpClientConnection conn
+  private HttpRoute route
+  private Object state
+  private long updated
+  private long expiry
+  private boolean leased
+  private SocketConfig socketConfig
+  private ConnectionConfig connConfig [DELETE]
+  private final AtomicBoolean isShutdown [DELETE]
+
+CONSTRUCTORS:
+  [public BasicHttpClientConnectionManager(Lookup socketFactoryRegistry, HttpConnectionFactory connFactory, SchemePortResolver schemePortResolver, DnsResolver dnsResolver)]
+  [public BasicHttpClientConnectionManager(HttpClientConnectionOperator httpClientConnectionOperator, HttpConnectionFactory connFactory)]
+  [public BasicHttpClientConnectionManager(Lookup socketFactoryRegistry, HttpConnectionFactory connFactory)]
+  [public BasicHttpClientConnectionManager(Lookup socketFactoryRegistry)]
+  [public BasicHttpClientConnectionManager()]
+
+PUBLIC METHODS:
+  [public void close()]
+  [public synchronized SocketConfig getSocketConfig()]
+  [public synchronized void setSocketConfig(SocketConfig socketConfig)]
+  [public synchronized ConnectionConfig getConnectionConfig()] [DELETE]
+  [public synchronized void setConnectionConfig(ConnectionConfig connConfig)] [DELETE]
+  [public final ConnectionRequest requestConnection(HttpRoute route, Object state)] [DELETE]
+  [public synchronized void releaseConnection(HttpClientConnection conn, Object state, long keepalive, TimeUnit tunit)] [DELETE]
+  [public void connect(HttpClientConnection conn, HttpRoute route, int connectTimeout, HttpContext context)] [DELETE]
+  [public void upgrade(HttpClientConnection conn, HttpRoute route, HttpContext context)] [DELETE]
+  [public void routeComplete(HttpClientConnection conn, HttpRoute route, HttpContext context)] [DELETE]
+  [public synchronized void closeExpired()]
+  [public synchronized void closeIdle(long idletime, TimeUnit tunit)]
+  [public synchronized void shutdown()] [DELETE]
+
+PROTECTED METHODS:
+  [protected void finalize()]
+
+PACKAGE METHODS:
+  [package HttpRoute getRoute()]
+  [package Object getState()]
+  [package synchronized HttpClientConnection getConnection(HttpRoute route, Object state)] [DELETE]
+
+PRIVATE METHODS:
+  [private static Registry getDefaultRegistry()]
+  [private void closeConnection()] [DELETE]
+  [private void shutdownConnection()] [DELETE]
+  [private void checkExpiry()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.io
+Class: public class BasicHttpClientConnectionManager implements HttpClientConnectionManager
+
+OVERVIEW:
+  Total Fields: 11
+  Total Constructors: 5
+  Total Methods: 18
+    - Public: 9
+    - Private: 5
+    - Protected: 1
+    - Package: 3
+
+FIELDS:
+  private final Logger log
+  private final HttpClientConnectionOperator connectionOperator
+  private final HttpConnectionFactory connFactory
+  private ManagedHttpClientConnection conn
+  private HttpRoute route
+  private Object state
+  private long updated
+  private long expiry
+  private boolean leased
+  private SocketConfig socketConfig
+  private final AtomicBoolean closed [ADD]
+
+CONSTRUCTORS:
+  [public BasicHttpClientConnectionManager(Lookup socketFactoryRegistry, HttpConnectionFactory connFactory, SchemePortResolver schemePortResolver, DnsResolver dnsResolver)]
+  [public BasicHttpClientConnectionManager(HttpClientConnectionOperator httpClientConnectionOperator, HttpConnectionFactory connFactory)]
+  [public BasicHttpClientConnectionManager(Lookup socketFactoryRegistry, HttpConnectionFactory connFactory)]
+  [public BasicHttpClientConnectionManager(Lookup socketFactoryRegistry)]
+  [public BasicHttpClientConnectionManager()]
+
+PUBLIC METHODS:
+  [public void close()]
+  [public synchronized SocketConfig getSocketConfig()]
+  [public synchronized void setSocketConfig(SocketConfig socketConfig)]
+  [public LeaseRequest lease(HttpRoute route, Object state)] [ADD]
+  [public synchronized void release(ConnectionEndpoint endpoint, Object state, long keepalive, TimeUnit tunit)] [ADD]
+  [public void connect(ConnectionEndpoint endpoint, long connectTimeout, TimeUnit timeUnit, HttpContext context)] [ADD]
+  [public void upgrade(ConnectionEndpoint endpoint, HttpContext context)] [ADD]
+  [public synchronized void closeExpired()]
+  [public synchronized void closeIdle(long idletime, TimeUnit tunit)]
+
+PROTECTED METHODS:
+  [protected void finalize()]
+
+PACKAGE METHODS:
+  [package HttpRoute getRoute()]
+  [package Object getState()]
+  [package synchronized ManagedHttpClientConnection getConnection(HttpRoute route, Object state)] [ADD]
+
+PRIVATE METHODS:
+  [private static Registry getDefaultRegistry()]
+  [private synchronized void closeConnection()] [ADD]
+  [private synchronized void shutdownConnection()] [ADD]
+  [private void checkExpiry()]
+  [private InternalConnectionEndpoint cast(ConnectionEndpoint endpoint)] [ADD]
+
+
+============================================================
+File: httpclient5/src/main/java/org/apache/hc/client5/http/impl/io/CPoolProxy.java
+============================================================
+Status: Deleted file
+
+Change statistics:
+  Added[ADD]: 0 members
+  Deleted[DELETE]: 38 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.io
+Class: class CPoolProxy implements ManagedHttpClientConnection, HttpContext
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 1
+  Total Methods: 35
+    - Public: 29
+    - Private: 0
+    - Protected: 0
+    - Package: 6
+
+FIELDS:
+  private volatile PoolEntry poolEntry [DELETE]
+  private volatile boolean routeComplete [DELETE]
+
+CONSTRUCTORS:
+  [package CPoolProxy(PoolEntry entry)] [DELETE]
+
+PUBLIC METHODS:
+  [public void markRouteComplete()] [DELETE]
+  [public boolean isRouteComplete()] [DELETE]
+  [public void close()] [DELETE]
+  [public void shutdown()] [DELETE]
+  [public boolean isOpen()] [DELETE]
+  [public boolean isStale()] [DELETE]
+  [public ProtocolVersion getProtocolVersion()] [DELETE]
+  [public void setSocketTimeout(int timeout)] [DELETE]
+  [public int getSocketTimeout()] [DELETE]
+  [public String getId()] [DELETE]
+  [public void bind(Socket socket)] [DELETE]
+  [public Socket getSocket()] [DELETE]
+  [public SSLSession getSSLSession()] [DELETE]
+  [public boolean isConsistent()] [DELETE]
+  [public void terminateRequest(ClassicHttpRequest request)] [DELETE]
+  [public boolean isDataAvailable(int timeout)] [DELETE]
+  [public void sendRequestHeader(ClassicHttpRequest request)] [DELETE]
+  [public void sendRequestEntity(ClassicHttpRequest request)] [DELETE]
+  [public ClassicHttpResponse receiveResponseHeader()] [DELETE]
+  [public void receiveResponseEntity(ClassicHttpResponse response)] [DELETE]
+  [public void flush()] [DELETE]
+  [public HttpConnectionMetrics getMetrics()] [DELETE]
+  [public SocketAddress getLocalAddress()] [DELETE]
+  [public SocketAddress getRemoteAddress()] [DELETE]
+  [public Object getAttribute(String id)] [DELETE]
+  [public void setAttribute(String id, Object obj)] [DELETE]
+  [public Object removeAttribute(String id)] [DELETE]
+  [public void setProtocolVersion(ProtocolVersion version)] [DELETE]
+  [public String toString()] [DELETE]
+
+PACKAGE METHODS:
+  [package PoolEntry getPoolEntry()] [DELETE]
+  [package boolean isDetached()] [DELETE]
+  [package PoolEntry detach()] [DELETE]
+  [package ManagedHttpClientConnection getConnection()] [DELETE]
+  [package ManagedHttpClientConnection getValidConnection()] [DELETE]
+  [package static CPoolProxy getProxy(HttpClientConnection conn)] [DELETE]
+
+
+
+============================================================
+File: httpclient5/src/main/java/org/apache/hc/client5/http/impl/io/DefaultManagedHttpClientConnection.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 9 members
+  Deleted[DELETE]: 6 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.io
+Class: public class DefaultManagedHttpClientConnection extends DefaultBHttpClientConnection implements ManagedHttpClientConnection, HttpContext
+
+OVERVIEW:
+  Total Fields: 3
+  Total Constructors: 2
+  Total Methods: 9
+    - Public: 9
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final String id
+  private final Map attributes [DELETE]
+  private volatile boolean shutdown [DELETE]
+
+CONSTRUCTORS:
+  [public DefaultManagedHttpClientConnection(String id, int buffersize, CharsetDecoder chardecoder, CharsetEncoder charencoder, H1Config h1Config, ContentLengthStrategy incomingContentStrategy, ContentLengthStrategy outgoingContentStrategy, HttpMessageWriterFactory requestWriterFactory, HttpMessageParserFactory responseParserFactory)]
+  [public DefaultManagedHttpClientConnection(String id, int buffersize)]
+
+PUBLIC METHODS:
+  [public String getId()]
+  [public void shutdown()]
+  [public void bind(SocketHolder socketHolder)]
+  [public Socket getSocket()]
+  [public SSLSession getSSLSession()]
+  [public void setProtocolVersion(ProtocolVersion version)] [DELETE]
+  [public Object getAttribute(String id)] [DELETE]
+  [public void setAttribute(String id, Object obj)] [DELETE]
+  [public Object removeAttribute(String id)] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.io
+Class: public class DefaultManagedHttpClientConnection extends DefaultBHttpClientConnection implements ManagedHttpClientConnection, Identifiable
+
+OVERVIEW:
+  Total Fields: 5
+  Total Constructors: 2
+  Total Methods: 10
+    - Public: 8
+    - Private: 0
+    - Protected: 2
+    - Package: 0
+
+FIELDS:
+  private final Logger log [ADD]
+  private final Logger headerlog [ADD]
+  private final Logger wirelog [ADD]
+  private final String id
+  private final AtomicBoolean closed [ADD]
+
+CONSTRUCTORS:
+  [public DefaultManagedHttpClientConnection(String id, int buffersize, CharsetDecoder chardecoder, CharsetEncoder charencoder, H1Config h1Config, ContentLengthStrategy incomingContentStrategy, ContentLengthStrategy outgoingContentStrategy, HttpMessageWriterFactory requestWriterFactory, HttpMessageParserFactory responseParserFactory)]
+  [public DefaultManagedHttpClientConnection(String id, int buffersize)]
+
+PUBLIC METHODS:
+  [public String getId()]
+  [public void bind(SocketHolder socketHolder)]
+  [public Socket getSocket()]
+  [public SSLSession getSSLSession()]
+  [public void close()] [ADD]
+  [public void setSocketTimeout(int timeout)] [ADD]
+  [public void shutdown()]
+  [public void bind(Socket socket)] [ADD]
+
+PROTECTED METHODS:
+  [protected void onResponseReceived(ClassicHttpResponse response)] [ADD]
+  [protected void onRequestSubmitted(ClassicHttpRequest request)] [ADD]
+
+
+============================================================
+File: httpclient5/src/main/java/org/apache/hc/client5/http/impl/io/LoggingManagedHttpClientConnection.java
+============================================================
+Status: Deleted file
+
+Change statistics:
+  Added[ADD]: 0 members
+  Deleted[DELETE]: 10 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.io
+Class: class LoggingManagedHttpClientConnection extends DefaultManagedHttpClientConnection
+
+OVERVIEW:
+  Total Fields: 3
+  Total Constructors: 1
+  Total Methods: 6
+    - Public: 4
+    - Private: 0
+    - Protected: 2
+    - Package: 0
+
+FIELDS:
+  private final Logger log [DELETE]
+  private final Logger headerlog [DELETE]
+  private final Wire wire [DELETE]
+
+CONSTRUCTORS:
+  [public LoggingManagedHttpClientConnection(String id, Logger log, Logger headerlog, Logger wirelog, int buffersize, CharsetDecoder chardecoder, CharsetEncoder charencoder, H1Config h1Config, ContentLengthStrategy incomingContentStrategy, ContentLengthStrategy outgoingContentStrategy, HttpMessageWriterFactory requestWriterFactory, HttpMessageParserFactory responseParserFactory)] [DELETE]
+
+PUBLIC METHODS:
+  [public void close()] [DELETE]
+  [public void setSocketTimeout(int timeout)] [DELETE]
+  [public void shutdown()] [DELETE]
+  [public void bind(Socket socket)] [DELETE]
+
+PROTECTED METHODS:
+  [protected void onResponseReceived(ClassicHttpResponse response)] [DELETE]
+  [protected void onRequestSubmitted(ClassicHttpRequest request)] [DELETE]
+
+
+
+============================================================
+File: httpclient5/src/main/java/org/apache/hc/client5/http/impl/io/ManagedHttpClientConnectionFactory.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 5 members
+  Deleted[DELETE]: 7 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.io
+Class: public class ManagedHttpClientConnectionFactory implements HttpConnectionFactory
+
+OVERVIEW:
+  Total Fields: 10
+  Total Constructors: 4
+  Total Methods: 1
+    - Public: 1
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final static AtomicLong COUNTER
+  public static final ManagedHttpClientConnectionFactory INSTANCE
+  private final Logger log [DELETE]
+  private final Logger headerlog [DELETE]
+  private final Logger wirelog [DELETE]
+  private final H1Config h1Config
+  private final HttpMessageWriterFactory requestWriterFactory
+  private final HttpMessageParserFactory responseParserFactory
+  private final ContentLengthStrategy incomingContentStrategy
+  private final ContentLengthStrategy outgoingContentStrategy
+
+CONSTRUCTORS:
+  [public ManagedHttpClientConnectionFactory(H1Config h1Config, HttpMessageWriterFactory requestWriterFactory, HttpMessageParserFactory responseParserFactory, ContentLengthStrategy incomingContentStrategy, ContentLengthStrategy outgoingContentStrategy)] [DELETE]
+  [public ManagedHttpClientConnectionFactory(H1Config h1Config, HttpMessageWriterFactory requestWriterFactory, HttpMessageParserFactory responseParserFactory)] [DELETE]
+  [public ManagedHttpClientConnectionFactory(H1Config h1Config, HttpMessageParserFactory responseParserFactory)] [DELETE]
+  [public ManagedHttpClientConnectionFactory()]
+
+PUBLIC METHODS:
+  [public ManagedHttpClientConnection create(HttpRoute route, ConnectionConfig config)] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.io
+Class: public class ManagedHttpClientConnectionFactory implements HttpConnectionFactory
+
+OVERVIEW:
+  Total Fields: 8
+  Total Constructors: 4
+  Total Methods: 1
+    - Public: 1
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final static AtomicLong COUNTER
+  public static final ManagedHttpClientConnectionFactory INSTANCE
+  private final H1Config h1Config
+  private final ConnectionConfig connectionConfig [ADD]
+  private final HttpMessageWriterFactory requestWriterFactory
+  private final HttpMessageParserFactory responseParserFactory
+  private final ContentLengthStrategy incomingContentStrategy
+  private final ContentLengthStrategy outgoingContentStrategy
+
+CONSTRUCTORS:
+  [public ManagedHttpClientConnectionFactory(H1Config h1Config, ConnectionConfig connectionConfig, HttpMessageWriterFactory requestWriterFactory, HttpMessageParserFactory responseParserFactory, ContentLengthStrategy incomingContentStrategy, ContentLengthStrategy outgoingContentStrategy)] [ADD]
+  [public ManagedHttpClientConnectionFactory(H1Config h1Config, ConnectionConfig connectionConfig, HttpMessageWriterFactory requestWriterFactory, HttpMessageParserFactory responseParserFactory)] [ADD]
+  [public ManagedHttpClientConnectionFactory(H1Config h1Config, ConnectionConfig connectionConfig, HttpMessageParserFactory responseParserFactory)] [ADD]
+  [public ManagedHttpClientConnectionFactory()]
+
+PUBLIC METHODS:
+  [public ManagedHttpClientConnection createConnection(Socket socket)] [ADD]
+
+
+============================================================
+File: httpclient5/src/main/java/org/apache/hc/client5/http/impl/io/PoolingHttpClientConnectionManager.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 9 members
+  Deleted[DELETE]: 20 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.io
+Class: public class PoolingHttpClientConnectionManager implements HttpClientConnectionManager, ConnPoolControl, Closeable
+
+OVERVIEW:
+  Total Fields: 9
+  Total Constructors: 10
+  Total Methods: 36
+    - Public: 28
+    - Private: 4
+    - Protected: 4
+    - Package: 0
+
+FIELDS:
+  private final Logger log
+  public static final int DEFAULT_MAX_TOTAL_CONNECTIONS
+  public static final int DEFAULT_MAX_CONNECTIONS_PER_ROUTE
+  private final ConfigData configData [DELETE]
+  private final StrictConnPool pool
+  private final HttpConnectionFactory connFactory
+  private final HttpClientConnectionOperator connectionOperator
+  private final AtomicBoolean isShutDown [DELETE]
+  private volatile int validateAfterInactivity
+
+CONSTRUCTORS:
+  [public PoolingHttpClientConnectionManager()]
+  [public PoolingHttpClientConnectionManager(long timeToLive, TimeUnit tunit)]
+  [public PoolingHttpClientConnectionManager(Registry socketFactoryRegistry)]
+  [public PoolingHttpClientConnectionManager(Registry socketFactoryRegistry, DnsResolver dnsResolver)]
+  [public PoolingHttpClientConnectionManager(Registry socketFactoryRegistry, HttpConnectionFactory connFactory)]
+  [public PoolingHttpClientConnectionManager(HttpConnectionFactory connFactory)]
+  [public PoolingHttpClientConnectionManager(Registry socketFactoryRegistry, HttpConnectionFactory connFactory, DnsResolver dnsResolver)]
+  [public PoolingHttpClientConnectionManager(Registry socketFactoryRegistry, HttpConnectionFactory connFactory, SchemePortResolver schemePortResolver, DnsResolver dnsResolver, long timeToLive, TimeUnit tunit)] [DELETE]
+  [public PoolingHttpClientConnectionManager(HttpClientConnectionOperator httpClientConnectionOperator, HttpConnectionFactory connFactory, long timeToLive, TimeUnit tunit)] [DELETE]
+  [package PoolingHttpClientConnectionManager(StrictConnPool pool, Lookup socketFactoryRegistry, SchemePortResolver schemePortResolver, DnsResolver dnsResolver)]
+
+PUBLIC METHODS:
+  [public void close()]
+  [public ConnectionRequest requestConnection(HttpRoute route, Object state)] [DELETE]
+  [public void releaseConnection(HttpClientConnection managedConn, Object state, long keepAlive, TimeUnit timeUnit)] [DELETE]
+  [public void connect(HttpClientConnection managedConn, HttpRoute route, int connectTimeout, HttpContext context)] [DELETE]
+  [public void upgrade(HttpClientConnection managedConn, HttpRoute route, HttpContext context)] [DELETE]
+  [public void routeComplete(HttpClientConnection managedConn, HttpRoute route, HttpContext context)] [DELETE]
+  [public void shutdown()] [DELETE]
+  [public void closeIdle(long idleTimeout, TimeUnit tunit)]
+  [public void closeExpired()]
+  [public int getMaxTotal()]
+  [public void setMaxTotal(int max)]
+  [public int getDefaultMaxPerRoute()]
+  [public void setDefaultMaxPerRoute(int max)]
+  [public int getMaxPerRoute(HttpRoute route)]
+  [public void setMaxPerRoute(HttpRoute route, int max)]
+  [public PoolStats getTotalStats()]
+  [public PoolStats getStats(HttpRoute route)]
+  [public Set getRoutes()]
+  [public SocketConfig getDefaultSocketConfig()]
+  [public void setDefaultSocketConfig(SocketConfig defaultSocketConfig)]
+  [public ConnectionConfig getDefaultConnectionConfig()] [DELETE]
+  [public void setDefaultConnectionConfig(ConnectionConfig defaultConnectionConfig)] [DELETE]
+  [public SocketConfig getSocketConfig(HttpHost host)] [DELETE]
+  [public void setSocketConfig(HttpHost host, SocketConfig socketConfig)] [DELETE]
+  [public ConnectionConfig getConnectionConfig(HttpHost host)] [DELETE]
+  [public void setConnectionConfig(HttpHost host, ConnectionConfig connectionConfig)] [DELETE]
+  [public int getValidateAfterInactivity()]
+  [public void setValidateAfterInactivity(int ms)]
+
+PROTECTED METHODS:
+  [protected void finalize()]
+  [protected HttpClientConnection leaseConnection(Future future, long timeout, TimeUnit tunit)] [DELETE]
+  [protected void enumAvailable(Callback callback)]
+  [protected void enumLeased(Callback callback)]
+
+PRIVATE METHODS:
+  [private static Registry getDefaultRegistry()]
+  [private String format(HttpRoute route, Object state)] [DELETE]
+  [private String formatStats(HttpRoute route)] [DELETE]
+  [private String format(PoolEntry entry)] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.io
+Class: public class PoolingHttpClientConnectionManager implements HttpClientConnectionManager, ConnPoolControl
+
+OVERVIEW:
+  Total Fields: 9
+  Total Constructors: 10
+  Total Methods: 25
+    - Public: 20
+    - Private: 2
+    - Protected: 3
+    - Package: 0
+
+FIELDS:
+  private final Logger log
+  public static final int DEFAULT_MAX_TOTAL_CONNECTIONS
+  public static final int DEFAULT_MAX_CONNECTIONS_PER_ROUTE
+  private final StrictConnPool pool
+  private final HttpConnectionFactory connFactory
+  private final HttpClientConnectionOperator connectionOperator
+  private final AtomicBoolean closed [ADD]
+  private volatile SocketConfig defaultSocketConfig [ADD]
+  private volatile int validateAfterInactivity
+
+CONSTRUCTORS:
+  [public PoolingHttpClientConnectionManager()]
+  [public PoolingHttpClientConnectionManager(long timeToLive, TimeUnit tunit)]
+  [public PoolingHttpClientConnectionManager(Registry socketFactoryRegistry)]
+  [public PoolingHttpClientConnectionManager(Registry socketFactoryRegistry, DnsResolver dnsResolver)]
+  [public PoolingHttpClientConnectionManager(Registry socketFactoryRegistry, HttpConnectionFactory connFactory)]
+  [public PoolingHttpClientConnectionManager(HttpConnectionFactory connFactory)]
+  [public PoolingHttpClientConnectionManager(Registry socketFactoryRegistry, HttpConnectionFactory connFactory, DnsResolver dnsResolver)]
+  [public PoolingHttpClientConnectionManager(Registry socketFactoryRegistry, HttpConnectionFactory connFactory, SchemePortResolver schemePortResolver, DnsResolver dnsResolver, ConnPoolPolicy connPoolPolicy, ConnPoolListener connPoolListener, long timeToLive, TimeUnit tunit)] [ADD]
+  [public PoolingHttpClientConnectionManager(HttpClientConnectionOperator httpClientConnectionOperator, HttpConnectionFactory connFactory, ConnPoolPolicy connPoolPolicy, ConnPoolListener connPoolListener, long timeToLive, TimeUnit tunit)] [ADD]
+  [package PoolingHttpClientConnectionManager(StrictConnPool pool, Lookup socketFactoryRegistry, SchemePortResolver schemePortResolver, DnsResolver dnsResolver)]
+
+PUBLIC METHODS:
+  [public void close()]
+  [public LeaseRequest lease(HttpRoute route, Object state)] [ADD]
+  [public void release(ConnectionEndpoint endpoint, Object state, long keepAlive, TimeUnit timeUnit)] [ADD]
+  [public void connect(ConnectionEndpoint endpoint, long connectTimeout, TimeUnit timeUnit, HttpContext context)] [ADD]
+  [public void upgrade(ConnectionEndpoint endpoint, HttpContext context)] [ADD]
+  [public void closeIdle(long idleTimeout, TimeUnit tunit)]
+  [public void closeExpired()]
+  [public int getMaxTotal()]
+  [public void setMaxTotal(int max)]
+  [public int getDefaultMaxPerRoute()]
+  [public void setDefaultMaxPerRoute(int max)]
+  [public int getMaxPerRoute(HttpRoute route)]
+  [public void setMaxPerRoute(HttpRoute route, int max)]
+  [public PoolStats getTotalStats()]
+  [public PoolStats getStats(HttpRoute route)]
+  [public Set getRoutes()]
+  [public SocketConfig getDefaultSocketConfig()]
+  [public void setDefaultSocketConfig(SocketConfig defaultSocketConfig)]
+  [public int getValidateAfterInactivity()]
+  [public void setValidateAfterInactivity(int ms)]
+
+PROTECTED METHODS:
+  [protected void finalize()]
+  [protected void enumAvailable(Callback callback)]
+  [protected void enumLeased(Callback callback)]
+
+PRIVATE METHODS:
+  [private static Registry getDefaultRegistry()]
+  [private InternalConnectionEndpoint cast(ConnectionEndpoint endpoint)] [ADD]
+
+
+============================================================
+File: httpclient5/src/main/java/org/apache/hc/client5/http/impl/io/PoolingHttpClientConnectionManagerBuilder.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 8 members
+  Deleted[DELETE]: 3 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.io
+Class: public class PoolingHttpClientConnectionManagerBuilder
+
+OVERVIEW:
+  Total Fields: 10
+  Total Constructors: 1
+  Total Methods: 12
+    - Public: 11
+    - Private: 1
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private LayeredConnectionSocketFactory sslSocketFactory
+  private DnsResolver dnsResolver
+  private SocketConfig defaultSocketConfig
+  private ConnectionConfig defaultConnectionConfig [DELETE]
+  private boolean systemProperties
+  private int maxConnTotal
+  private int maxConnPerRoute
+  private long connTimeToLive
+  private TimeUnit connTimeToLiveTimeUnit
+  private int validateAfterInactivity
+
+CONSTRUCTORS:
+  [package PoolingHttpClientConnectionManagerBuilder()]
+
+PUBLIC METHODS:
+  [public static PoolingHttpClientConnectionManagerBuilder create()]
+  [public final PoolingHttpClientConnectionManagerBuilder setSSLSocketFactory(LayeredConnectionSocketFactory sslSocketFactory)]
+  [public final PoolingHttpClientConnectionManagerBuilder setMaxConnTotal(int maxConnTotal)]
+  [public final PoolingHttpClientConnectionManagerBuilder setMaxConnPerRoute(int maxConnPerRoute)]
+  [public final PoolingHttpClientConnectionManagerBuilder setDefaultSocketConfig(SocketConfig config)]
+  [public final PoolingHttpClientConnectionManagerBuilder setDefaultConnectionConfig(ConnectionConfig config)] [DELETE]
+  [public final PoolingHttpClientConnectionManagerBuilder setConnectionTimeToLive(long connTimeToLive, TimeUnit connTimeToLiveTimeUnit)]
+  [public final PoolingHttpClientConnectionManagerBuilder setValidateAfterInactivity(int validateAfterInactivity)]
+  [public final PoolingHttpClientConnectionManagerBuilder setDnsResolver(DnsResolver dnsResolver)]
+  [public final PoolingHttpClientConnectionManagerBuilder useSystemProperties()]
+  [public PoolingHttpClientConnectionManager build()]
+
+PRIVATE METHODS:
+  [private static String split(String s)] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.io
+Class: public class PoolingHttpClientConnectionManagerBuilder
+
+OVERVIEW:
+  Total Fields: 13
+  Total Constructors: 1
+  Total Methods: 14
+    - Public: 14
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private HttpConnectionFactory connectionFactory [ADD]
+  private LayeredConnectionSocketFactory sslSocketFactory
+  private SchemePortResolver schemePortResolver [ADD]
+  private DnsResolver dnsResolver
+  private ConnPoolPolicy connPoolPolicy [ADD]
+  private ConnPoolListener connPoolListener [ADD]
+  private SocketConfig defaultSocketConfig
+  private boolean systemProperties
+  private int maxConnTotal
+  private int maxConnPerRoute
+  private long connTimeToLive
+  private TimeUnit connTimeToLiveTimeUnit
+  private int validateAfterInactivity
+
+CONSTRUCTORS:
+  [package PoolingHttpClientConnectionManagerBuilder()]
+
+PUBLIC METHODS:
+  [public static PoolingHttpClientConnectionManagerBuilder create()]
+  [public final PoolingHttpClientConnectionManagerBuilder setConnectionFactory(HttpConnectionFactory connectionFactory)] [ADD]
+  [public final PoolingHttpClientConnectionManagerBuilder setSSLSocketFactory(LayeredConnectionSocketFactory sslSocketFactory)]
+  [public final PoolingHttpClientConnectionManagerBuilder setDnsResolver(DnsResolver dnsResolver)]
+  [public final PoolingHttpClientConnectionManagerBuilder setSchemePortResolver(SchemePortResolver schemePortResolver)] [ADD]
+  [public final PoolingHttpClientConnectionManagerBuilder setConnPoolPolicy(ConnPoolPolicy connPoolPolicy)] [ADD]
+  [public final PoolingHttpClientConnectionManagerBuilder setConnPoolListener(ConnPoolListener connPoolListener)] [ADD]
+  [public final PoolingHttpClientConnectionManagerBuilder setMaxConnTotal(int maxConnTotal)]
+  [public final PoolingHttpClientConnectionManagerBuilder setMaxConnPerRoute(int maxConnPerRoute)]
+  [public final PoolingHttpClientConnectionManagerBuilder setDefaultSocketConfig(SocketConfig config)]
+  [public final PoolingHttpClientConnectionManagerBuilder setConnectionTimeToLive(long connTimeToLive, TimeUnit connTimeToLiveTimeUnit)]
+  [public final PoolingHttpClientConnectionManagerBuilder setValidateAfterInactivity(int validateAfterInactivity)]
+  [public final PoolingHttpClientConnectionManagerBuilder useSystemProperties()]
+  [public PoolingHttpClientConnectionManager build()]
+
+
+============================================================
+File: httpclient5/src/main/java/org/apache/hc/client5/http/impl/logging/LoggingInputStream.java
+============================================================
+Status: New file
+
+Change statistics:
+  Added[ADD]: 12 members
+  Deleted[DELETE]: 0 members
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.logging
+Class: class LoggingInputStream extends InputStream
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 1
+  Total Methods: 9
+    - Public: 9
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final InputStream in [ADD]
+  private final Wire wire [ADD]
+
+CONSTRUCTORS:
+  [public LoggingInputStream(InputStream in, Wire wire)] [ADD]
+
+PUBLIC METHODS:
+  [public int read()] [ADD]
+  [public int read(byte b)] [ADD]
+  [public int read(byte b, int off, int len)] [ADD]
+  [public long skip(long n)] [ADD]
+  [public int available()] [ADD]
+  [public void mark(int readlimit)] [ADD]
+  [public void reset()] [ADD]
+  [public boolean markSupported()] [ADD]
+  [public void close()] [ADD]
+
+
+============================================================
+File: httpclient5/src/main/java/org/apache/hc/client5/http/impl/logging/LoggingOutputStream.java
+============================================================
+Status: New file
+
+Change statistics:
+  Added[ADD]: 8 members
+  Deleted[DELETE]: 0 members
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.logging
+Class: class LoggingOutputStream extends OutputStream
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 1
+  Total Methods: 5
+    - Public: 5
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final OutputStream out [ADD]
+  private final Wire wire [ADD]
+
+CONSTRUCTORS:
+  [public LoggingOutputStream(OutputStream out, Wire wire)] [ADD]
+
+PUBLIC METHODS:
+  [public void write(int b)] [ADD]
+  [public void write(byte b)] [ADD]
+  [public void write(byte b, int off, int len)] [ADD]
+  [public void flush()] [ADD]
+  [public void close()] [ADD]
+
+
+============================================================
+File: httpclient5/src/main/java/org/apache/hc/client5/http/impl/logging/LoggingSocketHolder.java
+============================================================
+Status: New file
+
+Change statistics:
+  Added[ADD]: 4 members
+  Deleted[DELETE]: 0 members
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.logging
+Class: public class LoggingSocketHolder extends SocketHolder
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 1
+  Total Methods: 2
+    - Public: 0
+    - Private: 0
+    - Protected: 2
+    - Package: 0
+
+FIELDS:
+  private final Wire wire [ADD]
+
+CONSTRUCTORS:
+  [public LoggingSocketHolder(Socket socket, String id, Logger log)] [ADD]
+
+PROTECTED METHODS:
+  [protected InputStream getInputStream(Socket socket)] [ADD]
+  [protected OutputStream getOutputStream(Socket socket)] [ADD]
+
+
+============================================================
+File: httpclient5/src/main/java/org/apache/hc/client5/http/impl/logging/Wire.java
+============================================================
+Status: New file
+
+Change statistics:
+  Added[ADD]: 15 members
+  Deleted[DELETE]: 0 members
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.logging
+Class: class Wire
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 1
+  Total Methods: 12
+    - Public: 11
+    - Private: 1
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final Logger log [ADD]
+  private final String id [ADD]
+
+CONSTRUCTORS:
+  [package Wire(Logger log, String id)] [ADD]
+
+PUBLIC METHODS:
+  [public boolean isEnabled()] [ADD]
+  [public void output(byte b, int pos, int off)] [ADD]
+  [public void input(byte b, int pos, int off)] [ADD]
+  [public void output(byte b)] [ADD]
+  [public void input(byte b)] [ADD]
+  [public void output(int b)] [ADD]
+  [public void input(int b)] [ADD]
+  [public void output(String s)] [ADD]
+  [public void input(String s)] [ADD]
+  [public void output(ByteBuffer b)] [ADD]
+  [public void input(ByteBuffer b)] [ADD]
+
+PRIVATE METHODS:
+  [private void wire(String header, byte b, int pos, int off)] [ADD]
+
+
+============================================================
+File: httpclient5/src/main/java/org/apache/hc/client5/http/impl/routing/DefaultProxyRoutePlanner.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.routing
+Class: public class DefaultProxyRoutePlanner extends DefaultRoutePlanner
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 2
+  Total Methods: 1
+    - Public: 0
+    - Private: 0
+    - Protected: 1
+    - Package: 0
+
+FIELDS:
+  private final HttpHost proxy
+
+CONSTRUCTORS:
+  [public DefaultProxyRoutePlanner(HttpHost proxy, SchemePortResolver schemePortResolver)]
+  [public DefaultProxyRoutePlanner(HttpHost proxy)]
+
+PROTECTED METHODS:
+  [protected HttpHost determineProxy(HttpHost target, HttpRequest request, HttpContext context)] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.routing
+Class: public class DefaultProxyRoutePlanner extends DefaultRoutePlanner
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 2
+  Total Methods: 1
+    - Public: 0
+    - Private: 0
+    - Protected: 1
+    - Package: 0
+
+FIELDS:
+  private final HttpHost proxy
+
+CONSTRUCTORS:
+  [public DefaultProxyRoutePlanner(HttpHost proxy, SchemePortResolver schemePortResolver)]
+  [public DefaultProxyRoutePlanner(HttpHost proxy)]
+
+PROTECTED METHODS:
+  [protected HttpHost determineProxy(HttpHost target, HttpContext context)] [ADD]
+
+
+============================================================
+File: httpclient5/src/main/java/org/apache/hc/client5/http/impl/routing/DefaultRoutePlanner.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 2 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.routing
+Class: public class DefaultRoutePlanner implements HttpRoutePlanner
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 1
+  Total Methods: 2
+    - Public: 1
+    - Private: 0
+    - Protected: 1
+    - Package: 0
+
+FIELDS:
+  private final SchemePortResolver schemePortResolver
+
+CONSTRUCTORS:
+  [public DefaultRoutePlanner(SchemePortResolver schemePortResolver)]
+
+PUBLIC METHODS:
+  [public HttpRoute determineRoute(HttpHost host, HttpRequest request, HttpContext context)] [DELETE]
+
+PROTECTED METHODS:
+  [protected HttpHost determineProxy(HttpHost target, HttpRequest request, HttpContext context)] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.routing
+Class: public class DefaultRoutePlanner implements HttpRoutePlanner
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 1
+  Total Methods: 3
+    - Public: 2
+    - Private: 0
+    - Protected: 1
+    - Package: 0
+
+FIELDS:
+  private final SchemePortResolver schemePortResolver
+
+CONSTRUCTORS:
+  [public DefaultRoutePlanner(SchemePortResolver schemePortResolver)]
+
+PUBLIC METHODS:
+  [public HttpRoute determineRoute(HttpHost host, HttpContext context)] [ADD]
+  [public HttpHost determineTargetHost(HttpRequest request, HttpContext context)] [ADD]
+
+PROTECTED METHODS:
+  [protected HttpHost determineProxy(HttpHost target, HttpContext context)] [ADD]
+
+
+============================================================
+File: httpclient5/src/main/java/org/apache/hc/client5/http/impl/routing/SystemDefaultRoutePlanner.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.routing
+Class: public class SystemDefaultRoutePlanner extends DefaultRoutePlanner
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 2
+  Total Methods: 2
+    - Public: 0
+    - Private: 1
+    - Protected: 1
+    - Package: 0
+
+FIELDS:
+  private final ProxySelector proxySelector
+
+CONSTRUCTORS:
+  [public SystemDefaultRoutePlanner(SchemePortResolver schemePortResolver, ProxySelector proxySelector)]
+  [public SystemDefaultRoutePlanner(ProxySelector proxySelector)]
+
+PROTECTED METHODS:
+  [protected HttpHost determineProxy(HttpHost target, HttpRequest request, HttpContext context)] [DELETE]
+
+PRIVATE METHODS:
+  [private Proxy chooseProxy(List proxies)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.routing
+Class: public class SystemDefaultRoutePlanner extends DefaultRoutePlanner
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 2
+  Total Methods: 2
+    - Public: 0
+    - Private: 1
+    - Protected: 1
+    - Package: 0
+
+FIELDS:
+  private final ProxySelector proxySelector
+
+CONSTRUCTORS:
+  [public SystemDefaultRoutePlanner(SchemePortResolver schemePortResolver, ProxySelector proxySelector)]
+  [public SystemDefaultRoutePlanner(ProxySelector proxySelector)]
+
+PROTECTED METHODS:
+  [protected HttpHost determineProxy(HttpHost target, HttpContext context)] [ADD]
+
+PRIVATE METHODS:
+  [private Proxy chooseProxy(List proxies)]
+
+
+============================================================
+File: httpclient5/src/main/java/org/apache/hc/client5/http/impl/sync/BasicResponseHandler.java
+============================================================
+Status: New file
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 0 members
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.sync
+Class: public class BasicResponseHandler extends AbstractResponseHandler
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 2
+    - Public: 2
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+PUBLIC METHODS:
+  [public String handleEntity(HttpEntity entity)] [ADD]
+  [public String handleResponse(ClassicHttpResponse response)] [ADD]
+
+
+============================================================
+File: httpclient5/src/main/java/org/apache/hc/client5/http/impl/sync/EndpointHolder.java
+============================================================
+Status: New file
+
+Change statistics:
+  Added[ADD]: 19 members
+  Deleted[DELETE]: 0 members
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.sync
+Class: class EndpointHolder implements Cancellable, Closeable
+
+OVERVIEW:
+  Total Fields: 7
+  Total Constructors: 1
+  Total Methods: 11
+    - Public: 10
+    - Private: 1
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final Logger log [ADD]
+  private final HttpClientConnectionManager manager [ADD]
+  private final ConnectionEndpoint endpoint [ADD]
+  private final AtomicBoolean released [ADD]
+  private volatile boolean reusable [ADD]
+  private volatile Object state [ADD]
+  private volatile long validDuration [ADD]
+
+CONSTRUCTORS:
+  [public EndpointHolder(Logger log, HttpClientConnectionManager manager, ConnectionEndpoint endpoint)] [ADD]
+
+PUBLIC METHODS:
+  [public boolean isReusable()] [ADD]
+  [public void markReusable()] [ADD]
+  [public void markNonReusable()] [ADD]
+  [public void setState(Object state)] [ADD]
+  [public void setValidFor(long duration, TimeUnit tunit)] [ADD]
+  [public void releaseConnection()] [ADD]
+  [public void abortConnection()] [ADD]
+  [public boolean cancel()] [ADD]
+  [public boolean isReleased()] [ADD]
+  [public void close()] [ADD]
+
+PRIVATE METHODS:
+  [private void releaseConnection(boolean reusable)] [ADD]
+
+
+============================================================
+File: httpclient5/src/main/java/org/apache/hc/client5/http/impl/sync/HttpClientBuilder.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 0 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.sync
+Class: public class HttpClientBuilder
+
+OVERVIEW:
+  Total Fields: 40
+  Total Constructors: 1
+  Total Methods: 44
+    - Public: 39
+    - Private: 1
+    - Protected: 4
+    - Package: 0
+
+FIELDS:
+  private HttpRequestExecutor requestExec
+  private HttpClientConnectionManager connManager
+  private boolean connManagerShared
+  private SchemePortResolver schemePortResolver
+  private ConnectionReuseStrategy reuseStrategy
+  private ConnectionKeepAliveStrategy keepAliveStrategy
+  private AuthenticationStrategy targetAuthStrategy
+  private AuthenticationStrategy proxyAuthStrategy
+  private UserTokenHandler userTokenHandler
+  private LinkedList requestFirst
+  private LinkedList requestLast
+  private LinkedList responseFirst
+  private LinkedList responseLast
+  private HttpRequestRetryHandler retryHandler
+  private HttpRoutePlanner routePlanner
+  private RedirectStrategy redirectStrategy
+  private ConnectionBackoffStrategy connectionBackoffStrategy
+  private BackoffManager backoffManager
+  private ServiceUnavailableRetryStrategy serviceUnavailStrategy
+  private Lookup authSchemeRegistry
+  private Lookup cookieSpecRegistry
+  private Map contentDecoderMap
+  private CookieStore cookieStore
+  private CredentialsProvider credentialsProvider
+  private String userAgent
+  private HttpHost proxy
+  private Collection defaultHeaders
+  private RequestConfig defaultRequestConfig
+  private boolean evictExpiredConnections
+  private boolean evictIdleConnections
+  private long maxIdleTime
+  private TimeUnit maxIdleTimeUnit
+  private boolean systemProperties
+  private boolean redirectHandlingDisabled
+  private boolean automaticRetriesDisabled
+  private boolean contentCompressionDisabled
+  private boolean cookieManagementDisabled
+  private boolean authCachingDisabled
+  private boolean connectionStateDisabled
+  private List closeables
+
+CONSTRUCTORS:
+  [protected HttpClientBuilder()]
+
+PUBLIC METHODS:
+  [public static HttpClientBuilder create()]
+  [public final HttpClientBuilder setRequestExecutor(HttpRequestExecutor requestExec)]
+  [public final HttpClientBuilder setConnectionManager(HttpClientConnectionManager connManager)]
+  [public final HttpClientBuilder setConnectionManagerShared(boolean shared)]
+  [public final HttpClientBuilder setConnectionReuseStrategy(ConnectionReuseStrategy reuseStrategy)]
+  [public final HttpClientBuilder setKeepAliveStrategy(ConnectionKeepAliveStrategy keepAliveStrategy)]
+  [public final HttpClientBuilder setTargetAuthenticationStrategy(AuthenticationStrategy targetAuthStrategy)]
+  [public final HttpClientBuilder setProxyAuthenticationStrategy(AuthenticationStrategy proxyAuthStrategy)]
+  [public final HttpClientBuilder setUserTokenHandler(UserTokenHandler userTokenHandler)]
+  [public final HttpClientBuilder disableConnectionState()]
+  [public final HttpClientBuilder setSchemePortResolver(SchemePortResolver schemePortResolver)]
+  [public final HttpClientBuilder setUserAgent(String userAgent)]
+  [public final HttpClientBuilder setDefaultHeaders(Collection defaultHeaders)]
+  [public final HttpClientBuilder addInterceptorFirst(HttpResponseInterceptor itcp)]
+  [public final HttpClientBuilder addInterceptorLast(HttpResponseInterceptor itcp)]
+  [public final HttpClientBuilder addInterceptorFirst(HttpRequestInterceptor itcp)]
+  [public final HttpClientBuilder addInterceptorLast(HttpRequestInterceptor itcp)]
+  [public final HttpClientBuilder disableCookieManagement()]
+  [public final HttpClientBuilder disableContentCompression()]
+  [public final HttpClientBuilder disableAuthCaching()]
+  [public final HttpClientBuilder setRetryHandler(HttpRequestRetryHandler retryHandler)]
+  [public final HttpClientBuilder disableAutomaticRetries()]
+  [public final HttpClientBuilder setProxy(HttpHost proxy)]
+  [public final HttpClientBuilder setRoutePlanner(HttpRoutePlanner routePlanner)]
+  [public final HttpClientBuilder setRedirectStrategy(RedirectStrategy redirectStrategy)]
+  [public final HttpClientBuilder disableRedirectHandling()]
+  [public final HttpClientBuilder setConnectionBackoffStrategy(ConnectionBackoffStrategy connectionBackoffStrategy)]
+  [public final HttpClientBuilder setBackoffManager(BackoffManager backoffManager)]
+  [public final HttpClientBuilder setServiceUnavailableRetryStrategy(ServiceUnavailableRetryStrategy serviceUnavailStrategy)]
+  [public final HttpClientBuilder setDefaultCookieStore(CookieStore cookieStore)]
+  [public final HttpClientBuilder setDefaultCredentialsProvider(CredentialsProvider credentialsProvider)]
+  [public final HttpClientBuilder setDefaultAuthSchemeRegistry(Lookup authSchemeRegistry)]
+  [public final HttpClientBuilder setDefaultCookieSpecRegistry(Lookup cookieSpecRegistry)]
+  [public final HttpClientBuilder setContentDecoderRegistry(Map contentDecoderMap)]
+  [public final HttpClientBuilder setDefaultRequestConfig(RequestConfig config)]
+  [public final HttpClientBuilder useSystemProperties()]
+  [public final HttpClientBuilder evictExpiredConnections()]
+  [public final HttpClientBuilder evictIdleConnections(long maxIdleTime, TimeUnit maxIdleTimeUnit)]
+  [public CloseableHttpClient build()]
+
+PROTECTED METHODS:
+  [protected ClientExecChain createMainExec(HttpRequestExecutor requestExec, HttpClientConnectionManager connManager, ConnectionReuseStrategy reuseStrategy, ConnectionKeepAliveStrategy keepAliveStrategy, HttpProcessor proxyHttpProcessor, AuthenticationStrategy targetAuthStrategy, AuthenticationStrategy proxyAuthStrategy, UserTokenHandler userTokenHandler)]
+  [protected ClientExecChain decorateMainExec(ClientExecChain mainExec)]
+  [protected ClientExecChain decorateProtocolExec(ClientExecChain protocolExec)]
+  [protected void addCloseable(Closeable closeable)]
+
+PRIVATE METHODS:
+  [private static String split(String s)] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.sync
+Class: public class HttpClientBuilder
+
+OVERVIEW:
+  Total Fields: 40
+  Total Constructors: 1
+  Total Methods: 43
+    - Public: 39
+    - Private: 0
+    - Protected: 4
+    - Package: 0
+
+FIELDS:
+  private HttpRequestExecutor requestExec
+  private HttpClientConnectionManager connManager
+  private boolean connManagerShared
+  private SchemePortResolver schemePortResolver
+  private ConnectionReuseStrategy reuseStrategy
+  private ConnectionKeepAliveStrategy keepAliveStrategy
+  private AuthenticationStrategy targetAuthStrategy
+  private AuthenticationStrategy proxyAuthStrategy
+  private UserTokenHandler userTokenHandler
+  private LinkedList requestFirst
+  private LinkedList requestLast
+  private LinkedList responseFirst
+  private LinkedList responseLast
+  private HttpRequestRetryHandler retryHandler
+  private HttpRoutePlanner routePlanner
+  private RedirectStrategy redirectStrategy
+  private ConnectionBackoffStrategy connectionBackoffStrategy
+  private BackoffManager backoffManager
+  private ServiceUnavailableRetryStrategy serviceUnavailStrategy
+  private Lookup authSchemeRegistry
+  private Lookup cookieSpecRegistry
+  private Map contentDecoderMap
+  private CookieStore cookieStore
+  private CredentialsProvider credentialsProvider
+  private String userAgent
+  private HttpHost proxy
+  private Collection defaultHeaders
+  private RequestConfig defaultRequestConfig
+  private boolean evictExpiredConnections
+  private boolean evictIdleConnections
+  private long maxIdleTime
+  private TimeUnit maxIdleTimeUnit
+  private boolean systemProperties
+  private boolean redirectHandlingDisabled
+  private boolean automaticRetriesDisabled
+  private boolean contentCompressionDisabled
+  private boolean cookieManagementDisabled
+  private boolean authCachingDisabled
+  private boolean connectionStateDisabled
+  private List closeables
+
+CONSTRUCTORS:
+  [protected HttpClientBuilder()]
+
+PUBLIC METHODS:
+  [public static HttpClientBuilder create()]
+  [public final HttpClientBuilder setRequestExecutor(HttpRequestExecutor requestExec)]
+  [public final HttpClientBuilder setConnectionManager(HttpClientConnectionManager connManager)]
+  [public final HttpClientBuilder setConnectionManagerShared(boolean shared)]
+  [public final HttpClientBuilder setConnectionReuseStrategy(ConnectionReuseStrategy reuseStrategy)]
+  [public final HttpClientBuilder setKeepAliveStrategy(ConnectionKeepAliveStrategy keepAliveStrategy)]
+  [public final HttpClientBuilder setTargetAuthenticationStrategy(AuthenticationStrategy targetAuthStrategy)]
+  [public final HttpClientBuilder setProxyAuthenticationStrategy(AuthenticationStrategy proxyAuthStrategy)]
+  [public final HttpClientBuilder setUserTokenHandler(UserTokenHandler userTokenHandler)]
+  [public final HttpClientBuilder disableConnectionState()]
+  [public final HttpClientBuilder setSchemePortResolver(SchemePortResolver schemePortResolver)]
+  [public final HttpClientBuilder setUserAgent(String userAgent)]
+  [public final HttpClientBuilder setDefaultHeaders(Collection defaultHeaders)]
+  [public final HttpClientBuilder addInterceptorFirst(HttpResponseInterceptor itcp)]
+  [public final HttpClientBuilder addInterceptorLast(HttpResponseInterceptor itcp)]
+  [public final HttpClientBuilder addInterceptorFirst(HttpRequestInterceptor itcp)]
+  [public final HttpClientBuilder addInterceptorLast(HttpRequestInterceptor itcp)]
+  [public final HttpClientBuilder disableCookieManagement()]
+  [public final HttpClientBuilder disableContentCompression()]
+  [public final HttpClientBuilder disableAuthCaching()]
+  [public final HttpClientBuilder setRetryHandler(HttpRequestRetryHandler retryHandler)]
+  [public final HttpClientBuilder disableAutomaticRetries()]
+  [public final HttpClientBuilder setProxy(HttpHost proxy)]
+  [public final HttpClientBuilder setRoutePlanner(HttpRoutePlanner routePlanner)]
+  [public final HttpClientBuilder setRedirectStrategy(RedirectStrategy redirectStrategy)]
+  [public final HttpClientBuilder disableRedirectHandling()]
+  [public final HttpClientBuilder setConnectionBackoffStrategy(ConnectionBackoffStrategy connectionBackoffStrategy)]
+  [public final HttpClientBuilder setBackoffManager(BackoffManager backoffManager)]
+  [public final HttpClientBuilder setServiceUnavailableRetryStrategy(ServiceUnavailableRetryStrategy serviceUnavailStrategy)]
+  [public final HttpClientBuilder setDefaultCookieStore(CookieStore cookieStore)]
+  [public final HttpClientBuilder setDefaultCredentialsProvider(CredentialsProvider credentialsProvider)]
+  [public final HttpClientBuilder setDefaultAuthSchemeRegistry(Lookup authSchemeRegistry)]
+  [public final HttpClientBuilder setDefaultCookieSpecRegistry(Lookup cookieSpecRegistry)]
+  [public final HttpClientBuilder setContentDecoderRegistry(Map contentDecoderMap)]
+  [public final HttpClientBuilder setDefaultRequestConfig(RequestConfig config)]
+  [public final HttpClientBuilder useSystemProperties()]
+  [public final HttpClientBuilder evictExpiredConnections()]
+  [public final HttpClientBuilder evictIdleConnections(long maxIdleTime, TimeUnit maxIdleTimeUnit)]
+  [public CloseableHttpClient build()]
+
+PROTECTED METHODS:
+  [protected ClientExecChain createMainExec(HttpRequestExecutor requestExec, HttpClientConnectionManager connManager, ConnectionReuseStrategy reuseStrategy, ConnectionKeepAliveStrategy keepAliveStrategy, HttpProcessor proxyHttpProcessor, AuthenticationStrategy targetAuthStrategy, AuthenticationStrategy proxyAuthStrategy, UserTokenHandler userTokenHandler)]
+  [protected ClientExecChain decorateMainExec(ClientExecChain mainExec)]
+  [protected ClientExecChain decorateProtocolExec(ClientExecChain protocolExec)]
+  [protected void addCloseable(Closeable closeable)]
+
+
+============================================================
+File: httpclient5/src/main/java/org/apache/hc/client5/http/impl/sync/IdleConnectionEvictor.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 4 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.sync
+Class: public final class IdleConnectionEvictor
+
+OVERVIEW:
+  Total Fields: 6
+  Total Constructors: 3
+  Total Methods: 4
+    - Public: 4
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final HttpClientConnectionManager connectionManager [DELETE]
+  private final ThreadFactory threadFactory
+  private final Thread thread
+  private final long sleepTimeMs
+  private final long maxIdleTimeMs
+  private volatile Exception exception
+
+CONSTRUCTORS:
+  [public IdleConnectionEvictor(HttpClientConnectionManager connectionManager, ThreadFactory threadFactory, long sleepTime, TimeUnit sleepTimeUnit, long maxIdleTime, TimeUnit maxIdleTimeUnit)] [DELETE]
+  [public IdleConnectionEvictor(HttpClientConnectionManager connectionManager, long sleepTime, TimeUnit sleepTimeUnit, long maxIdleTime, TimeUnit maxIdleTimeUnit)] [DELETE]
+  [public IdleConnectionEvictor(HttpClientConnectionManager connectionManager, long maxIdleTime, TimeUnit maxIdleTimeUnit)] [DELETE]
+
+PUBLIC METHODS:
+  [public void start()]
+  [public void shutdown()]
+  [public boolean isRunning()]
+  [public void awaitTermination(long time, TimeUnit tunit)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.sync
+Class: public final class IdleConnectionEvictor
+
+OVERVIEW:
+  Total Fields: 5
+  Total Constructors: 3
+  Total Methods: 4
+    - Public: 4
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final ThreadFactory threadFactory
+  private final Thread thread
+  private final long sleepTimeMs
+  private final long maxIdleTimeMs
+  private volatile Exception exception
+
+CONSTRUCTORS:
+  [public IdleConnectionEvictor(ConnPoolControl connectionManager, ThreadFactory threadFactory, long sleepTime, TimeUnit sleepTimeUnit, long maxIdleTime, TimeUnit maxIdleTimeUnit)] [ADD]
+  [public IdleConnectionEvictor(ConnPoolControl connectionManager, long sleepTime, TimeUnit sleepTimeUnit, long maxIdleTime, TimeUnit maxIdleTimeUnit)] [ADD]
+  [public IdleConnectionEvictor(ConnPoolControl connectionManager, long maxIdleTime, TimeUnit maxIdleTimeUnit)] [ADD]
+
+PUBLIC METHODS:
+  [public void start()]
+  [public void shutdown()]
+  [public boolean isRunning()]
+  [public void awaitTermination(long time, TimeUnit tunit)]
+
+
+============================================================
+File: httpclient5/src/main/java/org/apache/hc/client5/http/impl/sync/InternalHttpClient.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 3 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.sync
+Class: class InternalHttpClient extends CloseableHttpClient implements Configurable
+
+OVERVIEW:
+  Total Fields: 10
+  Total Constructors: 1
+  Total Methods: 5
+    - Public: 2
+    - Private: 2
+    - Protected: 1
+    - Package: 0
+
+FIELDS:
+  private final Logger log
+  private final ClientExecChain execChain
+  private final HttpClientConnectionManager connManager [DELETE]
+  private final HttpRoutePlanner routePlanner
+  private final Lookup cookieSpecRegistry
+  private final Lookup authSchemeRegistry
+  private final CookieStore cookieStore
+  private final CredentialsProvider credentialsProvider
+  private final RequestConfig defaultConfig
+  private final List closeables
+
+CONSTRUCTORS:
+  [public InternalHttpClient(ClientExecChain execChain, HttpClientConnectionManager connManager, HttpRoutePlanner routePlanner, Lookup cookieSpecRegistry, Lookup authSchemeRegistry, CookieStore cookieStore, CredentialsProvider credentialsProvider, RequestConfig defaultConfig, List closeables)] [DELETE]
+
+PUBLIC METHODS:
+  [public RequestConfig getConfig()]
+  [public void close()]
+
+PROTECTED METHODS:
+  [protected CloseableHttpResponse doExecute(HttpHost target, ClassicHttpRequest request, HttpContext context)]
+
+PRIVATE METHODS:
+  [private HttpRoute determineRoute(HttpHost target, HttpRequest request, HttpContext context)] [DELETE]
+  [private void setupContext(HttpClientContext context)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.sync
+Class: class InternalHttpClient extends CloseableHttpClient implements Configurable
+
+OVERVIEW:
+  Total Fields: 9
+  Total Constructors: 1
+  Total Methods: 5
+    - Public: 2
+    - Private: 2
+    - Protected: 1
+    - Package: 0
+
+FIELDS:
+  private final Logger log
+  private final ClientExecChain execChain
+  private final HttpRoutePlanner routePlanner
+  private final Lookup cookieSpecRegistry
+  private final Lookup authSchemeRegistry
+  private final CookieStore cookieStore
+  private final CredentialsProvider credentialsProvider
+  private final RequestConfig defaultConfig
+  private final List closeables
+
+CONSTRUCTORS:
+  [public InternalHttpClient(ClientExecChain execChain, HttpRoutePlanner routePlanner, Lookup cookieSpecRegistry, Lookup authSchemeRegistry, CookieStore cookieStore, CredentialsProvider credentialsProvider, RequestConfig defaultConfig, List closeables)] [ADD]
+
+PUBLIC METHODS:
+  [public RequestConfig getConfig()]
+  [public void close()]
+
+PROTECTED METHODS:
+  [protected CloseableHttpResponse doExecute(HttpHost target, ClassicHttpRequest request, HttpContext context)]
+
+PRIVATE METHODS:
+  [private HttpRoute determineRoute(HttpHost host, HttpRequest request, HttpContext context)] [ADD]
+  [private void setupContext(HttpClientContext context)]
+
+
+============================================================
+File: httpclient5/src/main/java/org/apache/hc/client5/http/impl/sync/MainClientExec.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 2 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.sync
+Class: public class MainClientExec implements ClientExecChain
+
+OVERVIEW:
+  Total Fields: 11
+  Total Constructors: 2
+  Total Methods: 5
+    - Public: 1
+    - Private: 3
+    - Protected: 0
+    - Package: 1
+
+FIELDS:
+  private final Logger log
+  private final HttpRequestExecutor requestExecutor
+  private final HttpClientConnectionManager connManager
+  private final ConnectionReuseStrategy reuseStrategy
+  private final ConnectionKeepAliveStrategy keepAliveStrategy
+  private final HttpProcessor proxyHttpProcessor
+  private final AuthenticationStrategy targetAuthStrategy
+  private final AuthenticationStrategy proxyAuthStrategy
+  private final HttpAuthenticator authenticator
+  private final UserTokenHandler userTokenHandler
+  private final HttpRouteDirector routeDirector
+
+CONSTRUCTORS:
+  [public MainClientExec(HttpRequestExecutor requestExecutor, HttpClientConnectionManager connManager, ConnectionReuseStrategy reuseStrategy, ConnectionKeepAliveStrategy keepAliveStrategy, HttpProcessor proxyHttpProcessor, AuthenticationStrategy targetAuthStrategy, AuthenticationStrategy proxyAuthStrategy, UserTokenHandler userTokenHandler)]
+  [public MainClientExec(HttpRequestExecutor requestExecutor, HttpClientConnectionManager connManager, ConnectionReuseStrategy reuseStrategy, ConnectionKeepAliveStrategy keepAliveStrategy, AuthenticationStrategy targetAuthStrategy, AuthenticationStrategy proxyAuthStrategy, UserTokenHandler userTokenHandler)]
+
+PUBLIC METHODS:
+  [public ClassicHttpResponse execute(RoutedHttpRequest request, HttpClientContext context, HttpExecutionAware execAware)]
+
+PACKAGE METHODS:
+  [package void establishRoute(HttpClientConnection managedConn, HttpRoute route, HttpRequest request, HttpClientContext context)] [DELETE]
+
+PRIVATE METHODS:
+  [private boolean createTunnelToTarget(HttpClientConnection managedConn, HttpRoute route, HttpRequest request, HttpClientContext context)] [DELETE]
+  [private boolean createTunnelToProxy(HttpRoute route, int hop, HttpClientContext context)]
+  [private boolean needAuthentication(AuthExchange targetAuthExchange, AuthExchange proxyAuthExchange, HttpRoute route, RoutedHttpRequest request, HttpResponse response, HttpClientContext context)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.sync
+Class: public class MainClientExec implements ClientExecChain
+
+OVERVIEW:
+  Total Fields: 11
+  Total Constructors: 2
+  Total Methods: 5
+    - Public: 1
+    - Private: 3
+    - Protected: 0
+    - Package: 1
+
+FIELDS:
+  private final Logger log
+  private final HttpRequestExecutor requestExecutor
+  private final HttpClientConnectionManager connManager
+  private final ConnectionReuseStrategy reuseStrategy
+  private final ConnectionKeepAliveStrategy keepAliveStrategy
+  private final HttpProcessor proxyHttpProcessor
+  private final AuthenticationStrategy targetAuthStrategy
+  private final AuthenticationStrategy proxyAuthStrategy
+  private final HttpAuthenticator authenticator
+  private final UserTokenHandler userTokenHandler
+  private final HttpRouteDirector routeDirector
+
+CONSTRUCTORS:
+  [public MainClientExec(HttpRequestExecutor requestExecutor, HttpClientConnectionManager connManager, ConnectionReuseStrategy reuseStrategy, ConnectionKeepAliveStrategy keepAliveStrategy, HttpProcessor proxyHttpProcessor, AuthenticationStrategy targetAuthStrategy, AuthenticationStrategy proxyAuthStrategy, UserTokenHandler userTokenHandler)]
+  [public MainClientExec(HttpRequestExecutor requestExecutor, HttpClientConnectionManager connManager, ConnectionReuseStrategy reuseStrategy, ConnectionKeepAliveStrategy keepAliveStrategy, AuthenticationStrategy targetAuthStrategy, AuthenticationStrategy proxyAuthStrategy, UserTokenHandler userTokenHandler)]
+
+PUBLIC METHODS:
+  [public ClassicHttpResponse execute(RoutedHttpRequest request, HttpClientContext context, HttpExecutionAware execAware)]
+
+PACKAGE METHODS:
+  [package void establishRoute(ConnectionEndpoint endpoint, HttpRoute route, HttpRequest request, HttpClientContext context)] [ADD]
+
+PRIVATE METHODS:
+  [private boolean createTunnelToTarget(ConnectionEndpoint endpoint, HttpRoute route, HttpRequest request, HttpClientContext context)] [ADD]
+  [private boolean createTunnelToProxy(HttpRoute route, int hop, HttpClientContext context)]
+  [private boolean needAuthentication(AuthExchange targetAuthExchange, AuthExchange proxyAuthExchange, HttpRoute route, RoutedHttpRequest request, HttpResponse response, HttpClientContext context)]
+
+
+============================================================
+File: httpclient5/src/main/java/org/apache/hc/client5/http/impl/sync/ResponseEntityProxy.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 3 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.sync
+Class: class ResponseEntityProxy extends HttpEntityWrapper implements EofSensorWatcher
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 1
+  Total Methods: 10
+    - Public: 8
+    - Private: 2
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final ConnectionHolder connHolder [DELETE]
+
+CONSTRUCTORS:
+  [package ResponseEntityProxy(HttpEntity entity, ConnectionHolder connHolder)] [DELETE]
+
+PUBLIC METHODS:
+  [public static void enchance(ClassicHttpResponse response, ConnectionHolder connHolder)] [DELETE]
+  [public void releaseConnection()]
+  [public boolean isRepeatable()]
+  [public InputStream getContent()]
+  [public void writeTo(OutputStream outstream)]
+  [public boolean eofDetected(InputStream wrapped)]
+  [public boolean streamClosed(InputStream wrapped)]
+  [public boolean streamAbort(InputStream wrapped)]
+
+PRIVATE METHODS:
+  [private void cleanup()]
+  [private void abortConnection()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.sync
+Class: class ResponseEntityProxy extends HttpEntityWrapper implements EofSensorWatcher
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 1
+  Total Methods: 10
+    - Public: 8
+    - Private: 2
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final EndpointHolder endpointHolder [ADD]
+
+CONSTRUCTORS:
+  [package ResponseEntityProxy(HttpEntity entity, EndpointHolder endpointHolder)] [ADD]
+
+PUBLIC METHODS:
+  [public static void enchance(ClassicHttpResponse response, EndpointHolder connHolder)] [ADD]
+  [public void releaseConnection()]
+  [public boolean isRepeatable()]
+  [public InputStream getContent()]
+  [public void writeTo(OutputStream outstream)]
+  [public boolean eofDetected(InputStream wrapped)]
+  [public boolean streamClosed(InputStream wrapped)]
+  [public boolean streamAbort(InputStream wrapped)]
+
+PRIVATE METHODS:
+  [private void cleanup()]
+  [private void abortConnection()]
+
+
+============================================================
+File: httpclient5/src/main/java/org/apache/hc/client5/http/io/ConnectionEndpoint.java
+============================================================
+Status: New file
+
+Change statistics:
+  Added[ADD]: 4 members
+  Deleted[DELETE]: 0 members
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.io
+Class: public abstract class ConnectionEndpoint implements Closeable
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 4
+    - Public: 4
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+PUBLIC METHODS:
+  [public abstract ClassicHttpResponse execute(ClassicHttpRequest request, HttpRequestExecutor executor, HttpContext context)] [ADD]
+  [public abstract boolean isConnected()] [ADD]
+  [public abstract void setSocketTimeout(int timeout)] [ADD]
+  [public abstract void shutdown()] [ADD]
+
+
+============================================================
+File: httpclient5/src/main/java/org/apache/hc/client5/http/io/ConnectionReleaseTrigger.java
+============================================================
+Status: Deleted file
+
+Change statistics:
+  Added[ADD]: 0 members
+  Deleted[DELETE]: 2 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.io
+Class: public interface ConnectionReleaseTrigger
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 2
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 2
+
+PACKAGE METHODS:
+  [package void releaseConnection()] [DELETE]
+  [package void abortConnection()] [DELETE]
+
+
+
+============================================================
+File: httpclient5/src/main/java/org/apache/hc/client5/http/io/HttpClientConnectionManager.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 4 members
+  Deleted[DELETE]: 8 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.io
+Class: public interface HttpClientConnectionManager
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 8
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 8
+
+PACKAGE METHODS:
+  [package ConnectionRequest requestConnection(HttpRoute route, Object state)] [DELETE]
+  [package void releaseConnection(HttpClientConnection conn, Object newState, long validDuration, TimeUnit timeUnit)] [DELETE]
+  [package void connect(HttpClientConnection conn, HttpRoute route, int connectTimeout, HttpContext context)] [DELETE]
+  [package void upgrade(HttpClientConnection conn, HttpRoute route, HttpContext context)] [DELETE]
+  [package void routeComplete(HttpClientConnection conn, HttpRoute route, HttpContext context)] [DELETE]
+  [package void closeIdle(long idletime, TimeUnit tunit)] [DELETE]
+  [package void closeExpired()] [DELETE]
+  [package void shutdown()] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.io
+Class: public interface HttpClientConnectionManager extends Closeable
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 4
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 4
+
+PACKAGE METHODS:
+  [package LeaseRequest lease(HttpRoute route, Object state)] [ADD]
+  [package void release(ConnectionEndpoint endpoint, Object newState, long validDuration, TimeUnit timeUnit)] [ADD]
+  [package void connect(ConnectionEndpoint endpoint, long connectTimeout, TimeUnit timeUnit, HttpContext context)] [ADD]
+  [package void upgrade(ConnectionEndpoint endpoint, HttpContext context)] [ADD]
+
+
+============================================================
+File: httpclient5/src/main/java/org/apache/hc/client5/http/io/LeaseRequest.java
+============================================================
+Status: New file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 0 members
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.io
+Class: public interface LeaseRequest extends Cancellable
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 1
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 1
+
+PACKAGE METHODS:
+  [package ConnectionEndpoint get(long timeout, TimeUnit tunit)] [ADD]
+
+
+============================================================
+File: httpclient5/src/main/java/org/apache/hc/client5/http/io/ManagedHttpClientConnection.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 0 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.io
+Class: public interface ManagedHttpClientConnection extends HttpClientConnection
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 4
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 4
+
+PACKAGE METHODS:
+  [package String getId()] [DELETE]
+  [package void bind(Socket socket)]
+  [package Socket getSocket()]
+  [package SSLSession getSSLSession()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.io
+Class: public interface ManagedHttpClientConnection extends HttpClientConnection
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 3
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 3
+
+PACKAGE METHODS:
+  [package void bind(Socket socket)]
+  [package Socket getSocket()]
+  [package SSLSession getSSLSession()]
+
+
+============================================================
+File: httpclient5/src/main/java/org/apache/hc/client5/http/routing/HttpRoutePlanner.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.routing
+Class: public interface HttpRoutePlanner
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 1
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 1
+
+PACKAGE METHODS:
+  [package HttpRoute determineRoute(HttpHost target, HttpRequest request, HttpContext context)] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.routing
+Class: public interface HttpRoutePlanner
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 2
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 2
+
+PACKAGE METHODS:
+  [package HttpRoute determineRoute(HttpHost target, HttpContext context)] [ADD]
+  [package HttpHost determineTargetHost(HttpRequest request, HttpContext context)] [ADD]
+
+
+============================================================
+File: httpclient5/src/main/java/org/apache/hc/client5/http/utils/Identifiable.java
+============================================================
+Status: New file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 0 members
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.utils
+Class: public interface Identifiable
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 1
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 1
+
+PACKAGE METHODS:
+  [package String getId()] [ADD]
+
+
+============================================================
+File: httpclient5/src/test/java/org/apache/hc/client5/http/TestExceptions.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 0 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http
+Class: public class TestExceptions
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 11
+    - Public: 11
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+PUBLIC METHODS:
+  [public void testConnectTimeoutExceptionNullMessage()]
+  [public void testConnectTimeoutExceptionSimpleMessage()]
+  [public void testConnectTimeoutExceptionFromNullCause()]
+  [public void testConnectTimeoutExceptionFromCause()]
+  [public void testConnectTimeoutExceptionFromCauseAndHost()]
+  [public void testConnectTimeoutExceptionFromCauseHostAndRemoteAddress()]
+  [public void testHttpHostConnectExceptionFromNullCause()]
+  [public void testHttpHostConnectExceptionFromCause()]
+  [public void testHttpHostConnectExceptionFromCauseAndHost()]
+  [public void testHttpHostConnectExceptionFromCauseHostAndRemoteAddress()]
+  [public void testConnectionPoolTimeoutException()] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http
+Class: public class TestExceptions
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 10
+    - Public: 10
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+PUBLIC METHODS:
+  [public void testConnectTimeoutExceptionNullMessage()]
+  [public void testConnectTimeoutExceptionSimpleMessage()]
+  [public void testConnectTimeoutExceptionFromNullCause()]
+  [public void testConnectTimeoutExceptionFromCause()]
+  [public void testConnectTimeoutExceptionFromCauseAndHost()]
+  [public void testConnectTimeoutExceptionFromCauseHostAndRemoteAddress()]
+  [public void testHttpHostConnectExceptionFromNullCause()]
+  [public void testHttpHostConnectExceptionFromCause()]
+  [public void testHttpHostConnectExceptionFromCauseAndHost()]
+  [public void testHttpHostConnectExceptionFromCauseHostAndRemoteAddress()]
+
+
+============================================================
+File: httpclient5/src/test/java/org/apache/hc/client5/http/impl/integration/TestAbortHandling.java
+============================================================
+Status: Deleted file
+
+Change statistics:
+  Added[ADD]: 0 members
+  Deleted[DELETE]: 6 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.integration
+Class: public class TestAbortHandling extends LocalServerTestBase
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 6
+    - Public: 6
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+PUBLIC METHODS:
+  [public void testAbortRetry_HTTPCLIENT_1120()] [DELETE]
+  [public void testAbortInAllocate()] [DELETE]
+  [public void testAbortAfterAllocateBeforeRequest()] [DELETE]
+  [public void testAbortBeforeExecute()] [DELETE]
+  [public void testAbortAfterRedirectedRoute()] [DELETE]
+  [public void testSocketConnectFailureReleasesConnection()] [DELETE]
+
+
+
+============================================================
+File: httpclient5/src/test/java/org/apache/hc/client5/http/impl/integration/TestConnectionManagement.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 0 members
+  Deleted[DELETE]: 3 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.integration
+Class: public class TestConnectionManagement extends LocalServerTestBase
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 7
+    - Public: 5
+    - Private: 2
+    - Protected: 0
+    - Package: 0
+
+PUBLIC METHODS:
+  [public void testReleaseConnection()]
+  [public void testReleaseConnectionWithTimeLimits()]
+  [public void testCloseExpiredIdleConnections()]
+  [public void testCloseExpiredTTLConnections()]
+  [public void testReleaseConnectionOnAbort()] [DELETE]
+
+PRIVATE METHODS:
+  [private static HttpClientConnection getConnection(HttpClientConnectionManager mgr, HttpRoute route, long timeout, TimeUnit unit)] [DELETE]
+  [private static HttpClientConnection getConnection(HttpClientConnectionManager mgr, HttpRoute route)] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.integration
+Class: public class TestConnectionManagement extends LocalServerTestBase
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 4
+    - Public: 4
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+PUBLIC METHODS:
+  [public void testReleaseConnection()]
+  [public void testReleaseConnectionWithTimeLimits()]
+  [public void testCloseExpiredIdleConnections()]
+  [public void testCloseExpiredTTLConnections()]
+
+
+============================================================
+File: httpclient5/src/test/java/org/apache/hc/client5/http/impl/io/TestBasicHttpClientConnectionManager.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 0 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.io
+Class: public class TestBasicHttpClientConnectionManager
+
+OVERVIEW:
+  Total Fields: 9
+  Total Constructors: 0
+  Total Methods: 15
+    - Public: 15
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private ManagedHttpClientConnection conn
+  private HttpConnectionFactory connFactory
+  private Lookup socketFactoryRegistry
+  private ConnectionSocketFactory plainSocketFactory
+  private LayeredConnectionSocketFactory sslSocketFactory
+  private Socket socket
+  private SchemePortResolver schemePortResolver
+  private DnsResolver dnsResolver
+  private BasicHttpClientConnectionManager mgr
+
+PUBLIC METHODS:
+  [public void setup()]
+  [public void testLeaseReleaseNonReusable()]
+  [public void testLeaseReleaseReusable()]
+  [public void testLeaseReleaseReusableWithState()]
+  [public void testLeaseDifferentRoute()]
+  [public void testLeaseExpired()]
+  [public void testLeaseInvalidArg()] [DELETE]
+  [public void testReleaseInvalidArg()]
+  [public void testReleaseAnotherConnection()]
+  [public void testShutdown()]
+  [public void testCloseExpired()]
+  [public void testCloseIdle()]
+  [public void testAlreadyLeased()]
+  [public void testTargetConnect()]
+  [public void testProxyConnectAndUpgrade()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.io
+Class: public class TestBasicHttpClientConnectionManager
+
+OVERVIEW:
+  Total Fields: 9
+  Total Constructors: 0
+  Total Methods: 14
+    - Public: 14
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private ManagedHttpClientConnection conn
+  private HttpConnectionFactory connFactory
+  private Lookup socketFactoryRegistry
+  private ConnectionSocketFactory plainSocketFactory
+  private LayeredConnectionSocketFactory sslSocketFactory
+  private Socket socket
+  private SchemePortResolver schemePortResolver
+  private DnsResolver dnsResolver
+  private BasicHttpClientConnectionManager mgr
+
+PUBLIC METHODS:
+  [public void setup()]
+  [public void testLeaseReleaseNonReusable()]
+  [public void testLeaseReleaseReusable()]
+  [public void testLeaseReleaseReusableWithState()]
+  [public void testLeaseDifferentRoute()]
+  [public void testLeaseExpired()]
+  [public void testReleaseInvalidArg()]
+  [public void testReleaseAnotherConnection()]
+  [public void testShutdown()]
+  [public void testCloseExpired()]
+  [public void testCloseIdle()]
+  [public void testAlreadyLeased()]
+  [public void testTargetConnect()]
+  [public void testProxyConnectAndUpgrade()]
+
+
+============================================================
+File: httpclient5/src/test/java/org/apache/hc/client5/http/impl/io/TestDefaultHttpResponseParser.java
+============================================================
+Status: Deleted file
+
+Change statistics:
+  Added[ADD]: 0 members
+  Deleted[DELETE]: 4 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.io
+Class: public class TestDefaultHttpResponseParser
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 4
+    - Public: 4
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+PUBLIC METHODS:
+  [public void testResponseParsingWithSomeGarbage()] [DELETE]
+  [public void testResponseParsingWithTooMuchGarbage()] [DELETE]
+  [public void testResponseParsingNoResponse()] [DELETE]
+  [public void testResponseParsingOnlyGarbage()] [DELETE]
+
+
+
+============================================================
+File: httpclient5/src/test/java/org/apache/hc/client5/http/impl/routing/TestDefaultRoutePlanner.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 0 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.routing
+Class: public class TestDefaultRoutePlanner
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 0
+  Total Methods: 5
+    - Public: 5
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private SchemePortResolver schemePortResolver
+  private DefaultRoutePlanner routePlanner
+
+PUBLIC METHODS:
+  [public void setup()]
+  [public void testDirect()]
+  [public void testDirectDefaultPort()]
+  [public void testViaProxy()]
+  [public void testNullTarget()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.routing
+Class: public class TestDefaultRoutePlanner
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 0
+  Total Methods: 7
+    - Public: 7
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private SchemePortResolver schemePortResolver
+  private DefaultRoutePlanner routePlanner
+
+PUBLIC METHODS:
+  [public void setup()]
+  [public void testDirect()]
+  [public void testDirectDefaultPort()]
+  [public void testViaProxy()]
+  [public void testNullTarget()]
+  [public void testDetermineHost()] [ADD]
+  [public void testDetermineHostMissingScheme()] [ADD]
+
+
+============================================================
+File: httpclient5/src/test/java/org/apache/hc/client5/http/impl/sync/TestDefaultBackoffStrategy.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 0 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.sync
+Class: public class TestDefaultBackoffStrategy
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 0
+  Total Methods: 7
+    - Public: 7
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private DefaultBackoffStrategy impl
+
+PUBLIC METHODS:
+  [public void setUp()]
+  [public void isABackoffStrategy()] [DELETE]
+  [public void backsOffForSocketTimeouts()]
+  [public void backsOffForConnectionTimeouts()]
+  [public void doesNotBackOffForConnectionManagerTimeout()]
+  [public void backsOffForServiceUnavailable()]
+  [public void doesNotBackOffForNon503StatusCodes()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.sync
+Class: public class TestDefaultBackoffStrategy
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 0
+  Total Methods: 6
+    - Public: 6
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private DefaultBackoffStrategy impl
+
+PUBLIC METHODS:
+  [public void setUp()]
+  [public void backsOffForSocketTimeouts()]
+  [public void backsOffForConnectionTimeouts()]
+  [public void doesNotBackOffForConnectionManagerTimeout()]
+  [public void backsOffForServiceUnavailable()]
+  [public void doesNotBackOffForNon503StatusCodes()]
+
+
+============================================================
+File: httpclient5/src/test/java/org/apache/hc/client5/http/impl/sync/TestEndpointHolder.java
+============================================================
+Status: New file
+
+Change statistics:
+  Added[ADD]: 10 members
+  Deleted[DELETE]: 0 members
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.sync
+Class: public class TestEndpointHolder
+
+OVERVIEW:
+  Total Fields: 4
+  Total Constructors: 0
+  Total Methods: 6
+    - Public: 6
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private Logger log [ADD]
+  private HttpClientConnectionManager mgr [ADD]
+  private ConnectionEndpoint endpoint [ADD]
+  private EndpointHolder connHolder [ADD]
+
+PUBLIC METHODS:
+  [public void setup()] [ADD]
+  [public void testAbortConnection()] [ADD]
+  [public void testAbortConnectionIOError()] [ADD]
+  [public void testCancell()] [ADD]
+  [public void testReleaseConnectionReusable()] [ADD]
+  [public void testReleaseConnectionNonReusable()] [ADD]
+
+
+============================================================
+File: httpclient5/src/test/java/org/apache/hc/client5/http/impl/sync/TestInternalHttpClient.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 0 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.sync
+Class: public class TestInternalHttpClient
+
+OVERVIEW:
+  Total Fields: 11
+  Total Constructors: 0
+  Total Methods: 8
+    - Public: 8
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private ClientExecChain execChain
+  private HttpClientConnectionManager connManager [DELETE]
+  private HttpRoutePlanner routePlanner
+  private Lookup cookieSpecRegistry
+  private Lookup authSchemeRegistry
+  private CookieStore cookieStore
+  private CredentialsProvider credentialsProvider
+  private RequestConfig defaultConfig
+  private Closeable closeable1
+  private Closeable closeable2
+  private InternalHttpClient client
+
+PUBLIC METHODS:
+  [public void setup()]
+  [public void testExecute()]
+  [public void testExecuteHttpException()]
+  [public void testExecuteDefaultContext()]
+  [public void testExecuteRequestConfig()]
+  [public void testExecuteLocalContext()]
+  [public void testClientClose()]
+  [public void testClientCloseIOException()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.sync
+Class: public class TestInternalHttpClient
+
+OVERVIEW:
+  Total Fields: 10
+  Total Constructors: 0
+  Total Methods: 8
+    - Public: 8
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private ClientExecChain execChain
+  private HttpRoutePlanner routePlanner
+  private Lookup cookieSpecRegistry
+  private Lookup authSchemeRegistry
+  private CookieStore cookieStore
+  private CredentialsProvider credentialsProvider
+  private RequestConfig defaultConfig
+  private Closeable closeable1
+  private Closeable closeable2
+  private InternalHttpClient client
+
+PUBLIC METHODS:
+  [public void setup()]
+  [public void testExecute()]
+  [public void testExecuteHttpException()]
+  [public void testExecuteDefaultContext()]
+  [public void testExecuteRequestConfig()]
+  [public void testExecuteLocalContext()]
+  [public void testClientClose()]
+  [public void testClientCloseIOException()]
+
+
+============================================================
+File: httpclient5/src/test/java/org/apache/hc/client5/http/impl/sync/TestMainClientExec.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 2 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.sync
+Class: public class TestMainClientExec
+
+OVERVIEW:
+  Total Fields: 14
+  Total Constructors: 0
+  Total Methods: 26
+    - Public: 26
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private HttpRequestExecutor requestExecutor
+  private HttpClientConnectionManager connManager
+  private ConnectionReuseStrategy reuseStrategy
+  private ConnectionKeepAliveStrategy keepAliveStrategy
+  private HttpProcessor proxyHttpProcessor
+  private AuthenticationStrategy targetAuthStrategy
+  private AuthenticationStrategy proxyAuthStrategy
+  private UserTokenHandler userTokenHandler
+  private HttpExecutionAware execAware
+  private ConnectionRequest connRequest [DELETE]
+  private HttpClientConnection managedConn [DELETE]
+  private MainClientExec mainClientExec
+  private HttpHost target
+  private HttpHost proxy
+
+PUBLIC METHODS:
+  [public void setup()]
+  [public void testExecRequestNonPersistentConnection()]
+  [public void testExecRequestPersistentConnection()]
+  [public void testExecRequestPersistentStatefulConnection()]
+  [public void testExecRequestConnectionRelease()]
+  [public void testSocketTimeoutExistingConnection()]
+  [public void testSocketTimeoutReset()]
+  [public void testExecAbortedPriorToConnectionLease()]
+  [public void testExecAbortedPriorToConnectionSetup()]
+  [public void testExecAbortedPriorToRequestExecution()]
+  [public void testExecConnectionRequestFailed()]
+  [public void testExecRequestRetryOnAuthChallenge()]
+  [public void testExecEntityEnclosingRequestRetryOnAuthChallenge()]
+  [public void testExecEntityEnclosingRequest()]
+  [public void testExecConnectionShutDown()]
+  [public void testExecRuntimeException()]
+  [public void testExecHttpException()]
+  [public void testExecIOException()]
+  [public void testEstablishDirectRoute()]
+  [public void testEstablishRouteDirectProxy()]
+  [public void testEstablishRouteViaProxyTunnel()]
+  [public void testEstablishRouteViaProxyTunnelUnexpectedResponse()]
+  [public void testEstablishRouteViaProxyTunnelFailure()]
+  [public void testEstablishRouteViaProxyTunnelRetryOnAuthChallengePersistentConnection()]
+  [public void testEstablishRouteViaProxyTunnelRetryOnAuthChallengeNonPersistentConnection()]
+  [public void testEstablishRouteViaProxyTunnelMultipleHops()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.sync
+Class: public class TestMainClientExec
+
+OVERVIEW:
+  Total Fields: 14
+  Total Constructors: 0
+  Total Methods: 26
+    - Public: 26
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private HttpRequestExecutor requestExecutor
+  private HttpClientConnectionManager connManager
+  private ConnectionReuseStrategy reuseStrategy
+  private ConnectionKeepAliveStrategy keepAliveStrategy
+  private HttpProcessor proxyHttpProcessor
+  private AuthenticationStrategy targetAuthStrategy
+  private AuthenticationStrategy proxyAuthStrategy
+  private UserTokenHandler userTokenHandler
+  private HttpExecutionAware execAware
+  private LeaseRequest connRequest [ADD]
+  private ConnectionEndpoint endpoint [ADD]
+  private MainClientExec mainClientExec
+  private HttpHost target
+  private HttpHost proxy
+
+PUBLIC METHODS:
+  [public void setup()]
+  [public void testExecRequestNonPersistentConnection()]
+  [public void testExecRequestPersistentConnection()]
+  [public void testExecRequestPersistentStatefulConnection()]
+  [public void testExecRequestConnectionRelease()]
+  [public void testSocketTimeoutExistingConnection()]
+  [public void testSocketTimeoutReset()]
+  [public void testExecAbortedPriorToConnectionLease()]
+  [public void testExecAbortedPriorToConnectionSetup()]
+  [public void testExecAbortedPriorToRequestExecution()]
+  [public void testExecConnectionRequestFailed()]
+  [public void testExecRequestRetryOnAuthChallenge()]
+  [public void testExecEntityEnclosingRequestRetryOnAuthChallenge()]
+  [public void testExecEntityEnclosingRequest()]
+  [public void testExecConnectionShutDown()]
+  [public void testExecRuntimeException()]
+  [public void testExecHttpException()]
+  [public void testExecIOException()]
+  [public void testEstablishDirectRoute()]
+  [public void testEstablishRouteDirectProxy()]
+  [public void testEstablishRouteViaProxyTunnel()]
+  [public void testEstablishRouteViaProxyTunnelUnexpectedResponse()]
+  [public void testEstablishRouteViaProxyTunnelFailure()]
+  [public void testEstablishRouteViaProxyTunnelRetryOnAuthChallengePersistentConnection()]
+  [public void testEstablishRouteViaProxyTunnelRetryOnAuthChallengeNonPersistentConnection()]
+  [public void testEstablishRouteViaProxyTunnelMultipleHops()]
+
+
+============================================================
+File: httpclient5/src/test/java/org/apache/hc/client5/http/impl/sync/TestMinimalClientExec.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 2 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.sync
+Class: public class TestMinimalClientExec
+
+OVERVIEW:
+  Total Fields: 9
+  Total Constructors: 0
+  Total Methods: 13
+    - Public: 13
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private HttpRequestExecutor requestExecutor
+  private HttpClientConnectionManager connManager
+  private ConnectionReuseStrategy reuseStrategy
+  private ConnectionKeepAliveStrategy keepAliveStrategy
+  private HttpExecutionAware execAware
+  private ConnectionRequest connRequest [DELETE]
+  private HttpClientConnection managedConn [DELETE]
+  private MinimalClientExec minimalClientExec
+  private HttpHost target
+
+PUBLIC METHODS:
+  [public void setup()]
+  [public void testExecRequestNonPersistentConnection()]
+  [public void testExecRequestPersistentConnection()]
+  [public void testExecRequestConnectionRelease()]
+  [public void testSocketTimeoutExistingConnection()]
+  [public void testSocketTimeoutReset()]
+  [public void testExecAbortedPriorToConnectionLease()]
+  [public void testExecConnectionRequestFailed()]
+  [public void testExecConnectionShutDown()]
+  [public void testExecRuntimeException()]
+  [public void testExecHttpException()]
+  [public void testExecIOException()]
+  [public void absoluteUriIsRewrittenToRelativeBeforeBeingPassedInRequestLine()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.sync
+Class: public class TestMinimalClientExec
+
+OVERVIEW:
+  Total Fields: 9
+  Total Constructors: 0
+  Total Methods: 13
+    - Public: 13
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private HttpRequestExecutor requestExecutor
+  private HttpClientConnectionManager connManager
+  private ConnectionReuseStrategy reuseStrategy
+  private ConnectionKeepAliveStrategy keepAliveStrategy
+  private HttpExecutionAware execAware
+  private LeaseRequest connRequest [ADD]
+  private ConnectionEndpoint endpoint [ADD]
+  private MinimalClientExec minimalClientExec
+  private HttpHost target
+
+PUBLIC METHODS:
+  [public void setup()]
+  [public void testExecRequestNonPersistentConnection()]
+  [public void testExecRequestPersistentConnection()]
+  [public void testExecRequestConnectionRelease()]
+  [public void testSocketTimeoutExistingConnection()]
+  [public void testSocketTimeoutReset()]
+  [public void testExecAbortedPriorToConnectionLease()]
+  [public void testExecConnectionRequestFailed()]
+  [public void testExecConnectionShutDown()]
+  [public void testExecRuntimeException()]
+  [public void testExecHttpException()]
+  [public void testExecIOException()]
+  [public void absoluteUriIsRewrittenToRelativeBeforeBeingPassedInRequestLine()]
+
+
+============================================================
+File: httpclient5/src/test/java/org/apache/hc/client5/http/impl/sync/TestResponseEntityWrapper.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.sync
+Class: public class TestResponseEntityWrapper
+
+OVERVIEW:
+  Total Fields: 4
+  Total Constructors: 0
+  Total Methods: 8
+    - Public: 8
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private InputStream instream
+  private HttpEntity entity
+  private ConnectionHolder connHolder [DELETE]
+  private ResponseEntityProxy wrapper
+
+PUBLIC METHODS:
+  [public void setup()]
+  [public void testReusableEntityStreamClosed()]
+  [public void testReusableEntityStreamClosedIOError()]
+  [public void testEntityStreamClosedIOErrorAlreadyReleased()]
+  [public void testReusableEntityWriteTo()]
+  [public void testReusableEntityWriteToIOError()]
+  [public void testReusableEntityEndOfStream()]
+  [public void testReusableEntityEndOfStreamIOError()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.sync
+Class: public class TestResponseEntityWrapper
+
+OVERVIEW:
+  Total Fields: 4
+  Total Constructors: 0
+  Total Methods: 8
+    - Public: 8
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private InputStream instream
+  private HttpEntity entity
+  private EndpointHolder endpointHolder [ADD]
+  private ResponseEntityProxy wrapper
+
+PUBLIC METHODS:
+  [public void setup()]
+  [public void testReusableEntityStreamClosed()]
+  [public void testReusableEntityStreamClosedIOError()]
+  [public void testEntityStreamClosedIOErrorAlreadyReleased()]
+  [public void testReusableEntityWriteTo()]
+  [public void testReusableEntityWriteToIOError()]
+  [public void testReusableEntityEndOfStream()]
+  [public void testReusableEntityEndOfStreamIOError()]
+

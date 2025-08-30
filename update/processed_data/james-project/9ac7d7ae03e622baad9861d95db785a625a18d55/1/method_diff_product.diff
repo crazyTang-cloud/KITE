@@ -1,0 +1,15 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,9 +1,10 @@
+-    public QuotaRoot getQuotaRoot(MailboxId mailboxId, MailboxSession mailboxSession) throws MailboxException {
++    public QuotaRoot getQuotaRoot(MailboxId mailboxId) throws MailboxException {
++        MailboxSession session = mailboxManager.createSystemSession("DefaultUserQuotaRootResolver");
+         User user = User.fromUsername(
+-            factory.getMailboxMapper(mailboxSession)
++            factory.getMailboxMapper(session)
+                 .findMailboxById(mailboxId)
+                 .generateAssociatedPath()
+                 .getUser());
+ 
+         return forUser(user);
+     }

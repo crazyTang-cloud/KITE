@@ -1,0 +1,26 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,9 +1,19 @@
+ 	public int parseField(byte[] bytes, int startPos, int limit, char delim, PactDouble field) {
+ 		
+-		if(this.expNotationEnabled) {
+-			return parseWithExpNotationEnabled(bytes, startPos, limit, delim, field);
+-		} else {
+-			return parseWithExpNotationDisabled(bytes, startPos, limit, delim, field);
++		int i = startPos;
++		final byte delByte = (byte) delim;
++		
++		while (i < limit && bytes[i] != delByte) {
++			i++;
+ 		}
+ 		
++		String str = new String(bytes, startPos, i-startPos);
++		try {
++			double value = Double.parseDouble(str);
++			field.setValue(value);
++			return (i == limit) ? limit : i+1;
++		}
++		catch (NumberFormatException e) {
++			return -1;
++		}
+ 	}

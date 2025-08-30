@@ -1,0 +1,73 @@
+
+============================================================
+Round 0 - outdated test method
+============================================================
+    public void testDecodeWithNonEmptyString() throws IOException {
+
+        AES256SHA256Decoder aES256SHA256Decoder = new AES256SHA256Decoder();
+        BufferedInputStream bufferedInputStream = new BufferedInputStream(null, 3138);
+        Coder coder = new Coder();
+        byte[] byteArray = new byte[8];
+        byteArray[1] = (byte) (-72);
+        coder.properties = byteArray;
+        InputStream inputStream = aES256SHA256Decoder.decode("x", bufferedInputStream, 3138, coder, coder.properties);
+
+        ObjectInputStream objectInputStream = null;
+
+        try {
+            objectInputStream = new ObjectInputStream(inputStream);
+            fail("Expecting exception: IOException");
+        } catch(Throwable e) {
+            assertEquals("Salt size + IV size too long in x",e.getMessage());
+            assertEquals("org.apache.commons.compress.archivers.sevenz.AES256SHA256Decoder$1", e.getStackTrace()[0].getClassName());
+        }
+
+    }
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+public void testDecodeWithNonEmptyString() throws IOException {
+
+    AES256SHA256Decoder aES256SHA256Decoder = new AES256SHA256Decoder();
+    BufferedInputStream bufferedInputStream = new BufferedInputStream(null, 3138);
+    Coder coder = new Coder();
+    byte[] byteArray = new byte[8];
+    byteArray[1] = (byte) (-72);
+    coder.properties = byteArray;
+    InputStream inputStream = aES256SHA256Decoder.decode("x", bufferedInputStream, 3138, coder, coder.properties, 1024);
+
+    ObjectInputStream objectInputStream = null;
+
+    try {
+        objectInputStream = new ObjectInputStream(inputStream);
+        fail("Expecting exception: IOException");
+    } catch(Throwable e) {
+        assertEquals("Salt size + IV size too long in x",e.getMessage());
+        assertEquals("org.apache.commons.compress.archivers.sevenz.AES256SHA256Decoder$1", e.getStackTrace()[0].getClassName());
+    }
+
+}
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+1. Identified main change points:
+   - The production function `decode` was updated to include an additional parameter `int maxMemoryLimitInKb`.
+
+2. Corresponding test update strategy:
+   - The test function needs to be updated to pass the new parameter to the `decode` method to ensure compatibility with the updated production function.
+
+3. Specific content description of updates:
+   - Added the new parameter `1024` as an argument to the `decode` method call in the test function. This value is arbitrary and should be adjusted based on the context or requirements of the production function.
+============================================================
+

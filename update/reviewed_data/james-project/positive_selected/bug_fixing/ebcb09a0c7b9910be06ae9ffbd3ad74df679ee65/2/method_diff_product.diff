@@ -1,0 +1,17 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,7 +1,9 @@
+-    public Quota getStorageQuota(QuotaRoot quotaRoot) throws MailboxException {
+-        long maxValue = maxQuotaManager.getMaxStorage(quotaRoot);
+-        if (maxValue == Quota.UNLIMITED && !calculateWhenUnlimited) {
+-            return Quota.quota(Quota.UNKNOWN, Quota.UNLIMITED);
++    public Quota<QuotaSize> getStorageQuota(QuotaRoot quotaRoot) throws MailboxException {
++        Optional<QuotaSize> maxValue = maxQuotaManager.getMaxStorage(quotaRoot);
++        if (maxValue.filter(QuotaSize::isUnlimited).isPresent() && !calculateWhenUnlimited) {
++            return Quota.unknownUsedQuota(QuotaSize.unlimited());
+         }
+-        return Quota.quota(currentQuotaManager.getCurrentStorage(quotaRoot), maxValue);
++        QuotaSize currentStorage = currentQuotaManager.getCurrentStorage(quotaRoot);
++        QuotaSize limit = maxValue.orElse(QuotaSize.unlimited());
++        return Quota.quota(currentStorage, limit);
+     }

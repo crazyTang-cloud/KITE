@@ -1,0 +1,43 @@
+
+============================================================
+Round 0 - outdated test method
+============================================================
+    public void testRequestWithWeekETagForPUTOrDELETEIfMatch() throws Exception {
+        final HttpRequest req = new BasicHttpRequest("PUT", "http://example.com/");
+        req.setHeader("If-Match", "W/\"weak\"");
+        assertEquals(1, impl.requestIsFatallyNonCompliant(req).size());
+    }
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+public void testRequestWithWeekETagForPUTOrDELETEIfMatch() throws Exception {
+    final HttpRequest req = new BasicHttpRequest("PUT", "http://example.com/");
+    req.setHeader("If-Match", "W/\"weak\"");
+    assertEquals(1, impl.requestIsFatallyNonCompliant(req, true).size());
+}
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+1. Identified main change points:
+   - The production function `requestIsFatallyNonCompliant` now requires an additional boolean parameter `resourceExists`.
+   - The method `requestHasWeekETagForPUTOrDELETEIfMatch` is called with this new parameter.
+
+2. Corresponding test update strategy:
+   - Update the test function to pass the new `resourceExists` parameter to the `requestIsFatallyNonCompliant` method.
+   - Ensure the test function maintains its original structure and style, only modifying the necessary parts to accommodate the new parameter.
+
+3. Specific content description of updates:
+   - Added the boolean parameter `true` to the call `impl.requestIsFatallyNonCompliant(req, true)` within the test function. This ensures the test function correctly reflects the updated method signature and tests the scenario where the resource exists.
+============================================================
+

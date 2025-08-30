@@ -1,0 +1,13 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,5 +1,6 @@
+-    public Optional<List<MailKeyDTO>> listMails(MailRepositoryUrl url, Offset offset, Limit limit) throws MailRepositoryStore.MailRepositoryStoreException, MessagingException {
+-        Optional<MailRepository> mailRepository = mailRepositoryStore.get(url);
+-        ThrowingFunction<MailRepository, List<MailKeyDTO>> list = repository -> list(repository, offset, limit);
+-        return mailRepository.map(Throwing.function(list).sneakyThrow());
++    public Optional<List<MailKeyDTO>> listMails(MailRepositoryPath path, Offset offset, Limit limit) throws MailRepositoryStore.MailRepositoryStoreException, MessagingException {
++        ThrowingFunction<MailRepository, Stream<MailKeyDTO>> list = repository -> list(repository, offset, limit);
++        return Optional.of(getRepositories(path)
++                .flatMap(Throwing.function(list).sneakyThrow())
++                .collect(Guavate.toImmutableList()));
+     }

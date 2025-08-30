@@ -1,0 +1,415 @@
+================================================================================
+JAVA FILE CHANGE AST NODE SIMPLIFIED REPORT
+================================================================================
+Old commit: 0a42d173ef7ae4497439cf52d75d43ef51e46541
+New commit: d323e0d68475e6b04df59bc268df832480e2dc4a
+Files with AST changes: 21
+
+
+============================================================
+File: httpclient5-cache/src/main/java/org/apache/hc/client5/http/cache/HttpCacheEntry.java
+============================================================
+Status: Modified file
+Package: org.apache.hc.client5.http.cache
+Class: HttpCacheEntry
+
+Change statistics:
+  Added[ADD]: 9 members
+  Deleted[DELETE]: 4 members
+
+Changed AST nodes:
+  FIELDS:
+    private final Instant requestDate [ADD]
+    private final Date requestDate [DELETE]
+    private final Date responseDate [DELETE]
+    private final Instant responseDate [ADD]
+    private final Date date [DELETE]
+    private final Instant date [ADD]
+  CONSTRUCTORS:
+    public HttpCacheEntry(Instant requestDate, Instant responseDate, int status, Header responseHeaders, Resource resource, Map variantMap) [ADD]
+    public HttpCacheEntry(Instant requestDate, Instant responseDate, int status, Header responseHeaders, Resource resource) [ADD]
+  METHODS:
+    public Instant getRequestInstant() [ADD]
+    public Instant getInstant() [ADD]
+    private Instant parseDate() [ADD]
+    public Instant getResponseInstant() [ADD]
+    private Date parseDate() [DELETE]
+
+============================================================
+File: httpclient5-cache/src/main/java/org/apache/hc/client5/http/impl/cache/BasicHttpAsyncCache.java
+============================================================
+Status: Modified file
+Package: org.apache.hc.client5.http.impl.cache
+Class: BasicHttpAsyncCache
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 3 members
+
+Changed AST nodes:
+  METHODS:
+    public Cancellable updateVariantCacheEntry(HttpHost host, HttpRequest request, HttpResponse originResponse, Variant variant, Instant requestSent, Instant responseReceived, FutureCallback callback) [ADD]
+    public Cancellable createCacheEntry(HttpHost host, HttpRequest request, HttpResponse originResponse, ByteArrayBuffer content, Date requestSent, Date responseReceived, FutureCallback callback) [DELETE]
+    public Cancellable updateCacheEntry(HttpHost host, HttpRequest request, HttpCacheEntry stale, HttpResponse originResponse, Instant requestSent, Instant responseReceived, FutureCallback callback) [ADD]
+    public Cancellable createCacheEntry(HttpHost host, HttpRequest request, HttpResponse originResponse, ByteArrayBuffer content, Instant requestSent, Instant responseReceived, FutureCallback callback) [ADD]
+    public Cancellable updateVariantCacheEntry(HttpHost host, HttpRequest request, HttpResponse originResponse, Variant variant, Date requestSent, Date responseReceived, FutureCallback callback) [DELETE]
+    public Cancellable updateCacheEntry(HttpHost host, HttpRequest request, HttpCacheEntry stale, HttpResponse originResponse, Date requestSent, Date responseReceived, FutureCallback callback) [DELETE]
+
+============================================================
+File: httpclient5-cache/src/main/java/org/apache/hc/client5/http/impl/cache/BasicHttpCache.java
+============================================================
+Status: Modified file
+Package: org.apache.hc.client5.http.impl.cache
+Class: BasicHttpCache
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 3 members
+
+Changed AST nodes:
+  METHODS:
+    public HttpCacheEntry updateVariantCacheEntry(HttpHost host, HttpRequest request, HttpResponse originResponse, Variant variant, Instant requestSent, Instant responseReceived) [ADD]
+    public HttpCacheEntry updateVariantCacheEntry(HttpHost host, HttpRequest request, HttpResponse originResponse, Variant variant, Date requestSent, Date responseReceived) [DELETE]
+    public HttpCacheEntry createCacheEntry(HttpHost host, HttpRequest request, HttpResponse originResponse, ByteArrayBuffer content, Date requestSent, Date responseReceived) [DELETE]
+    public HttpCacheEntry updateCacheEntry(HttpHost host, HttpRequest request, HttpCacheEntry stale, HttpResponse originResponse, Date requestSent, Date responseReceived) [DELETE]
+    public HttpCacheEntry updateCacheEntry(HttpHost host, HttpRequest request, HttpCacheEntry stale, HttpResponse originResponse, Instant requestSent, Instant responseReceived) [ADD]
+    public HttpCacheEntry createCacheEntry(HttpHost host, HttpRequest request, HttpResponse originResponse, ByteArrayBuffer content, Instant requestSent, Instant responseReceived) [ADD]
+
+============================================================
+File: httpclient5-cache/src/main/java/org/apache/hc/client5/http/impl/cache/CacheUpdateHandler.java
+============================================================
+Status: Modified file
+Package: org.apache.hc.client5.http.impl.cache
+Class: CacheUpdateHandler
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 2 members
+
+Changed AST nodes:
+  METHODS:
+    public HttpCacheEntry updateCacheEntry(String requestId, HttpCacheEntry entry, Date requestDate, Date responseDate, HttpResponse response) [DELETE]
+    public HttpCacheEntry createCacheEntry(HttpRequest request, HttpResponse originResponse, ByteArrayBuffer content, Instant requestSent, Instant responseReceived) [ADD]
+    public HttpCacheEntry updateCacheEntry(String requestId, HttpCacheEntry entry, Instant requestDate, Instant responseDate, HttpResponse response) [ADD]
+    public HttpCacheEntry createCacheEntry(HttpRequest request, HttpResponse originResponse, ByteArrayBuffer content, Date requestSent, Date responseReceived) [DELETE]
+
+============================================================
+File: httpclient5-cache/src/main/java/org/apache/hc/client5/http/impl/cache/CacheValidityPolicy.java
+============================================================
+Status: Modified file
+Package: org.apache.hc.client5.http.impl.cache
+Class: CacheValidityPolicy
+
+Change statistics:
+  Added[ADD]: 7 members
+  Deleted[DELETE]: 7 members
+
+Changed AST nodes:
+  METHODS:
+    public TimeValue getCurrentAge(HttpCacheEntry entry, Instant now) [ADD]
+    public boolean isResponseFresh(HttpCacheEntry entry, Date now) [DELETE]
+    public TimeValue getStaleness(HttpCacheEntry entry, Instant now) [ADD]
+    public TimeValue getCurrentAge(HttpCacheEntry entry, Date now) [DELETE]
+    protected TimeValue getResidentTime(HttpCacheEntry entry, Date now) [DELETE]
+    public boolean mayReturnStaleIfError(HttpRequest request, HttpCacheEntry entry, Date now) [DELETE]
+    public boolean isResponseHeuristicallyFresh(HttpCacheEntry entry, Instant now, float coefficient, TimeValue defaultLifetime) [ADD]
+    public boolean isResponseHeuristicallyFresh(HttpCacheEntry entry, Date now, float coefficient, TimeValue defaultLifetime) [DELETE]
+    public boolean isResponseFresh(HttpCacheEntry entry, Instant now) [ADD]
+    public TimeValue getStaleness(HttpCacheEntry entry, Date now) [DELETE]
+    protected TimeValue getResidentTime(HttpCacheEntry entry, Instant now) [ADD]
+    public boolean mayReturnStaleWhileRevalidating(HttpCacheEntry entry, Instant now) [ADD]
+    public boolean mayReturnStaleIfError(HttpRequest request, HttpCacheEntry entry, Instant now) [ADD]
+    public boolean mayReturnStaleWhileRevalidating(HttpCacheEntry entry, Date now) [DELETE]
+
+============================================================
+File: httpclient5-cache/src/main/java/org/apache/hc/client5/http/impl/cache/CachedResponseSuitabilityChecker.java
+============================================================
+Status: Modified file
+Package: org.apache.hc.client5.http.impl.cache
+Class: CachedResponseSuitabilityChecker
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 3 members
+
+Changed AST nodes:
+  METHODS:
+    public boolean canCachedResponseBeUsed(HttpHost host, HttpRequest request, HttpCacheEntry entry, Instant now) [ADD]
+    private boolean isFreshEnough(HttpCacheEntry entry, HttpRequest request, Instant now) [ADD]
+    private boolean isFreshEnough(HttpCacheEntry entry, HttpRequest request, Date now) [DELETE]
+    public boolean allConditionalsMatch(HttpRequest request, HttpCacheEntry entry, Instant now) [ADD]
+    public boolean allConditionalsMatch(HttpRequest request, HttpCacheEntry entry, Date now) [DELETE]
+    public boolean canCachedResponseBeUsed(HttpHost host, HttpRequest request, HttpCacheEntry entry, Date now) [DELETE]
+
+============================================================
+File: httpclient5-cache/src/main/java/org/apache/hc/client5/http/impl/cache/CachingExec.java
+============================================================
+Status: Modified file
+Package: org.apache.hc.client5.http.impl.cache
+Class: CachingExec
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 2 members
+
+Changed AST nodes:
+  METHODS:
+    package ClassicHttpResponse cacheAndReturnResponse(HttpHost target, HttpRequest request, ClassicHttpResponse backendResponse, ExecChain scope, Instant requestSent, Instant responseReceived) [ADD]
+    package ClassicHttpResponse handleBackendResponse(HttpHost target, ClassicHttpRequest request, ExecChain scope, Date requestDate, Date responseDate, ClassicHttpResponse backendResponse) [DELETE]
+    package ClassicHttpResponse cacheAndReturnResponse(HttpHost target, HttpRequest request, ClassicHttpResponse backendResponse, ExecChain scope, Date requestSent, Date responseReceived) [DELETE]
+    package ClassicHttpResponse handleBackendResponse(HttpHost target, ClassicHttpRequest request, ExecChain scope, Instant requestDate, Instant responseDate, ClassicHttpResponse backendResponse) [ADD]
+
+============================================================
+File: httpclient5-cache/src/main/java/org/apache/hc/client5/http/impl/cache/CachingExecBase.java
+============================================================
+Status: Modified file
+Package: org.apache.hc.client5.http.impl.cache
+Class: CachingExecBase
+
+Change statistics:
+  Added[ADD]: 5 members
+  Deleted[DELETE]: 5 members
+
+Changed AST nodes:
+  METHODS:
+    package boolean staleResponseNotAllowed(HttpRequest request, HttpCacheEntry entry, Instant now) [ADD]
+    package SimpleHttpResponse handleRevalidationFailure(HttpRequest request, HttpContext context, HttpCacheEntry entry, Date now) [DELETE]
+    package Instant getCurrentDate() [ADD]
+    package boolean explicitFreshnessRequest(HttpRequest request, HttpCacheEntry entry, Date now) [DELETE]
+    package SimpleHttpResponse generateCachedResponse(HttpRequest request, HttpContext context, HttpCacheEntry entry, Instant now) [ADD]
+    package SimpleHttpResponse generateCachedResponse(HttpRequest request, HttpContext context, HttpCacheEntry entry, Date now) [DELETE]
+    package boolean explicitFreshnessRequest(HttpRequest request, HttpCacheEntry entry, Instant now) [ADD]
+    package SimpleHttpResponse handleRevalidationFailure(HttpRequest request, HttpContext context, HttpCacheEntry entry, Instant now) [ADD]
+    package boolean staleResponseNotAllowed(HttpRequest request, HttpCacheEntry entry, Date now) [DELETE]
+    package Date getCurrentDate() [DELETE]
+
+============================================================
+File: httpclient5-cache/src/main/java/org/apache/hc/client5/http/impl/cache/HttpAsyncCache.java
+============================================================
+Status: Modified file
+Package: org.apache.hc.client5.http.impl.cache
+Class: HttpAsyncCache
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 3 members
+
+Changed AST nodes:
+  METHODS:
+    package Cancellable updateVariantCacheEntry(HttpHost host, HttpRequest request, HttpResponse originResponse, Variant variant, Date requestSent, Date responseReceived, FutureCallback callback) [DELETE]
+    package Cancellable createCacheEntry(HttpHost host, HttpRequest request, HttpResponse originResponse, ByteArrayBuffer content, Date requestSent, Date responseReceived, FutureCallback callback) [DELETE]
+    package Cancellable updateCacheEntry(HttpHost host, HttpRequest request, HttpCacheEntry stale, HttpResponse originResponse, Date requestSent, Date responseReceived, FutureCallback callback) [DELETE]
+    package Cancellable updateCacheEntry(HttpHost host, HttpRequest request, HttpCacheEntry stale, HttpResponse originResponse, Instant requestSent, Instant responseReceived, FutureCallback callback) [ADD]
+    package Cancellable createCacheEntry(HttpHost host, HttpRequest request, HttpResponse originResponse, ByteArrayBuffer content, Instant requestSent, Instant responseReceived, FutureCallback callback) [ADD]
+    package Cancellable updateVariantCacheEntry(HttpHost host, HttpRequest request, HttpResponse originResponse, Variant variant, Instant requestSent, Instant responseReceived, FutureCallback callback) [ADD]
+
+============================================================
+File: httpclient5-cache/src/main/java/org/apache/hc/client5/http/impl/cache/HttpByteArrayCacheEntrySerializer.java
+============================================================
+Status: Modified file
+Package: org.apache.hc.client5.http.impl.cache
+Class: HttpByteArrayCacheEntrySerializer
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+Changed AST nodes:
+  METHODS:
+    private static Date getCachePseudoHeaderDateAndRemove(HttpResponse response, String name) [DELETE]
+    private static Instant getCachePseudoHeaderDateAndRemove(HttpResponse response, String name) [ADD]
+
+============================================================
+File: httpclient5-cache/src/main/java/org/apache/hc/client5/http/impl/cache/HttpCache.java
+============================================================
+Status: Modified file
+Package: org.apache.hc.client5.http.impl.cache
+Class: HttpCache
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 3 members
+
+Changed AST nodes:
+  METHODS:
+    package HttpCacheEntry createCacheEntry(HttpHost host, HttpRequest request, HttpResponse originResponse, ByteArrayBuffer content, Instant requestSent, Instant responseReceived) [ADD]
+    package HttpCacheEntry updateVariantCacheEntry(HttpHost host, HttpRequest request, HttpResponse originResponse, Variant variant, Instant requestSent, Instant responseReceived) [ADD]
+    package HttpCacheEntry createCacheEntry(HttpHost host, HttpRequest request, HttpResponse originResponse, ByteArrayBuffer content, Date requestSent, Date responseReceived) [DELETE]
+    package HttpCacheEntry updateVariantCacheEntry(HttpHost host, HttpRequest request, HttpResponse originResponse, Variant variant, Date requestSent, Date responseReceived) [DELETE]
+    package HttpCacheEntry updateCacheEntry(HttpHost host, HttpRequest request, HttpCacheEntry stale, HttpResponse originResponse, Date requestSent, Date responseReceived) [DELETE]
+    package HttpCacheEntry updateCacheEntry(HttpHost host, HttpRequest request, HttpCacheEntry stale, HttpResponse originResponse, Instant requestSent, Instant responseReceived) [ADD]
+
+============================================================
+File: httpclient5-cache/src/main/java/org/apache/hc/client5/http/impl/cache/WarningValue.java
+============================================================
+Status: Modified file
+Package: org.apache.hc.client5.http.impl.cache
+Class: WarningValue
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 2 members
+
+Changed AST nodes:
+  FIELDS:
+    private Instant warnDate [ADD]
+    private Date warnDate [DELETE]
+  METHODS:
+    public Date getWarnDate() [DELETE]
+    public Instant getWarnDate() [ADD]
+
+============================================================
+File: httpclient5-cache/src/test/java/org/apache/hc/client5/http/cache/TestHttpCacheEntry.java
+============================================================
+Status: Modified file
+Package: org.apache.hc.client5.http.cache
+Class: TestHttpCacheEntry
+
+Change statistics:
+  Added[ADD]: 0 members
+  Deleted[DELETE]: 1 members
+
+Changed AST nodes:
+  METHODS:
+    public void testCacheEntryWithNoVaryHeaderDoesNotHaveVariants() [DELETE]
+
+============================================================
+File: httpclient5-cache/src/test/java/org/apache/hc/client5/http/impl/cache/TestByteArrayCacheEntrySerializer.java
+============================================================
+Status: Modified file
+Package: org.apache.hc.client5.http.impl.cache
+Class: TestByteArrayCacheEntrySerializer
+
+Change statistics:
+  Added[ADD]: 4 members
+  Deleted[DELETE]: 1 members
+
+Changed AST nodes:
+  METHODS:
+    private HttpCacheStorageEntry makeCacheEntryDeprecatedConstructorWithVariantMap(String key) [ADD]
+    public void isAllowedClassNameInstantTrue() [ADD]
+    public void canSerializeEntriesWithVariantMaps() [DELETE]
+    public void canSerializeEntriesWithVariantMapsAndInstant() [ADD]
+    public void canSerializeEntriesWithVariantMapsDeprecatedConstructor() [ADD]
+
+============================================================
+File: httpclient5-fluent/src/main/java/org/apache/hc/client5/http/fluent/Request.java
+============================================================
+Status: Modified file
+Package: org.apache.hc.client5.http.fluent
+Class: Request
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 0 members
+
+Changed AST nodes:
+  METHODS:
+    public Request setDate(Instant instant) [ADD]
+    public Request setIfUnmodifiedSince(Instant instant) [ADD]
+    public Request setIfModifiedSince(Instant instant) [ADD]
+
+============================================================
+File: httpclient5/src/main/java/org/apache/hc/client5/http/cookie/BasicCookieStore.java
+============================================================
+Status: Modified file
+Package: org.apache.hc.client5.http.cookie
+Class: BasicCookieStore
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 0 members
+
+Changed AST nodes:
+  METHODS:
+    public boolean clearExpired(Instant instant) [ADD]
+
+============================================================
+File: httpclient5/src/main/java/org/apache/hc/client5/http/cookie/Cookie.java
+============================================================
+Status: Modified file
+Package: org.apache.hc.client5.http.cookie
+Class: Cookie
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 0 members
+
+Changed AST nodes:
+  METHODS:
+    package default Instant getExpiryInstant() [ADD]
+    package default Instant getCreationInstant() [ADD]
+    package default boolean isExpired(Instant date) [ADD]
+
+============================================================
+File: httpclient5/src/main/java/org/apache/hc/client5/http/cookie/CookieStore.java
+============================================================
+Status: Modified file
+Package: org.apache.hc.client5.http.cookie
+Class: CookieStore
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 0 members
+
+Changed AST nodes:
+  METHODS:
+    package default boolean clearExpired(Instant date) [ADD]
+
+============================================================
+File: httpclient5/src/main/java/org/apache/hc/client5/http/cookie/SetCookie.java
+============================================================
+Status: Modified file
+Package: org.apache.hc.client5.http.cookie
+Class: SetCookie
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 0 members
+
+Changed AST nodes:
+  METHODS:
+    package default void setExpiryDate(Instant expiryDate) [ADD]
+
+============================================================
+File: httpclient5/src/main/java/org/apache/hc/client5/http/impl/cookie/BasicClientCookie.java
+============================================================
+Status: Modified file
+Package: org.apache.hc.client5.http.impl.cookie
+Class: BasicClientCookie
+
+Change statistics:
+  Added[ADD]: 7 members
+  Deleted[DELETE]: 2 members
+
+Changed AST nodes:
+  FIELDS:
+    private Date cookieExpiryDate [DELETE]
+    private Instant creationDate [ADD]
+    private Date creationDate [DELETE]
+    private Instant cookieExpiryDate [ADD]
+  METHODS:
+    public Instant getExpiryInstant() [ADD]
+    public boolean isExpired(Instant instant) [ADD]
+    public void setExpiryDate(Instant expiryInstant) [ADD]
+    public Instant getCreationInstant() [ADD]
+    public void setCreationDate(Instant creationDate) [ADD]
+
+============================================================
+File: httpclient5/src/test/java/org/apache/hc/client5/http/impl/cookie/TestLaxCookieAttribHandlers.java
+============================================================
+Status: Modified file
+Package: org.apache.hc.client5.http.impl.cookie
+Class: TestLaxCookieAttribHandlers
+
+Change statistics:
+  Added[ADD]: 5 members
+  Deleted[DELETE]: 0 members
+
+Changed AST nodes:
+  METHODS:
+    public void testParseExpiryFunnyMonthInstant() [ADD]
+    public void testParseExpiryFunnyYearInstant() [ADD]
+    public void testParseExpiryInstant() [ADD]
+    public void testParseExpiryFunnyTimeInstant() [ADD]
+    public void testParseExpiryFunnyDayOfMonthInstant() [ADD]

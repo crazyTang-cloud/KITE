@@ -1,0 +1,12 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,8 +1,7 @@
+     public Mono<MailboxSession> createMailboxSession(HttpServerRequest httpRequest) {
+         return Mono.justOrEmpty(getAccessToken(httpRequest))
+             .filter(tokenManager::isValid)
+             .map(AttachmentAccessToken::getUsername)
+             .map(Username::of)
+-            .map(mailboxManager::createSystemSession)
+-            .switchIfEmpty(Mono.error(new UnauthorizedException()));
++            .map(mailboxManager::createSystemSession);
+     }

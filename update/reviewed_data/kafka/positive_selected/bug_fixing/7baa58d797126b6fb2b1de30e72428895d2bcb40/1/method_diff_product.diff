@@ -1,0 +1,16 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,9 +1,11 @@
+-    public static MemoryRecords withEndTransactionMarker(long initialOffset, long producerId, short producerEpoch,
++    public static MemoryRecords withEndTransactionMarker(long initialOffset, long timestamp, int partitionLeaderEpoch,
++                                                         long producerId, short producerEpoch,
+                                                          EndTransactionMarker marker) {
+         int endTxnMarkerBatchSize = DefaultRecordBatch.RECORD_BATCH_OVERHEAD +
+                 EndTransactionMarker.CURRENT_END_TXN_SCHEMA_RECORD_SIZE;
+         ByteBuffer buffer = ByteBuffer.allocate(endTxnMarkerBatchSize);
+-        writeEndTransactionalMarker(buffer, initialOffset, producerId, producerEpoch, marker);
++        writeEndTransactionalMarker(buffer, initialOffset, timestamp, partitionLeaderEpoch, producerId,
++                producerEpoch, marker);
+         buffer.flip();
+         return MemoryRecords.readableRecords(buffer);
+     }

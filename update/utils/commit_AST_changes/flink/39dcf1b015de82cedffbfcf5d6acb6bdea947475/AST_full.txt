@@ -1,0 +1,267 @@
+================================================================================
+JAVA FILE COMMIT DIFFERENCE ANALYSIS REPORT
+================================================================================
+Old commit: 48ff7034910f407196774aa1c3c5eb82821bd9a7
+New commit: 39dcf1b015de82cedffbfcf5d6acb6bdea947475
+Scanned file count: 10
+Files with AST changes: 3
+
+============================================================
+File: nephele/nephele-common/src/main/java/eu/stratosphere/nephele/rpc/MultiPacketOutputStream.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: eu.stratosphere.nephele.rpc
+Class: final class MultiPacketOutputStream extends OutputStream
+
+OVERVIEW:
+  Total Fields: 4
+  Total Constructors: 1
+  Total Methods: 8
+    - Public: 5
+    - Private: 1
+    - Protected: 0
+    - Package: 2
+
+FIELDS:
+  private final int bufferSize
+  private final byte buf
+  private int totalLen
+  private int lenInPacket
+
+CONSTRUCTORS:
+  [package MultiPacketOutputStream(byte buf)]
+
+PUBLIC METHODS:
+  [public void write(int b)]
+  [public void write(byte b)]
+  [public void write(byte b, int off, int len)]
+  [public void close()]
+  [public void flush()]
+
+PACKAGE METHODS:
+  [package void reset()]
+  [package DatagramPacket createPackets(InetSocketAddress remoteAddress, int requestID)] [DELETE]
+
+PRIVATE METHODS:
+  [private static void shortToByteArray(short val, byte arr, int offset)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: eu.stratosphere.nephele.rpc
+Class: final class MultiPacketOutputStream extends OutputStream
+
+OVERVIEW:
+  Total Fields: 4
+  Total Constructors: 1
+  Total Methods: 8
+    - Public: 5
+    - Private: 1
+    - Protected: 0
+    - Package: 2
+
+FIELDS:
+  private final int bufferSize
+  private final byte buf
+  private int totalLen
+  private int lenInPacket
+
+CONSTRUCTORS:
+  [package MultiPacketOutputStream(byte buf)]
+
+PUBLIC METHODS:
+  [public void write(int b)]
+  [public void write(byte b)]
+  [public void write(byte b, int off, int len)]
+  [public void close()]
+  [public void flush()]
+
+PACKAGE METHODS:
+  [package void reset()]
+  [package DatagramPacket createPackets(InetSocketAddress remoteAddress)] [ADD]
+
+PRIVATE METHODS:
+  [private static void shortToByteArray(short val, byte arr, int offset)]
+
+
+============================================================
+File: nephele/nephele-common/src/main/java/eu/stratosphere/nephele/rpc/RPCService.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 2 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: eu.stratosphere.nephele.rpc
+Class: public final class RPCService
+
+OVERVIEW:
+  Total Fields: 14
+  Total Constructors: 2
+  Total Methods: 11
+    - Public: 4
+    - Private: 0
+    - Protected: 0
+    - Package: 7
+
+FIELDS:
+  private final static int TIMEOUT
+  private final static int RETRY_LIMIT
+  private final static int CLEANUP_INTERVAL
+  private final int rpcPort
+  private final DatagramSocket socket
+  private final SenderThread senderThread
+  private final ReceiverThread receiverThread
+  private final AtomicBoolean shutdownRequested
+  private final Timer cleanupTimer
+  private final ConcurrentHashMap callbackHandlers
+  private final ConcurrentHashMap pendingRequests
+  private final ConcurrentHashMap pendingResponses
+  private final ConcurrentHashMap cachedResponses
+  private final ConcurrentHashMap incompleteInputStreams
+
+CONSTRUCTORS:
+  [public RPCService(int rpcPort)]
+  [public RPCService()]
+
+PUBLIC METHODS:
+  [public void setProtocolCallbackHandler(Class protocol, RPCProtocol callbackHandler)]
+  [public T getProxy(InetSocketAddress remoteAddress, Class protocol)]
+  [public void shutDown()]
+  [public int getRPCPort()]
+
+PACKAGE METHODS:
+  [package static Kryo createKryoObject()]
+  [package Object sendRPCRequest(InetSocketAddress remoteSocketAddress, RPCRequest request)]
+  [package void processIncomingRPCRequest(InetSocketAddress remoteSocketAddress, RPCRequest rpcRequest)]
+  [package void processIncomingRPCResponse(InetSocketAddress remoteSocketAddress, RPCResponse rpcResponse)]
+  [package void processIncomingRPCCleanup(InetSocketAddress remoteSocketAddress, RPCCleanup rpcCleanup)]
+  [package MultiPacketInputStream getIncompleteInputStream(SocketAddress socketAddress, int requestID, short numberOfPackets)] [DELETE]
+  [package void removeIncompleteInputStream(SocketAddress socketAddress, int requestID)] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: eu.stratosphere.nephele.rpc
+Class: public final class RPCService
+
+OVERVIEW:
+  Total Fields: 14
+  Total Constructors: 2
+  Total Methods: 11
+    - Public: 4
+    - Private: 0
+    - Protected: 0
+    - Package: 7
+
+FIELDS:
+  private final static int TIMEOUT
+  private final static int RETRY_LIMIT
+  private final static int CLEANUP_INTERVAL
+  private final int rpcPort
+  private final DatagramSocket socket
+  private final SenderThread senderThread
+  private final ReceiverThread receiverThread
+  private final AtomicBoolean shutdownRequested
+  private final Timer cleanupTimer
+  private final ConcurrentHashMap callbackHandlers
+  private final ConcurrentHashMap pendingRequests
+  private final ConcurrentHashMap pendingResponses
+  private final ConcurrentHashMap cachedResponses
+  private final ConcurrentHashMap incompleteInputStreams
+
+CONSTRUCTORS:
+  [public RPCService(int rpcPort)]
+  [public RPCService()]
+
+PUBLIC METHODS:
+  [public void setProtocolCallbackHandler(Class protocol, RPCProtocol callbackHandler)]
+  [public T getProxy(InetSocketAddress remoteAddress, Class protocol)]
+  [public void shutDown()]
+  [public int getRPCPort()]
+
+PACKAGE METHODS:
+  [package static Kryo createKryoObject()]
+  [package Object sendRPCRequest(InetSocketAddress remoteSocketAddress, RPCRequest request)]
+  [package void processIncomingRPCRequest(InetSocketAddress remoteSocketAddress, RPCRequest rpcRequest)]
+  [package void processIncomingRPCResponse(InetSocketAddress remoteSocketAddress, RPCResponse rpcResponse)]
+  [package void processIncomingRPCCleanup(InetSocketAddress remoteSocketAddress, RPCCleanup rpcCleanup)]
+  [package MultiPacketInputStream getIncompleteInputStream(SocketAddress socketAddress, short fragmentationID, short numberOfPackets)] [ADD]
+  [package void removeIncompleteInputStream(SocketAddress socketAddress, short fragmentationID)] [ADD]
+
+
+============================================================
+File: nephele/nephele-common/src/test/java/eu/stratosphere/nephele/rpc/RPCServiceTest.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: eu.stratosphere.nephele.rpc
+Class: public class RPCServiceTest implements RPCTestProtocol
+
+OVERVIEW:
+  Total Fields: 4
+  Total Constructors: 0
+  Total Methods: 3
+    - Public: 2
+    - Private: 1
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final static int RPC_TEST_PORT
+  private final static int NUMBER_OF_TEST_STRINGS
+  private final static int NUMBER_OF_RPC_CALLS
+  private final AtomicInteger counter
+
+PUBLIC METHODS:
+  [public void testRPCService()] [DELETE]
+  [public int testMethod(boolean par1, int par2, List par3)]
+
+PRIVATE METHODS:
+  [private static String constructTestString(int index)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: eu.stratosphere.nephele.rpc
+Class: public class RPCServiceTest implements RPCTestProtocol
+
+OVERVIEW:
+  Total Fields: 4
+  Total Constructors: 0
+  Total Methods: 4
+    - Public: 3
+    - Private: 1
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final static int RPC_TEST_PORT
+  private final static int NUMBER_OF_TEST_STRINGS
+  private final static int NUMBER_OF_RPC_CALLS
+  private final AtomicInteger counter
+
+PUBLIC METHODS:
+  [public void testSingleClientRPCService()] [ADD]
+  [public void testMultiClientRPCService()] [ADD]
+  [public int testMethod(boolean par1, int par2, List par3)]
+
+PRIVATE METHODS:
+  [private static String constructTestString(int index)]
+

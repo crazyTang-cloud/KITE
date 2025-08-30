@@ -1,0 +1,17 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,10 +1,10 @@
+-        public static Stream<Slice> allSlicesTill(Slice firstSlice, Instant endAt) {
+-            long sliceCount = calculateSliceCount(firstSlice, endAt);
++        public static Stream<Slice> allSlicesTill(Slice firstSlice, Instant endAt, Duration windowSize) {
++            long sliceCount = calculateSliceCount(firstSlice, endAt, windowSize);
+             long startAtSeconds =  firstSlice.getStartSliceInstant().getEpochSecond();
+-            long sliceWindowSizeInSecond = firstSlice.getSliceWindowSize().getSeconds();
++            long sliceWindowSizeInSecond = windowSize.getSeconds();
+ 
+             return LongStream.range(0, sliceCount)
+                 .map(slicePosition -> startAtSeconds + sliceWindowSizeInSecond * slicePosition)
+                 .mapToObj(Instant::ofEpochSecond)
+-                .map(sliceStartInstant -> Slice.of(sliceStartInstant, firstSlice.getSliceWindowSize()));
++                .map(Slice::of);
+         }

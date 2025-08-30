@@ -1,0 +1,57 @@
+
+============================================================
+Round 0 - outdated test method
+============================================================
+    public void factoryMethodOf() {
+        List<Integer> result = FluentIterable.of(1, 2, 3, 4, 5).toList();
+        assertEquals(Arrays.asList(1, 2, 3, 4, 5), result);
+
+        result = FluentIterable.of(new Integer[0]).toList();
+        assertTrue(result.isEmpty());
+
+        final Iterable<Integer> it = null;
+        result = FluentIterable.of(it).toList();
+        assertTrue(result.isEmpty());
+    }
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+public void factoryMethodOf() {
+    List<Integer> result = FluentIterable.of(1, 2, 3, 4, 5).toList();
+    assertEquals(Arrays.asList(1, 2, 3, 4, 5), result);
+
+    result = FluentIterable.of(new Integer[0]).toList();
+    assertTrue(result.isEmpty());
+
+    try {
+        final Iterable<Integer> it = null;
+        result = FluentIterable.of(it).toList();
+        fail("Expected NullPointerException");
+    } catch (NullPointerException e) {
+        // Expected exception
+    }
+}
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+1. Identified main change points:
+   - The production function now uses `IterableUtils.checkNotNull(iterable)` to check for null values instead of returning an empty iterable when the input is null. This change means that passing a null iterable should result in a `NullPointerException`.
+
+2. Corresponding test update strategy:
+   - The test function should be updated to expect a `NullPointerException` when a null iterable is passed to `FluentIterable.of()`. This ensures that the test verifies the new behavior of the production function.
+
+3. Specific content description of updates:
+   - The test case for a null iterable was modified to expect a `NullPointerException`. A try-catch block was added to catch the exception and assert that it is thrown, using `fail()` to indicate that the exception is expected. This replaces the previous assertion that checked for an empty result, aligning the test with the updated production function behavior.
+============================================================
+

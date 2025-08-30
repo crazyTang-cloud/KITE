@@ -1,0 +1,83 @@
+
+============================================================
+Round 0 - outdated test method
+============================================================
+    public void testAuthChallengeStateOneOptions() throws Exception {
+        final HttpRequest request = new BasicHttpRequest("GET", "/");
+        this.authState.setState(AuthProtocolState.CHALLENGED);
+        final LinkedList<AuthOption> authOptions = new LinkedList<>();
+        authOptions.add(new AuthOption(this.authScheme, this.credentials));
+        this.authState.update(authOptions);
+
+        Mockito.when(this.authScheme.authenticate(
+                Mockito.any(Credentials.class),
+                Mockito.any(HttpRequest.class),
+                Mockito.any(HttpContext.class))).thenReturn(new BasicHeader(HttpHeaders.AUTHORIZATION, "stuff"));
+
+        this.httpAuthenticator.addAuthResponse(request, authState, context);
+
+        Assert.assertSame(this.authScheme, this.authState.getAuthScheme());
+        Assert.assertSame(this.credentials, this.authState.getCredentials());
+        Assert.assertNull(this.authState.getAuthOptions());
+
+        Assert.assertTrue(request.containsHeader(HttpHeaders.AUTHORIZATION));
+
+        Mockito.verify(this.authScheme).authenticate(this.credentials, request, this.context);
+    }
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+public void testAuthChallengeStateOneOptions() throws Exception {
+    final HttpHost host = new HttpHost("localhost", 80);
+    final HttpRequest request = new BasicHttpRequest("GET", "/");
+    this.authState.setState(AuthProtocolState.CHALLENGED);
+    final LinkedList<AuthScheme> authOptions = new LinkedList<>();
+    authOptions.add(this.authScheme);
+    this.authState.update(authOptions);
+
+    Mockito.when(this.authScheme.generateAuthResponse(
+            Mockito.eq(host),
+            Mockito.any(HttpRequest.class),
+            Mockito.any(HttpContext.class))).thenReturn("stuff");
+
+    this.httpAuthenticator.addAuthResponse(host, ChallengeType.TARGET, request, authState, context);
+
+    Assert.assertSame(this.authScheme, this.authState.getAuthScheme());
+    Assert.assertNull(this.authState.getAuthOptions());
+
+    Assert.assertTrue(request.containsHeader(HttpHeaders.AUTHORIZATION));
+
+    Mockito.verify(this.authScheme).generateAuthResponse(host, request, this.context);
+}
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+1. Identified main change points:
+   - The `addAuthResponse` method now requires `HttpHost` and `ChallengeType` as additional parameters.
+   - The `AuthOption` class is replaced by `AuthScheme` in the `authOptions` queue.
+   - The method `doAuth` is replaced by `generateAuthResponse`, which returns a `String` instead of a `Header`.
+
+2. Corresponding test update strategy:
+   - Update the test to include the new parameters `HttpHost` and `ChallengeType`.
+   - Modify the setup of `authOptions` to use `AuthScheme` directly.
+   - Adjust the mock setup and verification to use `generateAuthResponse` instead of `authenticate`.
+
+3. Specific content description of updates:
+   - Added `HttpHost host` and `ChallengeType.TARGET` as arguments in the call to `addAuthResponse`.
+   - Changed the type of `authOptions` from `AuthOption` to `AuthScheme`.
+   - Updated the mock setup to use `generateAuthResponse` with the new parameters.
+   - Removed the assertion for credentials as they are no longer part of the `authState` update process.
+   - Updated the verification to check the call to `generateAuthResponse` instead of `authenticate`.
+============================================================
+

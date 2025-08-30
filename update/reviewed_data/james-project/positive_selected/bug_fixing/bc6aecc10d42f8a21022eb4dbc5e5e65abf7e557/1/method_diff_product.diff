@@ -1,0 +1,15 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,8 +1,8 @@
+-    public Mono<Void> delete(MailboxSession session, Mailbox mailbox, Collection<MessageUid> expungedUids) {
++    public Mono<Void> delete(MailboxSession session, MailboxId mailboxId, Collection<MessageUid> expungedUids) {
+         return elasticSearchIndexer
+             .delete(expungedUids.stream()
+-                .map(uid ->  indexIdFor(mailbox, uid))
+-                .collect(Guavate.toImmutableList()),
+-                routingKeyFactory.from(mailbox.getMailboxId()))
++                .map(uid ->  indexIdFor(mailboxId, uid))
++                .collect(toImmutableList()),
++                routingKeyFactory.from(mailboxId))
+             .then();
+     }

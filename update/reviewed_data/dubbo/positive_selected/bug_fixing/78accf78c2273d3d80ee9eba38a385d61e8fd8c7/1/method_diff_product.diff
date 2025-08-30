@@ -1,0 +1,40 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,23 +1,29 @@
+-    public static Map<String, String> getSubProperties(Iterable<PropertySource<?>> propertySources, String prefix) {
++    public static Map<String, Object> getSubProperties(ConfigurableEnvironment environment, String prefix) {
+ 
+-        Map<String, String> subProperties = new LinkedHashMap<String, String>();
++        Map<String, Object> subProperties = new LinkedHashMap<String, Object>();
++
++        MutablePropertySources propertySources = environment.getPropertySources();
+ 
+         String normalizedPrefix = normalizePrefix(prefix);
+-
+-        PropertySourcesPropertyResolver propertyResolver = new PropertySourcesPropertyResolver((PropertySources) propertySources);
+ 
+         for (PropertySource<?> source : propertySources) {
+             if (source instanceof EnumerablePropertySource) {
+                 for (String name : ((EnumerablePropertySource<?>) source).getPropertyNames()) {
+-                    if (name.startsWith(normalizedPrefix)) {
++                    if (!subProperties.containsKey(name) && name.startsWith(normalizedPrefix)) {
+                         String subName = name.substring(normalizedPrefix.length());
+-                        String value = propertyResolver.getProperty(name);
+-                        subProperties.putIfAbsent(subName, value);
++                        if (!subProperties.containsKey(subName)) { // take first one
++                            Object value = source.getProperty(name);
++                            if (value instanceof String) {
++                                // Resolve placeholder
++                                value = environment.resolvePlaceholders((String) value);
++                            }
++                            subProperties.put(subName, value);
++                        }
+                     }
+                 }
+             }
+         }
+ 
+-        return subProperties;
++        return Collections.unmodifiableMap(subProperties);
+ 
+     }

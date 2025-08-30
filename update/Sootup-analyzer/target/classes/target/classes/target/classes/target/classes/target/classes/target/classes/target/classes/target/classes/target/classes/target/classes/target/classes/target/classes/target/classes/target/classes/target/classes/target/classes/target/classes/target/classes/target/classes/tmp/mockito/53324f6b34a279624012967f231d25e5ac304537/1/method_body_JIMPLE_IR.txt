@@ -1,0 +1,63 @@
+
+Starting test method dependency analysis...
+Target class: org.mockito.internal.creation.bytebuddy.InlineByteBuddyMockMakerTest
+Target method: should_provide_reason_for_vm_unsupported
+Found target class: org.mockito.internal.creation.bytebuddy.InlineByteBuddyMockMakerTest
+Found target method: <org.mockito.internal.creation.bytebuddy.InlineByteBuddyMockMakerTest: void should_provide_reason_for_vm_unsupported()>
+
+=== Analyzing Method Body Structure ===
+Method body contains 8 statements:
+  1. [JIdentityStmt] this := @this: org.mockito.internal.creation.bytebuddy.InlineByteBuddyMockMakerTest
+  2. [JAssignStmt] $stack2 = this.<org.mockito.internal.creation.bytebuddy.InlineByteBuddyMockMakerTest: org.mockito.plugins.MockMaker mockMaker>
+    → Assignment statement analysis:
+      Left operand: $stack2 (type: JavaLocal)
+      Right operand: this.<org.mockito.internal.creation.bytebuddy.InlineByteBuddyMockMakerTest: org.mockito.plugins.MockMaker mockMaker> (type: JInstanceFieldRef)
+      → Reading field: <org.mockito.internal.creation.bytebuddy.InlineByteBuddyMockMakerTest: org.mockito.plugins.MockMaker mockMaker>
+  3. [JAssignStmt] $stack3 = (org.mockito.internal.creation.bytebuddy.InlineByteBuddyMockMaker) $stack2
+    → Assignment statement analysis:
+      Left operand: $stack3 (type: JavaLocal)
+      Right operand: (org.mockito.internal.creation.bytebuddy.InlineByteBuddyMockMaker) $stack2 (type: JCastExpr)
+  4. [JAssignStmt] mockable = virtualinvoke $stack3.<org.mockito.internal.creation.bytebuddy.InlineByteBuddyMockMaker: org.mockito.plugins.MockMaker$TypeMockability isTypeMockable(java.lang.Class)>(class [I)
+    → Assignment statement analysis:
+      Left operand: mockable (type: JavaLocal)
+      Right operand: virtualinvoke $stack3.<org.mockito.internal.creation.bytebuddy.InlineByteBuddyMockMaker: org.mockito.plugins.MockMaker$TypeMockability isTypeMockable(java.lang.Class)>(class [I) (type: JVirtualInvokeExpr)
+      → Calling method: <org.mockito.internal.creation.bytebuddy.InlineByteBuddyMockMaker: org.mockito.plugins.MockMaker$TypeMockability isTypeMockable(java.lang.Class)>
+        Invocation type: JVirtualInvokeExpr
+        Target class: org.mockito.internal.creation.bytebuddy.InlineByteBuddyMockMaker
+        Method name: isTypeMockable
+        Parameter types: [java.lang.Class]
+        Arguments:
+          1. class [I (type: ClassConstant)
+  5. [JAssignStmt] $stack4 = interfaceinvoke mockable.<org.mockito.plugins.MockMaker$TypeMockability: java.lang.String nonMockableReason()>()
+    → Assignment statement analysis:
+      Left operand: $stack4 (type: JavaLocal)
+      Right operand: interfaceinvoke mockable.<org.mockito.plugins.MockMaker$TypeMockability: java.lang.String nonMockableReason()>() (type: JInterfaceInvokeExpr)
+      → Calling method: <org.mockito.plugins.MockMaker$TypeMockability: java.lang.String nonMockableReason()>
+        Invocation type: JInterfaceInvokeExpr
+        Target class: org.mockito.plugins.MockMaker$TypeMockability
+        Method name: nonMockableReason
+        Parameter types: []
+  6. [JAssignStmt] $stack5 = staticinvoke <org.assertj.core.api.Assertions: org.assertj.core.api.AbstractCharSequenceAssert assertThat(java.lang.String)>($stack4)
+    → Assignment statement analysis:
+      Left operand: $stack5 (type: JavaLocal)
+      Right operand: staticinvoke <org.assertj.core.api.Assertions: org.assertj.core.api.AbstractCharSequenceAssert assertThat(java.lang.String)>($stack4) (type: JStaticInvokeExpr)
+      → Calling method: <org.assertj.core.api.Assertions: org.assertj.core.api.AbstractCharSequenceAssert assertThat(java.lang.String)>
+        Invocation type: JStaticInvokeExpr
+        Target class: org.assertj.core.api.Assertions
+        Method name: assertThat
+        Parameter types: [java.lang.String]
+        Arguments:
+          1. $stack4 (type: JavaLocal)
+        ★ This is a test-related method call!
+  7. [JInvokeStmt] virtualinvoke $stack5.<org.assertj.core.api.AbstractCharSequenceAssert: org.assertj.core.api.AbstractAssert isEqualTo(java.lang.Object)>("VM does not not support modification of given type")
+    → Method invocation statement analysis:
+      → Calling method: <org.assertj.core.api.AbstractCharSequenceAssert: org.assertj.core.api.AbstractAssert isEqualTo(java.lang.Object)>
+        Invocation type: JVirtualInvokeExpr
+        Target class: org.assertj.core.api.AbstractCharSequenceAssert
+        Method name: isEqualTo
+        Parameter types: [java.lang.Object]
+        Arguments:
+          1. "VM does not not support modification of given type" (type: StringConstant)
+        ★ This is a test-related method call!
+  8. [JReturnVoidStmt] return
+Error occurred during analysis: Failed to apply sootup.java.core.interceptors.TypeAssigner@38c2c309 to <org.mockito.internal.creation.bytebuddy.InlineByteBuddyMockMakerTest: void test_parameters_retention()>

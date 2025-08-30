@@ -1,0 +1,699 @@
+================================================================================
+JAVA FILE COMMIT DIFFERENCE ANALYSIS REPORT
+================================================================================
+Old commit: 865a75e9dbb05070c6b8828b458c73eb82d9cf0b
+New commit: 202b255813119ae8005f42e3e936af80efa9493c
+Scanned file count: 18
+Files with AST changes: 8
+
+============================================================
+File: ta4j-examples/src/main/java/ta4jexamples/loaders/CsvTicksLoader.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: ta4jexamples.loaders
+Class: public class CsvTicksLoader
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 0
+  Total Methods: 2
+    - Public: 2
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final static SimpleDateFormat DATE_FORMAT [DELETE]
+
+PUBLIC METHODS:
+  [public static TimeSeries loadAppleIncSeries()]
+  [public static void main(String args)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: ta4jexamples.loaders
+Class: public class CsvTicksLoader
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 0
+  Total Methods: 2
+    - Public: 2
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final static DateTimeFormatter DATE_FORMAT [ADD]
+
+PUBLIC METHODS:
+  [public static TimeSeries loadAppleIncSeries()]
+  [public static void main(String args)]
+
+
+============================================================
+File: ta4j-examples/src/main/java/ta4jexamples/loaders/CsvTradesLoader.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: ta4jexamples.loaders
+Class: public class CsvTradesLoader
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 4
+    - Public: 2
+    - Private: 2
+    - Protected: 0
+    - Package: 0
+
+PUBLIC METHODS:
+  [public static TimeSeries loadBitstampSeries()]
+  [public static void main(String args)]
+
+PRIVATE METHODS:
+  [private static List buildEmptyTicks(DateTime beginTime, DateTime endTime, int duration)] [DELETE]
+  [private static void removeEmptyTicks(List ticks)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: ta4jexamples.loaders
+Class: public class CsvTradesLoader
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 4
+    - Public: 2
+    - Private: 2
+    - Protected: 0
+    - Package: 0
+
+PUBLIC METHODS:
+  [public static TimeSeries loadBitstampSeries()]
+  [public static void main(String args)]
+
+PRIVATE METHODS:
+  [private static List buildEmptyTicks(ZonedDateTime beginTime, ZonedDateTime endTime, int duration)] [ADD]
+  [private static void removeEmptyTicks(List ticks)]
+
+
+============================================================
+File: ta4j/src/main/java/eu/verdelhan/ta4j/Tick.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 13 members
+  Deleted[DELETE]: 13 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: eu.verdelhan.ta4j
+Class: public class Tick implements Serializable
+
+OVERVIEW:
+  Total Fields: 11
+  Total Constructors: 5
+  Total Methods: 20
+    - Public: 19
+    - Private: 1
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final static long serialVersionUID
+  private Period timePeriod [DELETE]
+  private DateTime endTime [DELETE]
+  private DateTime beginTime [DELETE]
+  private Decimal openPrice
+  private Decimal closePrice
+  private Decimal maxPrice
+  private Decimal minPrice
+  private Decimal amount
+  private Decimal volume
+  private int trades
+
+CONSTRUCTORS:
+  [public Tick(Period timePeriod, DateTime endTime)] [DELETE]
+  [public Tick(DateTime endTime, double openPrice, double highPrice, double lowPrice, double closePrice, double volume)] [DELETE]
+  [public Tick(DateTime endTime, String openPrice, String highPrice, String lowPrice, String closePrice, String volume)] [DELETE]
+  [public Tick(DateTime endTime, Decimal openPrice, Decimal highPrice, Decimal lowPrice, Decimal closePrice, Decimal volume)] [DELETE]
+  [public Tick(Period timePeriod, DateTime endTime, Decimal openPrice, Decimal highPrice, Decimal lowPrice, Decimal closePrice, Decimal volume)] [DELETE]
+
+PUBLIC METHODS:
+  [public Decimal getClosePrice()]
+  [public Decimal getOpenPrice()]
+  [public int getTrades()]
+  [public Decimal getMaxPrice()]
+  [public Decimal getAmount()]
+  [public Decimal getVolume()]
+  [public void addTrade(double tradeAmount, double tradePrice)]
+  [public void addTrade(String tradeAmount, String tradePrice)]
+  [public void addTrade(Decimal tradeAmount, Decimal tradePrice)]
+  [public Decimal getMinPrice()]
+  [public Period getTimePeriod()] [DELETE]
+  [public DateTime getBeginTime()] [DELETE]
+  [public DateTime getEndTime()] [DELETE]
+  [public String toString()]
+  [public boolean inPeriod(DateTime timestamp)] [DELETE]
+  [public boolean isBearish()]
+  [public boolean isBullish()]
+  [public String getDateName()]
+  [public String getSimpleDateName()]
+
+PRIVATE METHODS:
+  [private void checkTimeArguments(Period timePeriod, DateTime endTime)] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: eu.verdelhan.ta4j
+Class: public class Tick implements Serializable
+
+OVERVIEW:
+  Total Fields: 11
+  Total Constructors: 5
+  Total Methods: 20
+    - Public: 19
+    - Private: 1
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final static long serialVersionUID
+  private Duration timePeriod [ADD]
+  private ZonedDateTime endTime [ADD]
+  private ZonedDateTime beginTime [ADD]
+  private Decimal openPrice
+  private Decimal closePrice
+  private Decimal maxPrice
+  private Decimal minPrice
+  private Decimal amount
+  private Decimal volume
+  private int trades
+
+CONSTRUCTORS:
+  [public Tick(Duration timePeriod, ZonedDateTime endTime)] [ADD]
+  [public Tick(ZonedDateTime endTime, double openPrice, double highPrice, double lowPrice, double closePrice, double volume)] [ADD]
+  [public Tick(ZonedDateTime endTime, String openPrice, String highPrice, String lowPrice, String closePrice, String volume)] [ADD]
+  [public Tick(ZonedDateTime endTime, Decimal openPrice, Decimal highPrice, Decimal lowPrice, Decimal closePrice, Decimal volume)] [ADD]
+  [public Tick(Duration timePeriod, ZonedDateTime endTime, Decimal openPrice, Decimal highPrice, Decimal lowPrice, Decimal closePrice, Decimal volume)] [ADD]
+
+PUBLIC METHODS:
+  [public Decimal getClosePrice()]
+  [public Decimal getOpenPrice()]
+  [public int getTrades()]
+  [public Decimal getMaxPrice()]
+  [public Decimal getAmount()]
+  [public Decimal getVolume()]
+  [public void addTrade(double tradeAmount, double tradePrice)]
+  [public void addTrade(String tradeAmount, String tradePrice)]
+  [public void addTrade(Decimal tradeAmount, Decimal tradePrice)]
+  [public Decimal getMinPrice()]
+  [public Duration getTimePeriod()] [ADD]
+  [public ZonedDateTime getBeginTime()] [ADD]
+  [public ZonedDateTime getEndTime()] [ADD]
+  [public String toString()]
+  [public boolean inPeriod(ZonedDateTime timestamp)] [ADD]
+  [public boolean isBearish()]
+  [public boolean isBullish()]
+  [public String getDateName()]
+  [public String getSimpleDateName()]
+
+PRIVATE METHODS:
+  [private void checkTimeArguments(Duration timePeriod, ZonedDateTime endTime)] [ADD]
+
+
+============================================================
+File: ta4j/src/main/java/eu/verdelhan/ta4j/TimeSeries.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 8 members
+  Deleted[DELETE]: 4 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: eu.verdelhan.ta4j
+Class: public class TimeSeries implements Serializable
+
+OVERVIEW:
+  Total Fields: 9
+  Total Constructors: 5
+  Total Methods: 23
+    - Public: 20
+    - Private: 3
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final static long serialVersionUID
+  private final Logger log
+  private final String name
+  private int beginIndex
+  private int endIndex
+  private final List ticks
+  private int maximumTickCount
+  private int removedTicksCount
+  private boolean subSeries
+
+CONSTRUCTORS:
+  [public TimeSeries(String name, List ticks)]
+  [public TimeSeries(List ticks)]
+  [public TimeSeries(String name)]
+  [public TimeSeries()]
+  [private TimeSeries(String name, List ticks, int beginIndex, int endIndex, boolean subSeries)]
+
+PUBLIC METHODS:
+  [public String getName()]
+  [public Tick getTick(int i)]
+  [public Tick getFirstTick()]
+  [public Tick getLastTick()]
+  [public int getTickCount()]
+  [public int getBegin()]
+  [public int getEnd()]
+  [public String getSeriesPeriodDescription()]
+  [public void setMaximumTickCount(int maximumTickCount)]
+  [public int getMaximumTickCount()]
+  [public int getRemovedTicksCount()]
+  [public void addTick(Tick tick)]
+  [public TimeSeries subseries(int beginIndex, int endIndex)]
+  [public TimeSeries subseries(int beginIndex, Period duration)] [DELETE]
+  [public List split(int nbTicks)]
+  [public List split(Period splitDuration, Period sliceDuration)] [DELETE]
+  [public List split(Period duration)] [DELETE]
+  [public TradingRecord run(Strategy strategy)]
+  [public TradingRecord run(Strategy strategy, OrderType orderType)]
+  [public TradingRecord run(Strategy strategy, OrderType orderType, Decimal amount)]
+
+PRIVATE METHODS:
+  [private void removeExceedingTicks()]
+  [private List getSplitBeginIndexes(Period splitDuration)] [DELETE]
+  [private static String buildOutOfBoundsMessage(TimeSeries series, int index)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: eu.verdelhan.ta4j
+Class: public class TimeSeries implements Serializable
+
+OVERVIEW:
+  Total Fields: 9
+  Total Constructors: 5
+  Total Methods: 27
+    - Public: 23
+    - Private: 4
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final static long serialVersionUID
+  private final Logger log
+  private final String name
+  private int beginIndex
+  private int endIndex
+  private final List ticks
+  private int maximumTickCount
+  private int removedTicksCount
+  private boolean subSeries
+
+CONSTRUCTORS:
+  [public TimeSeries(String name, List ticks)]
+  [public TimeSeries(List ticks)]
+  [public TimeSeries(String name)]
+  [public TimeSeries()]
+  [private TimeSeries(String name, List ticks, int beginIndex, int endIndex, boolean subSeries)]
+
+PUBLIC METHODS:
+  [public String getName()]
+  [public Tick getTick(int i)]
+  [public Tick getFirstTick()]
+  [public Tick getLastTick()]
+  [public int getTickCount()]
+  [public int getBegin()]
+  [public int getEnd()]
+  [public String getSeriesPeriodDescription()]
+  [public void setMaximumTickCount(int maximumTickCount)]
+  [public int getMaximumTickCount()]
+  [public int getRemovedTicksCount()]
+  [public void addTick(Tick tick)]
+  [public TimeSeries subseries(int beginIndex, int endIndex)]
+  [public TimeSeries subseries(int beginIndex, Duration duration)] [ADD]
+  [public TimeSeries subseries(int beginIndex, Period period)] [ADD]
+  [public List split(int nbTicks)]
+  [public List split(Duration splitDuration, Duration sliceDuration)] [ADD]
+  [public List split(Period splitPeriod, Period slicePeriod)] [ADD]
+  [public List split(Duration duration)] [ADD]
+  [public List split(Period period)] [ADD]
+  [public TradingRecord run(Strategy strategy)]
+  [public TradingRecord run(Strategy strategy, OrderType orderType)]
+  [public TradingRecord run(Strategy strategy, OrderType orderType, Decimal amount)]
+
+PRIVATE METHODS:
+  [private void removeExceedingTicks()]
+  [private List getSplitBeginIndexes(Duration splitDuration)] [ADD]
+  [private List getSplitBeginIndexes(Period splitPeriod)] [ADD]
+  [private static String buildOutOfBoundsMessage(TimeSeries series, int index)]
+
+
+============================================================
+File: ta4j/src/test/java/eu/verdelhan/ta4j/TickTest.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 2 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: eu.verdelhan.ta4j
+Class: public class TickTest
+
+OVERVIEW:
+  Total Fields: 3
+  Total Constructors: 0
+  Total Methods: 5
+    - Public: 5
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private Tick tick
+  private DateTime beginTime [DELETE]
+  private DateTime endTime [DELETE]
+
+PUBLIC METHODS:
+  [public void setUp()]
+  [public void addTrades()]
+  [public void getTimePeriod()]
+  [public void getBeginTime()]
+  [public void inPeriod()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: eu.verdelhan.ta4j
+Class: public class TickTest
+
+OVERVIEW:
+  Total Fields: 3
+  Total Constructors: 0
+  Total Methods: 5
+    - Public: 5
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private Tick tick
+  private ZonedDateTime beginTime [ADD]
+  private ZonedDateTime endTime [ADD]
+
+PUBLIC METHODS:
+  [public void setUp()]
+  [public void addTrades()]
+  [public void getTimePeriod()]
+  [public void getBeginTime()]
+  [public void inPeriod()]
+
+
+============================================================
+File: ta4j/src/test/java/eu/verdelhan/ta4j/TimeSeriesTest.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: eu.verdelhan.ta4j
+Class: public class TimeSeriesTest
+
+OVERVIEW:
+  Total Fields: 8
+  Total Constructors: 0
+  Total Methods: 30
+    - Public: 30
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private TimeSeries defaultSeries
+  private TimeSeries subSeries
+  private TimeSeries emptySeries
+  private TimeSeries seriesForRun
+  private Strategy strategy
+  private List ticks
+  private String defaultName
+  private DateTime date [DELETE]
+
+PUBLIC METHODS:
+  [public void setUp()]
+  [public void getEndGetBeginGetTickCount()]
+  [public void getSeriesPeriodDescription()]
+  [public void getName()]
+  [public void getTickWithRemovedIndexOnMovingSeriesShouldReturnFirstRemainingTick()]
+  [public void getTickOnMovingAndEmptySeriesShouldThrowException()]
+  [public void getTickWithNegativeIndexShouldThrowException()]
+  [public void getTickWithIndexGreaterThanTickCountShouldThrowException()]
+  [public void getTickOnMovingSeries()]
+  [public void maximumTickCountOnSubserieShouldThrowException()]
+  [public void negativeMaximumTickCountShouldThrowException()]
+  [public void setMaximumTickCount()]
+  [public void addNullTickShouldThrowException()]
+  [public void addTickWithEndTimePriorToSeriesEndTimeShouldThrowException()]
+  [public void addTick()]
+  [public void subseriesWithIndexes()]
+  [public void subseriesOnSeriesWithMaximumTickCountShouldThrowException()]
+  [public void subseriesWithInvalidIndexesShouldThrowException()]
+  [public void subseriesWithDuration()]
+  [public void splitEvery3Ticks()]
+  [public void splitByYearForTwoYearsSubseries()]
+  [public void splitByMonthForOneWeekSubseries()]
+  [public void splitByHour()]
+  [public void runOnWholeSeries()]
+  [public void runOnWholeSeriesWithAmount()]
+  [public void runOnSlice()]
+  [public void runWithOpenEntryBuyLeft()]
+  [public void runWithOpenEntrySellLeft()]
+  [public void runSplitted()]
+  [public void splitted()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: eu.verdelhan.ta4j
+Class: public class TimeSeriesTest
+
+OVERVIEW:
+  Total Fields: 8
+  Total Constructors: 0
+  Total Methods: 32
+    - Public: 32
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private TimeSeries defaultSeries
+  private TimeSeries subSeries
+  private TimeSeries emptySeries
+  private TimeSeries seriesForRun
+  private Strategy strategy
+  private List ticks
+  private String defaultName
+  private ZonedDateTime date [ADD]
+
+PUBLIC METHODS:
+  [public void setUp()]
+  [public void getEndGetBeginGetTickCount()]
+  [public void getSeriesPeriodDescription()]
+  [public void getName()]
+  [public void getTickWithRemovedIndexOnMovingSeriesShouldReturnFirstRemainingTick()]
+  [public void getTickOnMovingAndEmptySeriesShouldThrowException()]
+  [public void getTickWithNegativeIndexShouldThrowException()]
+  [public void getTickWithIndexGreaterThanTickCountShouldThrowException()]
+  [public void getTickOnMovingSeries()]
+  [public void maximumTickCountOnSubserieShouldThrowException()]
+  [public void negativeMaximumTickCountShouldThrowException()]
+  [public void setMaximumTickCount()]
+  [public void addNullTickShouldThrowException()]
+  [public void addTickWithEndTimePriorToSeriesEndTimeShouldThrowException()]
+  [public void addTick()]
+  [public void subseriesWithIndexes()]
+  [public void subseriesOnSeriesWithMaximumTickCountShouldThrowException()]
+  [public void subseriesWithInvalidIndexesShouldThrowException()]
+  [public void subseriesWithDuration()]
+  [public void subseriesWithPeriod()] [ADD]
+  [public void splitEvery3Ticks()]
+  [public void splitByYearForTwoYearsSubseries()]
+  [public void splitByMonthForOneWeekSubseries()]
+  [public void splitByHour()]
+  [public void splitByDay()] [ADD]
+  [public void runOnWholeSeries()]
+  [public void runOnWholeSeriesWithAmount()]
+  [public void runOnSlice()]
+  [public void runWithOpenEntryBuyLeft()]
+  [public void runWithOpenEntrySellLeft()]
+  [public void runSplitted()]
+  [public void splitted()]
+
+
+============================================================
+File: ta4j/src/test/java/eu/verdelhan/ta4j/mocks/MockTick.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 2 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: eu.verdelhan.ta4j.mocks
+Class: public class MockTick extends Tick
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 6
+  Total Methods: 2
+    - Public: 2
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private Decimal amount
+  private int trades
+
+CONSTRUCTORS:
+  [public MockTick(double closePrice)]
+  [public MockTick(double closePrice, double volume)]
+  [public MockTick(DateTime endTime, double closePrice)] [DELETE]
+  [public MockTick(double openPrice, double closePrice, double maxPrice, double minPrice)]
+  [public MockTick(double openPrice, double closePrice, double maxPrice, double minPrice, double volume)]
+  [public MockTick(DateTime endTime, double openPrice, double closePrice, double maxPrice, double minPrice, double amount, double volume, int trades)] [DELETE]
+
+PUBLIC METHODS:
+  [public Decimal getAmount()]
+  [public int getTrades()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: eu.verdelhan.ta4j.mocks
+Class: public class MockTick extends Tick
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 6
+  Total Methods: 2
+    - Public: 2
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private Decimal amount
+  private int trades
+
+CONSTRUCTORS:
+  [public MockTick(double closePrice)]
+  [public MockTick(double closePrice, double volume)]
+  [public MockTick(ZonedDateTime endTime, double closePrice)] [ADD]
+  [public MockTick(double openPrice, double closePrice, double maxPrice, double minPrice)]
+  [public MockTick(double openPrice, double closePrice, double maxPrice, double minPrice, double volume)]
+  [public MockTick(ZonedDateTime endTime, double openPrice, double closePrice, double maxPrice, double minPrice, double amount, double volume, int trades)] [ADD]
+
+PUBLIC METHODS:
+  [public Decimal getAmount()]
+  [public int getTrades()]
+
+
+============================================================
+File: ta4j/src/test/java/eu/verdelhan/ta4j/mocks/MockTimeSeries.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 4 members
+  Deleted[DELETE]: 4 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: eu.verdelhan.ta4j.mocks
+Class: public class MockTimeSeries extends TimeSeries
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 5
+  Total Methods: 4
+    - Public: 0
+    - Private: 4
+    - Protected: 0
+    - Package: 0
+
+CONSTRUCTORS:
+  [public MockTimeSeries(double data)]
+  [public MockTimeSeries(List ticks)]
+  [public MockTimeSeries(double data, DateTime times)] [DELETE]
+  [public MockTimeSeries(DateTime dates)] [DELETE]
+  [public MockTimeSeries()]
+
+PRIVATE METHODS:
+  [private static List doublesToTicks(double data)]
+  [private static List doublesAndTimesToTicks(double data, DateTime times)] [DELETE]
+  [private static List timesToTicks(DateTime dates)] [DELETE]
+  [private static List arbitraryTicks()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: eu.verdelhan.ta4j.mocks
+Class: public class MockTimeSeries extends TimeSeries
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 5
+  Total Methods: 4
+    - Public: 0
+    - Private: 4
+    - Protected: 0
+    - Package: 0
+
+CONSTRUCTORS:
+  [public MockTimeSeries(double data)]
+  [public MockTimeSeries(List ticks)]
+  [public MockTimeSeries(double data, ZonedDateTime times)] [ADD]
+  [public MockTimeSeries(ZonedDateTime dates)] [ADD]
+  [public MockTimeSeries()]
+
+PRIVATE METHODS:
+  [private static List doublesToTicks(double data)]
+  [private static List doublesAndTimesToTicks(double data, ZonedDateTime times)] [ADD]
+  [private static List timesToTicks(ZonedDateTime dates)] [ADD]
+  [private static List arbitraryTicks()]
+

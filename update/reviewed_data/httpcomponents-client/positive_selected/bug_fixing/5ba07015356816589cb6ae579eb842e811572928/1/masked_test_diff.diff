@@ -1,0 +1,74 @@
+diff --git a/httpclient5-cache/src/test/java/org/apache/hc/client5/http/impl/cache/TestCacheValidityPolicy.java b/httpclient5-cache/src/test/java/org/apache/hc/client5/http/impl/cache/TestCacheValidityPolicy.java
+index 0000000..1111111 100644
+--- a/httpclient5-cache/src/test/java/org/apache/hc/client5/http/impl/cache/TestCacheValidityPolicy.java
++++ b/httpclient5-cache/src/test/java/org/apache/hc/client5/http/impl/cache/TestCacheValidityPolicy.java
+     }
+ 
+     @Test
+-    public void testFreshnessLifetimeIsMostRestrictiveOfMaxAgeAndSMaxAge() {
++    public void testFreshnessLifetimeUsesSharedMaxAgeInSharedCache() {
++        // assuming impl represents a shared cache
+         final ResponseCacheControl cacheControl = ResponseCacheControl.builder()
+                 .setMaxAge(10)
+                 .setSharedMaxAge(20)
+                 .build();
+         final HttpCacheEntry entry = HttpTestUtils.makeCacheEntry();
++        assertEquals(TimeValue.ofSeconds(20), impl.getFreshnessLifetime(cacheControl, entry));
++    }
++
++    @Test
++    public void testFreshnessLifetimeUsesMaxAgeWhenSharedMaxAgeNotPresent() {
++        // assuming impl represents a shared cache
++        final ResponseCacheControl cacheControl = ResponseCacheControl.builder()
++                .setMaxAge(10)
++                .build();
++        final HttpCacheEntry entry = HttpTestUtils.makeCacheEntry();
+         assertEquals(TimeValue.ofSeconds(10), impl.getFreshnessLifetime(cacheControl, entry));
+-
+-        final ResponseCacheControl cacheControl2 = ResponseCacheControl.builder()
+-                .setMaxAge(20)
+-                .setSharedMaxAge(10)
+-                .build();
+-        assertEquals(TimeValue.ofSeconds(10), impl.getFreshnessLifetime(cacheControl2, entry));
+     }
+ 
+     @Test
+@@ -227,9 +232,9 @@
+ 
+     @Test
+     public void testHeuristicFreshnessLifetimeDefaultsProperly() {
+-        final TimeValue defaultFreshness = TimeValue.ofSeconds(10);
+-        final HttpCacheEntry entry = HttpTestUtils.makeCacheEntry();
+-        assertEquals(defaultFreshness, impl.getHeuristicFreshnessLifetime(entry, 0.1f, defaultFreshness));
++        final TimeValue defaultFreshness = TimeValue.ofSeconds(0);
++        final HttpCacheEntry entry = HttpTestUtils.makeCacheEntry();
++        assertEquals(defaultFreshness, impl.getHeuristicFreshnessLifetime(entry));
+     }
+ 
+     @Test
+@@ -237,7 +242,7 @@
+         final HttpCacheEntry entry = HttpTestUtils.makeCacheEntry(
+                 new BasicHeader("Date", DateUtils.formatStandardDate(elevenSecondsAgo)),
+                 new BasicHeader("Last-Modified", DateUtils.formatStandardDate(oneSecondAgo)));
+-        assertTrue(TimeValue.isNonNegative(impl.getHeuristicFreshnessLifetime(entry, 0.1f, TimeValue.ofSeconds(10))));
++        assertTrue(TimeValue.isNonNegative(impl.getHeuristicFreshnessLifetime(entry)));
+     }
+ 
+     @Test
+@@ -258,6 +263,16 @@
+             }
+         };
+         assertTrue(impl.isResponseFresh(responseCacheControl, entry, now));
++    }
++
++    @Test
++    public void testHeuristicFreshnessLifetimeCustomProperly() {
++        final CacheConfig cacheConfig = CacheConfig.custom().setHeuristicDefaultLifetime(TimeValue.ofSeconds(10))
++                .setHeuristicCoefficient(0.5f).build();
++        impl = new CacheValidityPolicy(cacheConfig);
++        final TimeValue defaultFreshness = TimeValue.ofSeconds(10);
++        final HttpCacheEntry entry = HttpTestUtils.makeCacheEntry();
++        assertEquals(defaultFreshness, impl.getHeuristicFreshnessLifetime(entry));
+     }
+ 
+     @Test

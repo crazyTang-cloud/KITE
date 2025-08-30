@@ -1,0 +1,8 @@
+    public void testSimilar() throws MathIllegalArgumentException, MathArithmeticException {
+        Vector3D p1  = new Vector3D (1.2, 3.4, -5.8);
+        Vector3D p2  = new Vector3D (3.4, -5.8, 1.2);
+        Line     lA  = new Line(p1, p2);
+        Line     lB  = new Line(p2, p1);
+        Assert.assertTrue(lA.isSimilarTo(lB));
+        Assert.assertTrue(! lA.isSimilarTo(new Line(p1, p1.add(lA.getDirection().orthogonal()))));
+    }

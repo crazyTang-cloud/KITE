@@ -1,0 +1,84 @@
+diff --git a/flink-core/src/test/java/org/apache/flink/api/java/typeutils/runtime/PojoSerializerTest.java b/flink-core/src/test/java/org/apache/flink/api/java/typeutils/runtime/PojoSerializerTest.java
+index 0000000..1111111 100644
+--- a/flink-core/src/test/java/org/apache/flink/api/java/typeutils/runtime/PojoSerializerTest.java
++++ b/flink-core/src/test/java/org/apache/flink/api/java/typeutils/runtime/PojoSerializerTest.java
+ import org.apache.flink.api.common.operators.Keys.ExpressionKeys;
+ import org.apache.flink.api.common.operators.Keys.IncompatibleKeysException;
+ import org.apache.flink.api.common.typeutils.TypeSerializerConfigSnapshot;
+-import org.apache.flink.api.common.typeutils.TypeSerializerSerializationUtil;
++import org.apache.flink.api.common.typeutils.TypeSerializerConfigSnapshotSerializationUtil;
+ import org.apache.flink.api.common.typeutils.UnloadableDummyTypeSerializer;
+ import org.apache.flink.api.common.typeutils.base.DateSerializer;
+ import org.apache.flink.api.common.typeutils.base.DoubleSerializer;
+@@ -297,7 +297,7 @@
+ 		TypeSerializerConfigSnapshot pojoSerializerConfigSnapshot = pojoSerializer1.snapshotConfiguration();
+ 		byte[] serializedConfig;
+ 		try (ByteArrayOutputStream out = new ByteArrayOutputStream()) {
+-			TypeSerializerSerializationUtil.writeSerializerConfigSnapshot(
++			TypeSerializerConfigSnapshotSerializationUtil.writeSerializerConfigSnapshot(
+ 				new DataOutputViewStreamWrapper(out), pojoSerializerConfigSnapshot, pojoSerializer1);
+ 			serializedConfig = out.toByteArray();
+ 		}
+@@ -307,7 +307,7 @@
+ 
+ 		// read configuration again from bytes
+ 		try(ByteArrayInputStream in = new ByteArrayInputStream(serializedConfig)) {
+-			pojoSerializerConfigSnapshot = TypeSerializerSerializationUtil.readSerializerConfigSnapshot(
++			pojoSerializerConfigSnapshot = TypeSerializerConfigSnapshotSerializationUtil.readSerializerConfigSnapshot(
+ 				new DataInputViewStreamWrapper(in), Thread.currentThread().getContextClassLoader());
+ 		}
+ 
+@@ -334,7 +334,7 @@
+ 		TypeSerializerConfigSnapshot pojoSerializerConfigSnapshot = pojoSerializer.snapshotConfiguration();
+ 		byte[] serializedConfig;
+ 		try (ByteArrayOutputStream out = new ByteArrayOutputStream()) {
+-			TypeSerializerSerializationUtil.writeSerializerConfigSnapshot(
++			TypeSerializerConfigSnapshotSerializationUtil.writeSerializerConfigSnapshot(
+ 				new DataOutputViewStreamWrapper(out), pojoSerializerConfigSnapshot, pojoSerializer);
+ 			serializedConfig = out.toByteArray();
+ 		}
+@@ -348,7 +348,7 @@
+ 
+ 		// read configuration from bytes
+ 		try(ByteArrayInputStream in = new ByteArrayInputStream(serializedConfig)) {
+-			pojoSerializerConfigSnapshot = TypeSerializerSerializationUtil.readSerializerConfigSnapshot(
++			pojoSerializerConfigSnapshot = TypeSerializerConfigSnapshotSerializationUtil.readSerializerConfigSnapshot(
+ 				new DataInputViewStreamWrapper(in), Thread.currentThread().getContextClassLoader());
+ 		}
+ 
+@@ -381,7 +381,7 @@
+ 		TypeSerializerConfigSnapshot pojoSerializerConfigSnapshot = pojoSerializer.snapshotConfiguration();
+ 		byte[] serializedConfig;
+ 		try (ByteArrayOutputStream out = new ByteArrayOutputStream()) {
+-			TypeSerializerSerializationUtil.writeSerializerConfigSnapshot(
++			TypeSerializerConfigSnapshotSerializationUtil.writeSerializerConfigSnapshot(
+ 				new DataOutputViewStreamWrapper(out), pojoSerializerConfigSnapshot, pojoSerializer);
+ 			serializedConfig = out.toByteArray();
+ 		}
+@@ -392,7 +392,7 @@
+ 
+ 		// read configuration from bytes
+ 		try(ByteArrayInputStream in = new ByteArrayInputStream(serializedConfig)) {
+-			pojoSerializerConfigSnapshot = TypeSerializerSerializationUtil.readSerializerConfigSnapshot(
++			pojoSerializerConfigSnapshot = TypeSerializerConfigSnapshotSerializationUtil.readSerializerConfigSnapshot(
+ 				new DataInputViewStreamWrapper(in), Thread.currentThread().getContextClassLoader());
+ 		}
+ 
+@@ -440,7 +440,7 @@
+ 		TypeSerializerConfigSnapshot pojoSerializerConfigSnapshot = pojoSerializer.snapshotConfiguration();
+ 		byte[] serializedConfig;
+ 		try (ByteArrayOutputStream out = new ByteArrayOutputStream()) {
+-			TypeSerializerSerializationUtil.writeSerializerConfigSnapshot(
++			TypeSerializerConfigSnapshotSerializationUtil.writeSerializerConfigSnapshot(
+ 				new DataOutputViewStreamWrapper(out), pojoSerializerConfigSnapshot, pojoSerializer);
+ 			serializedConfig = out.toByteArray();
+ 		}
+@@ -453,7 +453,7 @@
+ 
+ 		// read configuration from bytes
+ 		try(ByteArrayInputStream in = new ByteArrayInputStream(serializedConfig)) {
+-			pojoSerializerConfigSnapshot = TypeSerializerSerializationUtil.readSerializerConfigSnapshot(
++			pojoSerializerConfigSnapshot = TypeSerializerConfigSnapshotSerializationUtil.readSerializerConfigSnapshot(
+ 				new DataInputViewStreamWrapper(in), Thread.currentThread().getContextClassLoader());
+ 		}
+ 

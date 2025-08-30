@@ -1,0 +1,29 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,20 +1,14 @@
+-		public boolean release(Throwable cause) {
+-			logicalSlotFuture.completeExceptionally(cause);
++		public void release(Throwable cause) {
++			singleLogicalSlotFuture.completeExceptionally(cause);
+ 
+ 			boolean pendingLogicalSlotRelease = false;
+ 
+-			if (logicalSlotFuture.isDone() && !logicalSlotFuture.isCompletedExceptionally()) {
++			if (singleLogicalSlotFuture.isDone() && !singleLogicalSlotFuture.isCompletedExceptionally()) {
+ 				// we have a single task slot which we first have to release
+-				final LogicalSlot logicalSlot = logicalSlotFuture.getNow(null);
++				final SingleLogicalSlot singleLogicalSlot = singleLogicalSlotFuture.getNow(null);
+ 
+-				if ((logicalSlot != null) && (logicalSlot.isAlive())) {
+-					pendingLogicalSlotRelease = logicalSlot.releaseSlot(cause).isDone();
+-				}
++				singleLogicalSlot.release(cause);
+ 			}
+ 
+-			if (!pendingLogicalSlotRelease) {
+-				parent.releaseChild(getGroupId());
+-			}
+-
+-			return !pendingLogicalSlotRelease;
++			parent.releaseChild(getGroupId());
+ 		}

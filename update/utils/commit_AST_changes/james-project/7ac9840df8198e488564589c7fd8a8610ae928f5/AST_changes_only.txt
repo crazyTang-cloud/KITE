@@ -1,0 +1,127 @@
+================================================================================
+JAVA FILE CHANGE AST NODE SIMPLIFIED REPORT
+================================================================================
+Old commit: 0d3c88b12050cdc65757fbd9060009310db7fefd
+New commit: 7ac9840df8198e488564589c7fd8a8610ae928f5
+Files with AST changes: 5
+
+
+============================================================
+File: mailbox/api/src/main/java/org/apache/james/mailbox/MailboxManager.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox
+Class: MailboxManager
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 0 members
+
+Changed AST nodes:
+  METHODS:
+    package List getAnnotationsByKeysWithAllDepth(MailboxPath mailboxPath, MailboxSession session, Set keys) [ADD]
+    package List getAnnotationsByKeysWithOneDepth(MailboxPath mailboxPath, MailboxSession session, Set keys) [ADD]
+
+============================================================
+File: mailbox/api/src/main/java/org/apache/james/mailbox/model/MailboxAnnotation.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.model
+Class: MailboxAnnotation
+
+Change statistics:
+  Added[ADD]: 6 members
+  Deleted[DELETE]: 9 members
+
+Changed AST nodes:
+  FIELDS:
+    private final MailboxAnnotationKey key [ADD]
+    private static final CharMatcher NAME_ANNOTATION_PATTERN [DELETE]
+    private final String key [DELETE]
+    public final static String SLASH_CHARACTER [DELETE]
+    public final static String TWO_SLASH_CHARACTER [DELETE]
+  CONSTRUCTORS:
+    private MailboxAnnotation(String key, Optional value) [DELETE]
+    private MailboxAnnotation(MailboxAnnotationKey key, Optional value) [ADD]
+  METHODS:
+    public static MailboxAnnotation newInstance(MailboxAnnotationKey key, String value) [ADD]
+    public String getKey() [DELETE]
+    public static MailboxAnnotation nil(MailboxAnnotationKey key) [ADD]
+    public static MailboxAnnotation newInstance(String key, String value) [DELETE]
+    private static boolean isValidKey(String input) [DELETE]
+    public static MailboxAnnotation nil(String key) [DELETE]
+    public int size() [ADD]
+    public MailboxAnnotationKey getKey() [ADD]
+
+============================================================
+File: mailbox/api/src/main/java/org/apache/james/mailbox/model/MailboxAnnotationKey.java
+============================================================
+Status: New file
+Package: org.apache.james.mailbox.model
+Class: MailboxAnnotationKey
+
+Change statistics:
+  Added[ADD]: 10 members
+  Deleted[DELETE]: 0 members
+
+Changed AST nodes:
+  FIELDS:
+    private static final CharMatcher NAME_ANNOTATION_PATTERN [ADD]
+    private final String key [ADD]
+    public final static String SLASH_CHARACTER [ADD]
+    public final static String TWO_SLASH_CHARACTER [ADD]
+  CONSTRUCTORS:
+    public MailboxAnnotationKey(String key) [ADD]
+  METHODS:
+    public String getKey() [ADD]
+    public int countSlash() [ADD]
+    public boolean equals(Object obj) [ADD]
+    public boolean isValid() [ADD]
+    public int hashCode() [ADD]
+
+============================================================
+File: mailbox/api/src/test/java/org/apache/james/mailbox/MailboxManagerTest.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox
+Class: MailboxManagerTest
+
+Change statistics:
+  Added[ADD]: 9 members
+  Deleted[DELETE]: 0 members
+
+Changed AST nodes:
+  FIELDS:
+    private static final MailboxAnnotationKey PRIVATE_CHILD_KEY [ADD]
+    private static final MailboxAnnotationKey SHARED_KEY [ADD]
+    private static final MailboxAnnotationKey PRIVATE_KEY [ADD]
+    private static final MailboxAnnotation PRIVATE_CHILD_ANNOTATION [ADD]
+    private static final MailboxAnnotationKey PRIVATE_GRANDCHILD_KEY [ADD]
+    private static final MailboxAnnotation PRIVATE_GRANDCHILD_ANNOTATION [ADD]
+  METHODS:
+    public void getAnnotationsByKeysWithOneDepthShouldRetriveAnnotationsWithOneDepth() [ADD]
+    public void getAnnotationsByKeysWithAllDepthShouldRetriveAnnotationsWithAllDepth() [ADD]
+    public void getAnnotationsByKeysWithAllDepthShouldThrowExceptionWhenMailboxDoesNotExist() [ADD]
+
+============================================================
+File: mailbox/api/src/test/java/org/apache/james/mailbox/model/MailboxAnnotationTest.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.model
+Class: MailboxAnnotationTest
+
+Change statistics:
+  Added[ADD]: 5 members
+  Deleted[DELETE]: 3 members
+
+Changed AST nodes:
+  FIELDS:
+    private static final String ANY_KEY [DELETE]
+    private static final MailboxAnnotationKey ANY_KEY [ADD]
+    private static final MailboxAnnotationKey ANNOTATION_KEY [ADD]
+    private static final String ANNOTATION_KEY [DELETE]
+  METHODS:
+    public void sizeOfNilAnnotationShouldBeZero() [ADD]
+    public void countSlashShouldReturnRightNumberOfSlash() [ADD]
+    private String buildAnnotationKey(String apartOfKey) [DELETE]
+    public void sizeOfAnnotationShouldBeReturnLengthOfValue() [ADD]

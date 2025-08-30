@@ -1,0 +1,45 @@
+diff --git a/flink-runtime/src/test/java/org/apache/flink/runtime/io/network/buffer/NetworkBufferPoolTest.java b/flink-runtime/src/test/java/org/apache/flink/runtime/io/network/buffer/NetworkBufferPoolTest.java
+index 0000000..1111111 100644
+--- a/flink-runtime/src/test/java/org/apache/flink/runtime/io/network/buffer/NetworkBufferPoolTest.java
++++ b/flink-runtime/src/test/java/org/apache/flink/runtime/io/network/buffer/NetworkBufferPoolTest.java
+ 
+ import org.apache.flink.core.memory.MemoryType;
+ import org.junit.Test;
++
++import java.util.ArrayList;
+ 
+ import static org.junit.Assert.assertEquals;
+ import static org.junit.Assert.assertFalse;
+@@ -47,7 +49,23 @@
+ 			assertTrue(globalPool.isDestroyed());
+ 
+ 			try {
+-				globalPool.createBufferPool(2);
++				globalPool.createBufferPool(2, 2);
++				fail("Should throw an IllegalStateException");
++			}
++			catch (IllegalStateException e) {
++				// yippie!
++			}
++
++			try {
++				globalPool.createBufferPool(2, 10);
++				fail("Should throw an IllegalStateException");
++			}
++			catch (IllegalStateException e) {
++				// yippie!
++			}
++
++			try {
++				globalPool.createBufferPool(2, Integer.MAX_VALUE);
+ 				fail("Should throw an IllegalStateException");
+ 			}
+ 			catch (IllegalStateException e) {
+@@ -60,6 +78,7 @@
+ 		}
+ 
+ 	}
++
+ 	@Test
+ 	
+ }

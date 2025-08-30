@@ -1,0 +1,63 @@
+
+============================================================
+Round 0 - outdated test method
+============================================================
+    public void testToString() {
+        new Assertion<>(
+            "toString() must be concatenation of nested elements",
+            new Immutable<>("a", "b", "c").toString(),
+            new IsEqual<>("a, b, c")
+        ).affirm();
+    }
+============================================================
+
+
+============================================================
+Round 0 - error message
+============================================================
+D:\identification_update\update\repository\cactoos\src\test\java\org\cactoos\list\ImmutableTest.java:467:13
+java: 无法推断org.cactoos.list.Immutable<>的类型参数
+  原因: 无法推断类型变量 T
+    (实际参数列表和形式参数列表长度不同)
+
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+public void testToString() {
+    List<String> list = Arrays.asList("a", "b", "c");
+    new Assertion<>(
+        "toString() must be concatenation of nested elements",
+        new Immutable<>(list).toString(),
+        new IsEqual<>(list.toString())
+    ).affirm();
+}
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+1. Main change point identification based on diff analysis:
+   - The `toString()` method in the production code now directly calls `this.list.toString()`, which means the test should expect the output format of a standard list's `toString()` method.
+
+2. Problem localization and solutions based on error messages:
+   - The error message indicates a type inference issue with the `Immutable` constructor when using varargs. The constructor accepting varargs was removed, and now the constructor requires a `List<T>` as an argument.
+
+3. Precise repair strategies based on key code lines:
+   - The test function was updated to create a `List<String>` using `Arrays.asList("a", "b", "c")` and pass it to the `Immutable` constructor. This resolves the type inference issue and aligns with the new constructor signature.
+
+4. Specific content description of updates and verification points:
+   - The test now verifies that the `toString()` method of `Immutable` returns the same result as the `toString()` method of a standard list, which is the expected behavior after the production code change.
+
+5. Real basis for each code change:
+   - The change from using varargs to using a `List` is based on the removal of the varargs constructor in the production code. The expectation of the `toString()` output format is based on the change in the production code to use `this.list.toString()`.
+============================================================
+

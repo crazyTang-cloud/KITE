@@ -1,0 +1,52 @@
+diff --git a/mailet/standard/src/test/java/org/apache/james/transport/mailets/utils/MimeMessageModifierTest.java b/mailet/standard/src/test/java/org/apache/james/transport/mailets/utils/MimeMessageModifierTest.java
+index 0000000..1111111 100644
+--- a/mailet/standard/src/test/java/org/apache/james/transport/mailets/utils/MimeMessageModifierTest.java
++++ b/mailet/standard/src/test/java/org/apache/james/transport/mailets/utils/MimeMessageModifierTest.java
+ 
+     @Test
+     public void buildNewSubjectShouldPrefixOriginalSubjectWhenSubjectIsNull() throws Exception {
++        MimeMessage message = new MimeMessage(Session.getDefaultInstance(new Properties()));
+         String prefix = "prefix";
+         String originalSubject = "original subject";
+-        Optional<String> newSubject = MimeMessageModifier.buildNewSubject(prefix, originalSubject, null);
++        Optional<String> newSubject = new MimeMessageModifier(message).buildNewSubject(prefix, originalSubject, null);
+ 
+         assertThat(newSubject.get()).isEqualTo(prefix + " " + originalSubject);
+     }
+ 
+     @Test
+     public void buildNewSubjectShouldPrefixNewSubjectWhenSubjectIsGiven() throws Exception {
++        MimeMessage message = new MimeMessage(Session.getDefaultInstance(new Properties()));
+         String prefix = "prefix";
+         String originalSubject = "original subject";
+         String subject = "new subject";
+-        Optional<String> newSubject = MimeMessageModifier.buildNewSubject(prefix, originalSubject, subject);
++        Optional<String> newSubject = new MimeMessageModifier(message).buildNewSubject(prefix, originalSubject, subject);
+ 
+         assertThat(newSubject.get()).isEqualTo(prefix + " " + subject);
+     }
+ 
+     @Test
+     public void buildNewSubjectShouldReplaceSubjectWhenPrefixIsNull() throws Exception {
++        MimeMessage message = new MimeMessage(Session.getDefaultInstance(new Properties()));
+         String prefix = null;
+         String originalSubject = "original subject";
+         String subject = "new subject";
+-        Optional<String> newSubject = MimeMessageModifier.buildNewSubject(prefix, originalSubject, subject);
++        Optional<String> newSubject = new MimeMessageModifier(message).buildNewSubject(prefix, originalSubject, subject);
+ 
+         assertThat(newSubject.get()).isEqualTo(subject);
+     }
+@@ -115,10 +118,11 @@
+ 
+     @Test
+     public void buildNewSubjectShouldReplaceSubjectWithPrefixWhenSubjectIsEmpty() throws Exception {
++        MimeMessage message = new MimeMessage(Session.getDefaultInstance(new Properties()));
+         String prefix = "prefix";
+         String originalSubject = "original subject";
+         String subject = "";
+-        Optional<String> newSubject = MimeMessageModifier.buildNewSubject(prefix, originalSubject, subject);
++        Optional<String> newSubject = new MimeMessageModifier(message).buildNewSubject(prefix, originalSubject, subject);
+ 
+         assertThat(newSubject.get()).isEqualTo(prefix);
+     }

@@ -1,0 +1,29 @@
+diff --git a/server/data/data-library/src/test/java/org/apache/james/domainlist/lib/AbstractDomainListTest.java b/server/data/data-library/src/test/java/org/apache/james/domainlist/lib/AbstractDomainListTest.java
+index 0000000..1111111 100644
+--- a/server/data/data-library/src/test/java/org/apache/james/domainlist/lib/AbstractDomainListTest.java
++++ b/server/data/data-library/src/test/java/org/apache/james/domainlist/lib/AbstractDomainListTest.java
+     public void testAddRemoveContainsSameDomain() throws DomainListException {
+         domainList.addDomain(DOMAIN_1);
+         domainList.removeDomain(DOMAIN_1);
+-        assertThat(domainList.getDomains()).isNull();
++        assertThat(domainList.getDomains()).isEmpty();
+     }
+ 
+     @Test(expected = DomainListException.class)
+@@ -153,12 +153,10 @@
+     /**
+      * Delete all possible domains from database.
+      */
+-    private void deleteAll() {
+-        deleteWithoutError(DOMAIN_1);
+-        deleteWithoutError(DOMAIN_2);
+-        deleteWithoutError(DOMAIN_3);
+-        deleteWithoutError(DOMAIN_4);
+-        deleteWithoutError(DOMAIN_5);
++    private void deleteAll() throws DomainListException {
++        for (String domain : domainList.getDomains()) {
++            deleteWithoutError(domain);
++        }
+     }
+ 
+     private void deleteWithoutError(String domain) {

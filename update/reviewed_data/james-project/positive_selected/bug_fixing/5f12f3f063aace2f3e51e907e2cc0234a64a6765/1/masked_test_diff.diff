@@ -1,0 +1,24 @@
+diff --git a/server/protocols/jmap/src/test/java/org/apache/james/jmap/methods/JmapResponseWriterImplTest.java b/server/protocols/jmap/src/test/java/org/apache/james/jmap/methods/JmapResponseWriterImplTest.java
+index 0000000..1111111 100644
+--- a/server/protocols/jmap/src/test/java/org/apache/james/jmap/methods/JmapResponseWriterImplTest.java
++++ b/server/protocols/jmap/src/test/java/org/apache/james/jmap/methods/JmapResponseWriterImplTest.java
+         responseClass.id = expectedId;
+ 
+         JmapResponseWriterImpl jmapResponseWriterImpl = new JmapResponseWriterImpl(ImmutableSet.of(new Jdk8Module()));
+-        ProtocolResponse response = jmapResponseWriterImpl.formatMethodResponse(ProtocolRequest.deserialize(nodes), responseClass);
++        ProtocolResponse response = jmapResponseWriterImpl.formatMethodResponse(
++                JmapResponse
++                .forRequest(ProtocolRequest.deserialize(nodes))
++                .response(responseClass)
++                .build());
+ 
+         assertThat(response.getMethod()).isEqualTo(expectedMethod);
+         assertThat(response.getResults().findValue("id").asText()).isEqualTo(expectedId);
+         assertThat(response.getClientId()).isEqualTo(ClientId.of(expectedClientId));
+     }
+ 
+-    private static class ResponseClass implements JmapResponse {
++    private static class ResponseClass {
+ 
+         @SuppressWarnings("unused")
+         public String id;

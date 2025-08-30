@@ -1,0 +1,153 @@
+diff --git a/httpclient5-cache/src/test/java/org/apache/hc/client5/http/impl/cache/TestCacheValidityPolicy.java b/httpclient5-cache/src/test/java/org/apache/hc/client5/http/impl/cache/TestCacheValidityPolicy.java
+index 0000000..1111111 100644
+--- a/httpclient5-cache/src/test/java/org/apache/hc/client5/http/impl/cache/TestCacheValidityPolicy.java
++++ b/httpclient5-cache/src/test/java/org/apache/hc/client5/http/impl/cache/TestCacheValidityPolicy.java
+ import static org.junit.jupiter.api.Assertions.assertTrue;
+ 
+ import java.time.Instant;
+-import java.util.Date;
+ 
+ import org.apache.hc.client5.http.cache.HttpCacheEntry;
+ import org.apache.hc.client5.http.utils.DateUtils;
+@@ -141,7 +140,7 @@
+     @Test
+     public void testResidentTimeSecondsIsTimeSinceResponseTime() {
+         final HttpCacheEntry entry = HttpTestUtils.makeCacheEntry(now, sixSecondsAgo);
+-        assertEquals(TimeValue.ofSeconds(6), impl.getResidentTime(entry, DateUtils.toDate(now)));
++        assertEquals(TimeValue.ofSeconds(6), impl.getResidentTime(entry, now));
+     }
+ 
+     @Test
+@@ -237,9 +236,9 @@
+         final HttpCacheEntry entry = HttpTestUtils.makeCacheEntry();
+         impl = new CacheValidityPolicy() {
+             @Override
+-            public TimeValue getCurrentAge(final HttpCacheEntry e, final Date d) {
+-                assertSame(entry, e);
+-                assertEquals(DateUtils.toDate(now), d);
++            public TimeValue getCurrentAge(final HttpCacheEntry e, final Instant d) {
++                assertSame(entry, e);
++                assertEquals(now, d);
+                 return TimeValue.ofSeconds(6);
+             }
+             @Override
+@@ -248,7 +247,7 @@
+                 return TimeValue.ofSeconds(10);
+             }
+         };
+-        assertTrue(impl.isResponseFresh(entry, DateUtils.toDate(now)));
++        assertTrue(impl.isResponseFresh(entry, now));
+     }
+ 
+     @Test
+@@ -256,8 +255,8 @@
+         final HttpCacheEntry entry = HttpTestUtils.makeCacheEntry();
+         impl = new CacheValidityPolicy() {
+             @Override
+-            public TimeValue getCurrentAge(final HttpCacheEntry e, final Date d) {
+-                assertEquals(DateUtils.toDate(now), d);
++            public TimeValue getCurrentAge(final HttpCacheEntry e, final Instant d) {
++                assertEquals(now, d);
+                 assertSame(entry, e);
+                 return TimeValue.ofSeconds(6);
+             }
+@@ -267,7 +266,7 @@
+                 return TimeValue.ofSeconds(6);
+             }
+         };
+-        assertFalse(impl.isResponseFresh(entry, DateUtils.toDate(now)));
++        assertFalse(impl.isResponseFresh(entry, now));
+     }
+ 
+     @Test
+@@ -275,8 +274,8 @@
+         final HttpCacheEntry entry = HttpTestUtils.makeCacheEntry();
+         impl = new CacheValidityPolicy() {
+             @Override
+-            public TimeValue getCurrentAge(final HttpCacheEntry e, final Date d) {
+-                assertEquals(DateUtils.toDate(now), d);
++            public TimeValue getCurrentAge(final HttpCacheEntry e, final Instant d) {
++                assertEquals(now, d);
+                 assertSame(entry, e);
+                 return TimeValue.ofSeconds(10);
+             }
+@@ -286,7 +285,7 @@
+                 return TimeValue.ofSeconds(6);
+             }
+         };
+-        assertFalse(impl.isResponseFresh(entry, DateUtils.toDate(now)));
++        assertFalse(impl.isResponseFresh(entry, now));
+     }
+ 
+     @Test
+@@ -408,7 +407,7 @@
+         };
+         final HttpCacheEntry entry = HttpTestUtils.makeCacheEntry(now, now, headers);
+         final HttpRequest req = new BasicHttpRequest("GET","/");
+-        assertTrue(impl.mayReturnStaleIfError(req, entry, DateUtils.toDate(now)));
++        assertTrue(impl.mayReturnStaleIfError(req, entry, now));
+     }
+ 
+     @Test
+@@ -420,7 +419,7 @@
+         final HttpCacheEntry entry = HttpTestUtils.makeCacheEntry(now, now, headers);
+         final HttpRequest req = new BasicHttpRequest("GET","/");
+         req.setHeader("Cache-Control","stale-if-error=15");
+-        assertTrue(impl.mayReturnStaleIfError(req, entry, DateUtils.toDate(now)));
++        assertTrue(impl.mayReturnStaleIfError(req, entry, now));
+     }
+ 
+     @Test
+@@ -431,7 +430,7 @@
+         };
+         final HttpCacheEntry entry = HttpTestUtils.makeCacheEntry(now, now, headers);
+         final HttpRequest req = new BasicHttpRequest("GET","/");
+-        assertFalse(impl.mayReturnStaleIfError(req, entry, DateUtils.toDate(now)));
++        assertFalse(impl.mayReturnStaleIfError(req, entry, now));
+     }
+ 
+     @Test
+@@ -443,7 +442,7 @@
+         final HttpCacheEntry entry = HttpTestUtils.makeCacheEntry(now, now, headers);
+         final HttpRequest req = new BasicHttpRequest("GET","/");
+         req.setHeader("Cache-Control","stale-if-error=1");
+-        assertFalse(impl.mayReturnStaleIfError(req, entry, DateUtils.toDate(now)));
++        assertFalse(impl.mayReturnStaleIfError(req, entry, now));
+     }
+ 
+     @Test
+@@ -451,7 +450,7 @@
+         final Header[] headers = new Header[] { new BasicHeader("Cache-control", "public") };
+         final HttpCacheEntry entry = HttpTestUtils.makeCacheEntry(headers);
+ 
+-        assertFalse(impl.mayReturnStaleWhileRevalidating(entry, DateUtils.toDate(now)));
++        assertFalse(impl.mayReturnStaleWhileRevalidating(entry, now));
+     }
+ 
+     @Test
+@@ -462,7 +461,7 @@
+         };
+         final HttpCacheEntry entry = HttpTestUtils.makeCacheEntry(now, now, headers);
+ 
+-        assertTrue(impl.mayReturnStaleWhileRevalidating(entry, DateUtils.toDate(now)));
++        assertTrue(impl.mayReturnStaleWhileRevalidating(entry, now));
+     }
+ 
+     @Test
+@@ -474,7 +473,7 @@
+         };
+         final HttpCacheEntry entry = HttpTestUtils.makeCacheEntry(now, now, headers);
+ 
+-        assertFalse(impl.mayReturnStaleWhileRevalidating(entry, DateUtils.toDate(now)));
++        assertFalse(impl.mayReturnStaleWhileRevalidating(entry, now));
+     }
+ 
+     @Test
+@@ -485,6 +484,6 @@
+         };
+         final HttpCacheEntry entry = HttpTestUtils.makeCacheEntry(now, now, headers);
+ 
+-        assertFalse(impl.mayReturnStaleWhileRevalidating(entry, DateUtils.toDate(now)));
++        assertFalse(impl.mayReturnStaleWhileRevalidating(entry, now));
+     }
+ }

@@ -1,0 +1,23 @@
+diff --git a/server/blob/blob-union/src/main/java/org/apache/james/blob/union/UnionBlobStore.java b/server/blob/blob-union/src/main/java/org/apache/james/blob/union/UnionBlobStore.java
+index 07d08301364..19911967b39 100644
+--- a/server/blob/blob-union/src/main/java/org/apache/james/blob/union/UnionBlobStore.java
++++ b/server/blob/blob-union/src/main/java/org/apache/james/blob/union/UnionBlobStore.java
+@@ -105,14 +105,14 @@ public Mono<BlobId> save(String data) {
+     }
+ 
+     @Override
+-    public Mono<BlobId> save(InputStream data, long contentLength) {
++    public Mono<BlobId> save(InputStream data) {
+         try {
+             return saveToCurrentFallbackIfFails(
+-                Mono.defer(() -> currentBlobStore.save(data, contentLength)),
+-                () -> Mono.defer(() -> legacyBlobStore.save(data, contentLength)));
++                Mono.defer(() -> currentBlobStore.save(data)),
++                () -> Mono.defer(() -> legacyBlobStore.save(data)));
+         } catch (Exception e) {
+             LOGGER.error("exception directly happens while saving InputStream data, fall back to legacy blob store", e);
+-            return legacyBlobStore.save(data, contentLength);
++            return legacyBlobStore.save(data);
+         }
+     }
+ 

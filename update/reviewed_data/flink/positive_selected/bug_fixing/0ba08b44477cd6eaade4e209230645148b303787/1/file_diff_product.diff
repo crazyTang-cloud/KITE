@@ -1,0 +1,20 @@
+diff --git a/flink-runtime/src/main/java/org/apache/flink/runtime/rpc/akka/AkkaRpcService.java b/flink-runtime/src/main/java/org/apache/flink/runtime/rpc/akka/AkkaRpcService.java
+index 6a6a85db234d2..429802158d12c 100644
+--- a/flink-runtime/src/main/java/org/apache/flink/runtime/rpc/akka/AkkaRpcService.java
++++ b/flink-runtime/src/main/java/org/apache/flink/runtime/rpc/akka/AkkaRpcService.java
+@@ -276,12 +276,12 @@ public ScheduledExecutor getScheduledExecutor() {
+ 	}
+ 
+ 	@Override
+-	public void scheduleRunnable(Runnable runnable, long delay, TimeUnit unit) {
++	public ScheduledFuture<?> scheduleRunnable(Runnable runnable, long delay, TimeUnit unit) {
+ 		checkNotNull(runnable, "runnable");
+ 		checkNotNull(unit, "unit");
+-		checkArgument(delay >= 0, "delay must be zero or larger");
++		checkArgument(delay >= 0L, "delay must be zero or larger");
+ 
+-		actorSystem.scheduler().scheduleOnce(new FiniteDuration(delay, unit), runnable, actorSystem.dispatcher());
++		return internalScheduledExecutor.schedule(runnable, delay, unit);
+ 	}
+ 
+ 	@Override

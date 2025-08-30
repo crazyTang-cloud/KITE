@@ -1,0 +1,311 @@
+================================================================================
+JAVA FILE COMMIT DIFFERENCE ANALYSIS REPORT
+================================================================================
+Old commit: 63d296c15ce8dce260b312c114abfde2cba38034
+New commit: d5dd8af1e71599656b167bec0a1ddaa05102ff69
+Scanned file count: 6
+Files with AST changes: 4
+
+============================================================
+File: nephele/nephele-common/src/main/java/eu/stratosphere/nephele/io/ChannelSelector.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: eu.stratosphere.nephele.io
+Class: public interface ChannelSelector extends IOReadableWritable
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 1
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 1
+
+PACKAGE METHODS:
+  [package void selectChannels(T record, boolean channelFlags)] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: eu.stratosphere.nephele.io
+Class: public interface ChannelSelector extends IOReadableWritable
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 1
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 1
+
+PACKAGE METHODS:
+  [package int selectChannels(T record, int numberOfOutpuChannels)] [ADD]
+
+
+============================================================
+File: nephele/nephele-common/src/main/java/eu/stratosphere/nephele/io/DefaultChannelSelector.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 2 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: eu.stratosphere.nephele.io
+Class: public class DefaultChannelSelector implements ChannelSelector
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 0
+  Total Methods: 3
+    - Public: 3
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private int nextChannelToSendTo [DELETE]
+
+PUBLIC METHODS:
+  [public void selectChannels(T record, boolean channelFlags)] [DELETE]
+  [public void read(DataInput in)]
+  [public void write(DataOutput out)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: eu.stratosphere.nephele.io
+Class: public class DefaultChannelSelector implements ChannelSelector
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 1
+  Total Methods: 3
+    - Public: 3
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final int nextChannelToSendTo [ADD]
+
+CONSTRUCTORS:
+  [public DefaultChannelSelector()] [ADD]
+
+PUBLIC METHODS:
+  [public int selectChannels(T record, int numberOfOutpuChannels)] [ADD]
+  [public void read(DataInput in)]
+  [public void write(DataOutput out)]
+
+
+============================================================
+File: nephele/nephele-common/src/main/java/eu/stratosphere/nephele/io/OutputGate.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 0 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: eu.stratosphere.nephele.io
+Class: public class OutputGate extends Gate
+
+OVERVIEW:
+  Total Fields: 7
+  Total Constructors: 2
+  Total Methods: 24
+    - Public: 23
+    - Private: 1
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final static Log LOG
+  private ArrayList outputChannels
+  private ChannelSelector channelSelector
+  private boolean channelFlags [DELETE]
+  private OutputGateListener outputGateListeners
+  private final EventNotificationManager eventNotificationManager
+  private Thread executingThread
+
+CONSTRUCTORS:
+  [public OutputGate(Class inputClass, int index)]
+  [public OutputGate(Class inputClass, int index, ChannelSelector channelSelector)]
+
+PUBLIC METHODS:
+  [public void removeOutputChannel(ChannelID outputChannelID)]
+  [public void removeAllOutputChannels()]
+  [public AbstractOutputChannel replaceChannel(ChannelID oldChannelID, ChannelType newChannelType)]
+  [public boolean isInputGate()]
+  [public int getNumberOfOutputChannels()]
+  [public AbstractOutputChannel getOutputChannel(int pos)]
+  [public NetworkOutputChannel createNetworkOutputChannel(ChannelID channelID, CompressionLevel compressionLevel)]
+  [public FileOutputChannel createFileOutputChannel(ChannelID channelID, CompressionLevel compressionLevel)]
+  [public InMemoryOutputChannel createInMemoryOutputChannel(ChannelID channelID, CompressionLevel compressionLevel)]
+  [public void requestClose()]
+  [public boolean isClosed()]
+  [public void writeRecord(T record)]
+  [public void read(DataInput in)]
+  [public void write(DataOutput out)]
+  [public ArrayList getOutputChannels()]
+  [public void registerOutputGateListener(OutputGateListener outputGateListener)]
+  [public String toString()]
+  [public void subscribeToEvent(EventListener eventListener, Class eventType)]
+  [public void unsubscribeFromEvent(EventListener eventListener, Class eventType)]
+  [public void publishEvent(AbstractTaskEvent event)]
+  [public void deliverEvent(AbstractTaskEvent event)]
+  [public void flush()]
+  [public void channelCapacityExhausted(int channelIndex)]
+
+PRIVATE METHODS:
+  [private void addOutputChannel(AbstractOutputChannel outputChannel)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: eu.stratosphere.nephele.io
+Class: public class OutputGate extends Gate
+
+OVERVIEW:
+  Total Fields: 6
+  Total Constructors: 2
+  Total Methods: 24
+    - Public: 23
+    - Private: 1
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final static Log LOG
+  private ArrayList outputChannels
+  private ChannelSelector channelSelector
+  private OutputGateListener outputGateListeners
+  private final EventNotificationManager eventNotificationManager
+  private Thread executingThread
+
+CONSTRUCTORS:
+  [public OutputGate(Class inputClass, int index)]
+  [public OutputGate(Class inputClass, int index, ChannelSelector channelSelector)]
+
+PUBLIC METHODS:
+  [public void removeOutputChannel(ChannelID outputChannelID)]
+  [public void removeAllOutputChannels()]
+  [public AbstractOutputChannel replaceChannel(ChannelID oldChannelID, ChannelType newChannelType)]
+  [public boolean isInputGate()]
+  [public int getNumberOfOutputChannels()]
+  [public AbstractOutputChannel getOutputChannel(int pos)]
+  [public NetworkOutputChannel createNetworkOutputChannel(ChannelID channelID, CompressionLevel compressionLevel)]
+  [public FileOutputChannel createFileOutputChannel(ChannelID channelID, CompressionLevel compressionLevel)]
+  [public InMemoryOutputChannel createInMemoryOutputChannel(ChannelID channelID, CompressionLevel compressionLevel)]
+  [public void requestClose()]
+  [public boolean isClosed()]
+  [public void writeRecord(T record)]
+  [public void read(DataInput in)]
+  [public void write(DataOutput out)]
+  [public ArrayList getOutputChannels()]
+  [public void registerOutputGateListener(OutputGateListener outputGateListener)]
+  [public String toString()]
+  [public void subscribeToEvent(EventListener eventListener, Class eventType)]
+  [public void unsubscribeFromEvent(EventListener eventListener, Class eventType)]
+  [public void publishEvent(AbstractTaskEvent event)]
+  [public void deliverEvent(AbstractTaskEvent event)]
+  [public void flush()]
+  [public void channelCapacityExhausted(int channelIndex)]
+
+PRIVATE METHODS:
+  [private void addOutputChannel(AbstractOutputChannel outputChannel)]
+
+
+============================================================
+File: pact/pact-runtime/src/main/java/eu/stratosphere/pact/runtime/task/util/OutputEmitter.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 4 members
+  Deleted[DELETE]: 4 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: eu.stratosphere.pact.runtime.task.util
+Class: public class OutputEmitter implements ChannelSelector
+
+OVERVIEW:
+  Total Fields: 3
+  Total Constructors: 3
+  Total Methods: 7
+    - Public: 3
+    - Private: 4
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private ShipStrategy strategy
+  private byte salt
+  private int nextChannelToSendTo
+
+CONSTRUCTORS:
+  [public OutputEmitter()]
+  [public OutputEmitter(ShipStrategy strategy)]
+  [public OutputEmitter(ShipStrategy strategy, byte salt)]
+
+PUBLIC METHODS:
+  [public void selectChannels(KeyValuePair record, boolean channelFlags)] [DELETE]
+  [public void read(DataInput in)]
+  [public void write(DataOutput out)]
+
+PRIVATE METHODS:
+  [private void robin(boolean channelFlags)] [DELETE]
+  [private void broadcast(boolean channelFlags)] [DELETE]
+  [private void partition(KeyValuePair pair, boolean channelFlags)] [DELETE]
+  [private int getPartition(K key, int numberOfChannels)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: eu.stratosphere.pact.runtime.task.util
+Class: public class OutputEmitter implements ChannelSelector
+
+OVERVIEW:
+  Total Fields: 3
+  Total Constructors: 3
+  Total Methods: 7
+    - Public: 3
+    - Private: 4
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private ShipStrategy strategy
+  private byte salt
+  private int nextChannelToSendTo
+
+CONSTRUCTORS:
+  [public OutputEmitter()]
+  [public OutputEmitter(ShipStrategy strategy)]
+  [public OutputEmitter(ShipStrategy strategy, byte salt)]
+
+PUBLIC METHODS:
+  [public int selectChannels(KeyValuePair pair, int numberOfChannels)] [ADD]
+  [public void read(DataInput in)]
+  [public void write(DataOutput out)]
+
+PRIVATE METHODS:
+  [private int robin(int numberOfChannels)] [ADD]
+  [private int broadcast(int numberOfChannels)] [ADD]
+  [private int partition(KeyValuePair pair, int numberOfChannels)] [ADD]
+  [private int getPartition(K key, int numberOfChannels)]
+

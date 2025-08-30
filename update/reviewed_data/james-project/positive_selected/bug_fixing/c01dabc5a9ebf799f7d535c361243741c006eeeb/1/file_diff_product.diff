@@ -1,0 +1,28 @@
+diff --git a/mailbox/store/src/main/java/org/apache/james/mailbox/store/quota/DefaultUserQuotaRootResolver.java b/mailbox/store/src/main/java/org/apache/james/mailbox/store/quota/DefaultUserQuotaRootResolver.java
+index 0b420c47654..d7f54d905bb 100644
+--- a/mailbox/store/src/main/java/org/apache/james/mailbox/store/quota/DefaultUserQuotaRootResolver.java
++++ b/mailbox/store/src/main/java/org/apache/james/mailbox/store/quota/DefaultUserQuotaRootResolver.java
+@@ -39,7 +39,6 @@
+ 
+ import com.google.common.base.Preconditions;
+ import com.google.common.base.Splitter;
+-import com.google.common.collect.Lists;
+ 
+ public class DefaultUserQuotaRootResolver implements UserQuotaRootResolver {
+ 
+@@ -109,12 +108,11 @@ public QuotaRoot fromString(String serializedQuotaRoot) throws MailboxException
+     }
+ 
+     @Override
+-    public List<MailboxPath> retrieveAssociatedMailboxes(QuotaRoot quotaRoot, MailboxSession mailboxSession) throws MailboxException {
++    public List<Mailbox> retrieveAssociatedMailboxes(QuotaRoot quotaRoot, MailboxSession mailboxSession) throws MailboxException {
+         List<String> parts = QUOTA_ROOT_DESERIALIZER.toParts(quotaRoot.getValue());
+         String namespace = parts.get(0);
+         String user = parts.get(1);
+-        return Lists.transform(factory.getMailboxMapper(mailboxSession)
+-            .findMailboxWithPathLike(new MailboxPath(namespace, user, "%")),
+-            Mailbox::generateAssociatedPath);
++        return factory.getMailboxMapper(mailboxSession)
++            .findMailboxWithPathLike(new MailboxPath(namespace, user, "%"));
+     }
+ }

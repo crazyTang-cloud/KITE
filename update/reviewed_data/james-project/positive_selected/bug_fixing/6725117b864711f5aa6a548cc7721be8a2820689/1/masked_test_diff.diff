@@ -1,0 +1,39 @@
+diff --git a/server/protocols/jmap/src/test/java/org/apache/james/jmap/model/GetMessagesRequestTest.java b/server/protocols/jmap/src/test/java/org/apache/james/jmap/model/GetMessagesRequestTest.java
+index 0000000..1111111 100644
+--- a/server/protocols/jmap/src/test/java/org/apache/james/jmap/model/GetMessagesRequestTest.java
++++ b/server/protocols/jmap/src/test/java/org/apache/james/jmap/model/GetMessagesRequestTest.java
+     @Test
+     public void shouldAllowOptionalAccountId() {
+         GetMessagesRequest result = GetMessagesRequest.builder()
+-                .ids(MessageId.of("user|inbox|1"))
++                .ids(ImmutableList.of(MessageId.of("user|inbox|1")))
+                 .build();
+         assertThat(result).isNotNull();
+         assertThat(result.getAccountId()).isEmpty();
+@@ -49,7 +49,7 @@
+     public void shouldAllowEmptyMessagesList() {
+         GetMessagesRequest result = GetMessagesRequest.builder()
+                 .accountId("accountId")
+-                .ids()
++                .ids(ImmutableList.of())
+                 .build();
+         assertThat(result).isNotNull();
+         assertThat(result.getIds()).isEmpty();
+@@ -59,7 +59,7 @@
+     public void shouldAllowAbsentPropertyList() {
+         GetMessagesRequest result = GetMessagesRequest.builder()
+                 .accountId("accountId")
+-                .ids()
++                .ids(ImmutableList.of())
+                 .build();
+         assertThat(result).isNotNull();
+         assertThat(result.getProperties().getOptionalMessageProperties()).isEmpty();
+@@ -73,7 +73,7 @@
+     public void shouldConvertPropertiesWhenMessageAndHeaderPropertiesAreGiven() {
+         GetMessagesRequest result = GetMessagesRequest.builder()
+                 .accountId("accountId")
+-                .ids()
++                .ids(ImmutableList.of())
+                 .properties(ImmutableList.of("id", "headers.subject", "threadId", "headers.test"))
+                 .build();
+         assertThat(result).isNotNull();

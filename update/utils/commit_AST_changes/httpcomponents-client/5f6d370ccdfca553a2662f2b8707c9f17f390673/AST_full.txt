@@ -1,0 +1,223 @@
+================================================================================
+JAVA FILE COMMIT DIFFERENCE ANALYSIS REPORT
+================================================================================
+Old commit: b9e2bbc7783827d0e333e2af3be45592ce909da0
+New commit: 5f6d370ccdfca553a2662f2b8707c9f17f390673
+Scanned file count: 4
+Files with AST changes: 2
+
+============================================================
+File: httpclient5-cache/src/main/java/org/apache/hc/client5/http/impl/cache/CachedResponseSuitabilityChecker.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cache
+Class: class CachedResponseSuitabilityChecker
+
+OVERVIEW:
+  Total Fields: 6
+  Total Constructors: 2
+  Total Methods: 16
+    - Public: 3
+    - Private: 13
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private static final Logger LOG
+  private final boolean sharedCache
+  private final boolean useHeuristicCaching
+  private final float heuristicCoefficient
+  private final TimeValue heuristicDefaultLifetime
+  private final CacheValidityPolicy validityStrategy
+
+CONSTRUCTORS:
+  [package CachedResponseSuitabilityChecker(CacheValidityPolicy validityStrategy, CacheConfig config)]
+  [package CachedResponseSuitabilityChecker(CacheConfig config)]
+
+PUBLIC METHODS:
+  [public boolean canCachedResponseBeUsed(HttpHost host, HttpRequest request, HttpCacheEntry entry, Instant now)] [DELETE]
+  [public boolean isConditional(HttpRequest request)]
+  [public boolean allConditionalsMatch(HttpRequest request, HttpCacheEntry entry, Instant now)]
+
+PRIVATE METHODS:
+  [private boolean isFreshEnough(HttpCacheEntry entry, HttpRequest request, Instant now)]
+  [private boolean originInsistsOnFreshness(HttpCacheEntry entry)]
+  [private long getMaxStale(HttpRequest request)]
+  [private boolean isGet(HttpRequest request)]
+  [private boolean entryIsNotA204Response(HttpCacheEntry entry)]
+  [private boolean cacheEntryDoesNotContainMethodAndEntity(HttpCacheEntry entry)]
+  [private boolean hasUnsupportedCacheEntryForGet(HttpRequest request, HttpCacheEntry entry)]
+  [private boolean hasUnsupportedConditionalHeaders(HttpRequest request)]
+  [private boolean hasSupportedEtagValidator(HttpRequest request)]
+  [private boolean hasSupportedLastModifiedValidator(HttpRequest request)]
+  [private boolean etagValidatorMatches(HttpRequest request, HttpCacheEntry entry)]
+  [private boolean lastModifiedValidatorMatches(HttpRequest request, HttpCacheEntry entry, Instant now)]
+  [private boolean hasValidDateField(HttpRequest request, String headerName)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cache
+Class: class CachedResponseSuitabilityChecker
+
+OVERVIEW:
+  Total Fields: 6
+  Total Constructors: 2
+  Total Methods: 17
+    - Public: 4
+    - Private: 13
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private static final Logger LOG
+  private final boolean sharedCache
+  private final boolean useHeuristicCaching
+  private final float heuristicCoefficient
+  private final TimeValue heuristicDefaultLifetime
+  private final CacheValidityPolicy validityStrategy
+
+CONSTRUCTORS:
+  [package CachedResponseSuitabilityChecker(CacheValidityPolicy validityStrategy, CacheConfig config)]
+  [package CachedResponseSuitabilityChecker(CacheConfig config)]
+
+PUBLIC METHODS:
+  [public boolean canCachedResponseBeUsed(HttpRequest request, HttpCacheEntry entry, Instant now)] [ADD]
+  [public boolean isConditional(HttpRequest request)]
+  [public boolean isGetRequestWithHeadCacheEntry(HttpRequest request, HttpCacheEntry entry)] [ADD]
+  [public boolean allConditionalsMatch(HttpRequest request, HttpCacheEntry entry, Instant now)]
+
+PRIVATE METHODS:
+  [private boolean isFreshEnough(HttpCacheEntry entry, HttpRequest request, Instant now)]
+  [private boolean originInsistsOnFreshness(HttpCacheEntry entry)]
+  [private long getMaxStale(HttpRequest request)]
+  [private boolean isGet(HttpRequest request)]
+  [private boolean entryIsNotA204Response(HttpCacheEntry entry)]
+  [private boolean cacheEntryDoesNotContainMethodAndEntity(HttpCacheEntry entry)]
+  [private boolean hasUnsupportedCacheEntryForGet(HttpRequest request, HttpCacheEntry entry)]
+  [private boolean hasUnsupportedConditionalHeaders(HttpRequest request)]
+  [private boolean hasSupportedEtagValidator(HttpRequest request)]
+  [private boolean hasSupportedLastModifiedValidator(HttpRequest request)]
+  [private boolean etagValidatorMatches(HttpRequest request, HttpCacheEntry entry)]
+  [private boolean lastModifiedValidatorMatches(HttpRequest request, HttpCacheEntry entry, Instant now)]
+  [private boolean hasValidDateField(HttpRequest request, String headerName)]
+
+
+============================================================
+File: httpclient5-cache/src/test/java/org/apache/hc/client5/http/impl/cache/TestCachedResponseSuitabilityChecker.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 0 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cache
+Class: public class TestCachedResponseSuitabilityChecker
+
+OVERVIEW:
+  Total Fields: 8
+  Total Constructors: 0
+  Total Methods: 22
+    - Public: 21
+    - Private: 1
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private Instant now
+  private Instant elevenSecondsAgo
+  private Instant tenSecondsAgo
+  private Instant nineSecondsAgo
+  private HttpHost host
+  private HttpRequest request
+  private HttpCacheEntry entry
+  private CachedResponseSuitabilityChecker impl
+
+PUBLIC METHODS:
+  [public void setUp()]
+  [public void testNotSuitableIfContentLengthHeaderIsWrong()]
+  [public void testSuitableIfCacheEntryIsFresh()]
+  [public void testNotSuitableIfCacheEntryIsNotFresh()]
+  [public void testNotSuitableIfRequestHasNoCache()]
+  [public void testNotSuitableIfAgeExceedsRequestMaxAge()]
+  [public void testSuitableIfFreshAndAgeIsUnderRequestMaxAge()]
+  [public void testSuitableIfFreshAndFreshnessLifetimeGreaterThanRequestMinFresh()]
+  [public void testNotSuitableIfFreshnessLifetimeLessThanRequestMinFresh()]
+  [public void testSuitableEvenIfStaleButPermittedByRequestMaxStale()]
+  [public void testNotSuitableIfStaleButTooStaleForRequestMaxStale()]
+  [public void testMalformedCacheControlMaxAgeRequestHeaderCausesUnsuitableEntry()]
+  [public void testMalformedCacheControlMinFreshRequestHeaderCausesUnsuitableEntry()]
+  [public void testSuitableIfCacheEntryIsHeuristicallyFreshEnough()]
+  [public void testSuitableIfCacheEntryIsHeuristicallyFreshEnoughByDefault()]
+  [public void testSuitableIfRequestMethodisHEAD()]
+  [public void testNotSuitableIfRequestMethodIsGETAndEntryResourceIsNull()]
+  [public void testNotSuitableForGETIfEntryDoesNotSpecifyARequestMethodOrEntity()]
+  [public void testSuitableForGETIfEntryDoesNotSpecifyARequestMethodButContainsEntity()]
+  [public void testSuitableForGETIfHeadResponseCachingEnabledAndEntryDoesNotSpecifyARequestMethodButContains204Response()]
+  [public void testSuitableForHEADIfHeadResponseCachingEnabledAndEntryDoesNotSpecifyARequestMethod()]
+
+PRIVATE METHODS:
+  [private HttpCacheEntry getEntry(Header headers)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cache
+Class: public class TestCachedResponseSuitabilityChecker
+
+OVERVIEW:
+  Total Fields: 8
+  Total Constructors: 0
+  Total Methods: 23
+    - Public: 22
+    - Private: 1
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private Instant now
+  private Instant elevenSecondsAgo
+  private Instant tenSecondsAgo
+  private Instant nineSecondsAgo
+  private HttpHost host
+  private HttpRequest request
+  private HttpCacheEntry entry
+  private CachedResponseSuitabilityChecker impl
+
+PUBLIC METHODS:
+  [public void setUp()]
+  [public void testNotSuitableIfContentLengthHeaderIsWrong()]
+  [public void testSuitableIfCacheEntryIsFresh()]
+  [public void testNotSuitableIfCacheEntryIsNotFresh()]
+  [public void testNotSuitableIfRequestHasNoCache()]
+  [public void testNotSuitableIfAgeExceedsRequestMaxAge()]
+  [public void testSuitableIfFreshAndAgeIsUnderRequestMaxAge()]
+  [public void testSuitableIfFreshAndFreshnessLifetimeGreaterThanRequestMinFresh()]
+  [public void testNotSuitableIfFreshnessLifetimeLessThanRequestMinFresh()]
+  [public void testSuitableEvenIfStaleButPermittedByRequestMaxStale()]
+  [public void testNotSuitableIfStaleButTooStaleForRequestMaxStale()]
+  [public void testMalformedCacheControlMaxAgeRequestHeaderCausesUnsuitableEntry()]
+  [public void testMalformedCacheControlMinFreshRequestHeaderCausesUnsuitableEntry()]
+  [public void testSuitableIfCacheEntryIsHeuristicallyFreshEnough()]
+  [public void testSuitableIfCacheEntryIsHeuristicallyFreshEnoughByDefault()]
+  [public void testSuitableIfRequestMethodisHEAD()]
+  [public void testNotSuitableIfRequestMethodIsGETAndEntryResourceIsNull()]
+  [public void testNotSuitableForGETIfEntryDoesNotSpecifyARequestMethodOrEntity()]
+  [public void testSuitableForGETIfEntryDoesNotSpecifyARequestMethodButContainsEntity()]
+  [public void testSuitableForGETIfHeadResponseCachingEnabledAndEntryDoesNotSpecifyARequestMethodButContains204Response()]
+  [public void testSuitableForHEADIfHeadResponseCachingEnabledAndEntryDoesNotSpecifyARequestMethod()]
+  [public void testNotSuitableIfGetRequestWithHeadCacheEntry()] [ADD]
+
+PRIVATE METHODS:
+  [private HttpCacheEntry getEntry(Header headers)]
+

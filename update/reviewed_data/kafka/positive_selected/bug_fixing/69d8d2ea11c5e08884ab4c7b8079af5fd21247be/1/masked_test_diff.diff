@@ -1,0 +1,20 @@
+diff --git a/connect/runtime/src/test/java/org/apache/kafka/connect/runtime/rest/RestServerTest.java b/connect/runtime/src/test/java/org/apache/kafka/connect/runtime/rest/RestServerTest.java
+index 0000000..1111111 100644
+--- a/connect/runtime/src/test/java/org/apache/kafka/connect/runtime/rest/RestServerTest.java
++++ b/connect/runtime/src/test/java/org/apache/kafka/connect/runtime/rest/RestServerTest.java
+ import org.apache.kafka.clients.CommonClientConfigs;
+ import org.apache.kafka.connect.rest.ConnectRestExtension;
+ import org.apache.kafka.connect.runtime.Herder;
++import org.apache.kafka.connect.runtime.HerderProvider;
+ import org.apache.kafka.connect.runtime.WorkerConfig;
+ import org.apache.kafka.connect.runtime.distributed.DistributedConfig;
+ import org.apache.kafka.connect.runtime.isolation.Plugins;
+@@ -190,7 +191,7 @@
+ 
+ 
+         server = new RestServer(workerConfig);
+-        server.start(herder);
++        server.start(new HerderProvider(herder), herder.plugins());
+ 
+         Response response = request("/connectors")
+                 .header("Referer", origin + "/page")

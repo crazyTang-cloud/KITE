@@ -1,0 +1,57 @@
+
+============================================================
+Round 0 - outdated test method
+============================================================
+    public void testConvergenceOnFunctionAccuracy() {
+        BracketingNthOrderBrentSolver solver =
+                new BracketingNthOrderBrentSolver(1.0e-12, 1.0e-10, 0.001, 3);
+        QuinticFunction f = new QuinticFunction();
+        double result = solver.solve(20, f, 0.2, 0.9, 0.4, AllowedSolutions.BELOW_SIDE);
+        Assert.assertEquals(0, f.value(result), solver.getFunctionValueAccuracy());
+        Assert.assertTrue(f.value(result) <= 0);
+        Assert.assertTrue(result - 0.5 > solver.getAbsoluteAccuracy());
+        result = solver.solve(20, f, -0.9, -0.2,  -0.4, AllowedSolutions.ABOVE_SIDE);
+        Assert.assertEquals(0, f.value(result), solver.getFunctionValueAccuracy());
+        Assert.assertTrue(f.value(result) >= 0);
+        Assert.assertTrue(result + 0.5 < -solver.getAbsoluteAccuracy());
+    }
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+public void testConvergenceOnFunctionAccuracy() {
+        BracketingNthOrderBrentSolver solver =
+                new BracketingNthOrderBrentSolver(1.0e-12, 1.0e-10, 0.001, 3);
+        QuinticFunction f = new QuinticFunction();
+        double result = solver.solve(20, f, 0.2, 0.9, 0.4, AllowedSolution.BELOW_SIDE);
+        Assert.assertEquals(0, f.value(result), solver.getFunctionValueAccuracy());
+        Assert.assertTrue(f.value(result) <= 0);
+        Assert.assertTrue(result - 0.5 > solver.getAbsoluteAccuracy());
+        result = solver.solve(20, f, -0.9, -0.2,  -0.4, AllowedSolution.ABOVE_SIDE);
+        Assert.assertEquals(0, f.value(result), solver.getFunctionValueAccuracy());
+        Assert.assertTrue(f.value(result) >= 0);
+        Assert.assertTrue(result + 0.5 < -solver.getAbsoluteAccuracy());
+    }
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+1. Identified main change points:
+   - The production function signature changed from using `AllowedSolutions` to `AllowedSolution`. This indicates a change in the type or name of the parameter being passed to the `solve` method.
+
+2. Corresponding test update strategy:
+   - Update the test function to reflect the change in the parameter type/name from `AllowedSolutions` to `AllowedSolution`. This ensures that the test function is compatible with the updated production function signature.
+
+3. Specific content description of updates:
+   - In the test function `testConvergenceOnFunctionAccuracy`, the parameter `AllowedSolutions.BELOW_SIDE` and `AllowedSolutions.ABOVE_SIDE` were updated to `AllowedSolution.BELOW_SIDE` and `AllowedSolution.ABOVE_SIDE` respectively. This change aligns the test function with the updated production function signature, ensuring that the correct type is used when calling the `solve` method.
+============================================================
+

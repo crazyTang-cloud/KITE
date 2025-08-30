@@ -1,0 +1,17 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,10 +1,10 @@
+-    public void addAddressMapping(String user, Domain domain, String address) throws RecipientRewriteTableException {
++    public void addAddressMapping(MappingSource source, String address) throws RecipientRewriteTableException {
+         Mapping mapping = Mapping.address(address)
+             .appendDomainFromThrowingSupplierIfNone(this::defaultDomain);
+ 
+         checkHasValidAddress(mapping);
+-        checkDuplicateMapping(user, domain, mapping);
++        checkDuplicateMapping(source, mapping);
+ 
+-        LOGGER.info("Add address mapping => {} for user: {} domain: {}", mapping, user, domain.name());
+-        addMapping(user, domain, mapping);
++        LOGGER.info("Add address mapping => {} for source: {}", mapping, source.asString());
++        addMapping(source, mapping);
+     }

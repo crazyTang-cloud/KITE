@@ -1,0 +1,12 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,7 +1,7 @@
+-    public Publisher<Void> store(MessageId messageId, Preview preview) {
++    public Publisher<Void> store(MessageId messageId, MessageFastViewPrecomputedProperties precomputedProperties) {
+         checkMessage(messageId);
+ 
+         return cassandraAsyncExecutor.executeVoid(storeStatement.bind()
+             .setUUID(MESSAGE_ID, ((CassandraMessageId) messageId).get())
+-            .setString(PREVIEW, preview.getValue()));
++            .setString(PREVIEW, precomputedProperties.getPreview().getValue()));
+     }

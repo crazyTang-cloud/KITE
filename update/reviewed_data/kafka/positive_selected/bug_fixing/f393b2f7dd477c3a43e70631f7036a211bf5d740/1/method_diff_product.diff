@@ -1,0 +1,19 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,10 +1,11 @@
+-    public void connecting(String id, long now) {
++    public void connecting(String id, long now, String host, ClientDnsLookup clientDnsLookup) throws UnknownHostException {
+         if (nodeState.containsKey(id)) {
+-            NodeConnectionState node = nodeState.get(id);
+-            node.lastConnectAttemptMs = now;
+-            node.state = ConnectionState.CONNECTING;
++            NodeConnectionState connectionState = nodeState.get(id);
++            connectionState.lastConnectAttemptMs = now;
++            connectionState.state = ConnectionState.CONNECTING;
++            connectionState.moveToNextAddress();
+         } else {
+             nodeState.put(id, new NodeConnectionState(ConnectionState.CONNECTING, now,
+-                this.reconnectBackoffInitMs));
++                this.reconnectBackoffInitMs, ClientUtils.resolve(host, clientDnsLookup)));
+         }
+     }

@@ -1,0 +1,1051 @@
+================================================================================
+JAVA FILE COMMIT DIFFERENCE ANALYSIS REPORT
+================================================================================
+Old commit: df5d0e0d6eb23430020eb3a81cc1fc2cf10dcec5
+New commit: cb7e8e6e30fa349874c6a93080c88c6d6a10dc25
+Scanned file count: 16
+Files with AST changes: 13
+
+============================================================
+File: nephele/nephele-server/src/main/java/eu/stratosphere/nephele/io/channels/FileBufferManager.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 4 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: eu.stratosphere.nephele.io.channels
+Class: public class FileBufferManager
+
+OVERVIEW:
+  Total Fields: 3
+  Total Constructors: 1
+  Total Methods: 6
+    - Public: 6
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private static final Log LOG
+  private final String tmpDir
+  private Map dataSources
+
+CONSTRUCTORS:
+  [public FileBufferManager(String tmpDir)] [DELETE]
+
+PUBLIC METHODS:
+  [public void registerExternalDataSourceForChannel(ChannelID sourceChannelID, String filename)]
+  [public void registerExternalDataSourceForChannel(ChannelID sourceChannelID, File file)]
+  [public FileChannel getFileChannelForReading(ChannelID sourceChannelID)]
+  [public FileChannel getFileChannelForWriting(ChannelID sourceChannelID)]
+  [public void reportFileBufferAsConsumed(ChannelID sourceChannelID)]
+  [public void reportEndOfWritePhase(ChannelID sourceChannelID)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: eu.stratosphere.nephele.io.channels
+Class: public final class FileBufferManager
+
+OVERVIEW:
+  Total Fields: 4
+  Total Constructors: 1
+  Total Methods: 8
+    - Public: 8
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private static final Log LOG
+  private static FileBufferManager fileBufferManager [ADD]
+  private final String tmpDir
+  private Map dataSources
+
+CONSTRUCTORS:
+  [private FileBufferManager()] [ADD]
+
+PUBLIC METHODS:
+  [public void registerExternalDataSourceForChannel(ChannelID sourceChannelID, String filename)]
+  [public void registerExternalDataSourceForChannel(ChannelID sourceChannelID, File file)]
+  [public FileChannel getFileChannelForReading(ChannelID sourceChannelID)]
+  [public FileChannel getFileChannelForWriting(ChannelID sourceChannelID)]
+  [public void reportFileBufferAsConsumed(ChannelID sourceChannelID)]
+  [public void reportEndOfWritePhase(ChannelID sourceChannelID)]
+  [public synchronized static FileBufferManager getFileBufferManager()] [ADD]
+  [public void shutDown()] [ADD]
+
+
+============================================================
+File: nephele/nephele-server/src/main/java/eu/stratosphere/nephele/taskmanager/bytebuffered/ByteBufferedChannelManager.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 6 members
+  Deleted[DELETE]: 41 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: eu.stratosphere.nephele.taskmanager.bytebuffered
+Class: public class ByteBufferedChannelManager
+
+OVERVIEW:
+  Total Fields: 28
+  Total Constructors: 1
+  Total Methods: 24
+    - Public: 17
+    - Private: 4
+    - Protected: 0
+    - Package: 3
+
+FIELDS:
+  private static final Log LOG
+  private static final int DEFAULT_NUMBER_OF_READ_BUFFERS [DELETE]
+  private static final int DEFAULT_NUMBER_OF_WRITE_BUFFERS [DELETE]
+  private static final int DEFAULT_BUFFER_SIZE_IN_BYTES [DELETE]
+  private static final boolean DEFAULT_ALLOW_SPILLING [DELETE]
+  private static final int DEFAULT_NUMBER_OF_OUTGOING_CONNECTION_THREADS [DELETE]
+  private static final int DEFAULT_NUMBER_OF_INCOMING_CONNECTION_THREADS [DELETE]
+  private static final int DEFAULT_NUMBER_OF_CONNECTION_RETRIES [DELETE]
+  private final Deque emptyReadBuffers [DELETE]
+  private final Deque emptyWriteBuffers [DELETE]
+  private final Map queuedIncomingTransferEnvelopes [DELETE]
+  private final Map registeredChannels
+  private final Map connectionAddresses [DELETE]
+  private final Map outgoingConnections [DELETE]
+  private final Map incomingConnections [DELETE]
+  private final Set registeredOutOfWriteBuffersListeners [DELETE]
+  private final FileBufferManager fileBufferManager [DELETE]
+  private final List outgoingConnectionThreads [DELETE]
+  private final List incomingConnectionThreads [DELETE]
+  private final int minimumQueueLengthForThrottling [DELETE]
+  private final int maximumQueueLengthForThrottling [DELETE]
+  private final int bufferSizeInBytes [DELETE]
+  private final boolean isSpillingAllowed [DELETE]
+  private final ChannelLookupProtocol channelLookupService
+  private final int numberOfConnectionRetries [DELETE]
+  private final int numberOfReadBuffers [DELETE]
+  private final int numberOfWriteBuffers [DELETE]
+  private final InstanceConnectionInfo localConnectionInfo
+
+CONSTRUCTORS:
+  [public ByteBufferedChannelManager(ChannelLookupProtocol channelLookupService, InstanceConnectionInfo localInstanceConnectionInfo, String tmpDir)] [DELETE]
+
+PUBLIC METHODS:
+  [public void registerOutOfWriterBuffersListener(OutOfByteBuffersListener listener)] [DELETE]
+  [public void unregisterOutOfWriterBuffersLister(OutOfByteBuffersListener listener)] [DELETE]
+  [public Buffer requestEmptyReadBuffer(int minimumSizeOfBuffer, ChannelID sourceChannelID)] [DELETE]
+  [public void registerByteBufferedInputChannel(AbstractByteBufferedInputChannel byteBufferedInputChannel)]
+  [public void registerByteBufferedOutputChannel(AbstractByteBufferedOutputChannel byteBufferedOutputChannel, ByteBufferedOutputChannelGroup channelGroup)]
+  [public void unregisterByteBufferedInputChannel(AbstractByteBufferedInputChannel byteBufferedInputChannel)]
+  [public void unregisterByteBufferedOutputChannel(AbstractByteBufferedOutputChannel byteBufferedOutputChannel)]
+  [public IncomingConnection registerIncomingConnection(IncomingConnectionID incomingConnectionID, ReadableByteChannel readableByteChannel)] [DELETE]
+  [public void unregisterIncomingConnection(IncomingConnectionID incomingConnectionID, ReadableByteChannel readableByteChannel)] [DELETE]
+  [public void queueIncomingTransferEnvelope(TransferEnvelope transferEnvelope)]
+  [public int getNumberOfQueuedOutgoingEnvelopes(ChannelID sourceChannelID)] [DELETE]
+  [public void shutdown()]
+  [public void dumpMemoryReadBuffersToDisk()] [DELETE]
+  [public void reportIOExceptionForAllInputChannels(IOException ioe)]
+  [public void reportIOExceptionForOutputChannel(ChannelID sourceChannelID, IOException ioe)]
+  [public int getMaximumBufferSize()] [DELETE]
+  [public FileBufferManager getFileBufferManager()] [DELETE]
+
+PACKAGE METHODS:
+  [package BufferPairResponse requestEmptyWriteBuffers(BufferPairRequest bufferPairRequest)] [DELETE]
+  [package BufferPairResponse requestEmptyReadBuffers(BufferPairRequest bufferPairRequest)] [DELETE]
+  [package void queueOutgoingTransferEnvelope(TransferEnvelope transferEnvelope)] [DELETE]
+
+PRIVATE METHODS:
+  [private OutgoingConnectionThread getOutgoingConnectionThread()] [DELETE]
+  [private IncomingConnectionThread getIncomingConnectionThread()] [DELETE]
+  [private OutgoingConnection createOutgoingConnection(InetSocketAddress connectionAddress)] [DELETE]
+  [private InetSocketAddress getPeerConnectionAddress(ChannelID sourceChannelID)] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: eu.stratosphere.nephele.taskmanager.bytebuffered
+Class: public final class ByteBufferedChannelManager implements TransferEnvelopeDispatcher
+
+OVERVIEW:
+  Total Fields: 6
+  Total Constructors: 1
+  Total Methods: 11
+    - Public: 11
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private static final Log LOG
+  private final BufferProvider bufferProvider [ADD]
+  private final Map registeredChannels
+  private final NetworkConnectionManager networkConnectionManager [ADD]
+  private final ChannelLookupProtocol channelLookupService
+  private final InstanceConnectionInfo localConnectionInfo
+
+CONSTRUCTORS:
+  [public ByteBufferedChannelManager(ChannelLookupProtocol channelLookupService, InstanceConnectionInfo localInstanceConnectionInfo)] [ADD]
+
+PUBLIC METHODS:
+  [public void registerByteBufferedInputChannel(AbstractByteBufferedInputChannel byteBufferedInputChannel)]
+  [public void registerByteBufferedOutputChannel(AbstractByteBufferedOutputChannel byteBufferedOutputChannel, ByteBufferedOutputChannelGroup channelGroup)]
+  [public void unregisterByteBufferedInputChannel(AbstractByteBufferedInputChannel byteBufferedInputChannel)]
+  [public void unregisterByteBufferedOutputChannel(AbstractByteBufferedOutputChannel byteBufferedOutputChannel)]
+  [public void queueIncomingTransferEnvelope(TransferEnvelope transferEnvelope)]
+  [public void shutdown()]
+  [public void reportIOExceptionForAllInputChannels(IOException ioe)]
+  [public void reportIOExceptionForOutputChannel(ChannelID sourceChannelID, IOException ioe)]
+  [public BufferProvider getBufferProvider()] [ADD]
+  [public NetworkConnectionManager getNetworkConnectionManager()] [ADD]
+  [public void processEnvelope(TransferEnvelope transferEnvelope)] [ADD]
+
+
+============================================================
+File: nephele/nephele-server/src/main/java/eu/stratosphere/nephele/taskmanager/bytebuffered/ByteBufferedInputChannelWrapper.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 6 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: eu.stratosphere.nephele.taskmanager.bytebuffered
+Class: public class ByteBufferedInputChannelWrapper implements ByteBufferedInputChannelBroker, ByteBufferedChannelWrapper
+
+OVERVIEW:
+  Total Fields: 7
+  Total Constructors: 1
+  Total Methods: 11
+    - Public: 8
+    - Private: 2
+    - Protected: 0
+    - Package: 1
+
+FIELDS:
+  private static final Log LOG
+  private final AbstractByteBufferedInputChannel byteBufferedInputChannel
+  private final ByteBufferedChannelManager byteBufferedChannelManager [DELETE]
+  private final int minimumQueueLengthForThrottling [DELETE]
+  private final int maximumQueueLengthForThrottling [DELETE]
+  private final Queue queuedEnvelopes
+  private Buffer uncompressedDataBuffer
+
+CONSTRUCTORS:
+  [public ByteBufferedInputChannelWrapper(AbstractByteBufferedInputChannel byteBufferedInputChannel, ByteBufferedChannelManager byteBufferedChannelManager, int minimumQueueLengthForThrottling, int maximumQueueLengthForThrottling)] [DELETE]
+
+PUBLIC METHODS:
+  [public BufferPairResponse getReadBufferToConsume()]
+  [public void releaseConsumedReadBuffer()]
+  [public void transferEventToOutputChannel(AbstractEvent event)]
+  [public void reportIOException(IOException ioe)]
+  [public ChannelID getChannelID()]
+  [public ChannelID getConnectedChannelID()]
+  [public JobID getJobID()]
+  [public boolean isInputChannel()]
+
+PACKAGE METHODS:
+  [package void queueIncomingTransferEnvelope(TransferEnvelope transferEnvelope)]
+
+PRIVATE METHODS:
+  [private void startThrottling()] [DELETE]
+  [private void stopThrottling()] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: eu.stratosphere.nephele.taskmanager.bytebuffered
+Class: public class ByteBufferedInputChannelWrapper implements ByteBufferedInputChannelBroker, ByteBufferedChannelWrapper
+
+OVERVIEW:
+  Total Fields: 6
+  Total Constructors: 1
+  Total Methods: 9
+    - Public: 8
+    - Private: 0
+    - Protected: 0
+    - Package: 1
+
+FIELDS:
+  private static final Log LOG
+  private final AbstractByteBufferedInputChannel byteBufferedInputChannel
+  private final TransferEnvelopeDispatcher transferEnvelopeDispatcher [ADD]
+  private final ReadBufferProvider readBufferProvider [ADD]
+  private final Queue queuedEnvelopes
+  private Buffer uncompressedDataBuffer
+
+CONSTRUCTORS:
+  [public ByteBufferedInputChannelWrapper(AbstractByteBufferedInputChannel byteBufferedInputChannel, TransferEnvelopeDispatcher transferEnvelopeDispatcher, ReadBufferProvider readBufferProvider)] [ADD]
+
+PUBLIC METHODS:
+  [public BufferPairResponse getReadBufferToConsume()]
+  [public void releaseConsumedReadBuffer()]
+  [public void transferEventToOutputChannel(AbstractEvent event)]
+  [public void reportIOException(IOException ioe)]
+  [public ChannelID getChannelID()]
+  [public ChannelID getConnectedChannelID()]
+  [public JobID getJobID()]
+  [public boolean isInputChannel()]
+
+PACKAGE METHODS:
+  [package void queueIncomingTransferEnvelope(TransferEnvelope transferEnvelope)]
+
+
+============================================================
+File: nephele/nephele-server/src/main/java/eu/stratosphere/nephele/taskmanager/bytebuffered/ByteBufferedOutputChannelGroup.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 2 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: eu.stratosphere.nephele.taskmanager.bytebuffered
+Class: public class ByteBufferedOutputChannelGroup
+
+OVERVIEW:
+  Total Fields: 3
+  Total Constructors: 1
+  Total Methods: 5
+    - Public: 5
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final ByteBufferedChannelManager byteBufferedChannelManager [DELETE]
+  private final EphemeralCheckpoint ephemeralCheckpoint
+  private final ChannelType commonChannelType
+
+CONSTRUCTORS:
+  [public ByteBufferedOutputChannelGroup(ByteBufferedChannelManager byteBufferedChannelManager, CheckpointManager checkpointManager, ChannelType commonChannelType, ExecutionVertexID executionVertexID)] [DELETE]
+
+PUBLIC METHODS:
+  [public void processEnvelope(ByteBufferedOutputChannelWrapper channelWrapper, TransferEnvelope outgoingTransferEnvelope)]
+  [public TransferEnvelopeProcessingLog getProcessingLog(ChannelType individualChannelType)]
+  [public int getMaximumBufferSize()]
+  [public void registerOutputChannel(ChannelID channelID)]
+  [public BufferPairResponse requestEmptyWriteBuffers(BufferPairRequest byteBufferPair)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: eu.stratosphere.nephele.taskmanager.bytebuffered
+Class: public final class ByteBufferedOutputChannelGroup
+
+OVERVIEW:
+  Total Fields: 4
+  Total Constructors: 1
+  Total Methods: 5
+    - Public: 5
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final TransferEnvelopeDispatcher transferEnvelopeDispatcher [ADD]
+  private final WriteBufferProvider writeBufferProvider [ADD]
+  private final EphemeralCheckpoint ephemeralCheckpoint
+  private final ChannelType commonChannelType
+
+CONSTRUCTORS:
+  [public ByteBufferedOutputChannelGroup(TransferEnvelopeDispatcher transferEnvelopeDispatcher, WriteBufferProvider writeBufferProvider, CheckpointManager checkpointManager, ChannelType commonChannelType, ExecutionVertexID executionVertexID)] [ADD]
+
+PUBLIC METHODS:
+  [public void processEnvelope(ByteBufferedOutputChannelWrapper channelWrapper, TransferEnvelope outgoingTransferEnvelope)]
+  [public TransferEnvelopeProcessingLog getProcessingLog(ChannelType individualChannelType)]
+  [public int getMaximumBufferSize()]
+  [public void registerOutputChannel(ChannelID channelID)]
+  [public BufferPairResponse requestEmptyWriteBuffers(BufferPairRequest byteBufferPair)]
+
+
+============================================================
+File: nephele/nephele-server/src/main/java/eu/stratosphere/nephele/taskmanager/bytebuffered/IncomingConnection.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 2 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: eu.stratosphere.nephele.taskmanager.bytebuffered
+Class: public class IncomingConnection
+
+OVERVIEW:
+  Total Fields: 7
+  Total Constructors: 1
+  Total Methods: 7
+    - Public: 6
+    - Private: 1
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private static final Log LOG
+  private final ReadableByteChannel readableByteChannel
+  private final TransferEnvelopeDeserializer deserializer
+  private final ByteBufferedChannelManager byteBufferedChannelManager [DELETE]
+  private final boolean readsFromCheckpoint
+  private final IncomingConnectionID incomingConnectionID
+  private IncomingConnection previousConnection
+
+CONSTRUCTORS:
+  [public IncomingConnection(IncomingConnectionID incomingConnectionID, ByteBufferedChannelManager byteBufferedChannelManager, ReadableByteChannel readableByteChannel)] [DELETE]
+
+PUBLIC METHODS:
+  [public void reportTransmissionProblem(SelectionKey key, IOException ioe)]
+  [public void read()]
+  [public boolean isCloseUnexpected()]
+  [public void setPreviousConnection(IncomingConnection previousConnection)]
+  [public ReadableByteChannel getReadableByteChannel()]
+  [public void closeConnection(SelectionKey key)]
+
+PRIVATE METHODS:
+  [private boolean isActiveConnection()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: eu.stratosphere.nephele.taskmanager.bytebuffered
+Class: public class IncomingConnection
+
+OVERVIEW:
+  Total Fields: 8
+  Total Constructors: 1
+  Total Methods: 7
+    - Public: 6
+    - Private: 1
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private static final Log LOG
+  private final ReadableByteChannel readableByteChannel
+  private final TransferEnvelopeDeserializer deserializer
+  private final TransferEnvelopeDispatcher transferEnvelopeDispatcher [ADD]
+  private final NetworkConnectionManager networkConnectionManager [ADD]
+  private final boolean readsFromCheckpoint
+  private final IncomingConnectionID incomingConnectionID
+  private IncomingConnection previousConnection
+
+CONSTRUCTORS:
+  [public IncomingConnection(IncomingConnectionID incomingConnectionID, NetworkConnectionManager networkConnectionManager, TransferEnvelopeDispatcher transferEnvelopeDispatcher, ReadBufferProvider readBufferProvider, ReadableByteChannel readableByteChannel)] [ADD]
+
+PUBLIC METHODS:
+  [public void reportTransmissionProblem(SelectionKey key, IOException ioe)]
+  [public void read()]
+  [public boolean isCloseUnexpected()]
+  [public void setPreviousConnection(IncomingConnection previousConnection)]
+  [public ReadableByteChannel getReadableByteChannel()]
+  [public void closeConnection(SelectionKey key)]
+
+PRIVATE METHODS:
+  [private boolean isActiveConnection()]
+
+
+============================================================
+File: nephele/nephele-server/src/main/java/eu/stratosphere/nephele/taskmanager/bytebuffered/IncomingConnectionThread.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 2 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: eu.stratosphere.nephele.taskmanager.bytebuffered
+Class: public class IncomingConnectionThread extends Thread
+
+OVERVIEW:
+  Total Fields: 5
+  Total Constructors: 1
+  Total Methods: 4
+    - Public: 2
+    - Private: 2
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private static final Log LOG
+  private final ByteBufferedChannelManager byteBufferedChannelManager [DELETE]
+  private final Selector selector
+  private final ServerSocketChannel listeningSocket
+  private final Queue pendingIncomingConnections
+
+CONSTRUCTORS:
+  [public IncomingConnectionThread(ByteBufferedChannelManager networkChannelManager, boolean isListeningThread, InetSocketAddress listeningAddress)] [DELETE]
+
+PUBLIC METHODS:
+  [public void run()]
+  [public void addToPendingIncomingConnections(IncomingConnection incomingConnection)]
+
+PRIVATE METHODS:
+  [private void doAccept(SelectionKey key)]
+  [private void doRead(SelectionKey key)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: eu.stratosphere.nephele.taskmanager.bytebuffered
+Class: public class IncomingConnectionThread extends Thread
+
+OVERVIEW:
+  Total Fields: 5
+  Total Constructors: 1
+  Total Methods: 4
+    - Public: 2
+    - Private: 2
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private static final Log LOG
+  private final NetworkConnectionManager networkConnectionManager [ADD]
+  private final Selector selector
+  private final ServerSocketChannel listeningSocket
+  private final Queue pendingIncomingConnections
+
+CONSTRUCTORS:
+  [public IncomingConnectionThread(NetworkConnectionManager networkConnectionManager, boolean isListeningThread, InetSocketAddress listeningAddress)] [ADD]
+
+PUBLIC METHODS:
+  [public void run()]
+  [public void addToPendingIncomingConnections(IncomingConnection incomingConnection)]
+
+PRIVATE METHODS:
+  [private void doAccept(SelectionKey key)]
+  [private void doRead(SelectionKey key)]
+
+
+============================================================
+File: nephele/nephele-server/src/main/java/eu/stratosphere/nephele/taskmanager/bytebuffered/NetworkConnectionManager.java
+============================================================
+Status: New file
+
+Change statistics:
+  Added[ADD]: 20 members
+  Deleted[DELETE]: 0 members
+
+【New Version AST Structure】
+----------------------------------------
+Package: eu.stratosphere.nephele.taskmanager.bytebuffered
+Class: public final class NetworkConnectionManager
+
+OVERVIEW:
+  Total Fields: 11
+  Total Constructors: 1
+  Total Methods: 8
+    - Public: 5
+    - Private: 3
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private static final Log LOG [ADD]
+  private static final int DEFAULT_NUMBER_OF_OUTGOING_CONNECTION_THREADS [ADD]
+  private static final int DEFAULT_NUMBER_OF_INCOMING_CONNECTION_THREADS [ADD]
+  private static final int DEFAULT_NUMBER_OF_CONNECTION_RETRIES [ADD]
+  private final List outgoingConnectionThreads [ADD]
+  private final List incomingConnectionThreads [ADD]
+  private final Map outgoingConnections [ADD]
+  private final Map incomingConnections [ADD]
+  private final int numberOfConnectionRetries [ADD]
+  private final ReadBufferProvider readBufferProvider [ADD]
+  private final TransferEnvelopeDispatcher transferEnvelopeDispatcher [ADD]
+
+CONSTRUCTORS:
+  [public NetworkConnectionManager(ReadBufferProvider readBufferProvider, TransferEnvelopeDispatcher transferEnvelopeDispatcher, InetAddress bindAddress, int dataPort)] [ADD]
+
+PUBLIC METHODS:
+  [public IncomingConnection registerIncomingConnection(IncomingConnectionID incomingConnectionID, ReadableByteChannel readableByteChannel)] [ADD]
+  [public void unregisterIncomingConnection(IncomingConnectionID incomingConnectionID, ReadableByteChannel readableByteChannel)] [ADD]
+  [public void queueEnvelopeForTransfer(InetSocketAddress targetAddress, TransferEnvelope transferEnvelope)] [ADD]
+  [public void reportIOExceptionForOutputChannel(ChannelID sourceChannelID, IOException ioe)] [ADD]
+  [public void shutDown()] [ADD]
+
+PRIVATE METHODS:
+  [private OutgoingConnectionThread getOutgoingConnectionThread()] [ADD]
+  [private IncomingConnectionThread getIncomingConnectionThread()] [ADD]
+  [private OutgoingConnection createOutgoingConnection(InetSocketAddress connectionAddress)] [ADD]
+
+
+============================================================
+File: nephele/nephele-server/src/main/java/eu/stratosphere/nephele/taskmanager/bytebuffered/OutgoingConnection.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 2 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: eu.stratosphere.nephele.taskmanager.bytebuffered
+Class: public class OutgoingConnection
+
+OVERVIEW:
+  Total Fields: 14
+  Total Constructors: 1
+  Total Methods: 12
+    - Public: 11
+    - Private: 1
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private static final Log LOG
+  private final ByteBufferedChannelManager byteBufferedChannelManager [DELETE]
+  private final InetSocketAddress connectionAddress
+  private final OutgoingConnectionThread connectionThread
+  private final Queue queuedEnvelopes
+  private final TransferEnvelopeSerializer serializer
+  private TransferEnvelope currentEnvelope
+  private boolean isConnected
+  private boolean isSubscribedToWriteEvent
+  private final int numberOfConnectionRetries
+  private int retriesLeft
+  private long timstampOfLastRetry
+  private SelectionKey selectionKey
+  private static long RETRYINTERVAL
+
+CONSTRUCTORS:
+  [public OutgoingConnection(ByteBufferedChannelManager byteBufferedChannelManager, InetSocketAddress connectionAddress, OutgoingConnectionThread connectionThread, int numberOfConnectionRetries)] [DELETE]
+
+PUBLIC METHODS:
+  [public void queueEnvelope(TransferEnvelope transferEnvelope)]
+  [public InetSocketAddress getConnectionAddress()]
+  [public void reportConnectionProblem(IOException ioe)]
+  [public void reportTransmissionProblem(IOException ioe)]
+  [public boolean write()]
+  [public void requestClose()]
+  [public void closeConnection()]
+  [public int getNumberOfQueuedEnvelopesForChannel(ChannelID channelID, boolean source)]
+  [public void dropAllQueuedEnvelopesForChannel(ChannelID channelID, boolean source)]
+  [public boolean canBeRemoved()]
+  [public void setSelectionKey(SelectionKey selectionKey)]
+
+PRIVATE METHODS:
+  [private boolean hasRetriesLeft(long currentTime)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: eu.stratosphere.nephele.taskmanager.bytebuffered
+Class: public class OutgoingConnection
+
+OVERVIEW:
+  Total Fields: 14
+  Total Constructors: 1
+  Total Methods: 12
+    - Public: 11
+    - Private: 1
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private static final Log LOG
+  private final NetworkConnectionManager networkConnectionManager [ADD]
+  private final InetSocketAddress connectionAddress
+  private final OutgoingConnectionThread connectionThread
+  private final Queue queuedEnvelopes
+  private final TransferEnvelopeSerializer serializer
+  private TransferEnvelope currentEnvelope
+  private boolean isConnected
+  private boolean isSubscribedToWriteEvent
+  private final int numberOfConnectionRetries
+  private int retriesLeft
+  private long timstampOfLastRetry
+  private SelectionKey selectionKey
+  private static long RETRYINTERVAL
+
+CONSTRUCTORS:
+  [public OutgoingConnection(NetworkConnectionManager networkConnectionManager, InetSocketAddress connectionAddress, OutgoingConnectionThread connectionThread, int numberOfConnectionRetries)] [ADD]
+
+PUBLIC METHODS:
+  [public void queueEnvelope(TransferEnvelope transferEnvelope)]
+  [public InetSocketAddress getConnectionAddress()]
+  [public void reportConnectionProblem(IOException ioe)]
+  [public void reportTransmissionProblem(IOException ioe)]
+  [public boolean write()]
+  [public void requestClose()]
+  [public void closeConnection()]
+  [public int getNumberOfQueuedEnvelopesForChannel(ChannelID channelID, boolean source)]
+  [public void dropAllQueuedEnvelopesForChannel(ChannelID channelID, boolean source)]
+  [public boolean canBeRemoved()]
+  [public void setSelectionKey(SelectionKey selectionKey)]
+
+PRIVATE METHODS:
+  [private boolean hasRetriesLeft(long currentTime)]
+
+
+============================================================
+File: nephele/nephele-server/src/main/java/eu/stratosphere/nephele/taskmanager/bytebuffered/TransferEnvelopeDeserializer.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 2 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: eu.stratosphere.nephele.taskmanager.bytebuffered
+Class: public class TransferEnvelopeDeserializer
+
+OVERVIEW:
+  Total Fields: 13
+  Total Constructors: 1
+  Total Methods: 11
+    - Public: 6
+    - Private: 5
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private static final int SIZEOFINT
+  private TransferEnvelope transferEnvelope
+  private DeserializationState deserializationState
+  private final ByteBufferedChannelManager byteBufferedChannelManager [DELETE]
+  private final DeserializationBuffer channelIDDeserializationBuffer
+  private final DeserializationBuffer notificationListDeserializationBuffer
+  private final ByteBuffer existanceBuffer
+  private final ByteBuffer lengthBuffer
+  private final boolean readsFromCheckpoint
+  private Buffer buffer
+  private boolean bufferExistanceDeserialized
+  private boolean sequenceNumberDeserializationStarted
+  private int sizeOfBuffer
+
+CONSTRUCTORS:
+  [public TransferEnvelopeDeserializer(ByteBufferedChannelManager byteBufferedChannelManager, boolean readsFromCheckpoint)] [DELETE]
+
+PUBLIC METHODS:
+  [public void read(ReadableByteChannel readableByteChannel)]
+  [public TransferEnvelope getFullyDeserializedTransferEnvelope()]
+  [public Buffer getBuffer()]
+  [public ChannelID getTarget()]
+  [public void reset()]
+  [public boolean hasUnfinishedData()]
+
+PRIVATE METHODS:
+  [private boolean readSequenceNumber(ReadableByteChannel readableByteChannel)]
+  [private boolean readChannelID(ReadableByteChannel readableByteChannel)]
+  [private boolean readNotificationList(ReadableByteChannel readableByteChannel)]
+  [private boolean readBuffer(ReadableByteChannel readableByteChannel)]
+  [private int byteBufferToInteger(ByteBuffer byteBuffer, int offset)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: eu.stratosphere.nephele.taskmanager.bytebuffered
+Class: public class TransferEnvelopeDeserializer
+
+OVERVIEW:
+  Total Fields: 13
+  Total Constructors: 1
+  Total Methods: 11
+    - Public: 6
+    - Private: 5
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private static final int SIZEOFINT
+  private TransferEnvelope transferEnvelope
+  private DeserializationState deserializationState
+  private final ReadBufferProvider readBufferProvider [ADD]
+  private final DeserializationBuffer channelIDDeserializationBuffer
+  private final DeserializationBuffer notificationListDeserializationBuffer
+  private final ByteBuffer existanceBuffer
+  private final ByteBuffer lengthBuffer
+  private final boolean readsFromCheckpoint
+  private Buffer buffer
+  private boolean bufferExistanceDeserialized
+  private boolean sequenceNumberDeserializationStarted
+  private int sizeOfBuffer
+
+CONSTRUCTORS:
+  [public TransferEnvelopeDeserializer(ReadBufferProvider readBufferProvider, boolean readsFromCheckpoint)] [ADD]
+
+PUBLIC METHODS:
+  [public void read(ReadableByteChannel readableByteChannel)]
+  [public TransferEnvelope getFullyDeserializedTransferEnvelope()]
+  [public Buffer getBuffer()]
+  [public ChannelID getTarget()]
+  [public void reset()]
+  [public boolean hasUnfinishedData()]
+
+PRIVATE METHODS:
+  [private boolean readSequenceNumber(ReadableByteChannel readableByteChannel)]
+  [private boolean readChannelID(ReadableByteChannel readableByteChannel)]
+  [private boolean readNotificationList(ReadableByteChannel readableByteChannel)]
+  [private boolean readBuffer(ReadableByteChannel readableByteChannel)]
+  [private int byteBufferToInteger(ByteBuffer byteBuffer, int offset)]
+
+
+============================================================
+File: nephele/nephele-server/src/main/java/eu/stratosphere/nephele/taskmanager/bytebuffered/TransferEnvelopeDispatcher.java
+============================================================
+Status: New file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 0 members
+
+【New Version AST Structure】
+----------------------------------------
+Package: eu.stratosphere.nephele.taskmanager.bytebuffered
+Class: public interface TransferEnvelopeDispatcher
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 1
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 1
+
+PACKAGE METHODS:
+  [package void processEnvelope(TransferEnvelope transferEnvelope)] [ADD]
+
+
+============================================================
+File: nephele/nephele-server/src/main/java/eu/stratosphere/nephele/taskmanager/checkpointing/ChannelCheckpoint.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: eu.stratosphere.nephele.taskmanager.checkpointing
+Class: public class ChannelCheckpoint
+
+OVERVIEW:
+  Total Fields: 10
+  Total Constructors: 1
+  Total Methods: 8
+    - Public: 6
+    - Private: 2
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private static final Log LOG
+  private final Queue queuedEnvelopes
+  private final ExecutionVertexID executionVertexID
+  private final ChannelID sourceChannelID
+  private final String tmpDir
+  private boolean isPersistent
+  private int expectedSequenceNumber
+  private boolean checkpointFinished
+  private FileChannel fileChannel
+  private TransferEnvelopeSerializer transferEnvelopeSerializer
+
+CONSTRUCTORS:
+  [package ChannelCheckpoint(ExecutionVertexID executionVertexID, ChannelID sourceChannelID, String tmpDir)]
+
+PUBLIC METHODS:
+  [public synchronized void addToCheckpoint(TransferEnvelope transferEnvelope)]
+  [public synchronized void makePersistent()]
+  [public synchronized void markChannelCheckpointAsFinished()]
+  [public synchronized boolean isChannelCheckpointFinished()]
+  [public synchronized void discard()]
+  [public synchronized void recover(ByteBufferedChannelManager byteBufferedChannelManager)] [DELETE]
+
+PRIVATE METHODS:
+  [private String getFilename()]
+  [private void writeEnvelopeToDisk(TransferEnvelope transferEnvelope)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: eu.stratosphere.nephele.taskmanager.checkpointing
+Class: public class ChannelCheckpoint
+
+OVERVIEW:
+  Total Fields: 10
+  Total Constructors: 1
+  Total Methods: 8
+    - Public: 6
+    - Private: 2
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private static final Log LOG
+  private final Queue queuedEnvelopes
+  private final ExecutionVertexID executionVertexID
+  private final ChannelID sourceChannelID
+  private final String tmpDir
+  private boolean isPersistent
+  private int expectedSequenceNumber
+  private boolean checkpointFinished
+  private FileChannel fileChannel
+  private TransferEnvelopeSerializer transferEnvelopeSerializer
+
+CONSTRUCTORS:
+  [package ChannelCheckpoint(ExecutionVertexID executionVertexID, ChannelID sourceChannelID, String tmpDir)]
+
+PUBLIC METHODS:
+  [public synchronized void addToCheckpoint(TransferEnvelope transferEnvelope)]
+  [public synchronized void makePersistent()]
+  [public synchronized void markChannelCheckpointAsFinished()]
+  [public synchronized boolean isChannelCheckpointFinished()]
+  [public synchronized void discard()]
+  [public synchronized void recover(NetworkConnectionManager networkConnectionManager, FileBufferManager fileBufferManager)] [ADD]
+
+PRIVATE METHODS:
+  [private String getFilename()]
+  [private void writeEnvelopeToDisk(TransferEnvelope transferEnvelope)]
+
+
+============================================================
+File: nephele/nephele-server/src/main/java/eu/stratosphere/nephele/taskmanager/checkpointing/CheckpointRecoveryThread.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 2 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: eu.stratosphere.nephele.taskmanager.checkpointing
+Class: public class CheckpointRecoveryThread extends Thread
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 1
+  Total Methods: 1
+    - Public: 1
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final ByteBufferedChannelManager byteBufferedChannelManager [DELETE]
+  private final ChannelCheckpoint channelCheckpoint
+
+CONSTRUCTORS:
+  [public CheckpointRecoveryThread(ByteBufferedChannelManager byteBufferedChannelManager, ChannelCheckpoint channelCheckpoint, ChannelID sourceChannelID)] [DELETE]
+
+PUBLIC METHODS:
+  [public void run()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: eu.stratosphere.nephele.taskmanager.checkpointing
+Class: public class CheckpointRecoveryThread extends Thread
+
+OVERVIEW:
+  Total Fields: 3
+  Total Constructors: 1
+  Total Methods: 1
+    - Public: 1
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final NetworkConnectionManager networkConnectionManager [ADD]
+  private final FileBufferManager fileBufferManager [ADD]
+  private final ChannelCheckpoint channelCheckpoint
+
+CONSTRUCTORS:
+  [public CheckpointRecoveryThread(NetworkConnectionManager networkConnectionManager, FileBufferManager fileBufferManager, ChannelCheckpoint channelCheckpoint, ChannelID sourceChannelID)] [ADD]
+
+PUBLIC METHODS:
+  [public void run()]
+
+
+============================================================
+File: nephele/nephele-server/src/test/java/eu/stratosphere/nephele/taskmanager/checkpointing/ChannelCheckpointTest.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: eu.stratosphere.nephele.taskmanager.checkpointing
+Class: public class ChannelCheckpointTest
+
+OVERVIEW:
+  Total Fields: 6
+  Total Constructors: 0
+  Total Methods: 6
+    - Public: 5
+    - Private: 1
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private static final ExecutionVertexID VERTEX_ID
+  private static final ChannelID SOURCE_CHANNEL_ID
+  private static final ChannelID TARGET_CHANNEL_ID
+  private ByteBufferedChannelManager byteBufferedChannelManager [DELETE]
+  private FileBufferManager fileBufferManager
+  private IncomingConnection incomingConnection
+
+PUBLIC METHODS:
+  [public void before()]
+  [public void testWritingToDisk()]
+  [public void testUnexpectedSourceChannelID()]
+  [public void testUnexpectedSequenceNumber()]
+  [public void testRecovery()]
+
+PRIVATE METHODS:
+  [private static TransferEnvelope generateTransferEnvelope(ChannelID sourceChannelID, ChannelID targetChannelID, int expectedSeqNo)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: eu.stratosphere.nephele.taskmanager.checkpointing
+Class: public class ChannelCheckpointTest
+
+OVERVIEW:
+  Total Fields: 6
+  Total Constructors: 0
+  Total Methods: 6
+    - Public: 5
+    - Private: 1
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private static final ExecutionVertexID VERTEX_ID
+  private static final ChannelID SOURCE_CHANNEL_ID
+  private static final ChannelID TARGET_CHANNEL_ID
+  private NetworkConnectionManager networkConnectionManager [ADD]
+  private FileBufferManager fileBufferManager
+  private IncomingConnection incomingConnection
+
+PUBLIC METHODS:
+  [public void before()]
+  [public void testWritingToDisk()]
+  [public void testUnexpectedSourceChannelID()]
+  [public void testUnexpectedSequenceNumber()]
+  [public void testRecovery()]
+
+PRIVATE METHODS:
+  [private static TransferEnvelope generateTransferEnvelope(ChannelID sourceChannelID, ChannelID targetChannelID, int expectedSeqNo)]
+

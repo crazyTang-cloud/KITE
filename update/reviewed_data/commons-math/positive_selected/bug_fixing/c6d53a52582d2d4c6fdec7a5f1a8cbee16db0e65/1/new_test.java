@@ -1,0 +1,38 @@
+    public void testInference() throws Exception {
+        //----------  verified against R, version 1.8.1 -----
+        // infData
+        SimpleRegression regression = new SimpleRegression();
+        regression.addData(infData);
+        assertEquals("slope std err", 0.011448491,
+                regression.getSlopeStdErr(), 1E-10);
+        assertEquals("std err intercept", 0.286036932,
+                regression.getInterceptStdErr(),1E-8);
+        assertEquals("significance", 4.596e-07,
+                regression.getSignificance(),1E-8);
+        assertEquals("slope conf interval half-width", 0.0270713794287,
+                regression.getSlopeConfidenceInterval(),1E-8);
+        // infData2
+        regression = new SimpleRegression();
+        regression.addData(infData2);
+        assertEquals("slope std err", 1.07260253,
+                regression.getSlopeStdErr(), 1E-8);
+        assertEquals("std err intercept",4.17718672,
+                regression.getInterceptStdErr(),1E-8);
+        assertEquals("significance", 0.261829133982,
+                regression.getSignificance(),1E-11);
+        assertEquals("slope conf interval half-width", 2.97802204827,
+                regression.getSlopeConfidenceInterval(),1E-8);
+        //------------- End R-verified tests -------------------------------
+
+        //FIXME: get a real example to test against with alpha = .01
+        assertTrue("tighter means wider",
+                regression.getSlopeConfidenceInterval() < regression.getSlopeConfidenceInterval(0.01));
+
+        try {
+            regression.getSlopeConfidenceInterval(1);
+            fail("expecting MathIllegalArgumentException for alpha = 1");
+        } catch (MathIllegalArgumentException ex) {
+            // ignored
+        }
+
+    }

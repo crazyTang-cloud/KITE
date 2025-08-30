@@ -1,0 +1,44 @@
+diff --git a/flink-runtime/src/test/java/org/apache/flink/runtime/state/SharedStateRegistryTest.java b/flink-runtime/src/test/java/org/apache/flink/runtime/state/SharedStateRegistryTest.java
+index 0000000..1111111 100644
+--- a/flink-runtime/src/test/java/org/apache/flink/runtime/state/SharedStateRegistryTest.java
++++ b/flink-runtime/src/test/java/org/apache/flink/runtime/state/SharedStateRegistryTest.java
+ 	
+ 
+ 	/**
+-	 * Validate that registering a handle referencing uncreated state will throw exception
+-	 */
+-	@Test(expected = IllegalStateException.class)
+-	public void testRegisterWithUncreatedReference() {
+-		SharedStateRegistry sharedStateRegistry = new SharedStateRegistry();
+-
+-		// register one state
+-		TestSharedState state = new TestSharedState("state");
+-		sharedStateRegistry.register(state, false);
+-	}
+-
+-	/**
+-	 * Validate that registering duplicate creation of the same state will throw exception
+-	 */
+-	@Test(expected = IllegalStateException.class)
+-	public void testRegisterWithDuplicateState() {
+-		SharedStateRegistry sharedStateRegistry = new SharedStateRegistry();
+-
+-		// register one state
+-		TestSharedState state = new TestSharedState("state");
+-		sharedStateRegistry.register(state, true);
+-		sharedStateRegistry.register(state, true);
+-	}
+-
+-	/**
+ 	 * Validate that unregister an unexisted key will throw exception
+ 	 */
+ 	@Test(expected = IllegalStateException.class)
+@@ -76,7 +51,7 @@
+ 		}
+ 
+ 		@Override
+-		public String getKey() {
++		public String getRegistrationKey() {
+ 			return key;
+ 		}
+ 

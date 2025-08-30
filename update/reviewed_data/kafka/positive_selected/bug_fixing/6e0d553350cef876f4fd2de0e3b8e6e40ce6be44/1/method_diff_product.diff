@@ -1,0 +1,28 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,22 +1,22 @@
+-    boolean taskIsCaughtUpOnClient(final TaskId task, final ID client) {
++    boolean taskIsCaughtUpOnClient(final TaskId task, final UUID client) {
+         boolean hasNoCaughtUpClients = true;
+-        final SortedSet<RankedClient<ID>> rankedClients = statefulTasksToRankedCandidates.get(task);
++        final SortedSet<RankedClient> rankedClients = statefulTasksToRankedCandidates.get(task);
+         if (rankedClients == null) {
+             return true;
+         }
+-        for (final RankedClient<ID> rankedClient : rankedClients) {
++        for (final RankedClient rankedClient : rankedClients) {
+             if (rankedClient.rank() <= 0L) {
+                 if (rankedClient.clientId().equals(client)) {
+                     return true;
+                 } else {
+                     hasNoCaughtUpClients = false;
+                 }
+             }
+ 
+             // If we haven't found our client yet, it must not be caught-up
+             if (rankedClient.rank() > 0L) {
+                 break;
+             }
+         }
+         return hasNoCaughtUpClients;
+     }

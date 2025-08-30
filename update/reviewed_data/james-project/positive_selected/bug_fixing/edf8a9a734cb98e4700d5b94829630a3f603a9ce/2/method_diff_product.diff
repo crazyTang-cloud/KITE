@@ -1,0 +1,15 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,9 +1,9 @@
+-    public CompletableFuture<MailboxACL> getACL() {
+-        return  getStoredACLRow().thenApply(resultSet -> {
++    public CompletableFuture<MailboxACL> getACL(CassandraId cassandraId) {
++        return  getStoredACLRow(cassandraId).thenApply(resultSet -> {
+             if (resultSet.isExhausted()) {
+                 return SimpleMailboxACL.EMPTY;
+             }
+             String serializedACL = resultSet.one().getString(CassandraACLTable.ACL);
+-            return deserializeACL(serializedACL);
++            return deserializeACL(cassandraId, serializedACL);
+         });
+     }

@@ -1,0 +1,47 @@
+
+============================================================
+Round 0 - outdated test method
+============================================================
+    public void testSimilar() throws MathIllegalArgumentException, MathArithmeticException {
+        Vector3D p1  = new Vector3D (1.2, 3.4, -5.8);
+        Vector3D p2  = new Vector3D (3.4, -5.8, 1.2);
+        Line     lA  = new Line(p1, p2);
+        Line     lB  = new Line(p2, p1);
+        Assert.assertTrue(lA.isSimilarTo(lB));
+        Assert.assertTrue(! lA.isSimilarTo(new Line(p1, p1.add(lA.getDirection().orthogonal()))));
+    }
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+public void testSimilar() throws MathIllegalArgumentException, MathArithmeticException {
+    Vector3D p1  = new Vector3D (1.2, 3.4, -5.8);
+    Vector3D p2  = new Vector3D (3.4, -5.8, 1.2);
+    Line     lA  = new Line(p1, p2, 1.0e-10);
+    Line     lB  = new Line(p2, p1, 1.0e-10);
+    Assert.assertTrue(lA.isSimilarTo(lB));
+    Assert.assertTrue(! lA.isSimilarTo(new Line(p1, p1.add(lA.getDirection().orthogonal()), 1.0e-10)));
+}
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+1. Identified main change points:
+   - The production function `isSimilarTo` now uses a variable `tolerance` instead of a hardcoded value `1.0e-10` for angle comparison.
+
+2. Corresponding test update strategy:
+   - Update the test function to ensure it uses the same tolerance value as the production function when creating `Line` objects. This ensures the test is aligned with the logic of the updated production function.
+
+3. Specific content description of updates:
+   - Added `1.0e-10` as the tolerance parameter when creating `Line` objects in the test function. This matches the expected tolerance used in the production function, ensuring the test accurately reflects the logic of the updated `isSimilarTo` method.
+============================================================
+

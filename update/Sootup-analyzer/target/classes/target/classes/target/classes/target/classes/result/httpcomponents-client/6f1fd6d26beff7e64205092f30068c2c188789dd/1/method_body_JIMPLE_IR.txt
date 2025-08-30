@@ -1,0 +1,149 @@
+
+Starting test method dependency analysis...
+Target class: org.apache.hc.client5.http.impl.cache.TestBasicHttpCache
+Target method: testStoreInCachePutsNonVariantEntryInPlace
+Found target class: org.apache.hc.client5.http.impl.cache.TestBasicHttpCache
+Found target method: <org.apache.hc.client5.http.impl.cache.TestBasicHttpCache: void testStoreInCachePutsNonVariantEntryInPlace()>
+
+=== Analyzing Method Body Structure ===
+Method body contains 21 statements:
+  1. [JIdentityStmt] this := @this: org.apache.hc.client5.http.impl.cache.TestBasicHttpCache
+  2. [JAssignStmt] entry = staticinvoke <org.apache.hc.client5.http.impl.cache.HttpTestUtils: org.apache.hc.client5.http.cache.HttpCacheEntry makeCacheEntry()>()
+    → Assignment statement analysis:
+      Left operand: entry (type: JavaLocal)
+      Right operand: staticinvoke <org.apache.hc.client5.http.impl.cache.HttpTestUtils: org.apache.hc.client5.http.cache.HttpCacheEntry makeCacheEntry()>() (type: JStaticInvokeExpr)
+      → Calling method: <org.apache.hc.client5.http.impl.cache.HttpTestUtils: org.apache.hc.client5.http.cache.HttpCacheEntry makeCacheEntry()>
+        Invocation type: JStaticInvokeExpr
+        Target class: org.apache.hc.client5.http.impl.cache.HttpTestUtils
+        Method name: makeCacheEntry
+        Parameter types: []
+        ★ This is a test-related method call!
+  3. [JAssignStmt] $stack5 = virtualinvoke entry.<org.apache.hc.client5.http.cache.HttpCacheEntry: boolean hasVariants()>()
+    → Assignment statement analysis:
+      Left operand: $stack5 (type: JavaLocal)
+      Right operand: virtualinvoke entry.<org.apache.hc.client5.http.cache.HttpCacheEntry: boolean hasVariants()>() (type: JVirtualInvokeExpr)
+      → Calling method: <org.apache.hc.client5.http.cache.HttpCacheEntry: boolean hasVariants()>
+        Invocation type: JVirtualInvokeExpr
+        Target class: org.apache.hc.client5.http.cache.HttpCacheEntry
+        Method name: hasVariants
+        Parameter types: []
+  4. [JInvokeStmt] staticinvoke <org.junit.jupiter.api.Assertions: void assertFalse(boolean)>($stack5)
+    → Method invocation statement analysis:
+      → Calling method: <org.junit.jupiter.api.Assertions: void assertFalse(boolean)>
+        Invocation type: JStaticInvokeExpr
+        Target class: org.junit.jupiter.api.Assertions
+        Method name: assertFalse
+        Parameter types: [boolean]
+        Arguments:
+          1. $stack5 (type: JavaLocal)
+        ★ This is a test-related method call!
+  5. [JAssignStmt] $stack6 = new org.apache.hc.core5.http.HttpHost
+    → Assignment statement analysis:
+      Left operand: $stack6 (type: JavaLocal)
+      Right operand: new org.apache.hc.core5.http.HttpHost (type: JNewExpr)
+  6. [JInvokeStmt] specialinvoke $stack6.<org.apache.hc.core5.http.HttpHost: void <init>(java.lang.String)>("foo.example.com")
+    → Method invocation statement analysis:
+      → Calling method: <org.apache.hc.core5.http.HttpHost: void <init>(java.lang.String)>
+        Invocation type: JSpecialInvokeExpr
+        Target class: org.apache.hc.core5.http.HttpHost
+        Method name: <init>
+        Parameter types: [java.lang.String]
+        Arguments:
+          1. "foo.example.com" (type: StringConstant)
+  7. [JAssignStmt] host = $stack6
+    → Assignment statement analysis:
+      Left operand: host (type: JavaLocal)
+      Right operand: $stack6 (type: JavaLocal)
+  8. [JAssignStmt] $stack7 = new org.apache.hc.client5.http.classic.methods.HttpGet
+    → Assignment statement analysis:
+      Left operand: $stack7 (type: JavaLocal)
+      Right operand: new org.apache.hc.client5.http.classic.methods.HttpGet (type: JNewExpr)
+  9. [JInvokeStmt] specialinvoke $stack7.<org.apache.hc.client5.http.classic.methods.HttpGet: void <init>(java.lang.String)>("http://foo.example.com/bar")
+    → Method invocation statement analysis:
+      → Calling method: <org.apache.hc.client5.http.classic.methods.HttpGet: void <init>(java.lang.String)>
+        Invocation type: JSpecialInvokeExpr
+        Target class: org.apache.hc.client5.http.classic.methods.HttpGet
+        Method name: <init>
+        Parameter types: [java.lang.String]
+        Arguments:
+          1. "http://foo.example.com/bar" (type: StringConstant)
+  10. [JAssignStmt] req = $stack7
+    → Assignment statement analysis:
+      Left operand: req (type: JavaLocal)
+      Right operand: $stack7 (type: JavaLocal)
+  11. [JAssignStmt] $stack8 = <org.apache.hc.client5.http.impl.cache.CacheKeyGenerator: org.apache.hc.client5.http.impl.cache.CacheKeyGenerator INSTANCE>
+    → Assignment statement analysis:
+      Left operand: $stack8 (type: JavaLocal)
+      Right operand: <org.apache.hc.client5.http.impl.cache.CacheKeyGenerator: org.apache.hc.client5.http.impl.cache.CacheKeyGenerator INSTANCE> (type: JStaticFieldRef)
+      → Reading field: <org.apache.hc.client5.http.impl.cache.CacheKeyGenerator: org.apache.hc.client5.http.impl.cache.CacheKeyGenerator INSTANCE>
+  12. [JAssignStmt] #l1 = (org.apache.hc.core5.http.HttpRequest) req
+    → Assignment statement analysis:
+      Left operand: #l1 (type: Local)
+      Right operand: (org.apache.hc.core5.http.HttpRequest) req (type: JCastExpr)
+  13. [JAssignStmt] key = virtualinvoke $stack8.<org.apache.hc.client5.http.impl.cache.CacheKeyGenerator: java.lang.String generateKey(org.apache.hc.core5.http.HttpHost,org.apache.hc.core5.http.HttpRequest)>($stack6, #l1)
+    → Assignment statement analysis:
+      Left operand: key (type: JavaLocal)
+      Right operand: virtualinvoke $stack8.<org.apache.hc.client5.http.impl.cache.CacheKeyGenerator: java.lang.String generateKey(org.apache.hc.core5.http.HttpHost,org.apache.hc.core5.http.HttpRequest)>($stack6, #l1) (type: JVirtualInvokeExpr)
+      → Calling method: <org.apache.hc.client5.http.impl.cache.CacheKeyGenerator: java.lang.String generateKey(org.apache.hc.core5.http.HttpHost,org.apache.hc.core5.http.HttpRequest)>
+        Invocation type: JVirtualInvokeExpr
+        Target class: org.apache.hc.client5.http.impl.cache.CacheKeyGenerator
+        Method name: generateKey
+        Parameter types: [org.apache.hc.core5.http.HttpHost, org.apache.hc.core5.http.HttpRequest]
+        Arguments:
+          1. $stack6 (type: JavaLocal)
+          2. #l1 (type: Local)
+  14. [JAssignStmt] $stack9 = this.<org.apache.hc.client5.http.impl.cache.TestBasicHttpCache: org.apache.hc.client5.http.impl.cache.BasicHttpCache impl>
+    → Assignment statement analysis:
+      Left operand: $stack9 (type: JavaLocal)
+      Right operand: this.<org.apache.hc.client5.http.impl.cache.TestBasicHttpCache: org.apache.hc.client5.http.impl.cache.BasicHttpCache impl> (type: JInstanceFieldRef)
+      → Reading field: <org.apache.hc.client5.http.impl.cache.TestBasicHttpCache: org.apache.hc.client5.http.impl.cache.BasicHttpCache impl>
+  15. [JAssignStmt] #l0 = (org.apache.hc.core5.http.HttpRequest) req
+    → Assignment statement analysis:
+      Left operand: #l0 (type: Local)
+      Right operand: (org.apache.hc.core5.http.HttpRequest) req (type: JCastExpr)
+  16. [JInvokeStmt] virtualinvoke $stack9.<org.apache.hc.client5.http.impl.cache.BasicHttpCache: void storeInCache(java.lang.String,org.apache.hc.core5.http.HttpHost,org.apache.hc.core5.http.HttpRequest,org.apache.hc.client5.http.cache.HttpCacheEntry)>(key, $stack6, #l0, entry)
+    → Method invocation statement analysis:
+      → Calling method: <org.apache.hc.client5.http.impl.cache.BasicHttpCache: void storeInCache(java.lang.String,org.apache.hc.core5.http.HttpHost,org.apache.hc.core5.http.HttpRequest,org.apache.hc.client5.http.cache.HttpCacheEntry)>
+        Invocation type: JVirtualInvokeExpr
+        Target class: org.apache.hc.client5.http.impl.cache.BasicHttpCache
+        Method name: storeInCache
+        Parameter types: [java.lang.String, org.apache.hc.core5.http.HttpHost, org.apache.hc.core5.http.HttpRequest, org.apache.hc.client5.http.cache.HttpCacheEntry]
+        Arguments:
+          1. key (type: JavaLocal)
+          2. $stack6 (type: JavaLocal)
+          3. #l0 (type: Local)
+          4. entry (type: JavaLocal)
+  17. [JAssignStmt] $stack10 = this.<org.apache.hc.client5.http.impl.cache.TestBasicHttpCache: org.apache.hc.client5.http.impl.cache.SimpleHttpCacheStorage backing>
+    → Assignment statement analysis:
+      Left operand: $stack10 (type: JavaLocal)
+      Right operand: this.<org.apache.hc.client5.http.impl.cache.TestBasicHttpCache: org.apache.hc.client5.http.impl.cache.SimpleHttpCacheStorage backing> (type: JInstanceFieldRef)
+      → Reading field: <org.apache.hc.client5.http.impl.cache.TestBasicHttpCache: org.apache.hc.client5.http.impl.cache.SimpleHttpCacheStorage backing>
+  18. [JAssignStmt] $stack11 = $stack10.<org.apache.hc.client5.http.impl.cache.SimpleHttpCacheStorage: java.util.Map map>
+    → Assignment statement analysis:
+      Left operand: $stack11 (type: JavaLocal)
+      Right operand: $stack10.<org.apache.hc.client5.http.impl.cache.SimpleHttpCacheStorage: java.util.Map map> (type: JInstanceFieldRef)
+      → Reading field: <org.apache.hc.client5.http.impl.cache.SimpleHttpCacheStorage: java.util.Map map>
+  19. [JAssignStmt] $stack12 = interfaceinvoke $stack11.<java.util.Map: java.lang.Object get(java.lang.Object)>(key)
+    → Assignment statement analysis:
+      Left operand: $stack12 (type: JavaLocal)
+      Right operand: interfaceinvoke $stack11.<java.util.Map: java.lang.Object get(java.lang.Object)>(key) (type: JInterfaceInvokeExpr)
+      → Calling method: <java.util.Map: java.lang.Object get(java.lang.Object)>
+        Invocation type: JInterfaceInvokeExpr
+        Target class: java.util.Map
+        Method name: get
+        Parameter types: [java.lang.Object]
+        Arguments:
+          1. key (type: JavaLocal)
+  20. [JInvokeStmt] staticinvoke <org.junit.jupiter.api.Assertions: void assertSame(java.lang.Object,java.lang.Object)>(entry, $stack12)
+    → Method invocation statement analysis:
+      → Calling method: <org.junit.jupiter.api.Assertions: void assertSame(java.lang.Object,java.lang.Object)>
+        Invocation type: JStaticInvokeExpr
+        Target class: org.junit.jupiter.api.Assertions
+        Method name: assertSame
+        Parameter types: [java.lang.Object, java.lang.Object]
+        Arguments:
+          1. entry (type: JavaLocal)
+          2. $stack12 (type: JavaLocal)
+        ★ This is a test-related method call!
+  21. [JReturnVoidStmt] return
+Dependency analysis completed!

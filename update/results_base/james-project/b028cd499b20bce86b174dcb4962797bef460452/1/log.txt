@@ -1,0 +1,46 @@
+
+============================================================
+Round 0 - outdated test method
+============================================================
+    void saveInputStreamShouldWriteToCurrent() {
+        BlobId blobId = unionBlobStore.save(new ByteArrayInputStream(BLOB_CONTENT)).block();
+
+        assertThat(currentBlobStore.readBytes(blobId).block())
+            .isEqualTo(BLOB_CONTENT);
+    }
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+void saveInputStreamShouldWriteToCurrent() {
+    BlobId blobId = unionBlobStore.save(new ByteArrayInputStream(BLOB_CONTENT), BLOB_CONTENT.length).block();
+
+    assertThat(currentBlobStore.readBytes(blobId).block())
+        .isEqualTo(BLOB_CONTENT);
+}
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+1. Identified main change points:
+   - The production function `save` now requires an additional parameter `contentLength` to be passed along with the `InputStream` data.
+   - All calls to `currentBlobStore.save` and `legacyBlobStore.save` within the `save` method have been updated to include this new parameter.
+
+2. Corresponding test update strategy:
+   - The test function must be updated to pass the `contentLength` parameter when calling the `save` method to match the updated production function signature.
+   - Ensure that the test still verifies that the data is correctly written to the `currentBlobStore`.
+
+3. Specific content description of updates:
+   - The test function `saveInputStreamShouldWriteToCurrent` was updated to include the `BLOB_CONTENT.length` as the second argument in the call to `unionBlobStore.save`.
+   - This change ensures that the test function aligns with the updated production function signature and can properly test the new functionality.
+============================================================
+

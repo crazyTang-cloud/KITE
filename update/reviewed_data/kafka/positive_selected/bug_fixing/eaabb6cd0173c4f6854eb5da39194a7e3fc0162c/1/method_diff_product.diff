@@ -1,0 +1,27 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,22 +1,22 @@
+-    public Collection<TopicPartition> restore() {
++    public Collection<TopicPartition> restore(final RestoringTasks active) {
+         if (!needsInitializing.isEmpty()) {
+             initialize();
+         }
+ 
+         if (needsRestoring.isEmpty()) {
+             consumer.assign(Collections.<TopicPartition>emptyList());
+             return completed();
+         }
+ 
+         final Set<TopicPartition> partitions = new HashSet<>(needsRestoring.keySet());
+         final ConsumerRecords<byte[], byte[]> allRecords = consumer.poll(10);
+         for (final TopicPartition partition : partitions) {
+-            restorePartition(allRecords, partition);
++            restorePartition(allRecords, partition, active.restoringTaskFor(partition));
+         }
+ 
+         if (needsRestoring.isEmpty()) {
+             consumer.assign(Collections.<TopicPartition>emptyList());
+         }
+ 
+         return completed();
+     }

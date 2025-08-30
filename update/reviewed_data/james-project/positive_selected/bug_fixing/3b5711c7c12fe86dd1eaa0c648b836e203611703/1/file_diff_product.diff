@@ -1,0 +1,23 @@
+diff --git a/mailbox/api/src/main/java/org/apache/james/mailbox/model/FetchGroup.java b/mailbox/api/src/main/java/org/apache/james/mailbox/model/FetchGroup.java
+index 0fcb47aacd2..e0966fa3c43 100644
+--- a/mailbox/api/src/main/java/org/apache/james/mailbox/model/FetchGroup.java
++++ b/mailbox/api/src/main/java/org/apache/james/mailbox/model/FetchGroup.java
+@@ -19,6 +19,7 @@
+ 
+ package org.apache.james.mailbox.model;
+ 
++import java.util.Arrays;
+ import java.util.EnumSet;
+ import java.util.Objects;
+ import java.util.Set;
+@@ -98,6 +99,10 @@ public FetchGroup addPartContent(MimePath path, EnumSet<Profile> profiles) {
+                 .collect(Guavate.toImmutableSet()));
+     }
+ 
++    public FetchGroup addPartContent(MimePath path, Profile... profiles) {
++        return addPartContent(path, EnumSet.copyOf(Arrays.asList(profiles)));
++    }
++
+     private PartContentDescriptor retrieveUpdatedPartContentDescriptor(MimePath path, EnumSet<Profile> profiles) {
+         return partContentDescriptors.stream()
+                 .filter(descriptor -> path.equals(descriptor.path()))

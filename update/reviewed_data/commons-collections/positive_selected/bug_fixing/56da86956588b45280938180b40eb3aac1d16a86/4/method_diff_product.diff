@@ -1,0 +1,24 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,13 +1,17 @@
+-        public static Predicate<LayerManager> advanceOnCount(int breakAt) {
++        public static <T extends BloomFilter> Predicate<LayerManager<T>> advanceOnCount(int breakAt) {
+             if (breakAt <= 0) {
+                 throw new IllegalArgumentException("'breakAt' must be greater than 0");
+             }
+-            return new Predicate<LayerManager>() {
++            return new Predicate<LayerManager<T>>() {
+                 int count;
+ 
+                 @Override
+-                public boolean test(LayerManager filter) {
+-                    return ++count % breakAt == 0;
++                public boolean test(LayerManager<T> filter) {
++                    if (++count == breakAt) {
++                        count = 0;
++                        return true;
++                    }
++                    return false;
+                 }
+             };
+         }

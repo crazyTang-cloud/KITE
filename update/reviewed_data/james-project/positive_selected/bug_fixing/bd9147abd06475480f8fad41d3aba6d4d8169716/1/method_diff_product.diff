@@ -1,0 +1,22 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,6 +1,13 @@
+-        public Flux<U> throttle(Flux<T> flux) {
+-            return flux.windowTimeout(windowMaxSize, windowDuration)
+-                .zipWith(Flux.interval(DELAY, windowDuration))
+-                .flatMap(Tuple2::getT1)
+-                .flatMap(operation, windowMaxSize);
+-        }
++    public static <T, U> RequiresQuantity<T, U> throttle() {
++        return elements -> duration -> operation -> {
++            Preconditions.checkArgument(elements > 0, "'windowMaxSize' must be strictly positive");
++            Preconditions.checkArgument(!duration.isNegative(), "'windowDuration' must be strictly positive");
++            Preconditions.checkArgument(!duration.isZero(), "'windowDuration' must be strictly positive");
++
++            return flux -> flux
++                .windowTimeout(elements, duration)
++                .zipWith(Flux.interval(DELAY, duration))
++                .flatMap(Tuple2::getT1, elements, elements)
++                .flatMap(operation, elements);
++        };
++    }

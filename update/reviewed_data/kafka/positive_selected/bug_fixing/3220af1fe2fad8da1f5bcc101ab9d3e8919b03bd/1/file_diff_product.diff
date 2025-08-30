@@ -1,0 +1,33 @@
+diff --git a/clients/src/main/java/kafka/common/metrics/stats/Histogram.java b/clients/src/main/java/kafka/common/metrics/stats/Histogram.java
+index c59b585acffd7..9922571955ce2 100644
+--- a/clients/src/main/java/kafka/common/metrics/stats/Histogram.java
++++ b/clients/src/main/java/kafka/common/metrics/stats/Histogram.java
+@@ -18,7 +18,7 @@ public void record(double value) {
+     }
+ 
+     public double value(double quantile) {
+-        if (count == 0L)
++        if (count == 0.0d)
+             return Double.NaN;
+         float sum = 0.0f;
+         float quant = (float) quantile;
+@@ -30,6 +30,10 @@ public double value(double quantile) {
+         return Float.POSITIVE_INFINITY;
+     }
+ 
++    public float[] counts() {
++        return this.hist;
++    }
++
+     public void clear() {
+         for (int i = 0; i < this.hist.length; i++)
+             this.hist[i] = 0.0f;
+@@ -117,7 +121,7 @@ public double fromBin(int b) {
+             if (b == this.bins - 1) {
+                 return Float.POSITIVE_INFINITY;
+             } else {
+-                double unscaled = (b * (b - 1.0)) / 2.0;
++                double unscaled = (b * (b + 1.0)) / 2.0;
+                 return unscaled * this.scale;
+             }
+         }

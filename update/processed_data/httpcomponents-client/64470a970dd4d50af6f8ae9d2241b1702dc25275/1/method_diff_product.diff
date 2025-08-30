@@ -1,0 +1,22 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,16 +1,16 @@
+-    public synchronized void closeIdle(final long idletime, final TimeUnit timeUnit) {
+-        Args.notNull(timeUnit, "Time unit");
++    public synchronized void closeIdle(final TimeValue idleTime) {
++        Args.notNull(idleTime, "Idle time");
+         if (this.closed.get()) {
+             return;
+         }
+         if (!this.leased) {
+-            long time = timeUnit.toMillis(idletime);
++            long time = idleTime.toMillis();
+             if (time < 0) {
+                 time = 0;
+             }
+             final long deadline = System.currentTimeMillis() - time;
+             if (this.updated <= deadline) {
+                 closeConnection(CloseMode.GRACEFUL);
+             }
+         }
+     }

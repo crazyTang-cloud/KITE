@@ -1,0 +1,22 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,13 +1,14 @@
+-    public void add(MailboxSession session, Mailbox mailbox, MailboxMessage message) throws IOException {
++    public Mono<Void> add(MailboxSession session, Mailbox mailbox, MailboxMessage message) {
+         LOGGER.info("Indexing mailbox {}-{} of user {} on message {}",
+             mailbox.getName(),
+             mailbox.getMailboxId(),
+             session.getUser().asString(),
+             message.getUid());
+ 
+-        String jsonContent = generateIndexedJson(mailbox, message, session);
++        RoutingKey from = routingKeyFactory.from(mailbox.getMailboxId());
++        DocumentId id = indexIdFor(mailbox, message.getUid());
+ 
+-        elasticSearchIndexer
+-            .index(indexIdFor(mailbox, message.getUid()), jsonContent, routingKeyFactory.from(mailbox.getMailboxId()))
+-            .block();
++        return Mono.fromCallable(() -> generateIndexedJson(mailbox, message, session))
++            .flatMap(jsonContent -> elasticSearchIndexer.index(id, jsonContent, from))
++            .then();
+     }

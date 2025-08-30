@@ -1,0 +1,64 @@
+
+============================================================
+Round 0 - outdated test method
+============================================================
+    public void testRemove_KeyItem() {
+        if (!isRemoveSupported() || !isAddSupported()) {
+            return;
+        }
+        final MultiValuedMap<K, V> map = makeObject();
+        map.put((K) "A", (V) "AA");
+        map.put((K) "A", (V) "AB");
+        map.put((K) "A", (V) "AC");
+        assertEquals(false, map.removeMapping((K) "C", (V) "CA"));
+        assertEquals(false, map.removeMapping((K) "A", (V) "AD"));
+        assertEquals(true, map.removeMapping((K) "A", (V) "AC"));
+        assertEquals(true, map.removeMapping((K) "A", (V) "AB"));
+        assertEquals(true, map.removeMapping((K) "A", (V) "AA"));
+        //assertEquals(new MultiValuedHashMap<K, V>(), map);
+    }
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+public void testRemove_KeyItem() {
+        if (!isRemoveSupported() || !isAddSupported()) {
+            return;
+        }
+        final MultiValuedMap<K, V> map = makeObject();
+        map.put((K) "A", (V) "AA");
+        map.put((K) "A", (V) "AB");
+        map.put((K) "A", (V) "AC");
+        assertEquals(false, map.removeMapping((K) "C", (V) "CA"));
+        assertEquals(false, map.removeMapping((K) "A", (V) "AD"));
+        assertEquals(true, map.removeMapping((K) "A", (V) "AC"));
+        assertEquals(true, map.removeMapping((K) "A", (V) "AB"));
+        assertEquals(true, map.removeMapping((K) "A", (V) "AA"));
+        assertEquals(false, map.containsKey("A"));
+    }
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+1. Identified main change points:
+   - The production function now removes the key from the map if the collection associated with the key becomes empty after removing a value.
+   - The return value of the function has changed to indicate whether the collection was modified.
+
+2. Corresponding test update strategy:
+   - Ensure that after all values associated with a key are removed, the key itself is no longer present in the map.
+   - Verify the return value of the function accurately reflects whether the collection was modified.
+
+3. Specific content description of updates:
+   - Added an assertion `assertEquals(false, map.containsKey("A"));` at the end of the test to verify that the key "A" is removed from the map after all its values are removed.
+   - The existing assertions for return values are already sufficient to test the change in return value behavior, so no additional changes were needed for that aspect.
+============================================================
+

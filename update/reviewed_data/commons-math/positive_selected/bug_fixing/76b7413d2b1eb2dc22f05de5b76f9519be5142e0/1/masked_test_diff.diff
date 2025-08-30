@@ -1,0 +1,88 @@
+diff --git a/src/test/java/org/apache/commons/math4/util/ResizableDoubleArrayTest.java b/src/test/java/org/apache/commons/math4/util/ResizableDoubleArrayTest.java
+index 0000000..1111111 100644
+--- a/src/test/java/org/apache/commons/math4/util/ResizableDoubleArrayTest.java
++++ b/src/test/java/org/apache/commons/math4/util/ResizableDoubleArrayTest.java
+ 
+ import org.apache.commons.math4.distribution.IntegerDistribution;
+ import org.apache.commons.math4.distribution.UniformIntegerDistribution;
+-import org.apache.commons.math4.util.MathArrays;
+-import org.apache.commons.math4.util.ResizableDoubleArray;
++import org.apache.commons.math4.exception.NullArgumentException;
++import org.apache.commons.math4.util.ResizableDoubleArray.ExpansionMode;
+ import org.junit.After;
+ import org.junit.Assert;
+ import org.junit.Before;
+@@ -28,7 +28,6 @@
+ 
+ /**
+  * This class contains test cases for the ResizableDoubleArray.
+- *
+  */
+ public class ResizableDoubleArrayTest extends DoubleArrayAbstractTest {
+ 
+@@ -46,7 +45,6 @@
+ 
+     @Test
+     
+-
+ 
+     @Test
+     public void testSetElementArbitraryExpansion1() {
+@@ -360,30 +358,6 @@
+     }
+ 
+     @Test
+-    public void testMutators() {
+-        ((ResizableDoubleArray)da).setContractionCriteria(10f);
+-        Assert.assertEquals(10f, ((ResizableDoubleArray)da).getContractionCriterion(), 0);
+-        ((ResizableDoubleArray)da).setExpansionFactor(8f);
+-        Assert.assertEquals(8f, ((ResizableDoubleArray)da).getExpansionFactor(), 0);
+-        try {
+-            ((ResizableDoubleArray)da).setExpansionFactor(11f);  // greater than contractionCriteria
+-            Assert.fail("Expecting IllegalArgumentException");
+-        } catch (IllegalArgumentException ex) {
+-            // expected
+-        }
+-        ((ResizableDoubleArray)da).setExpansionMode(
+-                ResizableDoubleArray.ADDITIVE_MODE);
+-        Assert.assertEquals(ResizableDoubleArray.ADDITIVE_MODE,
+-                ((ResizableDoubleArray)da).getExpansionMode());
+-        try {
+-            ((ResizableDoubleArray)da).setExpansionMode(-1);
+-            Assert.fail("Expecting IllegalArgumentException");
+-        } catch (IllegalArgumentException ex) {
+-            // expected
+-        }
+-    }
+-
+-    @Test
+     public void testEqualsAndHashCode() throws Exception {
+ 
+         // Wrong type
+@@ -448,10 +422,6 @@
+         fourth.addElement(18);
+         verifyInequality(third, fourth);
+ 
+-        // copy
+-        ResizableDoubleArray.copy(fourth, fifth);
+-        verifyEquality(fourth, fifth);
+-
+         // Copy constructor
+         verifyEquality(fourth, new ResizableDoubleArray(fourth));
+ 
+@@ -486,6 +456,7 @@
+         }
+ 
+         final MathArrays.Function add = new MathArrays.Function() {
++                @Override
+                 public double evaluate(double[] a, int index, int num) {
+                     double sum = 0;
+                     final int max = index + num;
+@@ -494,6 +465,7 @@
+                     }
+                     return sum;
+                 }
++                @Override
+                 public double evaluate(double[] a) {
+                     return evaluate(a, 0, a.length);
+                 }

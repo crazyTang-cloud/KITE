@@ -1,0 +1,13 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,3 +1,9 @@
+     public String getUsernameFromToken(AccessToken token) throws InvalidAccessToken {
+-        return accessTokenRepository.getUsernameFromToken(token);
++        try {
++            return accessTokenRepository.getUsernameFromToken(token).join().get();
++        } catch (InvalidAccessToken invalidAccessToken) {
++            throw invalidAccessToken;
++        } catch (Throwable throwable) {
++            throw Throwables.propagate(throwable);
++        }
+     }

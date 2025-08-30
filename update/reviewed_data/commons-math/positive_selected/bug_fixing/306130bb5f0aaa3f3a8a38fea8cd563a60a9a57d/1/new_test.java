@@ -1,0 +1,12 @@
+    public void testCombine() {
+        BivariateRealFunction bi = new Add();
+        UnivariateFunction id = new Identity();
+        UnivariateFunction m = new Minus();
+        UnivariateFunction c = FunctionUtils.combine(bi, id, m);
+        Assert.assertEquals(0, c.value(2.3456), EPS);
+
+        bi = new Multiply();
+        UnivariateFunction inv = new Inverse();
+        c = FunctionUtils.combine(bi, id, inv);
+        Assert.assertEquals(1, c.value(2.3456), EPS);
+    }

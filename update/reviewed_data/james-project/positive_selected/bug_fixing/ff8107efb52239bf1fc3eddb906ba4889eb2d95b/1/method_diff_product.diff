@@ -1,0 +1,20 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,13 +1,12 @@
+-    public void addRegexMapping(String user, Domain domain, String regex) throws RecipientRewriteTableException {
++    public void addRegexMapping(MappingSource source, String regex) throws RecipientRewriteTableException {
+         try {
+             Pattern.compile(regex);
+         } catch (PatternSyntaxException e) {
+             throw new RecipientRewriteTableException("Invalid regex: " + regex, e);
+         }
+ 
+         Mapping mapping = Mapping.regex(regex);
+-        checkDuplicateMapping(user, domain, mapping);
+-        LOGGER.info("Add regex mapping => {} for user: {} domain: {}", regex, user, domain.name());
+-        addMapping(user, domain, mapping);
+-
++        checkDuplicateMapping(source, mapping);
++        LOGGER.info("Add regex mapping => {} for source {}", regex, source.asString());
++        addMapping(source, mapping);
+     }

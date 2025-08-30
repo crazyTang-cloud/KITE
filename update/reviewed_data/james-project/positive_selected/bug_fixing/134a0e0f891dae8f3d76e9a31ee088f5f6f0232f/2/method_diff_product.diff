@@ -1,0 +1,15 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,5 +1,8 @@
+-    @VisibleForTesting void assertIsUserOwnerOfMailboxes(List<MailboxId> mailboxIds, MailboxSession session) throws MailboxNotOwnedException {
+-        if (!allMailboxOwned(mailboxIds, session)) {
+-            throw new MailboxNotOwnedException();
+-        }
++    @VisibleForTesting Mono<Void> assertIsUserOwnerOfMailboxes(List<MailboxId> mailboxIds, MailboxSession session) {
++        return allMailboxOwned(mailboxIds, session)
++            .handle((allOwned, sink) -> {
++                if (!allOwned) {
++                    sink.error(new MailboxNotOwnedException());
++                }
++            });
+     }

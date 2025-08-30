@@ -1,0 +1,18 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,4 +1,11 @@
+-    public double value(double x) {
+-        final double diff = x - mean;
+-        return norm * FastMath.exp(-diff * diff * i2s2);
+-    }
++            public double value(double x) {
++                final double diff = x - mean;
++                final double g = Gaussian.this.value(x);
++
++                if (g == 0) {
++                    // Avoid returning NaN in case of overflow.
++                    return 0;
++                } else {
++                    return -2 * diff * i2s2 * g;
++                }
++            }

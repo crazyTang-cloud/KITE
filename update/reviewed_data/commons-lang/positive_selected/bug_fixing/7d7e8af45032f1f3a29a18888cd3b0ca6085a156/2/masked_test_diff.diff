@@ -1,0 +1,31 @@
+diff --git a/src/test/java/org/apache/commons/lang3/SystemPropertiesTest.java b/src/test/java/org/apache/commons/lang3/SystemPropertiesTest.java
+index 0000000..1111111 100644
+--- a/src/test/java/org/apache/commons/lang3/SystemPropertiesTest.java
++++ b/src/test/java/org/apache/commons/lang3/SystemPropertiesTest.java
+         assertNull(System.getProperty(absentKey));
+         try {
+             System.setProperty(key, Boolean.toString(Boolean.TRUE));
+-            assertEquals(Boolean.TRUE, SystemProperties.getBoolean(key, false));
+-            assertEquals(Boolean.TRUE, SystemProperties.getBoolean(absentKey, Boolean.TRUE));
+-            assertEquals(false, SystemProperties.getBoolean(absentKey, false));
++            assertEquals(Boolean.TRUE, SystemProperties.getBoolean(key, () -> false));
++            assertEquals(Boolean.TRUE, SystemProperties.getBoolean(absentKey, () -> Boolean.TRUE));
++            assertEquals(false, SystemProperties.getBoolean(absentKey, () -> false));
++            assertEquals(false, SystemProperties.getBoolean(absentKey, null));
+         } finally {
+             System.clearProperty(key);
+         }
+@@ -243,9 +244,10 @@
+         assertNull(System.getProperty(absentKey));
+         try {
+             System.setProperty(key, Integer.toString(Integer.MAX_VALUE));
+-            assertEquals(Integer.MAX_VALUE, SystemProperties.getInt(key, 0));
+-            assertEquals(Integer.MAX_VALUE, SystemProperties.getInt(absentKey, Integer.MAX_VALUE));
+-            assertEquals(0, SystemProperties.getInt(absentKey, 0));
++            assertEquals(Integer.MAX_VALUE, SystemProperties.getInt(key, () -> 0));
++            assertEquals(Integer.MAX_VALUE, SystemProperties.getInt(absentKey, () -> Integer.MAX_VALUE));
++            assertEquals(0, SystemProperties.getInt(absentKey, () -> 0));
++            assertEquals(0, SystemProperties.getInt(absentKey, null));
+         } finally {
+             System.clearProperty(key);
+         }

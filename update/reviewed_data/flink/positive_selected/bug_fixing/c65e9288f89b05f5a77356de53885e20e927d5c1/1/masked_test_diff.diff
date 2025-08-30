@@ -1,0 +1,57 @@
+diff --git a/nephele/nephele-common/src/test/java/eu/stratosphere/nephele/execution/EnvironmentTest.java b/nephele/nephele-common/src/test/java/eu/stratosphere/nephele/execution/EnvironmentTest.java
+index 0000000..1111111 100644
+--- a/nephele/nephele-common/src/test/java/eu/stratosphere/nephele/execution/EnvironmentTest.java
++++ b/nephele/nephele-common/src/test/java/eu/stratosphere/nephele/execution/EnvironmentTest.java
+ 
+ 		try {
+ 			final Environment orig = constructTestEnvironment();
+-			orig.instantiateInvokable();
++			try {
++				orig.instantiateInvokable();
++			} catch (Exception e) {
++				fail(e.getMessage());
++			}
+ 
+ 			final Environment copy = (Environment) CommonTestUtils.createCopy(orig);
+ 
+@@ -299,7 +303,11 @@
+ 		assertEquals(0, env.getNumberOfInputGates());
+ 		assertEquals(0, env.getNumberOfOutputGates());
+ 
+-		env.instantiateInvokable();
++		try {
++			env.instantiateInvokable();
++		} catch (Exception e) {
++			fail(e.getMessage());
++		}
+ 
+ 		assertNotNull(env.getInvokable());
+ 		assertEquals(SampleTask.NUMBER_OF_RECORD_READER, env.getNumberOfInputGates());
+@@ -321,7 +329,12 @@
+ 		final Environment env = constructTestEnvironment();
+ 		env.getRuntimeConfiguration().setBoolean(SampleTask.EXCEPTION_SCENARIO_KEY, true);
+ 
+-		env.instantiateInvokable();
++		try {
++			env.instantiateInvokable();
++		} catch (Exception e) {
++			fail(e.getMessage());
++		}
++
+ 		final TestExecutionListener executionListener = new TestExecutionListener(env, ExecutionScenario.EXCEPTION);
+ 		env.registerExecutionListener(executionListener);
+ 		env.startExecution();
+@@ -340,7 +353,12 @@
+ 		final Environment env = constructTestEnvironment();
+ 		env.getRuntimeConfiguration().setBoolean(SampleTask.USER_ABORT_SCENARIO_KEY, true);
+ 
+-		env.instantiateInvokable();
++		try {
++			env.instantiateInvokable();
++		} catch (Exception e) {
++			fail(e.getMessage());
++		}
++
+ 		final TestExecutionListener executionListener = new TestExecutionListener(env, ExecutionScenario.USER_ABORT);
+ 		env.registerExecutionListener(executionListener);
+ 		env.startExecution();

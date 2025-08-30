@@ -1,0 +1,29 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,13 +1,14 @@
+-    public static Sensor skipRecordSensor(final String threadId, final StreamsMetricsImpl streamsMetrics) {
+-        final Sensor skippedRecordsSensor =
+-            streamsMetrics.threadLevelSensor(threadId, SKIP_RECORD, Sensor.RecordingLevel.INFO);
+-        addInvocationRateAndCountToSensor(
+-            skippedRecordsSensor,
+-            THREAD_LEVEL_GROUP,
+-            streamsMetrics.threadLevelTagMap(threadId),
+-            SKIP_RECORD,
+-            SKIP_RECORD_TOTAL_DESCRIPTION,
+-            SKIP_RECORD_RATE_DESCRIPTION
+-        );
+-        return skippedRecordsSensor;
++    public static Optional<Sensor> skipRecordSensor(final String threadId,
++                                                    final StreamsMetricsImpl streamsMetrics) {
++        if (streamsMetrics.version() == Version.FROM_100_TO_24) {
++            return Optional.of(invocationRateAndCountSensor(
++                threadId,
++                SKIP_RECORD,
++                SKIP_RECORD_RATE_DESCRIPTION,
++                SKIP_RECORD_TOTAL_DESCRIPTION,
++                RecordingLevel.INFO,
++                streamsMetrics
++            ));
++        }
++        return Optional.empty();
+     }

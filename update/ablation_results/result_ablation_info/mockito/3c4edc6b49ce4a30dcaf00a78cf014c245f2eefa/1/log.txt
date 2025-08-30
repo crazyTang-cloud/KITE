@@ -1,0 +1,91 @@
+
+============================================================
+Round 0 - outdated test method
+============================================================
+    public void shouldMarkInvocationsAsVerifiedInOrder() {
+        //given
+        InOrderContextImpl context = new InOrderContextImpl();
+        InvocationMarker marker = new InvocationMarker();
+        Invocation i = new InvocationBuilder().toInvocation();
+        InvocationMatcher im = new InvocationBuilder().toInvocationMatcher();
+        assertFalse(context.isVerified(i));
+        assertFalse(i.isVerified());
+        
+        //when
+        marker.markVerifiedInOrder(Arrays.asList(i), im, context);
+        
+        //then
+        assertTrue(context.isVerified(i));
+        assertTrue(i.isVerified());
+    }
+============================================================
+
+
+============================================================
+Round 0 - error message
+============================================================
+:compileTestJavaD:\identification_update\update\repository\mockito\src\test\java\org\mockito\internal\invocation\InvocationMarkerTest.java:52: 错误: InvocationMarker() 在 InvocationMarker 中是 private 访问控制
+        InvocationMarker marker = new InvocationMarker();
+                                  ^
+注: 某些输入文件使用或覆盖了已过时的 API。
+注: 有关详细信息, 请使用 -Xlint:deprecation 重新编译。
+注: 某些输入文件使用了未经检查或不安全的操作。
+注: 有关详细信息, 请使用 -Xlint:unchecked 重新编译。
+1 个错误
+ FAILED
+FAILURE: Build failed with an exception.
+* What went wrong:
+Execution failed for task ':compileTestJava'.
+> Compilation failed; see the compiler error output for details.
+* Try:
+Run with --stacktrace option to get the stack trace. Run with --info or --debug option to get more log output. Run with --scan to get full insights.
+* Get more help at https://help.gradle.org
+BUILD FAILED in 1s
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+public void shouldMarkInvocationsAsVerifiedInOrder() {
+    //given
+    InOrderContextImpl context = new InOrderContextImpl();
+    Invocation i = new InvocationBuilder().toInvocation();
+    InvocationMatcher im = new InvocationBuilder().toInvocationMatcher();
+    assertFalse(context.isVerified(i));
+    assertFalse(i.isVerified());
+    
+    //when
+    InvocationMarker.markVerifiedInOrder(Arrays.asList(i), im, context);
+    
+    //then
+    assertTrue(context.isVerified(i));
+    assertTrue(i.isVerified());
+}
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+1. Main change point identification based on diff analysis:
+   - The method `markVerifiedInOrder` in the `InvocationMarker` class was changed from an instance method to a static method. This requires the test function to call the method on the class itself rather than on an instance.
+
+2. Problem localization and solutions based on error messages:
+   - The error message indicates a problem with the instantiation of `InvocationMarker`. Since the method is now static, the instantiation of `InvocationMarker` is unnecessary and causes a compilation error.
+
+3. Precise repair strategies based on key code lines:
+   - The line `InvocationMarker marker = new InvocationMarker();` was removed because the static method should be called directly on the class `InvocationMarker`.
+
+4. Specific content description of updates and verification points:
+   - The test function now directly calls `InvocationMarker.markVerifiedInOrder(...)` instead of using an instance. This aligns with the updated static method signature in the production code.
+
+5. Real basis for each code change:
+   - The change from instance method to static method in the production code necessitates calling the method directly on the class. This is confirmed by the diff analysis showing the method signature change and the error message indicating a problem with the instantiation of `InvocationMarker`.
+============================================================
+

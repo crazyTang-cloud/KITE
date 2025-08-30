@@ -1,0 +1,16 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,11 +1,11 @@
+-	public Serializable getState() throws Exception {
++	public Serializable getState(ClassLoader userCodeClassLoader) throws Exception {
+ 		if (!stateFetched()) {
+-			ObjectInputStream stream = new ObjectInputStream(getInputStream());
++			ObjectInputStream stream = new InstantiationUtil.ClassLoaderObjectInputStream(getInputStream(), userCodeClassLoader);
+ 			try {
+ 				state = (Serializable) stream.readObject();
+ 			} finally {
+ 				stream.close();
+ 			}
+ 		}
+ 		return state;
+ 	}

@@ -1,0 +1,242 @@
+================================================================================
+JAVA FILE COMMIT DIFFERENCE ANALYSIS REPORT
+================================================================================
+Old commit: 2b22852718246723887cbaf371cf49846a0249aa
+New commit: a04c071c42926fb917f7df127d8dde2b69252e5e
+Scanned file count: 5
+Files with AST changes: 4
+
+============================================================
+File: server/protocols/jmap/src/main/java/org/apache/james/jmap/methods/MessageSender.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 4 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.jmap.methods
+Class: public class MessageSender
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 1
+  Total Methods: 4
+    - Public: 1
+    - Private: 3
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final MailSpool mailSpool
+  private final MailFactory mailFactory
+
+CONSTRUCTORS:
+  [public MessageSender(MailSpool mailSpool, MailFactory mailFactory)]
+
+PUBLIC METHODS:
+  [public void sendMessage(Message jmapMessage, MessageFactory message, MailboxSession session)] [DELETE]
+
+PRIVATE METHODS:
+  [private Mail buildMessage(MessageFactory message, Message jmapMessage)] [DELETE]
+  [private void assertUserIsInSenders(Message message, MailboxSession session)] [DELETE]
+  [private boolean isAllowedFromAddress(Message message, String allowedFromMailAddress)] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.jmap.methods
+Class: public class MessageSender
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 1
+  Total Methods: 3
+    - Public: 1
+    - Private: 2
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final MailSpool mailSpool
+  private final MailFactory mailFactory
+
+CONSTRUCTORS:
+  [public MessageSender(MailSpool mailSpool, MailFactory mailFactory)]
+
+PUBLIC METHODS:
+  [public void sendMessage(MessageFactory message, Envelope envelope, MailboxSession session)] [ADD]
+
+PRIVATE METHODS:
+  [private Mail buildMessage(MessageFactory message, Envelope envelope)] [ADD]
+  [private void assertUserIsInSenders(Envelope envelope, MailboxSession session)] [ADD]
+
+
+============================================================
+File: server/protocols/jmap/src/main/java/org/apache/james/jmap/model/Envelope.java
+============================================================
+Status: New file
+
+Change statistics:
+  Added[ADD]: 15 members
+  Deleted[DELETE]: 0 members
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.jmap.model
+Class: public class Envelope
+
+OVERVIEW:
+  Total Fields: 5
+  Total Constructors: 1
+  Total Methods: 9
+    - Public: 7
+    - Private: 2
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final static Logger LOGGER [ADD]
+  private final MailAddress from [ADD]
+  private final Set to [ADD]
+  private final Set cc [ADD]
+  private final Set bcc [ADD]
+
+CONSTRUCTORS:
+  [private Envelope(MailAddress from, Set to, Set cc, Set bcc)] [ADD]
+
+PUBLIC METHODS:
+  [public static Envelope fromMessage(Message jmapMessage)] [ADD]
+  [public MailAddress getFrom()] [ADD]
+  [public Set getTo()] [ADD]
+  [public Set getCc()] [ADD]
+  [public Set getBcc()] [ADD]
+  [public final boolean equals(Object o)] [ADD]
+  [public final int hashCode()] [ADD]
+
+PRIVATE METHODS:
+  [private static Set emailersToMailAddressSet(List emailers)] [ADD]
+  [private static MailAddress emailerToMailAddress(Emailer emailer)] [ADD]
+
+
+============================================================
+File: server/protocols/jmap/src/main/java/org/apache/james/jmap/send/MailFactory.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 4 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.jmap.send
+Class: public class MailFactory
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 1
+  Total Methods: 3
+    - Public: 1
+    - Private: 2
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final static Logger LOGGER [DELETE]
+
+CONSTRUCTORS:
+  [package MailFactory()]
+
+PUBLIC METHODS:
+  [public Mail build(MetaDataWithContent message, Message jmapMessage)] [DELETE]
+
+PRIVATE METHODS:
+  [private MailAddress emailerToMailAddress(Emailer emailer)] [DELETE]
+  [private Set emailersToMailAddressSet(List emailers)] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.jmap.send
+Class: public class MailFactory
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 1
+  Total Methods: 1
+    - Public: 1
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+CONSTRUCTORS:
+  [package MailFactory()]
+
+PUBLIC METHODS:
+  [public Mail build(MetaDataWithContent message, Envelope envelope)] [ADD]
+
+
+============================================================
+File: server/protocols/jmap/src/test/java/org/apache/james/jmap/send/MailFactoryTest.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 0 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.jmap.send
+Class: public class MailFactoryTest
+
+OVERVIEW:
+  Total Fields: 3
+  Total Constructors: 0
+  Total Methods: 4
+    - Public: 4
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private MailFactory testee
+  private MetaDataWithContent message
+  private Message jmapMessage
+
+PUBLIC METHODS:
+  [public void init()]
+  [public void buildMailShouldThrowWhenNullMailboxMessage()]
+  [public void buildMailShouldThrowWhenNullJmapMessage()]
+  [public void buildMailShouldWork()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.jmap.send
+Class: public class MailFactoryTest
+
+OVERVIEW:
+  Total Fields: 4
+  Total Constructors: 0
+  Total Methods: 4
+    - Public: 4
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private MailFactory testee
+  private MetaDataWithContent message
+  private Message jmapMessage
+  private Envelope envelope [ADD]
+
+PUBLIC METHODS:
+  [public void init()]
+  [public void buildMailShouldThrowWhenNullMailboxMessage()]
+  [public void buildMailShouldThrowWhenNullJmapMessage()]
+  [public void buildMailShouldWork()]
+

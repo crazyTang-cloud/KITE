@@ -1,0 +1,23 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,19 +1,19 @@
+-    public void commitOffsetsSync(Map<TopicPartition, Long> offsets) {
++    public void commitOffsetsSync(Map<TopicPartition, OffsetAndMetadata> offsets) {
+         while (true) {
+             ensureCoordinatorKnown();
+             ensurePartitionAssignment();
+ 
+             RequestFuture<Void> future = sendOffsetCommitRequest(offsets);
+             client.poll(future);
+ 
+             if (future.succeeded()) {
+                 return;
+             }
+ 
+             if (!future.isRetriable()) {
+                 throw future.exception();
+             }
+ 
+             Utils.sleep(retryBackoffMs);
+         }
+     }

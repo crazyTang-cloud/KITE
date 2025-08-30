@@ -1,0 +1,482 @@
+================================================================================
+JAVA FILE COMMIT DIFFERENCE ANALYSIS REPORT
+================================================================================
+Old commit: 13acc440ed009332068ff24538a06d1cae73a5a4
+New commit: 77703a7eef7e1131cbb1d495366adfa2cc5c0233
+Scanned file count: 9
+Files with AST changes: 6
+
+============================================================
+File: httpclient5-cache/src/main/java/org/apache/hc/client5/http/impl/cache/BasicHttpAsyncCache.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 7 members
+  Deleted[DELETE]: 6 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cache
+Class: class BasicHttpAsyncCache implements HttpAsyncCache
+
+OVERVIEW:
+  Total Fields: 4
+  Total Constructors: 3
+  Total Methods: 12
+    - Public: 9
+    - Private: 0
+    - Protected: 0
+    - Package: 3
+
+FIELDS:
+  private final CacheUpdateHandler cacheUpdateHandler
+  private final CacheKeyGenerator cacheKeyGenerator
+  private final HttpAsyncCacheInvalidator cacheInvalidator
+  private final HttpAsyncCacheStorage storage
+
+CONSTRUCTORS:
+  [public BasicHttpAsyncCache(ResourceFactory resourceFactory, HttpAsyncCacheStorage storage, CacheKeyGenerator cacheKeyGenerator, HttpAsyncCacheInvalidator cacheInvalidator)]
+  [public BasicHttpAsyncCache(ResourceFactory resourceFactory, HttpAsyncCacheStorage storage, CacheKeyGenerator cacheKeyGenerator)]
+  [public BasicHttpAsyncCache(ResourceFactory resourceFactory, HttpAsyncCacheStorage storage)]
+
+PUBLIC METHODS:
+  [public Cancellable flushCacheEntriesFor(HttpHost host, HttpRequest request, FutureCallback callback)]
+  [public Cancellable flushInvalidatedCacheEntriesFor(HttpHost host, HttpRequest request, HttpResponse response, FutureCallback callback)]
+  [public Cancellable flushInvalidatedCacheEntriesFor(HttpHost host, HttpRequest request, FutureCallback callback)]
+  [public Cancellable reuseVariantEntryFor(HttpHost target, HttpRequest req, Variant variant, FutureCallback callback)] [DELETE]
+  [public Cancellable updateCacheEntry(HttpHost target, HttpRequest request, HttpCacheEntry stale, HttpResponse originResponse, Date requestSent, Date responseReceived, FutureCallback callback)] [DELETE]
+  [public Cancellable updateVariantCacheEntry(HttpHost target, HttpRequest request, HttpCacheEntry stale, HttpResponse originResponse, Date requestSent, Date responseReceived, String cacheKey, FutureCallback callback)] [DELETE]
+  [public Cancellable createCacheEntry(HttpHost host, HttpRequest request, HttpResponse originResponse, ByteArrayBuffer content, Date requestSent, Date responseReceived, FutureCallback callback)]
+  [public Cancellable getCacheEntry(HttpHost host, HttpRequest request, FutureCallback callback)]
+  [public Cancellable getVariantCacheEntriesWithEtags(HttpHost host, HttpRequest request, FutureCallback callback)]
+
+PACKAGE METHODS:
+  [package Cancellable storeInCache(HttpHost target, HttpRequest request, HttpCacheEntry entry, FutureCallback callback)] [DELETE]
+  [package Cancellable storeNonVariantEntry(HttpHost target, HttpRequest req, HttpCacheEntry entry, FutureCallback callback)] [DELETE]
+  [package Cancellable storeVariantEntry(HttpHost target, HttpRequest req, HttpCacheEntry entry, FutureCallback callback)] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cache
+Class: class BasicHttpAsyncCache implements HttpAsyncCache
+
+OVERVIEW:
+  Total Fields: 5
+  Total Constructors: 3
+  Total Methods: 12
+    - Public: 9
+    - Private: 0
+    - Protected: 0
+    - Package: 3
+
+FIELDS:
+  private final Logger log [ADD]
+  private final CacheUpdateHandler cacheUpdateHandler
+  private final CacheKeyGenerator cacheKeyGenerator
+  private final HttpAsyncCacheInvalidator cacheInvalidator
+  private final HttpAsyncCacheStorage storage
+
+CONSTRUCTORS:
+  [public BasicHttpAsyncCache(ResourceFactory resourceFactory, HttpAsyncCacheStorage storage, CacheKeyGenerator cacheKeyGenerator, HttpAsyncCacheInvalidator cacheInvalidator)]
+  [public BasicHttpAsyncCache(ResourceFactory resourceFactory, HttpAsyncCacheStorage storage, CacheKeyGenerator cacheKeyGenerator)]
+  [public BasicHttpAsyncCache(ResourceFactory resourceFactory, HttpAsyncCacheStorage storage)]
+
+PUBLIC METHODS:
+  [public Cancellable flushCacheEntriesFor(HttpHost host, HttpRequest request, FutureCallback callback)]
+  [public Cancellable flushInvalidatedCacheEntriesFor(HttpHost host, HttpRequest request, HttpResponse response, FutureCallback callback)]
+  [public Cancellable flushInvalidatedCacheEntriesFor(HttpHost host, HttpRequest request, FutureCallback callback)]
+  [public Cancellable reuseVariantEntryFor(HttpHost host, HttpRequest request, Variant variant, FutureCallback callback)] [ADD]
+  [public Cancellable updateCacheEntry(HttpHost host, HttpRequest request, HttpCacheEntry stale, HttpResponse originResponse, Date requestSent, Date responseReceived, FutureCallback callback)] [ADD]
+  [public Cancellable updateVariantCacheEntry(HttpHost host, HttpRequest request, HttpResponse originResponse, Variant variant, Date requestSent, Date responseReceived, FutureCallback callback)] [ADD]
+  [public Cancellable createCacheEntry(HttpHost host, HttpRequest request, HttpResponse originResponse, ByteArrayBuffer content, Date requestSent, Date responseReceived, FutureCallback callback)]
+  [public Cancellable getCacheEntry(HttpHost host, HttpRequest request, FutureCallback callback)]
+  [public Cancellable getVariantCacheEntriesWithEtags(HttpHost host, HttpRequest request, FutureCallback callback)]
+
+PACKAGE METHODS:
+  [package Cancellable storeInCache(String cacheKey, HttpHost host, HttpRequest request, HttpCacheEntry entry, FutureCallback callback)] [ADD]
+  [package Cancellable storeEntry(String cacheKey, HttpCacheEntry entry, FutureCallback callback)] [ADD]
+  [package Cancellable storeVariantEntry(String cacheKey, HttpHost host, HttpRequest req, HttpCacheEntry entry, FutureCallback callback)] [ADD]
+
+
+============================================================
+File: httpclient5-cache/src/main/java/org/apache/hc/client5/http/impl/cache/BasicHttpCache.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 6 members
+  Deleted[DELETE]: 7 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cache
+Class: class BasicHttpCache implements HttpCache
+
+OVERVIEW:
+  Total Fields: 5
+  Total Constructors: 5
+  Total Methods: 13
+    - Public: 9
+    - Private: 1
+    - Protected: 0
+    - Package: 3
+
+FIELDS:
+  private final CacheUpdateHandler cacheUpdateHandler
+  private final CacheKeyGenerator cacheKeyGenerator
+  private final HttpCacheInvalidator cacheInvalidator
+  private final HttpCacheStorage storage
+  private final Logger log
+
+CONSTRUCTORS:
+  [public BasicHttpCache(ResourceFactory resourceFactory, HttpCacheStorage storage, CacheKeyGenerator cacheKeyGenerator, HttpCacheInvalidator cacheInvalidator)]
+  [public BasicHttpCache(ResourceFactory resourceFactory, HttpCacheStorage storage, CacheKeyGenerator cacheKeyGenerator)]
+  [public BasicHttpCache(ResourceFactory resourceFactory, HttpCacheStorage storage)]
+  [public BasicHttpCache(CacheConfig config)]
+  [public BasicHttpCache()]
+
+PUBLIC METHODS:
+  [public void flushCacheEntriesFor(HttpHost host, HttpRequest request)]
+  [public void flushInvalidatedCacheEntriesFor(HttpHost host, HttpRequest request, HttpResponse response)]
+  [public void reuseVariantEntryFor(HttpHost target, HttpRequest req, Variant variant)] [DELETE]
+  [public HttpCacheEntry updateCacheEntry(HttpHost target, HttpRequest request, HttpCacheEntry stale, HttpResponse originResponse, Date requestSent, Date responseReceived)] [DELETE]
+  [public HttpCacheEntry updateVariantCacheEntry(HttpHost target, HttpRequest request, HttpCacheEntry stale, HttpResponse originResponse, Date requestSent, Date responseReceived, String cacheKey)] [DELETE]
+  [public HttpCacheEntry createCacheEntry(HttpHost host, HttpRequest request, HttpResponse originResponse, ByteArrayBuffer content, Date requestSent, Date responseReceived)]
+  [public HttpCacheEntry getCacheEntry(HttpHost host, HttpRequest request)]
+  [public void flushInvalidatedCacheEntriesFor(HttpHost host, HttpRequest request)]
+  [public Map getVariantCacheEntriesWithEtags(HttpHost host, HttpRequest request)]
+
+PACKAGE METHODS:
+  [package void storeInCache(HttpHost target, HttpRequest request, HttpCacheEntry entry)] [DELETE]
+  [package void storeNonVariantEntry(HttpHost target, HttpRequest req, HttpCacheEntry entry)] [DELETE]
+  [package void storeVariantEntry(HttpHost target, HttpRequest req, HttpCacheEntry entry)] [DELETE]
+
+PRIVATE METHODS:
+  [private void addVariantWithEtag(String variantCacheKey, Map variants)] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cache
+Class: class BasicHttpCache implements HttpCache
+
+OVERVIEW:
+  Total Fields: 5
+  Total Constructors: 5
+  Total Methods: 12
+    - Public: 9
+    - Private: 0
+    - Protected: 0
+    - Package: 3
+
+FIELDS:
+  private final Logger log
+  private final CacheUpdateHandler cacheUpdateHandler
+  private final CacheKeyGenerator cacheKeyGenerator
+  private final HttpCacheInvalidator cacheInvalidator
+  private final HttpCacheStorage storage
+
+CONSTRUCTORS:
+  [public BasicHttpCache(ResourceFactory resourceFactory, HttpCacheStorage storage, CacheKeyGenerator cacheKeyGenerator, HttpCacheInvalidator cacheInvalidator)]
+  [public BasicHttpCache(ResourceFactory resourceFactory, HttpCacheStorage storage, CacheKeyGenerator cacheKeyGenerator)]
+  [public BasicHttpCache(ResourceFactory resourceFactory, HttpCacheStorage storage)]
+  [public BasicHttpCache(CacheConfig config)]
+  [public BasicHttpCache()]
+
+PUBLIC METHODS:
+  [public void flushCacheEntriesFor(HttpHost host, HttpRequest request)]
+  [public void flushInvalidatedCacheEntriesFor(HttpHost host, HttpRequest request, HttpResponse response)]
+  [public void flushInvalidatedCacheEntriesFor(HttpHost host, HttpRequest request)]
+  [public void reuseVariantEntryFor(HttpHost host, HttpRequest request, Variant variant)] [ADD]
+  [public HttpCacheEntry updateCacheEntry(HttpHost host, HttpRequest request, HttpCacheEntry stale, HttpResponse originResponse, Date requestSent, Date responseReceived)] [ADD]
+  [public HttpCacheEntry updateVariantCacheEntry(HttpHost host, HttpRequest request, HttpResponse originResponse, Variant variant, Date requestSent, Date responseReceived)] [ADD]
+  [public HttpCacheEntry createCacheEntry(HttpHost host, HttpRequest request, HttpResponse originResponse, ByteArrayBuffer content, Date requestSent, Date responseReceived)]
+  [public HttpCacheEntry getCacheEntry(HttpHost host, HttpRequest request)]
+  [public Map getVariantCacheEntriesWithEtags(HttpHost host, HttpRequest request)]
+
+PACKAGE METHODS:
+  [package void storeInCache(String cacheKey, HttpHost host, HttpRequest request, HttpCacheEntry entry)] [ADD]
+  [package void storeEntry(String cacheKey, HttpCacheEntry entry)] [ADD]
+  [package void storeVariantEntry(String cacheKey, HttpHost host, HttpRequest req, HttpCacheEntry entry)] [ADD]
+
+
+============================================================
+File: httpclient5-cache/src/main/java/org/apache/hc/client5/http/impl/cache/CachingExec.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 0 members
+  Deleted[DELETE]: 4 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cache
+Class: public class CachingExec extends CachingExecBase implements ExecChainHandler
+
+OVERVIEW:
+  Total Fields: 3
+  Total Constructors: 4
+  Total Methods: 13
+    - Public: 1
+    - Private: 3
+    - Protected: 0
+    - Package: 9
+
+FIELDS:
+  private final HttpCache responseCache
+  private final ConditionalRequestBuilder conditionalRequestBuilder
+  private final Logger log
+
+CONSTRUCTORS:
+  [public CachingExec(HttpCache cache, CacheConfig config)]
+  [public CachingExec(ResourceFactory resourceFactory, HttpCacheStorage storage, CacheConfig config)]
+  [public CachingExec()]
+  [package CachingExec(HttpCache responseCache, CacheValidityPolicy validityPolicy, ResponseCachingPolicy responseCachingPolicy, CachedHttpResponseGenerator responseGenerator, CacheableRequestPolicy cacheableRequestPolicy, CachedResponseSuitabilityChecker suitabilityChecker, ConditionalRequestBuilder conditionalRequestBuilder, ResponseProtocolCompliance responseCompliance, RequestProtocolCompliance requestCompliance, CacheConfig config)]
+
+PUBLIC METHODS:
+  [public ClassicHttpResponse execute(ClassicHttpRequest request, ExecChain scope, ExecChain chain)]
+
+PACKAGE METHODS:
+  [package ClassicHttpResponse callBackend(HttpHost target, ClassicHttpRequest request, ExecChain scope, ExecChain chain)]
+  [package ClassicHttpResponse revalidateCacheEntry(HttpHost target, ClassicHttpRequest request, ExecChain scope, ExecChain chain, HttpCacheEntry cacheEntry)]
+  [package HttpCacheEntry satisfyFromCache(HttpHost target, HttpRequest request)] [DELETE]
+  [package Map getExistingCacheVariants(HttpHost target, HttpRequest request)] [DELETE]
+  [package void flushEntriesInvalidatedByRequest(HttpHost target, HttpRequest request)] [DELETE]
+  [package void tryToUpdateVariantMap(HttpHost target, HttpRequest request, Variant matchingVariant)] [DELETE]
+  [package ClassicHttpResponse handleBackendResponse(HttpHost target, ClassicHttpRequest request, ExecChain scope, Date requestDate, Date responseDate, ClassicHttpResponse backendResponse)]
+  [package ClassicHttpResponse cacheAndReturnResponse(HttpHost target, HttpRequest request, ClassicHttpResponse backendResponse, Date requestSent, Date responseReceived)]
+  [package ClassicHttpResponse negotiateResponseFromVariants(HttpHost target, ClassicHttpRequest request, ExecChain scope, ExecChain chain, Map variants)]
+
+PRIVATE METHODS:
+  [private static ClassicHttpResponse convert(SimpleHttpResponse cacheResponse)]
+  [private ClassicHttpResponse handleCacheHit(HttpHost target, ClassicHttpRequest request, ExecChain scope, ExecChain chain, HttpCacheEntry entry)]
+  [private ClassicHttpResponse handleCacheMiss(HttpHost target, ClassicHttpRequest request, ExecChain scope, ExecChain chain)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cache
+Class: public class CachingExec extends CachingExecBase implements ExecChainHandler
+
+OVERVIEW:
+  Total Fields: 3
+  Total Constructors: 4
+  Total Methods: 9
+    - Public: 1
+    - Private: 3
+    - Protected: 0
+    - Package: 5
+
+FIELDS:
+  private final HttpCache responseCache
+  private final ConditionalRequestBuilder conditionalRequestBuilder
+  private final Logger log
+
+CONSTRUCTORS:
+  [public CachingExec(HttpCache cache, CacheConfig config)]
+  [public CachingExec(ResourceFactory resourceFactory, HttpCacheStorage storage, CacheConfig config)]
+  [public CachingExec()]
+  [package CachingExec(HttpCache responseCache, CacheValidityPolicy validityPolicy, ResponseCachingPolicy responseCachingPolicy, CachedHttpResponseGenerator responseGenerator, CacheableRequestPolicy cacheableRequestPolicy, CachedResponseSuitabilityChecker suitabilityChecker, ConditionalRequestBuilder conditionalRequestBuilder, ResponseProtocolCompliance responseCompliance, RequestProtocolCompliance requestCompliance, CacheConfig config)]
+
+PUBLIC METHODS:
+  [public ClassicHttpResponse execute(ClassicHttpRequest request, ExecChain scope, ExecChain chain)]
+
+PACKAGE METHODS:
+  [package ClassicHttpResponse callBackend(HttpHost target, ClassicHttpRequest request, ExecChain scope, ExecChain chain)]
+  [package ClassicHttpResponse revalidateCacheEntry(HttpHost target, ClassicHttpRequest request, ExecChain scope, ExecChain chain, HttpCacheEntry cacheEntry)]
+  [package ClassicHttpResponse handleBackendResponse(HttpHost target, ClassicHttpRequest request, ExecChain scope, Date requestDate, Date responseDate, ClassicHttpResponse backendResponse)]
+  [package ClassicHttpResponse cacheAndReturnResponse(HttpHost target, HttpRequest request, ClassicHttpResponse backendResponse, Date requestSent, Date responseReceived)]
+  [package ClassicHttpResponse negotiateResponseFromVariants(HttpHost target, ClassicHttpRequest request, ExecChain scope, ExecChain chain, Map variants)]
+
+PRIVATE METHODS:
+  [private static ClassicHttpResponse convert(SimpleHttpResponse cacheResponse)]
+  [private ClassicHttpResponse handleCacheHit(HttpHost target, ClassicHttpRequest request, ExecChain scope, ExecChain chain, HttpCacheEntry entry)]
+  [private ClassicHttpResponse handleCacheMiss(HttpHost target, ClassicHttpRequest request, ExecChain scope, ExecChain chain)]
+
+
+============================================================
+File: httpclient5-cache/src/main/java/org/apache/hc/client5/http/impl/cache/HttpAsyncCache.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 3 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cache
+Class: interface HttpAsyncCache
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 9
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 9
+
+PACKAGE METHODS:
+  [package Cancellable flushCacheEntriesFor(HttpHost host, HttpRequest request, FutureCallback callback)]
+  [package Cancellable flushInvalidatedCacheEntriesFor(HttpHost host, HttpRequest request, FutureCallback callback)]
+  [package Cancellable flushInvalidatedCacheEntriesFor(HttpHost host, HttpRequest request, HttpResponse response, FutureCallback callback)]
+  [package Cancellable getCacheEntry(HttpHost host, HttpRequest request, FutureCallback callback)]
+  [package Cancellable getVariantCacheEntriesWithEtags(HttpHost host, HttpRequest request, FutureCallback callback)]
+  [package Cancellable createCacheEntry(HttpHost host, HttpRequest request, HttpResponse originResponse, ByteArrayBuffer content, Date requestSent, Date responseReceived, FutureCallback callback)]
+  [package Cancellable updateCacheEntry(HttpHost target, HttpRequest request, HttpCacheEntry stale, HttpResponse originResponse, Date requestSent, Date responseReceived, FutureCallback callback)] [DELETE]
+  [package Cancellable updateVariantCacheEntry(HttpHost target, HttpRequest request, HttpCacheEntry stale, HttpResponse originResponse, Date requestSent, Date responseReceived, String cacheKey, FutureCallback callback)] [DELETE]
+  [package Cancellable reuseVariantEntryFor(HttpHost target, HttpRequest req, Variant variant, FutureCallback callback)] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cache
+Class: interface HttpAsyncCache
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 9
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 9
+
+PACKAGE METHODS:
+  [package Cancellable flushCacheEntriesFor(HttpHost host, HttpRequest request, FutureCallback callback)]
+  [package Cancellable flushInvalidatedCacheEntriesFor(HttpHost host, HttpRequest request, FutureCallback callback)]
+  [package Cancellable flushInvalidatedCacheEntriesFor(HttpHost host, HttpRequest request, HttpResponse response, FutureCallback callback)]
+  [package Cancellable getCacheEntry(HttpHost host, HttpRequest request, FutureCallback callback)]
+  [package Cancellable getVariantCacheEntriesWithEtags(HttpHost host, HttpRequest request, FutureCallback callback)]
+  [package Cancellable createCacheEntry(HttpHost host, HttpRequest request, HttpResponse originResponse, ByteArrayBuffer content, Date requestSent, Date responseReceived, FutureCallback callback)]
+  [package Cancellable updateCacheEntry(HttpHost host, HttpRequest request, HttpCacheEntry stale, HttpResponse originResponse, Date requestSent, Date responseReceived, FutureCallback callback)] [ADD]
+  [package Cancellable updateVariantCacheEntry(HttpHost host, HttpRequest request, HttpResponse originResponse, Variant variant, Date requestSent, Date responseReceived, FutureCallback callback)] [ADD]
+  [package Cancellable reuseVariantEntryFor(HttpHost host, HttpRequest req, Variant variant, FutureCallback callback)] [ADD]
+
+
+============================================================
+File: httpclient5-cache/src/main/java/org/apache/hc/client5/http/impl/cache/HttpCache.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 3 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cache
+Class: interface HttpCache
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 9
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 9
+
+PACKAGE METHODS:
+  [package void flushCacheEntriesFor(HttpHost host, HttpRequest request)]
+  [package void flushInvalidatedCacheEntriesFor(HttpHost host, HttpRequest request)]
+  [package void flushInvalidatedCacheEntriesFor(HttpHost host, HttpRequest request, HttpResponse response)]
+  [package HttpCacheEntry getCacheEntry(HttpHost host, HttpRequest request)]
+  [package Map getVariantCacheEntriesWithEtags(HttpHost host, HttpRequest request)]
+  [package HttpCacheEntry createCacheEntry(HttpHost host, HttpRequest request, HttpResponse originResponse, ByteArrayBuffer content, Date requestSent, Date responseReceived)]
+  [package HttpCacheEntry updateCacheEntry(HttpHost target, HttpRequest request, HttpCacheEntry stale, HttpResponse originResponse, Date requestSent, Date responseReceived)] [DELETE]
+  [package HttpCacheEntry updateVariantCacheEntry(HttpHost target, HttpRequest request, HttpCacheEntry stale, HttpResponse originResponse, Date requestSent, Date responseReceived, String cacheKey)] [DELETE]
+  [package void reuseVariantEntryFor(HttpHost target, HttpRequest req, Variant variant)] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cache
+Class: interface HttpCache
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 9
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 9
+
+PACKAGE METHODS:
+  [package void flushCacheEntriesFor(HttpHost host, HttpRequest request)]
+  [package void flushInvalidatedCacheEntriesFor(HttpHost host, HttpRequest request)]
+  [package void flushInvalidatedCacheEntriesFor(HttpHost host, HttpRequest request, HttpResponse response)]
+  [package HttpCacheEntry getCacheEntry(HttpHost host, HttpRequest request)]
+  [package Map getVariantCacheEntriesWithEtags(HttpHost host, HttpRequest request)]
+  [package HttpCacheEntry createCacheEntry(HttpHost host, HttpRequest request, HttpResponse originResponse, ByteArrayBuffer content, Date requestSent, Date responseReceived)]
+  [package HttpCacheEntry updateCacheEntry(HttpHost host, HttpRequest request, HttpCacheEntry stale, HttpResponse originResponse, Date requestSent, Date responseReceived)] [ADD]
+  [package HttpCacheEntry updateVariantCacheEntry(HttpHost host, HttpRequest request, HttpResponse originResponse, Variant variant, Date requestSent, Date responseReceived)] [ADD]
+  [package void reuseVariantEntryFor(HttpHost host, HttpRequest request, Variant variant)] [ADD]
+
+
+============================================================
+File: httpclient5-cache/src/main/java/org/apache/hc/client5/http/impl/cache/Variant.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 0 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cache
+Class: class Variant
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 1
+  Total Methods: 2
+    - Public: 2
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final String cacheKey
+  private final HttpCacheEntry entry
+
+CONSTRUCTORS:
+  [public Variant(String cacheKey, HttpCacheEntry entry)]
+
+PUBLIC METHODS:
+  [public String getCacheKey()]
+  [public HttpCacheEntry getEntry()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cache
+Class: class Variant
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 1
+  Total Methods: 3
+    - Public: 3
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final String cacheKey
+  private final HttpCacheEntry entry
+
+CONSTRUCTORS:
+  [public Variant(String cacheKey, HttpCacheEntry entry)]
+
+PUBLIC METHODS:
+  [public String getCacheKey()]
+  [public HttpCacheEntry getEntry()]
+  [public String toString()] [ADD]
+

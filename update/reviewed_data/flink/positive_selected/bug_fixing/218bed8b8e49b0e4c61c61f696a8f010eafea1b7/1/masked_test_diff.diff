@@ -1,0 +1,30 @@
+diff --git a/flink-runtime/src/test/java/org/apache/flink/runtime/checkpoint/ZooKeeperCompletedCheckpointStoreTest.java b/flink-runtime/src/test/java/org/apache/flink/runtime/checkpoint/ZooKeeperCompletedCheckpointStoreTest.java
+index 0000000..1111111 100644
+--- a/flink-runtime/src/test/java/org/apache/flink/runtime/checkpoint/ZooKeeperCompletedCheckpointStoreTest.java
++++ b/flink-runtime/src/test/java/org/apache/flink/runtime/checkpoint/ZooKeeperCompletedCheckpointStoreTest.java
+ import org.apache.flink.api.java.tuple.Tuple2;
+ import org.apache.flink.runtime.concurrent.Executors;
+ import org.apache.flink.runtime.state.RetrievableStateHandle;
++import org.apache.flink.runtime.state.SharedStateRegistry;
+ import org.apache.flink.runtime.zookeeper.RetrievableStateStorageHelper;
+ import org.apache.flink.runtime.zookeeper.ZooKeeperStateHandleStore;
+ import org.apache.flink.util.TestLogger;
+@@ -40,6 +41,7 @@
+ 
+ import java.util.ArrayList;
+ import java.util.Collection;
++import java.util.Collections;
+ import java.util.HashSet;
+ import java.util.List;
+ import java.util.concurrent.Executor;
+@@ -158,7 +160,9 @@
+ 			stateSotrage,
+ 			Executors.directExecutor());
+ 
+-		zooKeeperCompletedCheckpointStore.recover();
++		SharedStateRegistry sharedStateRegistry = new SharedStateRegistry();
++
++		zooKeeperCompletedCheckpointStore.recover(sharedStateRegistry);
+ 
+ 		CompletedCheckpoint latestCompletedCheckpoint = zooKeeperCompletedCheckpointStore.getLatestCheckpoint();
+ 

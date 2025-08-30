@@ -1,0 +1,48 @@
+diff --git a/server/container/guice/cassandra-rabbitmq-guice/src/test/java/org/apache/james/modules/objectstore/BlobStoreChoosingModuleTest.java b/server/container/guice/cassandra-rabbitmq-guice/src/test/java/org/apache/james/modules/objectstore/BlobStoreChoosingModuleTest.java
+index 0000000..1111111 100644
+--- a/server/container/guice/cassandra-rabbitmq-guice/src/test/java/org/apache/james/modules/objectstore/BlobStoreChoosingModuleTest.java
++++ b/server/container/guice/cassandra-rabbitmq-guice/src/test/java/org/apache/james/modules/objectstore/BlobStoreChoosingModuleTest.java
+             .register(BLOBSTORE_CONFIGURATION_NAME, configuration)
+             .build();
+ 
+-        assertThatThrownBy(() -> module.provideBlobStoreFactory(propertyProvider, CASSANDRA_BLOBSTORE_FACTORY, SWIFT_BLOBSTORE_FACTORY))
++        assertThatThrownBy(() -> module.provideBlobStoreFactory(propertyProvider, () -> CASSANDRA_BLOBSTORE_FACTORY, () -> SWIFT_BLOBSTORE_FACTORY))
+             .isInstanceOf(IllegalStateException.class);
+     }
+ 
+@@ -58,7 +58,7 @@
+             .register(BLOBSTORE_CONFIGURATION_NAME, configuration)
+             .build();
+ 
+-        assertThatThrownBy(() -> module.provideBlobStoreFactory(propertyProvider, CASSANDRA_BLOBSTORE_FACTORY, SWIFT_BLOBSTORE_FACTORY))
++        assertThatThrownBy(() -> module.provideBlobStoreFactory(propertyProvider, () -> CASSANDRA_BLOBSTORE_FACTORY, () -> SWIFT_BLOBSTORE_FACTORY))
+             .isInstanceOf(IllegalStateException.class);
+     }
+ 
+@@ -72,7 +72,7 @@
+             .register("other_configuration_file", new PropertiesConfiguration())
+             .build();
+ 
+-        assertThat(module.provideBlobStoreFactory(propertyProvider, CASSANDRA_BLOBSTORE_FACTORY, SWIFT_BLOBSTORE_FACTORY))
++        assertThat(module.provideBlobStoreFactory(propertyProvider, () -> CASSANDRA_BLOBSTORE_FACTORY, () -> SWIFT_BLOBSTORE_FACTORY))
+             .isEqualTo(CASSANDRA_BLOBSTORE_FACTORY);
+     }
+ 
+@@ -85,7 +85,7 @@
+             .register(BLOBSTORE_CONFIGURATION_NAME, configuration)
+             .build();
+ 
+-        assertThat(module.provideBlobStoreFactory(propertyProvider, CASSANDRA_BLOBSTORE_FACTORY, SWIFT_BLOBSTORE_FACTORY))
++        assertThat(module.provideBlobStoreFactory(propertyProvider, () -> CASSANDRA_BLOBSTORE_FACTORY, () -> SWIFT_BLOBSTORE_FACTORY))
+             .isEqualTo(SWIFT_BLOBSTORE_FACTORY);
+     }
+ 
+@@ -98,7 +98,7 @@
+             .register(BLOBSTORE_CONFIGURATION_NAME, configuration)
+             .build();
+ 
+-        assertThat(module.provideBlobStoreFactory(propertyProvider, CASSANDRA_BLOBSTORE_FACTORY, SWIFT_BLOBSTORE_FACTORY))
++        assertThat(module.provideBlobStoreFactory(propertyProvider, () -> CASSANDRA_BLOBSTORE_FACTORY, () -> SWIFT_BLOBSTORE_FACTORY))
+             .isEqualTo(CASSANDRA_BLOBSTORE_FACTORY);
+     }
+ }

@@ -1,0 +1,14 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,10 +1,10 @@
+-    public IndexResponse index(DocumentId id, String content, RoutingKey routingKey) throws IOException {
++    public Mono<IndexResponse> index(DocumentId id, String content, RoutingKey routingKey) {
+         checkArgument(content);
+         logContent(id, content);
+         return client.index(new IndexRequest(aliasName.getValue())
+                 .type(NodeMappingFactory.DEFAULT_MAPPING_NAME)
+                 .id(id.asString())
+                 .source(content, XContentType.JSON)
+                 .routing(routingKey.asString()),
+             RequestOptions.DEFAULT);
+     }

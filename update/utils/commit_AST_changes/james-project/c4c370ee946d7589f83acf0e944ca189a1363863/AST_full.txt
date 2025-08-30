@@ -1,0 +1,364 @@
+================================================================================
+JAVA FILE COMMIT DIFFERENCE ANALYSIS REPORT
+================================================================================
+Old commit: 4db46a880c2a0de25ef6c957b5b5756528a78403
+New commit: c4c370ee946d7589f83acf0e944ca189a1363863
+Scanned file count: 6
+Files with AST changes: 5
+
+============================================================
+File: server/blob/blob-api/src/test/java/org/apache/james/blob/api/ObjectStoreContract.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.blob.api
+Class: public interface ObjectStoreContract
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 9
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 9
+
+PACKAGE METHODS:
+  [package ObjectStore testee()]
+  [package BlobId from(String blodIdAsString)] [DELETE]
+  [package default void saveShouldReturnEmptyWhenNullData()]
+  [package default void saveShouldSaveEmptyData()]
+  [package default void saveShouldReturnBlobId()]
+  [package default void readShouldBeEmptyWhenNoExisting()]
+  [package default void readShouldReturnSavedData()]
+  [package default void readShouldReturnLongSavedData()]
+  [package default void readShouldReturnBigSavedData()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.blob.api
+Class: public interface ObjectStoreContract
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 9
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 9
+
+PACKAGE METHODS:
+  [package ObjectStore testee()]
+  [package BlobId blobIdFactory()] [ADD]
+  [package default void saveShouldReturnEmptyWhenNullData()]
+  [package default void saveShouldSaveEmptyData()]
+  [package default void saveShouldReturnBlobId()]
+  [package default void readShouldBeEmptyWhenNoExisting()]
+  [package default void readShouldReturnSavedData()]
+  [package default void readShouldReturnLongSavedData()]
+  [package default void readShouldReturnBigSavedData()]
+
+
+============================================================
+File: server/blob/blob-cassandra/src/main/java/org/apache/james/blob/cassandra/CassandraBlobId.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 0 members
+  Deleted[DELETE]: 2 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.blob.cassandra
+Class: public class CassandraBlobId implements BlobId
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 1
+  Total Methods: 6
+    - Public: 6
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final String id
+
+CONSTRUCTORS:
+  [package CassandraBlobId(String id)]
+
+PUBLIC METHODS:
+  [public static CassandraBlobId forPayload(byte payload)] [DELETE]
+  [public static CassandraBlobId from(String id)] [DELETE]
+  [public String asString()]
+  [public final boolean equals(Object obj)]
+  [public final int hashCode()]
+  [public String toString()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.blob.cassandra
+Class: public class CassandraBlobId implements BlobId
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 1
+  Total Methods: 4
+    - Public: 4
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final String id
+
+CONSTRUCTORS:
+  [package CassandraBlobId(String id)]
+
+PUBLIC METHODS:
+  [public String asString()]
+  [public final boolean equals(Object obj)]
+  [public final int hashCode()]
+  [public String toString()]
+
+
+============================================================
+File: server/blob/blob-cassandra/src/main/java/org/apache/james/blob/cassandra/CassandraBlobsDAO.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.blob.cassandra
+Class: public class CassandraBlobsDAO implements ObjectStore
+
+OVERVIEW:
+  Total Fields: 8
+  Total Constructors: 2
+  Total Methods: 14
+    - Public: 2
+    - Private: 12
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final static Logger LOGGER
+  private final CassandraAsyncExecutor cassandraAsyncExecutor
+  private final PreparedStatement insert
+  private final PreparedStatement insertPart
+  private final PreparedStatement select
+  private final PreparedStatement selectPart
+  private final DataChunker dataChunker
+  private final CassandraConfiguration configuration
+
+CONSTRUCTORS:
+  [public CassandraBlobsDAO(Session session, CassandraConfiguration cassandraConfiguration)] [DELETE]
+  [public CassandraBlobsDAO(Session session)]
+
+PUBLIC METHODS:
+  [public CompletableFuture save(byte data)]
+  [public CompletableFuture read(BlobId blobId)]
+
+PRIVATE METHODS:
+  [private PreparedStatement prepareSelect(Session session)]
+  [private PreparedStatement prepareSelectPart(Session session)]
+  [private PreparedStatement prepareInsert(Session session)]
+  [private PreparedStatement prepareInsertPart(Session session)]
+  [private CompletableFuture saveBlobParts(byte data, CassandraBlobId blobId)]
+  [private static Optional getLastOfStream(Stream stream)]
+  [private CompletableFuture writePart(ByteBuffer data, CassandraBlobId blobId, int position)]
+  [private CompletableFuture saveBlobPartsReferences(CassandraBlobId blobId, int numberOfChunk)]
+  [private CompletableFuture toDataParts(Optional blobRowOptional, BlobId blobId)]
+  [private byte concatenateDataParts(Stream blobParts)]
+  [private byte rowToData(Row row)]
+  [private CompletableFuture readPart(BlobId blobId, int position)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.blob.cassandra
+Class: public class CassandraBlobsDAO implements ObjectStore
+
+OVERVIEW:
+  Total Fields: 9
+  Total Constructors: 2
+  Total Methods: 14
+    - Public: 2
+    - Private: 12
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final static Logger LOGGER
+  private final CassandraAsyncExecutor cassandraAsyncExecutor
+  private final PreparedStatement insert
+  private final PreparedStatement insertPart
+  private final PreparedStatement select
+  private final PreparedStatement selectPart
+  private final DataChunker dataChunker
+  private final CassandraConfiguration configuration
+  private final CassandraBlobId blobIdFactory [ADD]
+
+CONSTRUCTORS:
+  [public CassandraBlobsDAO(Session session, CassandraConfiguration cassandraConfiguration, CassandraBlobId blobIdFactory)] [ADD]
+  [public CassandraBlobsDAO(Session session)]
+
+PUBLIC METHODS:
+  [public CompletableFuture save(byte data)]
+  [public CompletableFuture read(BlobId blobId)]
+
+PRIVATE METHODS:
+  [private PreparedStatement prepareSelect(Session session)]
+  [private PreparedStatement prepareSelectPart(Session session)]
+  [private PreparedStatement prepareInsert(Session session)]
+  [private PreparedStatement prepareInsertPart(Session session)]
+  [private CompletableFuture saveBlobParts(byte data, CassandraBlobId blobId)]
+  [private static Optional getLastOfStream(Stream stream)]
+  [private CompletableFuture writePart(ByteBuffer data, CassandraBlobId blobId, int position)]
+  [private CompletableFuture saveBlobPartsReferences(CassandraBlobId blobId, int numberOfChunk)]
+  [private CompletableFuture toDataParts(Optional blobRowOptional, BlobId blobId)]
+  [private byte concatenateDataParts(Stream blobParts)]
+  [private byte rowToData(Row row)]
+  [private CompletableFuture readPart(BlobId blobId, int position)]
+
+
+============================================================
+File: server/blob/blob-cassandra/src/test/java/org/apache/james/blob/cassandra/CassandraBlobIdTest.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 0 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.blob.cassandra
+Class: public class CassandraBlobIdTest
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 8
+    - Public: 8
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+PUBLIC METHODS:
+  [public void shouldRespectBeanContract()]
+  [public void fromShouldConstructBlobId()]
+  [public void fromShouldThrowOnNull()]
+  [public void fromShouldThrowOnEmpty()]
+  [public void forPayloadShouldThrowOnNull()]
+  [public void forPayloadShouldHashEmptyArray()]
+  [public void forPayloadShouldHashArray()]
+  [public void forPayloadShouldCalculateDifferentHashesWhenCraftedSha1Collision()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.blob.cassandra
+Class: public class CassandraBlobIdTest
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 0
+  Total Methods: 8
+    - Public: 8
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final static CassandraBlobId BLOB_ID_FACTORY [ADD]
+
+PUBLIC METHODS:
+  [public void shouldRespectBeanContract()]
+  [public void fromShouldConstructBlobId()]
+  [public void fromShouldThrowOnNull()]
+  [public void fromShouldThrowOnEmpty()]
+  [public void forPayloadShouldThrowOnNull()]
+  [public void forPayloadShouldHashEmptyArray()]
+  [public void forPayloadShouldHashArray()]
+  [public void forPayloadShouldCalculateDifferentHashesWhenCraftedSha1Collision()]
+
+
+============================================================
+File: server/blob/blob-cassandra/src/test/java/org/apache/james/blob/cassandra/CassandraBlobsDAOTest.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.blob.cassandra
+Class: public class CassandraBlobsDAOTest implements ObjectStoreContract
+
+OVERVIEW:
+  Total Fields: 4
+  Total Constructors: 0
+  Total Methods: 5
+    - Public: 5
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final static int CHUNK_SIZE
+  private final static int MULTIPLE_CHUNK_SIZE
+  private CassandraCluster cassandra
+  private CassandraBlobsDAO testee
+
+PUBLIC METHODS:
+  [public void setUp(DockerCassandra dockerCassandra)]
+  [public void tearDown()]
+  [public ObjectStore testee()]
+  [public BlobId from(String blodIdAsString)] [DELETE]
+  [public void readShouldReturnSplitSavedDataByChunk()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.blob.cassandra
+Class: public class CassandraBlobsDAOTest implements ObjectStoreContract
+
+OVERVIEW:
+  Total Fields: 4
+  Total Constructors: 0
+  Total Methods: 5
+    - Public: 5
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final static int CHUNK_SIZE
+  private final static int MULTIPLE_CHUNK_SIZE
+  private CassandraCluster cassandra
+  private CassandraBlobsDAO testee
+
+PUBLIC METHODS:
+  [public void setUp(DockerCassandra dockerCassandra)]
+  [public void tearDown()]
+  [public ObjectStore testee()]
+  [public BlobId blobIdFactory()] [ADD]
+  [public void readShouldReturnSplitSavedDataByChunk()]
+

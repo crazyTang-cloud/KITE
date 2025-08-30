@@ -1,0 +1,19 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,12 +1,6 @@
+-	public void start(final UUID leaderSessionID) throws Exception {
+-		if (LEADER_ID_UPDATER.compareAndSet(this, null, leaderSessionID)) {
+-			// make sure we receive RPC and async calls
+-			super.start();
++	public CompletableFuture<Acknowledge> start(final UUID leaderSessionID, final Time timeout) throws Exception {
++		// make sure we receive RPC and async calls
++		super.start();
+ 
+-			log.info("JobManager started as leader {} for job {}", leaderSessionID, jobGraph.getJobID());
+-			runAsync(this::startJobExecution);
+-		}
+-		else {
+-			log.warn("Job already started with leader ID {}, ignoring this start request.", leaderSessionID);
+-		}
++		return callAsync(() -> startJobExecution(leaderSessionID), timeout);
+ 	}

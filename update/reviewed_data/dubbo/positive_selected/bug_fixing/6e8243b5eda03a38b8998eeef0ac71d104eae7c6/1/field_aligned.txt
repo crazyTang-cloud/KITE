@@ -1,0 +1,46 @@
+    private static final String APP_CONDITION_RULE = "scope: application\n" +
+        "force: true\n" +
+        "runtime: false\n" +
+        "enabled: true\n" +
+        "priority: 1\n" +
+        "key: demo-consumer\n" +
+        "conditions:\n" +
+        "- => serialization=hessian2";
+    private final static String MESH_RULE1 = "apiVersion: service.dubbo.apache.org/v1alpha1\n" +
+        "kind: DestinationRule\n" +
+        "metadata: { name: demo-route }\n" +
+        "spec:\n" +
+        "  host: demo\n" +
+        "  subsets:\n" +
+        "    - labels: { env-sign: xxx, tag1: hello }\n" +
+        "      name: isolation\n" +
+        "    - labels: { env-sign: yyy }\n" +
+        "      name: testing-trunk\n" +
+        "    - labels: { env-sign: zzz }\n" +
+        "      name: testing\n" +
+        "  trafficPolicy:\n" +
+        "    loadBalancer: { simple: ROUND_ROBIN }\n" +
+        "\n";
+    private final static String MESH_RULE2 = "apiVersion: service.dubbo.apache.org/v1alpha1\n" +
+        "kind: VirtualService\n" +
+        "metadata: { name: demo-route }\n" +
+        "spec:\n" +
+        "  dubbo:\n" +
+        "    - routedetail:\n" +
+        "        - match:\n" +
+        "            - attachments: \n" +
+        "                dubboContext: {trafficLabel: {regex: xxx}}\n" +
+        "          name: xxx-project\n" +
+        "          route:\n" +
+        "            - destination: {host: demo, subset: isolation}\n" +
+        "      services:\n" +
+        "        - {regex: DemoService}\n" +
+        "  hosts: [demo]\n";
+    private static final String SERVICE_CONDITION_RULE = "scope: service\n" +
+        "force: true\n" +
+        "runtime: false\n" +
+        "enabled: true\n" +
+        "priority: 1\n" +
+        "key: org.apache.dubbo.demo.DemoService\n" +
+        "conditions:\n" +
+        "- => timeout=5000";

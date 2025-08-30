@@ -1,0 +1,35 @@
+diff --git a/src/test/java/org/mockito/internal/invocation/InvocationMarkerTest.java b/src/test/java/org/mockito/internal/invocation/InvocationMarkerTest.java
+index 0000000..1111111 100644
+--- a/src/test/java/org/mockito/internal/invocation/InvocationMarkerTest.java
++++ b/src/test/java/org/mockito/internal/invocation/InvocationMarkerTest.java
+     @Test
+     public void shouldMarkInvocationAsVerified() {
+         //given
+-        InvocationMarker marker = new InvocationMarker();
+         Invocation i = new InvocationBuilder().toInvocation();
+         InvocationMatcher im = new InvocationBuilder().toInvocationMatcher();
+         assertFalse(i.isVerified());
+         
+         //when
+-        marker.markVerified(Arrays.asList(i), im);
++        InvocationMarker.markVerified(Arrays.asList(i), im);
+         
+         //then
+         assertTrue(i.isVerified());
+@@ -36,14 +35,14 @@
+     public void shouldMarkInvocationsAsVerifiedInOrder() {
+         //given
+         InOrderContextImpl context = new InOrderContextImpl();
+-        InvocationMarker marker = new InvocationMarker();
++        
+         Invocation i = new InvocationBuilder().toInvocation();
+         InvocationMatcher im = new InvocationBuilder().toInvocationMatcher();
+         assertFalse(context.isVerified(i));
+         assertFalse(i.isVerified());
+         
+         //when
+-        marker.markVerifiedInOrder(Arrays.asList(i), im, context);
++        InvocationMarker.markVerifiedInOrder(Arrays.asList(i), im, context);
+         
+         //then
+         assertTrue(context.isVerified(i));

@@ -1,0 +1,94 @@
+
+============================================================
+Round 0 - outdated test method
+============================================================
+	public void testPartialProcess() throws IOException, CompoundNotFoundException {
+		CheckableInputStream inStream = new CheckableInputStream(this.getClass().getResourceAsStream("/two-dnaseqs.gb"));
+
+		GenbankReader<DNASequence, NucleotideCompound> genbankDNA
+				= new GenbankReader<>(
+				inStream,
+				new GenericGenbankHeaderParser<>(),
+				new DNASequenceCreator(DNACompoundSet.getDNACompoundSet())
+		);
+
+		// First call to process(1) returns the first sequence
+		LinkedHashMap<String, DNASequence> dnaSequences = genbankDNA.process(1);
+
+		assertFalse(inStream.isclosed());
+		assertNotNull(dnaSequences);
+		assertEquals(1, dnaSequences.size());
+		assertNotNull(dnaSequences.get("vPetite"));
+
+		// Second call to process(1) returns the second sequence
+		dnaSequences = genbankDNA.process(1);
+		assertFalse(inStream.isclosed());
+		assertNotNull(dnaSequences);
+		assertEquals(1, dnaSequences.size());
+		assertNotNull(dnaSequences.get("sbFDR"));
+
+		assertFalse(genbankDNA.isClosed());
+		genbankDNA.close();
+		assertTrue(genbankDNA.isClosed());
+		assertTrue(inStream.isclosed());
+	}
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+public void testPartialProcess() throws IOException, CompoundNotFoundException {
+		CheckableInputStream inStream = new CheckableInputStream(this.getClass().getResourceAsStream("/two-dnaseqs.gb"));
+
+		GenbankReader<DNASequence, NucleotideCompound> genbankDNA
+				= new GenbankReader<>(
+				inStream,
+				new GenericGenbankHeaderParser<>(),
+				new DNASequenceCreator(DNACompoundSet.getDNACompoundSet())
+		);
+
+		// First call to process(1) returns the first sequence
+		Map<String, DNASequence> dnaSequences = genbankDNA.process(1);
+
+		assertFalse(inStream.isclosed());
+		assertNotNull(dnaSequences);
+		assertEquals(1, dnaSequences.size());
+		assertNotNull(dnaSequences.get("vPetite"));
+
+		// Second call to process(1) returns the second sequence
+		dnaSequences = genbankDNA.process(1);
+		assertFalse(inStream.isclosed());
+		assertNotNull(dnaSequences);
+		assertEquals(1, dnaSequences.size());
+		assertNotNull(dnaSequences.get("sbFDR"));
+
+		assertFalse(genbankDNA.isClosed());
+		genbankDNA.close();
+		assertTrue(genbankDNA.isClosed());
+		assertTrue(inStream.isclosed());
+	}
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+1. Identified main change points:
+   - The return type of the `process` method in the production code changed from `LinkedHashMap<String, S>` to `Map<String, S>`.
+   - The variable `sequences` was also changed from `LinkedHashMap<String, S>` to `Map<String, S>`.
+
+2. Corresponding test update strategy:
+   - Update the test function to reflect the change in the return type of the `process` method from `LinkedHashMap` to `Map`.
+   - Ensure that the test function still verifies the expected behavior of the `process` method.
+
+3. Specific content description of updates:
+   - Changed the type of `dnaSequences` from `LinkedHashMap<String, DNASequence>` to `Map<String, DNASequence>` in the test function to match the updated return type of the `process` method.
+   - No other changes were necessary as the logic and assertions in the test function remain valid with the updated return type.
+============================================================
+

@@ -1,0 +1,83 @@
+diff --git a/flink-runtime/src/test/java/org/apache/flink/runtime/executiongraph/ExecutionTest.java b/flink-runtime/src/test/java/org/apache/flink/runtime/executiongraph/ExecutionTest.java
+index 0000000..1111111 100644
+--- a/flink-runtime/src/test/java/org/apache/flink/runtime/executiongraph/ExecutionTest.java
++++ b/flink-runtime/src/test/java/org/apache/flink/runtime/executiongraph/ExecutionTest.java
+ 
+ 		CompletableFuture<Execution> allocationFuture = execution.allocateResourcesForExecution(
+ 			executionGraph.getSlotProviderStrategy(),
+-			false,
+ 			LocationPreferenceConstraint.ALL,
+-			Collections.emptySet(),
+-			TestingUtils.infiniteTime());
++			Collections.emptySet());
+ 
+ 		assertFalse(allocationFuture.isDone());
+ 
+@@ -190,10 +188,8 @@
+ 
+ 		CompletableFuture<Execution> allocationFuture = execution.allocateResourcesForExecution(
+ 			executionGraph.getSlotProviderStrategy(),
+-			false,
+ 			LocationPreferenceConstraint.ALL,
+-			Collections.emptySet(),
+-			TestingUtils.infiniteTime());
++			Collections.emptySet());
+ 
+ 		assertTrue(allocationFuture.isDone());
+ 
+@@ -240,10 +236,8 @@
+ 
+ 		CompletableFuture<Execution> allocationFuture = execution.allocateResourcesForExecution(
+ 			executionGraph.getSlotProviderStrategy(),
+-			false,
+ 			LocationPreferenceConstraint.ALL,
+-			Collections.emptySet(),
+-			TestingUtils.infiniteTime());
++			Collections.emptySet());
+ 
+ 		assertTrue(allocationFuture.isDone());
+ 
+@@ -292,10 +286,8 @@
+ 
+ 		final CompletableFuture<Execution> allocationFuture = currentExecutionAttempt.allocateResourcesForExecution(
+ 			executionGraph.getSlotProviderStrategy(),
+-			false,
+ 			LocationPreferenceConstraint.ALL,
+-			Collections.emptySet(),
+-			TestingUtils.infiniteTime());
++			Collections.emptySet());
+ 
+ 		assertThat(allocationFuture.isDone(), is(false));
+ 
+@@ -400,7 +392,10 @@
+ 
+ 		ExecutionVertex executionVertex = executionJobVertex.getTaskVertices()[0];
+ 
+-		executionVertex.scheduleForExecution(executionGraph.getSlotProviderStrategy(), false, LocationPreferenceConstraint.ANY, Collections.emptySet()).get();
++		executionVertex.scheduleForExecution(
++			executionGraph.getSlotProviderStrategy(),
++			LocationPreferenceConstraint.ANY,
++			Collections.emptySet()).get();
+ 
+ 		Execution currentExecutionAttempt = executionVertex.getCurrentExecutionAttempt();
+ 
+@@ -483,7 +478,6 @@
+ 		final CompletableFuture<Void> schedulingFuture = testMainThreadUtil.execute(
+ 			() -> execution.scheduleForExecution(
+ 				executionGraph.getSlotProviderStrategy(),
+-				false,
+ 				LocationPreferenceConstraint.ANY,
+ 				Collections.emptySet()));
+ 
+@@ -575,10 +569,8 @@
+ 
+ 		execution.allocateResourcesForExecution(
+ 			executionGraph.getSlotProviderStrategy(),
+-			false,
+ 			LocationPreferenceConstraint.ALL,
+-			Collections.emptySet(),
+-			TestingUtils.infiniteTime());
++			Collections.emptySet());
+ 
+ 		assertThat(partitionStartTrackingFuture.isDone(), is(true));
+ 		final Tuple2<ResourceID, ResultPartitionDeploymentDescriptor> startTrackingCall = partitionStartTrackingFuture.get();

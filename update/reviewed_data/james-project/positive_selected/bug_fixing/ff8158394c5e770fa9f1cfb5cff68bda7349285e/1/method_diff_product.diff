@@ -1,0 +1,17 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,10 +1,10 @@
+-    public Mono<BlobId> save(InputStream data) {
++    public Mono<BlobId> save(BucketName bucketName, InputStream data) {
+         try {
+             return saveToCurrentFallbackIfFails(
+-                Mono.defer(() -> currentBlobStore.save(data)),
+-                () -> Mono.defer(() -> legacyBlobStore.save(data)));
++                Mono.defer(() -> currentBlobStore.save(bucketName, data)),
++                () -> Mono.defer(() -> legacyBlobStore.save(bucketName, data)));
+         } catch (Exception e) {
+             LOGGER.error("exception directly happens while saving InputStream data, fall back to legacy blob store", e);
+-            return legacyBlobStore.save(data);
++            return legacyBlobStore.save(bucketName, data);
+         }
+     }

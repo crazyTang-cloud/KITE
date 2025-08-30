@@ -1,0 +1,30 @@
+diff --git a/flink-runtime/src/test/java/org/apache/flink/runtime/jobmaster/slotpool/SlotSharingManagerTest.java b/flink-runtime/src/test/java/org/apache/flink/runtime/jobmaster/slotpool/SlotSharingManagerTest.java
+index 0000000..1111111 100644
+--- a/flink-runtime/src/test/java/org/apache/flink/runtime/jobmaster/slotpool/SlotSharingManagerTest.java
++++ b/flink-runtime/src/test/java/org/apache/flink/runtime/jobmaster/slotpool/SlotSharingManagerTest.java
+ package org.apache.flink.runtime.jobmaster.slotpool;
+ 
+ import org.apache.flink.runtime.clusterframework.types.AllocationID;
++import org.apache.flink.runtime.clusterframework.types.SlotProfile;
+ import org.apache.flink.runtime.executiongraph.utils.SimpleAckingTaskManagerGateway;
+ import org.apache.flink.runtime.instance.SimpleSlotContext;
+ import org.apache.flink.runtime.instance.SlotSharingGroupId;
+@@ -415,7 +416,8 @@
+ 			new SlotRequestId());
+ 
+ 		AbstractID groupId = new AbstractID();
+-		SlotSharingManager.MultiTaskSlotLocality resolvedRootSlotLocality = slotSharingManager.getResolvedRootSlot(groupId, Collections.emptyList());
++		SlotSharingManager.MultiTaskSlotLocality resolvedRootSlotLocality =
++			slotSharingManager.getResolvedRootSlot(groupId, SlotProfile.noRequirements().matcher());
+ 
+ 		assertNotNull(resolvedRootSlotLocality);
+ 		assertEquals(Locality.UNCONSTRAINED, resolvedRootSlotLocality.getLocality());
+@@ -431,7 +433,7 @@
+ 
+ 		SlotSharingManager.MultiTaskSlotLocality resolvedRootSlot1 = slotSharingManager.getResolvedRootSlot(
+ 			groupId,
+-			Collections.emptyList());
++			SlotProfile.noRequirements().matcher());
+ 
+ 		assertNull(resolvedRootSlot1);
+ 	}

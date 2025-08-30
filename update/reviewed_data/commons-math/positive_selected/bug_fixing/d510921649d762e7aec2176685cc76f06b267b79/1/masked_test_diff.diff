@@ -1,0 +1,65 @@
+diff --git a/src/test/java/org/apache/commons/math4/analysis/solvers/FieldBracketingNthOrderBrentSolverTest.java b/src/test/java/org/apache/commons/math4/analysis/solvers/FieldBracketingNthOrderBrentSolverTest.java
+index 0000000..1111111 100644
+--- a/src/test/java/org/apache/commons/math4/analysis/solvers/FieldBracketingNthOrderBrentSolverTest.java
++++ b/src/test/java/org/apache/commons/math4/analysis/solvers/FieldBracketingNthOrderBrentSolverTest.java
+ 
+ package org.apache.commons.math4.analysis.solvers;
+ 
+-import org.apache.commons.math4.analysis.FieldUnivariateFunction;
++import org.apache.commons.math4.analysis.RealFieldUnivariateFunction;
+ import org.apache.commons.math4.analysis.solvers.AllowedSolution;
+ import org.apache.commons.math4.dfp.Dfp;
+ import org.apache.commons.math4.dfp.DfpField;
+@@ -59,37 +59,37 @@
+         // intern J. Computer Math Vol 23 pp 265-282
+         // available here: http://www.math.nps.navy.mil/~bneta/SeveralNewMethods.PDF
+         for (AllowedSolution allowed : AllowedSolution.values()) {
+-            check(new FieldUnivariateFunction<Dfp>() {
++            check(new RealFieldUnivariateFunction<Dfp>() {
+                 public Dfp value(Dfp x) {
+                     return DfpMath.sin(x).subtract(x.divide(2));
+                 }
+             }, 200, -2.0, 2.0, allowed);
+ 
+-            check(new FieldUnivariateFunction<Dfp>() {
++            check(new RealFieldUnivariateFunction<Dfp>() {
+                 public Dfp value(Dfp x) {
+                     return DfpMath.pow(x, 5).add(x).subtract(field.newDfp(10000));
+                 }
+             }, 200, -5.0, 10.0, allowed);
+ 
+-            check(new FieldUnivariateFunction<Dfp>() {
++            check(new RealFieldUnivariateFunction<Dfp>() {
+                 public Dfp value(Dfp x) {
+                     return x.sqrt().subtract(field.getOne().divide(x)).subtract(field.newDfp(3));
+                 }
+             }, 200, 0.001, 10.0, allowed);
+ 
+-            check(new FieldUnivariateFunction<Dfp>() {
++            check(new RealFieldUnivariateFunction<Dfp>() {
+                 public Dfp value(Dfp x) {
+                     return DfpMath.exp(x).add(x).subtract(field.newDfp(20));
+                 }
+             }, 200, -5.0, 5.0, allowed);
+ 
+-            check(new FieldUnivariateFunction<Dfp>() {
++            check(new RealFieldUnivariateFunction<Dfp>() {
+                 public Dfp value(Dfp x) {
+                     return DfpMath.log(x).add(x.sqrt()).subtract(field.newDfp(5));
+                 }
+             }, 200, 0.001, 10.0, allowed);
+ 
+-            check(new FieldUnivariateFunction<Dfp>() {
++            check(new RealFieldUnivariateFunction<Dfp>() {
+                 public Dfp value(Dfp x) {
+                     return x.subtract(field.getOne()).multiply(x).multiply(x).subtract(field.getOne());
+                 }
+@@ -98,7 +98,7 @@
+ 
+     }
+ 
+-    private void check(FieldUnivariateFunction<Dfp> f, int maxEval, double min, double max,
++    private void check(RealFieldUnivariateFunction<Dfp> f, int maxEval, double min, double max,
+                        AllowedSolution allowedSolution) {
+         FieldBracketingNthOrderBrentSolver<Dfp> solver =
+                 new FieldBracketingNthOrderBrentSolver<Dfp>(relativeAccuracy, absoluteAccuracy,

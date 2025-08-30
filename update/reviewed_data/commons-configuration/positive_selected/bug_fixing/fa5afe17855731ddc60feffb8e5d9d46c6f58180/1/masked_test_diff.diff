@@ -1,0 +1,71 @@
+diff --git a/src/test/java/org/apache/commons/configuration/beanutils/TestDefaultBeanFactory.java b/src/test/java/org/apache/commons/configuration/beanutils/TestDefaultBeanFactory.java
+index 0000000..1111111 100644
+--- a/src/test/java/org/apache/commons/configuration/beanutils/TestDefaultBeanFactory.java
++++ b/src/test/java/org/apache/commons/configuration/beanutils/TestDefaultBeanFactory.java
+     }
+ 
+     /**
++     * Creates a bean creation context for a create operation.
++     *
++     * @param cls the bean class
++     * @param decl the bean declaration
++     * @return the new creation context
++     */
++    private static BeanCreationContext createBcc(final Class<?> cls,
++            final BeanDeclaration decl)
++    {
++        return new BeanCreationContext()
++        {
++            public void initBean(Object bean, BeanDeclaration data)
++            {
++                BeanHelper.initBean(bean, data);
++            }
++
++            public Object getParameter()
++            {
++                return null;
++            }
++
++            public BeanDeclaration getBeanDeclaration()
++            {
++                return decl;
++            }
++
++            public Class<?> getBeanClass()
++            {
++                return cls;
++            }
++
++            public Object createBean(BeanDeclaration data)
++            {
++                return BeanHelper.createBean(data);
++            }
++        };
++    }
++
++    /**
+      * Tests obtaining the default class. This should be null.
+      */
+     @Test
+@@ -108,8 +147,8 @@
+         args.add(ConstructorArg.forValue("42"));
+         decl.setConstructorArgs(args);
+         BeanCreationTestCtorBean bean =
+-                (BeanCreationTestCtorBean) factory.createBean(
+-                        BeanCreationTestCtorBean.class, decl, null);
++                (BeanCreationTestCtorBean) factory.createBean(createBcc(
++                        BeanCreationTestCtorBean.class, decl));
+         assertEquals("Wrong string property", "test", bean.getStringValue());
+         assertEquals("Wrong int property", 42, bean.getIntValue());
+     }
+@@ -131,8 +170,8 @@
+                 .forBeanDeclaration(declNested,
+                         BeanCreationTestBean.class.getName())));
+         BeanCreationTestCtorBean bean =
+-                (BeanCreationTestCtorBean) factory.createBean(
+-                        BeanCreationTestCtorBean.class, decl, null);
++                (BeanCreationTestCtorBean) factory.createBean(createBcc(
++                        BeanCreationTestCtorBean.class, decl));
+         assertNotNull("Buddy bean was not set", bean.getBuddy());
+         assertEquals("Wrong property of buddy bean", "test", bean.getBuddy()
+                 .getStringValue());

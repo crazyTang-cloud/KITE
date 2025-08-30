@@ -1,0 +1,32 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,22 +1,23 @@
+     public boolean checkForReloading(Object data)
+     {
+         boolean sendEvent = false;
+         synchronized (this)
+         {
+-            if (!isInReloadingState())
++            if (isInReloadingState())
+             {
+-                if (getDetector().isReloadingRequired())
+-                {
+-                    sendEvent = true;
+-                    reloadingState = true;
+-                }
++                return true;
++            }
++            if (getDetector().isReloadingRequired())
++            {
++                sendEvent = true;
++                reloadingState = true;
+             }
+         }
+ 
+         if (sendEvent)
+         {
+             listeners.fire().reloadingRequired(new ReloadingEvent(this, data));
+             return true;
+         }
+         return false;
+     }

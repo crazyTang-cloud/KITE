@@ -1,0 +1,85 @@
+diff --git a/geode-core/src/main/java/org/apache/geode/management/internal/cli/commands/CreateRegionCommand.java b/geode-core/src/main/java/org/apache/geode/management/internal/cli/commands/CreateRegionCommand.java
+index ea4f5e5f0c31..b88b389c0b17 100644
+--- a/geode-core/src/main/java/org/apache/geode/management/internal/cli/commands/CreateRegionCommand.java
++++ b/geode-core/src/main/java/org/apache/geode/management/internal/cli/commands/CreateRegionCommand.java
+@@ -193,7 +193,7 @@ public Result createRegion(
+           CliStrings.CREATE_REGION__MSG__ONE_OF_REGIONSHORTCUT_AND_USEATTRIBUTESFROM_IS_REQUIRED);
+     }
+ 
+-    InternalCache cache = getCache();
++    InternalCache cache = (InternalCache) getCache();
+ 
+     /*
+      * Adding name collision check for regions created with regionShortcut only.
+@@ -351,11 +351,11 @@ public Result createRegion(
+       functionArgs.setValueConstraint(valueConstraint);
+     }
+ 
+-    DistributedSystemMXBean dsMBean = getDSMBean(cache);
++    DistributedSystemMXBean dsMBean = getDSMBean();
+     // validating colocation
+     if (functionArgs.hasPartitionAttributes()) {
+       if (prColocatedWith != null) {
+-        ManagementService mgmtService = ManagementService.getExistingManagementService(cache);
++        ManagementService mgmtService = getManagementService();
+         DistributedRegionMXBean distributedRegionMXBean =
+             mgmtService.getDistributedRegionMXBean(prColocatedWith);
+         if (distributedRegionMXBean == null) {
+@@ -417,8 +417,8 @@ public Result createRegion(
+     if ((functionArgs.getRegionShortcut() != null
+         && functionArgs.getRegionShortcut().isPersistent())
+         || isAttributePersistent(functionArgs.getRegionAttributes())) {
+-      getSecurityService().authorize(ResourcePermission.Resource.CLUSTER,
+-          ResourcePermission.Operation.WRITE, ResourcePermission.Target.DISK);
++      authorize(ResourcePermission.Resource.CLUSTER, ResourcePermission.Operation.WRITE,
++          ResourcePermission.Target.DISK);
+     }
+ 
+     // validating the groups
+@@ -441,7 +441,7 @@ public Result createRegion(
+     if (xmlEntity != null) {
+       verifyDistributedRegionMbean(cache, regionPath);
+       persistClusterConfiguration(result,
+-          () -> getSharedConfiguration().addXmlEntity(xmlEntity, groups));
++          () -> getConfigurationService().addXmlEntity(xmlEntity, groups));
+     }
+     return result;
+   }
+@@ -522,7 +522,7 @@ RegionAttributesWrapper getRegionAttributes(InternalCache cache, String regionPa
+   }
+ 
+   private boolean isClusterWideSameConfig(InternalCache cache, String regionPath) {
+-    ManagementService managementService = ManagementService.getExistingManagementService(cache);
++    ManagementService managementService = getManagementService();
+ 
+     DistributedSystemMXBean dsMXBean = managementService.getDistributedSystemMXBean();
+ 
+@@ -559,7 +559,7 @@ boolean regionExists(InternalCache cache, String regionPath) {
+       return false;
+     }
+ 
+-    ManagementService managementService = ManagementService.getExistingManagementService(cache);
++    ManagementService managementService = getManagementService();
+     DistributedSystemMXBean dsMBean = managementService.getDistributedSystemMXBean();
+ 
+     String[] allRegionPaths = dsMBean.listAllRegionPaths();
+@@ -567,7 +567,7 @@ boolean regionExists(InternalCache cache, String regionPath) {
+   }
+ 
+   private boolean diskStoreExists(InternalCache cache, String diskStoreName) {
+-    ManagementService managementService = ManagementService.getExistingManagementService(cache);
++    ManagementService managementService = getManagementService();
+     DistributedSystemMXBean dsMXBean = managementService.getDistributedSystemMXBean();
+     Map<String, String[]> diskstore = dsMXBean.listMemberDiskstore();
+ 
+@@ -588,8 +588,8 @@ private boolean isAttributePersistent(RegionAttributes attributes) {
+         && attributes.getDataPolicy().toString().contains("PERSISTENT");
+   }
+ 
+-  DistributedSystemMXBean getDSMBean(InternalCache cache) {
+-    ManagementService managementService = ManagementService.getExistingManagementService(cache);
++  DistributedSystemMXBean getDSMBean() {
++    ManagementService managementService = getManagementService();
+     return managementService.getDistributedSystemMXBean();
+   }
+ 

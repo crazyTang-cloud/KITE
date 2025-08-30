@@ -1,0 +1,55 @@
+
+============================================================
+Round 0 - outdated test method
+============================================================
+    public void testCheckForReloadingInReloadingState()
+    {
+        ReloadingListener l = EasyMock.createMock(ReloadingListener.class);
+        EasyMock.expect(detector.isReloadingRequired()).andReturn(Boolean.TRUE);
+        expectEvent(l, new MutableObject<ReloadingEvent>());
+        EasyMock.replay(detector, l);
+        ReloadingController ctrl = createController();
+        ctrl.addReloadingListener(l);
+        assertTrue("Wrong result (1)", ctrl.checkForReloading(1));
+        assertFalse("Wrong result (2)", ctrl.checkForReloading(2));
+        EasyMock.verify(detector, l);
+    }
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+public void testCheckForReloadingInReloadingState()
+{
+    ReloadingListener l = EasyMock.createMock(ReloadingListener.class);
+    EasyMock.expect(detector.isReloadingRequired()).andReturn(Boolean.TRUE);
+    expectEvent(l, new MutableObject<ReloadingEvent>());
+    EasyMock.replay(detector, l);
+    ReloadingController ctrl = createController();
+    ctrl.addReloadingListener(l);
+    assertTrue("Wrong result (1)", ctrl.checkForReloading(1));
+    assertTrue("Wrong result (2)", ctrl.checkForReloading(2));
+    EasyMock.verify(detector, l);
+}
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+1. Identified main change points:
+   - The production function `checkForReloading` was modified to immediately return `true` if `isInReloadingState()` is `true`. This change affects the logic flow and the expected outcomes of the function.
+
+2. Corresponding test update strategy:
+   - The test function needs to verify that `checkForReloading` returns `true` when the system is already in a reloading state, as per the new logic. This requires updating the assertions to reflect the expected behavior based on the new production code.
+
+3. Specific content description of updates:
+   - The second assertion in the test function was changed from `assertFalse` to `assertTrue`. This change ensures that the test now correctly verifies that `checkForReloading` returns `true` when called, even if the system is already in a reloading state, aligning with the updated production logic.
+============================================================
+

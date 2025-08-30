@@ -1,0 +1,238 @@
+================================================================================
+JAVA FILE CHANGE AST NODE SIMPLIFIED REPORT
+================================================================================
+Old commit: 0fff2612df3a2ee47e3f86938ea09ea4e6873e43
+New commit: 5b6427a687f265f8f1e511462e2ce3f6b66d0136
+Files with AST changes: 11
+
+
+============================================================
+File: backends-common/elasticsearch/src/main/java/org/apache/james/backends/es/DeleteByQueryPerformer.java
+============================================================
+Status: Modified file
+Package: org.apache.james.backends.es
+Class: DeleteByQueryPerformer
+
+Change statistics:
+  Added[ADD]: 4 members
+  Deleted[DELETE]: 4 members
+
+Changed AST nodes:
+  CONSTRUCTORS:
+    package DeleteByQueryPerformer(RestHighLevelClient client, int batchSize, WriteAliasName aliasName) [ADD]
+    public DeleteByQueryPerformer(RestHighLevelClient client, int batchSize, WriteAliasName aliasName) [DELETE]
+  METHODS:
+    private Mono deleteRetrievedIds(RestHighLevelClient client, SearchResponse searchResponse) [DELETE]
+    private Mono deleteRetrievedIds(RestHighLevelClient client, SearchResponse searchResponse, RoutingKey routingKey) [ADD]
+    private SearchRequest prepareSearch(QueryBuilder queryBuilder) [DELETE]
+    private SearchRequest prepareSearch(QueryBuilder queryBuilder, RoutingKey routingKey) [ADD]
+    public Mono perform(QueryBuilder queryBuilder) [DELETE]
+    public Mono perform(QueryBuilder queryBuilder, RoutingKey routingKey) [ADD]
+
+============================================================
+File: backends-common/elasticsearch/src/main/java/org/apache/james/backends/es/DocumentId.java
+============================================================
+Status: New file
+Package: org.apache.james.backends.es
+Class: DocumentId
+
+Change statistics:
+  Added[ADD]: 6 members
+  Deleted[DELETE]: 0 members
+
+Changed AST nodes:
+  FIELDS:
+    private final String value [ADD]
+  CONSTRUCTORS:
+    private DocumentId(String value) [ADD]
+  METHODS:
+    public final boolean equals(Object o) [ADD]
+    public String asString() [ADD]
+    public static DocumentId fromString(String value) [ADD]
+    public final int hashCode() [ADD]
+
+============================================================
+File: backends-common/elasticsearch/src/main/java/org/apache/james/backends/es/ElasticSearchIndexer.java
+============================================================
+Status: Modified file
+Package: org.apache.james.backends.es
+Class: ElasticSearchIndexer
+
+Change statistics:
+  Added[ADD]: 5 members
+  Deleted[DELETE]: 4 members
+
+Changed AST nodes:
+  METHODS:
+    public void deleteAllMatchingQuery(QueryBuilder queryBuilder) [DELETE]
+    public Optional update(List updatedDocumentParts, RoutingKey routingKey) [ADD]
+    public void deleteAllMatchingQuery(QueryBuilder queryBuilder, RoutingKey routingKey) [ADD]
+    public IndexResponse index(String id, String content) [DELETE]
+    public IndexResponse index(DocumentId id, String content, RoutingKey routingKey) [ADD]
+    public Optional update(List updatedDocumentParts) [DELETE]
+    public Optional delete(List ids) [DELETE]
+    public Optional delete(List ids, RoutingKey routingKey) [ADD]
+    private void logContent(DocumentId id, String content) [ADD]
+
+============================================================
+File: backends-common/elasticsearch/src/main/java/org/apache/james/backends/es/RoutingKey.java
+============================================================
+Status: New file
+Package: org.apache.james.backends.es
+Class: RoutingKey
+
+Change statistics:
+  Added[ADD]: 6 members
+  Deleted[DELETE]: 0 members
+
+Changed AST nodes:
+  FIELDS:
+    private final String value [ADD]
+  CONSTRUCTORS:
+    private RoutingKey(String value) [ADD]
+  METHODS:
+    public final boolean equals(Object o) [ADD]
+    public String asString() [ADD]
+    public final int hashCode() [ADD]
+    public static RoutingKey fromString(String value) [ADD]
+
+============================================================
+File: backends-common/elasticsearch/src/main/java/org/apache/james/backends/es/UpdatedRepresentation.java
+============================================================
+Status: Modified file
+Package: org.apache.james.backends.es
+Class: UpdatedRepresentation
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 3 members
+
+Changed AST nodes:
+  FIELDS:
+    private final DocumentId id [ADD]
+    private final String id [DELETE]
+  CONSTRUCTORS:
+    public UpdatedRepresentation(DocumentId id, String updatedDocumentPart) [ADD]
+    public UpdatedRepresentation(String id, String updatedDocumentPart) [DELETE]
+  METHODS:
+    public String getId() [DELETE]
+    public DocumentId getId() [ADD]
+
+============================================================
+File: backends-common/elasticsearch/src/test/java/org/apache/james/backends/es/DocumentIdTest.java
+============================================================
+Status: New file
+Package: org.apache.james.backends.es
+Class: DocumentIdTest
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 0 members
+
+Changed AST nodes:
+  METHODS:
+    package void fromStringShouldThrowWhenEmpty() [ADD]
+    package void documentIdShouldRespectBeanContract() [ADD]
+    package void fromStringShouldThrowWhenNull() [ADD]
+
+============================================================
+File: backends-common/elasticsearch/src/test/java/org/apache/james/backends/es/ElasticSearchIndexerTest.java
+============================================================
+Status: Modified file
+Package: org.apache.james.backends.es
+Class: ElasticSearchIndexerTest
+
+Change statistics:
+  Added[ADD]: 4 members
+  Deleted[DELETE]: 1 members
+
+Changed AST nodes:
+  FIELDS:
+    private final static RoutingKey ROUTING [ADD]
+    private final static DocumentId DOCUMENT_ID [ADD]
+  METHODS:
+    public void updateMessageShouldThrowWhenRoutingKeyIsNull() [ADD]
+    public static RoutingKey useDocumentId(DocumentId documentId) [ADD]
+    public void updateMessageShouldThrowWhenIdIsEmpty() [DELETE]
+
+============================================================
+File: backends-common/elasticsearch/src/test/java/org/apache/james/backends/es/RoutingKeyTest.java
+============================================================
+Status: New file
+Package: org.apache.james.backends.es
+Class: RoutingKeyTest
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 0 members
+
+Changed AST nodes:
+  METHODS:
+    package void fromStringShouldThrowWhenEmpty() [ADD]
+    package void routingKeyShouldRespectBeanContract() [ADD]
+    package void fromStringShouldThrowWhenNull() [ADD]
+
+============================================================
+File: mailbox/elasticsearch/src/main/java/org/apache/james/mailbox/elasticsearch/events/ElasticSearchListeningMessageSearchIndex.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.elasticsearch.events
+Class: ElasticSearchListeningMessageSearchIndex
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 1 members
+
+Changed AST nodes:
+  METHODS:
+    private DocumentId indexIdFor(Mailbox mailbox, MessageUid uid) [ADD]
+    private String indexIdFor(Mailbox mailbox, MessageUid uid) [DELETE]
+    private RoutingKey toRoutingKey(MailboxId mailboxId) [ADD]
+
+============================================================
+File: mailbox/elasticsearch/src/main/java/org/apache/james/mailbox/elasticsearch/search/ElasticSearchSearcher.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.elasticsearch.search
+Class: ElasticSearchSearcher
+
+Change statistics:
+  Added[ADD]: 0 members
+  Deleted[DELETE]: 16 members
+
+Changed AST nodes:
+  FIELDS:
+    private final AliasName aliasName [DELETE]
+    public static final int DEFAULT_SEARCH_SIZE [DELETE]
+    private final RestHighLevelClient client [DELETE]
+    private final static Logger LOGGER [DELETE]
+    private final static TimeValue TIMEOUT [DELETE]
+    private final MessageId messageIdFactory [DELETE]
+    private final int size [DELETE]
+    private final static ImmutableList STORED_FIELDS [DELETE]
+    private final MailboxId mailboxIdFactory [DELETE]
+    private final QueryConverter queryConverter [DELETE]
+  CONSTRUCTORS:
+    public ElasticSearchSearcher(RestHighLevelClient client, QueryConverter queryConverter, int size, MailboxId mailboxIdFactory, MessageId messageIdFactory, ReadAliasName aliasName) [DELETE]
+  METHODS:
+    private int computeRequiredSize(Optional limit) [DELETE]
+    private Stream extractContentFromHit(SearchHit hit) [DELETE]
+    private SearchRequest prepareSearch(Collection users, SearchQuery query, Optional limit) [DELETE]
+    public Stream search(Collection mailboxIds, SearchQuery query, Optional limit) [DELETE]
+    private Optional retrieveMessageIdField(SearchHit hit) [DELETE]
+
+============================================================
+File: mailbox/plugin/quota-search-elasticsearch/src/main/java/org/apache/james/quota/search/elasticsearch/events/ElasticSearchQuotaMailboxListener.java
+============================================================
+Status: Modified file
+Package: org.apache.james.quota.search.elasticsearch.events
+Class: ElasticSearchQuotaMailboxListener
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 0 members
+
+Changed AST nodes:
+  METHODS:
+    private RoutingKey toRoutingKey(User user) [ADD]
+    private DocumentId toDocumentId(User user) [ADD]

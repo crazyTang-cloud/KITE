@@ -1,0 +1,21 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,13 +1,15 @@
+-	public static SSLEngineFactory createRestClientSSLEngineFactory(final Configuration config) throws Exception {
++	public static SSLHandlerFactory createRestClientSSLEngineFactory(final Configuration config) throws Exception {
+ 		SSLContext sslContext = createRestClientSSLContext(config);
+ 		if (sslContext == null) {
+ 			throw new IllegalConfigurationException("SSL is not enabled for REST endpoints.");
+ 		}
+ 
+-		return new SSLEngineFactory(
++		return new SSLHandlerFactory(
+ 				sslContext,
+ 				getEnabledProtocols(config),
+ 				getEnabledCipherSuites(config),
+ 				true,
+-				isRestSSLAuthenticationEnabled(config));
++				isRestSSLAuthenticationEnabled(config),
++				-1,
++				-1);
+ 	}

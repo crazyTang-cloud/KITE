@@ -1,0 +1,1405 @@
+================================================================================
+JAVA FILE COMMIT DIFFERENCE ANALYSIS REPORT
+================================================================================
+Old commit: 3839da6580d8f2cf83e8dd6fbcfd283cc0d240a2
+New commit: 2a671338058e46b26a951ba01246b33a67d0eff4
+Scanned file count: 27
+Files with AST changes: 16
+
+============================================================
+File: src/main/java/org/apache/commons/math3/geometry/euclidean/oned/IntervalsSet.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 6 members
+  Deleted[DELETE]: 5 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.math3.geometry.euclidean.oned
+Class: public class IntervalsSet extends AbstractRegion
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 4
+  Total Methods: 7
+    - Public: 4
+    - Private: 2
+    - Protected: 1
+    - Package: 0
+
+CONSTRUCTORS:
+  [public IntervalsSet()] [DELETE]
+  [public IntervalsSet(double lower, double upper)] [DELETE]
+  [public IntervalsSet(BSPTree tree)] [DELETE]
+  [public IntervalsSet(Collection boundary)] [DELETE]
+
+PUBLIC METHODS:
+  [public IntervalsSet buildNew(BSPTree tree)]
+  [public double getInf()]
+  [public double getSup()]
+  [public List asList()]
+
+PROTECTED METHODS:
+  [protected void computeGeometricalProperties()]
+
+PRIVATE METHODS:
+  [private static BSPTree buildTree(double lower, double upper)] [DELETE]
+  [private void recurseList(BSPTree node, List list, double lower, double upper)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.math3.geometry.euclidean.oned
+Class: public class IntervalsSet extends AbstractRegion
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 4
+  Total Methods: 7
+    - Public: 4
+    - Private: 2
+    - Protected: 1
+    - Package: 0
+
+FIELDS:
+  private static final double DEFAULT_TOLERANCE [ADD]
+
+CONSTRUCTORS:
+  [public IntervalsSet(double tolerance)] [ADD]
+  [public IntervalsSet(double lower, double upper, double tolerance)] [ADD]
+  [public IntervalsSet(BSPTree tree, double tolerance)] [ADD]
+  [public IntervalsSet(Collection boundary, double tolerance)] [ADD]
+
+PUBLIC METHODS:
+  [public IntervalsSet buildNew(BSPTree tree)]
+  [public double getInf()]
+  [public double getSup()]
+  [public List asList()]
+
+PROTECTED METHODS:
+  [protected void computeGeometricalProperties()]
+
+PRIVATE METHODS:
+  [private static BSPTree buildTree(double lower, double upper, double tolerance)] [ADD]
+  [private void recurseList(BSPTree node, List list, double lower, double upper)]
+
+
+============================================================
+File: src/main/java/org/apache/commons/math3/geometry/euclidean/oned/OrientedPoint.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.math3.geometry.euclidean.oned
+Class: public class OrientedPoint implements Hyperplane
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 1
+  Total Methods: 9
+    - Public: 9
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private Vector1D location
+  private boolean direct
+
+CONSTRUCTORS:
+  [public OrientedPoint(Vector1D location, boolean direct)] [DELETE]
+
+PUBLIC METHODS:
+  [public OrientedPoint copySelf()]
+  [public double getOffset(Vector vector)]
+  [public double getOffset(Point point)]
+  [public SubOrientedPoint wholeHyperplane()]
+  [public IntervalsSet wholeSpace()]
+  [public boolean sameOrientationAs(Hyperplane other)]
+  [public Vector1D getLocation()]
+  [public boolean isDirect()]
+  [public void revertSelf()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.math3.geometry.euclidean.oned
+Class: public class OrientedPoint implements Hyperplane
+
+OVERVIEW:
+  Total Fields: 3
+  Total Constructors: 1
+  Total Methods: 10
+    - Public: 10
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private Vector1D location
+  private boolean direct
+  private final double tolerance [ADD]
+
+CONSTRUCTORS:
+  [public OrientedPoint(Vector1D location, boolean direct, double tolerance)] [ADD]
+
+PUBLIC METHODS:
+  [public OrientedPoint copySelf()]
+  [public double getOffset(Vector vector)]
+  [public double getOffset(Point point)]
+  [public SubOrientedPoint wholeHyperplane()]
+  [public IntervalsSet wholeSpace()]
+  [public boolean sameOrientationAs(Hyperplane other)]
+  [public double getTolerance()] [ADD]
+  [public Vector1D getLocation()]
+  [public boolean isDirect()]
+  [public void revertSelf()]
+
+
+============================================================
+File: src/main/java/org/apache/commons/math3/geometry/euclidean/threed/Line.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.math3.geometry.euclidean.threed
+Class: public class Line implements Embedding
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 2
+  Total Methods: 17
+    - Public: 17
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private Vector3D direction
+  private Vector3D zero
+
+CONSTRUCTORS:
+  [public Line(Vector3D p1, Vector3D p2)] [DELETE]
+  [public Line(Line line)]
+
+PUBLIC METHODS:
+  [public void reset(Vector3D p1, Vector3D p2)]
+  [public Line revert()]
+  [public Vector3D getDirection()]
+  [public Vector3D getOrigin()]
+  [public double getAbscissa(Vector3D point)]
+  [public Vector3D pointAt(double abscissa)]
+  [public Vector1D toSubSpace(Vector vector)]
+  [public Vector3D toSpace(Vector vector)]
+  [public Vector1D toSubSpace(Point point)]
+  [public Vector3D toSpace(Point point)]
+  [public boolean isSimilarTo(Line line)]
+  [public boolean contains(Vector3D p)]
+  [public double distance(Vector3D p)]
+  [public double distance(Line line)]
+  [public Vector3D closestPoint(Line line)]
+  [public Vector3D intersection(Line line)]
+  [public SubLine wholeLine()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.math3.geometry.euclidean.threed
+Class: public class Line implements Embedding
+
+OVERVIEW:
+  Total Fields: 3
+  Total Constructors: 2
+  Total Methods: 18
+    - Public: 18
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private Vector3D direction
+  private Vector3D zero
+  private final double tolerance [ADD]
+
+CONSTRUCTORS:
+  [public Line(Vector3D p1, Vector3D p2, double tolerance)] [ADD]
+  [public Line(Line line)]
+
+PUBLIC METHODS:
+  [public void reset(Vector3D p1, Vector3D p2)]
+  [public double getTolerance()] [ADD]
+  [public Line revert()]
+  [public Vector3D getDirection()]
+  [public Vector3D getOrigin()]
+  [public double getAbscissa(Vector3D point)]
+  [public Vector3D pointAt(double abscissa)]
+  [public Vector1D toSubSpace(Vector vector)]
+  [public Vector3D toSpace(Vector vector)]
+  [public Vector1D toSubSpace(Point point)]
+  [public Vector3D toSpace(Point point)]
+  [public boolean isSimilarTo(Line line)]
+  [public boolean contains(Vector3D p)]
+  [public double distance(Vector3D p)]
+  [public double distance(Line line)]
+  [public Vector3D closestPoint(Line line)]
+  [public Vector3D intersection(Line line)]
+  [public SubLine wholeLine()]
+
+
+============================================================
+File: src/main/java/org/apache/commons/math3/geometry/euclidean/threed/Plane.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 5 members
+  Deleted[DELETE]: 3 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.math3.geometry.euclidean.threed
+Class: public class Plane implements Hyperplane, Embedding
+
+OVERVIEW:
+  Total Fields: 5
+  Total Constructors: 4
+  Total Methods: 28
+    - Public: 26
+    - Private: 2
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private double originOffset
+  private Vector3D origin
+  private Vector3D u
+  private Vector3D v
+  private Vector3D w
+
+CONSTRUCTORS:
+  [public Plane(Vector3D normal)] [DELETE]
+  [public Plane(Vector3D p, Vector3D normal)] [DELETE]
+  [public Plane(Vector3D p1, Vector3D p2, Vector3D p3)] [DELETE]
+  [public Plane(Plane plane)]
+
+PUBLIC METHODS:
+  [public Plane copySelf()]
+  [public void reset(Vector3D p, Vector3D normal)]
+  [public void reset(Plane original)]
+  [public Vector3D getOrigin()]
+  [public Vector3D getNormal()]
+  [public Vector3D getU()]
+  [public Vector3D getV()]
+  [public void revertSelf()]
+  [public Vector2D toSubSpace(Vector vector)]
+  [public Vector3D toSpace(Vector vector)]
+  [public Vector2D toSubSpace(Point point)]
+  [public Vector3D toSpace(Point point)]
+  [public Vector3D getPointAt(Vector2D inPlane, double offset)]
+  [public boolean isSimilarTo(Plane plane)]
+  [public Plane rotate(Vector3D center, Rotation rotation)]
+  [public Plane translate(Vector3D translation)]
+  [public Vector3D intersection(Line line)]
+  [public Line intersection(Plane other)]
+  [public static Vector3D intersection(Plane plane1, Plane plane2, Plane plane3)]
+  [public SubPlane wholeHyperplane()]
+  [public PolyhedronsSet wholeSpace()]
+  [public boolean contains(Vector3D p)]
+  [public double getOffset(Plane plane)]
+  [public double getOffset(Vector vector)]
+  [public double getOffset(Point point)]
+  [public boolean sameOrientationAs(Hyperplane other)]
+
+PRIVATE METHODS:
+  [private void setNormal(Vector3D normal)]
+  [private void setFrame()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.math3.geometry.euclidean.threed
+Class: public class Plane implements Hyperplane, Embedding
+
+OVERVIEW:
+  Total Fields: 6
+  Total Constructors: 4
+  Total Methods: 29
+    - Public: 27
+    - Private: 2
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private double originOffset
+  private Vector3D origin
+  private Vector3D u
+  private Vector3D v
+  private Vector3D w
+  private final double tolerance [ADD]
+
+CONSTRUCTORS:
+  [public Plane(Vector3D normal, double tolerance)] [ADD]
+  [public Plane(Vector3D p, Vector3D normal, double tolerance)] [ADD]
+  [public Plane(Vector3D p1, Vector3D p2, Vector3D p3, double tolerance)] [ADD]
+  [public Plane(Plane plane)]
+
+PUBLIC METHODS:
+  [public Plane copySelf()]
+  [public void reset(Vector3D p, Vector3D normal)]
+  [public void reset(Plane original)]
+  [public Vector3D getOrigin()]
+  [public Vector3D getNormal()]
+  [public Vector3D getU()]
+  [public Vector3D getV()]
+  [public double getTolerance()] [ADD]
+  [public void revertSelf()]
+  [public Vector2D toSubSpace(Vector vector)]
+  [public Vector3D toSpace(Vector vector)]
+  [public Vector2D toSubSpace(Point point)]
+  [public Vector3D toSpace(Point point)]
+  [public Vector3D getPointAt(Vector2D inPlane, double offset)]
+  [public boolean isSimilarTo(Plane plane)]
+  [public Plane rotate(Vector3D center, Rotation rotation)]
+  [public Plane translate(Vector3D translation)]
+  [public Vector3D intersection(Line line)]
+  [public Line intersection(Plane other)]
+  [public static Vector3D intersection(Plane plane1, Plane plane2, Plane plane3)]
+  [public SubPlane wholeHyperplane()]
+  [public PolyhedronsSet wholeSpace()]
+  [public boolean contains(Vector3D p)]
+  [public double getOffset(Plane plane)]
+  [public double getOffset(Vector vector)]
+  [public double getOffset(Point point)]
+  [public boolean sameOrientationAs(Hyperplane other)]
+
+PRIVATE METHODS:
+  [private void setNormal(Vector3D normal)]
+  [private void setFrame()]
+
+
+============================================================
+File: src/main/java/org/apache/commons/math3/geometry/euclidean/threed/PolyhedronsSet.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 5 members
+  Deleted[DELETE]: 5 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.math3.geometry.euclidean.threed
+Class: public class PolyhedronsSet extends AbstractRegion
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 4
+  Total Methods: 8
+    - Public: 4
+    - Private: 3
+    - Protected: 1
+    - Package: 0
+
+CONSTRUCTORS:
+  [public PolyhedronsSet()] [DELETE]
+  [public PolyhedronsSet(BSPTree tree)] [DELETE]
+  [public PolyhedronsSet(Collection boundary)] [DELETE]
+  [public PolyhedronsSet(double xMin, double xMax, double yMin, double yMax, double zMin, double zMax)] [DELETE]
+
+PUBLIC METHODS:
+  [public PolyhedronsSet buildNew(BSPTree tree)]
+  [public SubHyperplane firstIntersection(Vector3D point, Line line)]
+  [public PolyhedronsSet rotate(Vector3D center, Rotation rotation)]
+  [public PolyhedronsSet translate(Vector3D translation)]
+
+PROTECTED METHODS:
+  [protected void computeGeometricalProperties()]
+
+PRIVATE METHODS:
+  [private static BSPTree buildBoundary(double xMin, double xMax, double yMin, double yMax, double zMin, double zMax)] [DELETE]
+  [private SubHyperplane recurseFirstIntersection(BSPTree node, Vector3D point, Line line)]
+  [private SubHyperplane boundaryFacet(Vector3D point, BSPTree node)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.math3.geometry.euclidean.threed
+Class: public class PolyhedronsSet extends AbstractRegion
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 4
+  Total Methods: 8
+    - Public: 4
+    - Private: 3
+    - Protected: 1
+    - Package: 0
+
+CONSTRUCTORS:
+  [public PolyhedronsSet(double tolerance)] [ADD]
+  [public PolyhedronsSet(BSPTree tree, double tolerance)] [ADD]
+  [public PolyhedronsSet(Collection boundary, double tolerance)] [ADD]
+  [public PolyhedronsSet(double xMin, double xMax, double yMin, double yMax, double zMin, double zMax, double tolerance)] [ADD]
+
+PUBLIC METHODS:
+  [public PolyhedronsSet buildNew(BSPTree tree)]
+  [public SubHyperplane firstIntersection(Vector3D point, Line line)]
+  [public PolyhedronsSet rotate(Vector3D center, Rotation rotation)]
+  [public PolyhedronsSet translate(Vector3D translation)]
+
+PROTECTED METHODS:
+  [protected void computeGeometricalProperties()]
+
+PRIVATE METHODS:
+  [private static BSPTree buildBoundary(double xMin, double xMax, double yMin, double yMax, double zMin, double zMax, double tolerance)] [ADD]
+  [private SubHyperplane recurseFirstIntersection(BSPTree node, Vector3D point, Line line)]
+  [private SubHyperplane boundaryFacet(Vector3D point, BSPTree node)]
+
+
+============================================================
+File: src/main/java/org/apache/commons/math3/geometry/euclidean/threed/SubLine.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 2 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.math3.geometry.euclidean.threed
+Class: public class SubLine
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 3
+  Total Methods: 3
+    - Public: 2
+    - Private: 1
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final Line line
+  private final IntervalsSet remainingRegion
+
+CONSTRUCTORS:
+  [public SubLine(Line line, IntervalsSet remainingRegion)]
+  [public SubLine(Vector3D start, Vector3D end)] [DELETE]
+  [public SubLine(Segment segment)]
+
+PUBLIC METHODS:
+  [public List getSegments()]
+  [public Vector3D intersection(SubLine subLine, boolean includeEndPoints)]
+
+PRIVATE METHODS:
+  [private static IntervalsSet buildIntervalSet(Vector3D start, Vector3D end)] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.math3.geometry.euclidean.threed
+Class: public class SubLine
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 3
+  Total Methods: 3
+    - Public: 2
+    - Private: 1
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final Line line
+  private final IntervalsSet remainingRegion
+
+CONSTRUCTORS:
+  [public SubLine(Line line, IntervalsSet remainingRegion)]
+  [public SubLine(Vector3D start, Vector3D end, double tolerance)] [ADD]
+  [public SubLine(Segment segment)]
+
+PUBLIC METHODS:
+  [public List getSegments()]
+  [public Vector3D intersection(SubLine subLine, boolean includeEndPoints)]
+
+PRIVATE METHODS:
+  [private static IntervalsSet buildIntervalSet(Vector3D start, Vector3D end, double tolerance)] [ADD]
+
+
+============================================================
+File: src/main/java/org/apache/commons/math3/geometry/euclidean/twod/Line.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 5 members
+  Deleted[DELETE]: 3 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.math3.geometry.euclidean.twod
+Class: public class Line implements Hyperplane, Embedding
+
+OVERVIEW:
+  Total Fields: 4
+  Total Constructors: 4
+  Total Methods: 26
+    - Public: 26
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private double angle
+  private double cos
+  private double sin
+  private double originOffset
+
+CONSTRUCTORS:
+  [public Line(Vector2D p1, Vector2D p2)] [DELETE]
+  [public Line(Vector2D p, double angle)] [DELETE]
+  [private Line(double angle, double cos, double sin, double originOffset)] [DELETE]
+  [public Line(Line line)]
+
+PUBLIC METHODS:
+  [public Line copySelf()]
+  [public void reset(Vector2D p1, Vector2D p2)]
+  [public void reset(Vector2D p, double alpha)]
+  [public void revertSelf()]
+  [public Line getReverse()]
+  [public Vector1D toSubSpace(Vector vector)]
+  [public Vector2D toSpace(Vector vector)]
+  [public Vector1D toSubSpace(Point point)]
+  [public Vector2D toSpace(Point point)]
+  [public Vector2D intersection(Line other)]
+  [public SubLine wholeHyperplane()]
+  [public PolygonsSet wholeSpace()]
+  [public double getOffset(Line line)]
+  [public double getOffset(Vector vector)]
+  [public double getOffset(Point point)]
+  [public boolean sameOrientationAs(Hyperplane other)]
+  [public Vector2D getPointAt(Vector1D abscissa, double offset)]
+  [public boolean contains(Vector2D p)]
+  [public double distance(Vector2D p)]
+  [public boolean isParallelTo(Line line)]
+  [public void translateToPoint(Vector2D p)]
+  [public double getAngle()]
+  [public void setAngle(double angle)]
+  [public double getOriginOffset()]
+  [public void setOriginOffset(double offset)]
+  [public static Transform getTransform(AffineTransform transform)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.math3.geometry.euclidean.twod
+Class: public class Line implements Hyperplane, Embedding
+
+OVERVIEW:
+  Total Fields: 5
+  Total Constructors: 4
+  Total Methods: 27
+    - Public: 27
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private double angle
+  private double cos
+  private double sin
+  private double originOffset
+  private final double tolerance [ADD]
+
+CONSTRUCTORS:
+  [public Line(Vector2D p1, Vector2D p2, double tolerance)] [ADD]
+  [public Line(Vector2D p, double angle, double tolerance)] [ADD]
+  [private Line(double angle, double cos, double sin, double originOffset, double tolerance)] [ADD]
+  [public Line(Line line)]
+
+PUBLIC METHODS:
+  [public Line copySelf()]
+  [public void reset(Vector2D p1, Vector2D p2)]
+  [public void reset(Vector2D p, double alpha)]
+  [public void revertSelf()]
+  [public Line getReverse()]
+  [public Vector1D toSubSpace(Vector vector)]
+  [public Vector2D toSpace(Vector vector)]
+  [public Vector1D toSubSpace(Point point)]
+  [public Vector2D toSpace(Point point)]
+  [public Vector2D intersection(Line other)]
+  [public double getTolerance()] [ADD]
+  [public SubLine wholeHyperplane()]
+  [public PolygonsSet wholeSpace()]
+  [public double getOffset(Line line)]
+  [public double getOffset(Vector vector)]
+  [public double getOffset(Point point)]
+  [public boolean sameOrientationAs(Hyperplane other)]
+  [public Vector2D getPointAt(Vector1D abscissa, double offset)]
+  [public boolean contains(Vector2D p)]
+  [public double distance(Vector2D p)]
+  [public boolean isParallelTo(Line line)]
+  [public void translateToPoint(Vector2D p)]
+  [public double getAngle()]
+  [public void setAngle(double angle)]
+  [public double getOriginOffset()]
+  [public void setOriginOffset(double offset)]
+  [public static Transform getTransform(AffineTransform transform)]
+
+
+============================================================
+File: src/main/java/org/apache/commons/math3/geometry/euclidean/twod/NestedLoops.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 2 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.math3.geometry.euclidean.twod
+Class: class NestedLoops
+
+OVERVIEW:
+  Total Fields: 4
+  Total Constructors: 2
+  Total Methods: 4
+    - Public: 2
+    - Private: 2
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private Vector2D loop
+  private ArrayList surrounded
+  private Region polygon
+  private boolean originalIsClockwise
+
+CONSTRUCTORS:
+  [public NestedLoops()] [DELETE]
+  [private NestedLoops(Vector2D loop)] [DELETE]
+
+PUBLIC METHODS:
+  [public void add(Vector2D bLoop)]
+  [public void correctOrientation()]
+
+PRIVATE METHODS:
+  [private void add(NestedLoops node)]
+  [private void setClockWise(boolean clockwise)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.math3.geometry.euclidean.twod
+Class: class NestedLoops
+
+OVERVIEW:
+  Total Fields: 5
+  Total Constructors: 2
+  Total Methods: 4
+    - Public: 2
+    - Private: 2
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private Vector2D loop
+  private ArrayList surrounded
+  private Region polygon
+  private boolean originalIsClockwise
+  private final double tolerance [ADD]
+
+CONSTRUCTORS:
+  [public NestedLoops(double tolerance)] [ADD]
+  [private NestedLoops(Vector2D loop, double tolerance)] [ADD]
+
+PUBLIC METHODS:
+  [public void add(Vector2D bLoop)]
+  [public void correctOrientation()]
+
+PRIVATE METHODS:
+  [private void add(NestedLoops node)]
+  [private void setClockWise(boolean clockwise)]
+
+
+============================================================
+File: src/main/java/org/apache/commons/math3/geometry/euclidean/twod/PolygonsSet.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 5 members
+  Deleted[DELETE]: 5 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.math3.geometry.euclidean.twod
+Class: public class PolygonsSet extends AbstractRegion
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 5
+  Total Methods: 7
+    - Public: 2
+    - Private: 4
+    - Protected: 1
+    - Package: 0
+
+FIELDS:
+  private Vector2D vertices
+
+CONSTRUCTORS:
+  [public PolygonsSet()] [DELETE]
+  [public PolygonsSet(BSPTree tree)] [DELETE]
+  [public PolygonsSet(Collection boundary)] [DELETE]
+  [public PolygonsSet(double xMin, double xMax, double yMin, double yMax)] [DELETE]
+  [public PolygonsSet(double hyperplaneThickness, Vector2D vertices)]
+
+PUBLIC METHODS:
+  [public PolygonsSet buildNew(BSPTree tree)]
+  [public Vector2D getVertices()]
+
+PROTECTED METHODS:
+  [protected void computeGeometricalProperties()]
+
+PRIVATE METHODS:
+  [private static Line boxBoundary(double xMin, double xMax, double yMin, double yMax)] [DELETE]
+  [private static BSPTree verticesToTree(double hyperplaneThickness, Vector2D vertices)]
+  [private static void insertEdges(double hyperplaneThickness, BSPTree node, List edges)]
+  [private List followLoop(AVLTree node, AVLTree sorted)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.math3.geometry.euclidean.twod
+Class: public class PolygonsSet extends AbstractRegion
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 5
+  Total Methods: 7
+    - Public: 2
+    - Private: 4
+    - Protected: 1
+    - Package: 0
+
+FIELDS:
+  private Vector2D vertices
+
+CONSTRUCTORS:
+  [public PolygonsSet(double tolerance)] [ADD]
+  [public PolygonsSet(BSPTree tree, double tolerance)] [ADD]
+  [public PolygonsSet(Collection boundary, double tolerance)] [ADD]
+  [public PolygonsSet(double xMin, double xMax, double yMin, double yMax, double tolerance)] [ADD]
+  [public PolygonsSet(double hyperplaneThickness, Vector2D vertices)]
+
+PUBLIC METHODS:
+  [public PolygonsSet buildNew(BSPTree tree)]
+  [public Vector2D getVertices()]
+
+PROTECTED METHODS:
+  [protected void computeGeometricalProperties()]
+
+PRIVATE METHODS:
+  [private static Line boxBoundary(double xMin, double xMax, double yMin, double yMax, double tolerance)] [ADD]
+  [private static BSPTree verticesToTree(double hyperplaneThickness, Vector2D vertices)]
+  [private static void insertEdges(double hyperplaneThickness, BSPTree node, List edges)]
+  [private List followLoop(AVLTree node, AVLTree sorted)]
+
+
+============================================================
+File: src/main/java/org/apache/commons/math3/geometry/euclidean/twod/SubLine.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 2 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.math3.geometry.euclidean.twod
+Class: public class SubLine extends AbstractSubHyperplane
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 3
+  Total Methods: 6
+    - Public: 4
+    - Private: 1
+    - Protected: 1
+    - Package: 0
+
+CONSTRUCTORS:
+  [public SubLine(Hyperplane hyperplane, Region remainingRegion)]
+  [public SubLine(Vector2D start, Vector2D end)] [DELETE]
+  [public SubLine(Segment segment)]
+
+PUBLIC METHODS:
+  [public List getSegments()]
+  [public Vector2D intersection(SubLine subLine, boolean includeEndPoints)]
+  [public Side side(Hyperplane hyperplane)]
+  [public SplitSubHyperplane split(Hyperplane hyperplane)]
+
+PROTECTED METHODS:
+  [protected AbstractSubHyperplane buildNew(Hyperplane hyperplane, Region remainingRegion)]
+
+PRIVATE METHODS:
+  [private static IntervalsSet buildIntervalSet(Vector2D start, Vector2D end)] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.math3.geometry.euclidean.twod
+Class: public class SubLine extends AbstractSubHyperplane
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 3
+  Total Methods: 6
+    - Public: 4
+    - Private: 1
+    - Protected: 1
+    - Package: 0
+
+CONSTRUCTORS:
+  [public SubLine(Hyperplane hyperplane, Region remainingRegion)]
+  [public SubLine(Vector2D start, Vector2D end, double tolerance)] [ADD]
+  [public SubLine(Segment segment)]
+
+PUBLIC METHODS:
+  [public List getSegments()]
+  [public Vector2D intersection(SubLine subLine, boolean includeEndPoints)]
+  [public Side side(Hyperplane hyperplane)]
+  [public SplitSubHyperplane split(Hyperplane hyperplane)]
+
+PROTECTED METHODS:
+  [protected AbstractSubHyperplane buildNew(Hyperplane hyperplane, Region remainingRegion)]
+
+PRIVATE METHODS:
+  [private static IntervalsSet buildIntervalSet(Vector2D start, Vector2D end, double tolerance)] [ADD]
+
+
+============================================================
+File: src/main/java/org/apache/commons/math3/geometry/partitioning/AbstractRegion.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 6 members
+  Deleted[DELETE]: 4 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.math3.geometry.partitioning
+Class: public abstract class AbstractRegion implements Region
+
+OVERVIEW:
+  Total Fields: 3
+  Total Constructors: 4
+  Total Methods: 24
+    - Public: 14
+    - Private: 4
+    - Protected: 6
+    - Package: 0
+
+FIELDS:
+  private BSPTree tree
+  private double size
+  private Point barycenter
+
+CONSTRUCTORS:
+  [protected AbstractRegion()] [DELETE]
+  [protected AbstractRegion(BSPTree tree)] [DELETE]
+  [protected AbstractRegion(Collection boundary)] [DELETE]
+  [public AbstractRegion(Hyperplane hyperplanes)] [DELETE]
+
+PUBLIC METHODS:
+  [public abstract AbstractRegion buildNew(BSPTree newTree)]
+  [public AbstractRegion copySelf()]
+  [public boolean isEmpty()]
+  [public boolean isEmpty(BSPTree node)]
+  [public boolean contains(Region region)]
+  [public Location checkPoint(Vector point)]
+  [public Location checkPoint(Point point)]
+  [public BSPTree getTree(boolean includeBoundaryAttributes)]
+  [public double getBoundarySize()]
+  [public double getSize()]
+  [public Point getBarycenter()]
+  [public Side side(Hyperplane hyperplane)]
+  [public SubHyperplane intersection(SubHyperplane sub)]
+  [public AbstractRegion applyTransform(Transform transform)]
+
+PROTECTED METHODS:
+  [protected Location checkPoint(BSPTree node, Vector point)]
+  [protected Location checkPoint(BSPTree node, Point point)]
+  [protected void setSize(double size)]
+  [protected void setBarycenter(Vector barycenter)]
+  [protected void setBarycenter(Point barycenter)]
+  [protected abstract void computeGeometricalProperties()]
+
+PRIVATE METHODS:
+  [private void insertCuts(BSPTree node, Collection boundary)]
+  [private void recurseSides(BSPTree node, SubHyperplane sub, Sides sides)]
+  [private SubHyperplane recurseIntersection(BSPTree node, SubHyperplane sub)]
+  [private BSPTree recurseTransform(BSPTree node, Transform transform)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.math3.geometry.partitioning
+Class: public abstract class AbstractRegion implements Region
+
+OVERVIEW:
+  Total Fields: 4
+  Total Constructors: 4
+  Total Methods: 25
+    - Public: 15
+    - Private: 4
+    - Protected: 6
+    - Package: 0
+
+FIELDS:
+  private BSPTree tree
+  private final double tolerance [ADD]
+  private double size
+  private Point barycenter
+
+CONSTRUCTORS:
+  [protected AbstractRegion(double tolerance)] [ADD]
+  [protected AbstractRegion(BSPTree tree, double tolerance)] [ADD]
+  [protected AbstractRegion(Collection boundary, double tolerance)] [ADD]
+  [public AbstractRegion(Hyperplane hyperplanes, double tolerance)] [ADD]
+
+PUBLIC METHODS:
+  [public abstract AbstractRegion buildNew(BSPTree newTree)]
+  [public double getTolerance()] [ADD]
+  [public AbstractRegion copySelf()]
+  [public boolean isEmpty()]
+  [public boolean isEmpty(BSPTree node)]
+  [public boolean contains(Region region)]
+  [public Location checkPoint(Vector point)]
+  [public Location checkPoint(Point point)]
+  [public BSPTree getTree(boolean includeBoundaryAttributes)]
+  [public double getBoundarySize()]
+  [public double getSize()]
+  [public Point getBarycenter()]
+  [public Side side(Hyperplane hyperplane)]
+  [public SubHyperplane intersection(SubHyperplane sub)]
+  [public AbstractRegion applyTransform(Transform transform)]
+
+PROTECTED METHODS:
+  [protected Location checkPoint(BSPTree node, Vector point)]
+  [protected Location checkPoint(BSPTree node, Point point)]
+  [protected void setSize(double size)]
+  [protected void setBarycenter(Vector barycenter)]
+  [protected void setBarycenter(Point barycenter)]
+  [protected abstract void computeGeometricalProperties()]
+
+PRIVATE METHODS:
+  [private void insertCuts(BSPTree node, Collection boundary)]
+  [private void recurseSides(BSPTree node, SubHyperplane sub, Sides sides)]
+  [private SubHyperplane recurseIntersection(BSPTree node, SubHyperplane sub)]
+  [private BSPTree recurseTransform(BSPTree node, Transform transform)]
+
+
+============================================================
+File: src/main/java/org/apache/commons/math3/geometry/partitioning/BSPTree.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.math3.geometry.partitioning
+Class: public class BSPTree
+
+OVERVIEW:
+  Total Fields: 5
+  Total Constructors: 3
+  Total Methods: 21
+    - Public: 15
+    - Private: 6
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private SubHyperplane cut
+  private BSPTree plus
+  private BSPTree minus
+  private BSPTree parent
+  private Object attribute
+
+CONSTRUCTORS:
+  [public BSPTree()]
+  [public BSPTree(Object attribute)]
+  [public BSPTree(SubHyperplane cut, BSPTree plus, BSPTree minus, Object attribute)]
+
+PUBLIC METHODS:
+  [public boolean insertCut(Hyperplane hyperplane)]
+  [public BSPTree copySelf()]
+  [public SubHyperplane getCut()]
+  [public BSPTree getPlus()]
+  [public BSPTree getMinus()]
+  [public BSPTree getParent()]
+  [public void setAttribute(Object attribute)]
+  [public Object getAttribute()]
+  [public void visit(BSPTreeVisitor visitor)]
+  [public BSPTree getCell(Vector point)]
+  [public BSPTree getCell(Point point)] [DELETE]
+  [public List getCloseCuts(Point point, double maxOffset)]
+  [public BSPTree merge(BSPTree tree, LeafMerger leafMerger)]
+  [public BSPTree split(SubHyperplane sub)]
+  [public void insertInTree(BSPTree parentTree, boolean isPlusChild)]
+
+PRIVATE METHODS:
+  [private SubHyperplane fitToCell(SubHyperplane sub)]
+  [private void recurseCloseCuts(Point point, double maxOffset, List close)]
+  [private void condense()]
+  [private BSPTree merge(BSPTree tree, LeafMerger leafMerger, BSPTree parentTree, boolean isPlusChild)]
+  [private void chopOffMinus(Hyperplane hyperplane)]
+  [private void chopOffPlus(Hyperplane hyperplane)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.math3.geometry.partitioning
+Class: public class BSPTree
+
+OVERVIEW:
+  Total Fields: 5
+  Total Constructors: 3
+  Total Methods: 21
+    - Public: 15
+    - Private: 6
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private SubHyperplane cut
+  private BSPTree plus
+  private BSPTree minus
+  private BSPTree parent
+  private Object attribute
+
+CONSTRUCTORS:
+  [public BSPTree()]
+  [public BSPTree(Object attribute)]
+  [public BSPTree(SubHyperplane cut, BSPTree plus, BSPTree minus, Object attribute)]
+
+PUBLIC METHODS:
+  [public boolean insertCut(Hyperplane hyperplane)]
+  [public BSPTree copySelf()]
+  [public SubHyperplane getCut()]
+  [public BSPTree getPlus()]
+  [public BSPTree getMinus()]
+  [public BSPTree getParent()]
+  [public void setAttribute(Object attribute)]
+  [public Object getAttribute()]
+  [public void visit(BSPTreeVisitor visitor)]
+  [public BSPTree getCell(Vector point)]
+  [public BSPTree getCell(Point point, double tolerance)] [ADD]
+  [public List getCloseCuts(Point point, double maxOffset)]
+  [public BSPTree merge(BSPTree tree, LeafMerger leafMerger)]
+  [public BSPTree split(SubHyperplane sub)]
+  [public void insertInTree(BSPTree parentTree, boolean isPlusChild)]
+
+PRIVATE METHODS:
+  [private SubHyperplane fitToCell(SubHyperplane sub)]
+  [private void recurseCloseCuts(Point point, double maxOffset, List close)]
+  [private void condense()]
+  [private BSPTree merge(BSPTree tree, LeafMerger leafMerger, BSPTree parentTree, boolean isPlusChild)]
+  [private void chopOffMinus(Hyperplane hyperplane)]
+  [private void chopOffPlus(Hyperplane hyperplane)]
+
+
+============================================================
+File: src/main/java/org/apache/commons/math3/geometry/partitioning/Hyperplane.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 0 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.math3.geometry.partitioning
+Class: public interface Hyperplane
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 5
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 5
+
+PACKAGE METHODS:
+  [package Hyperplane copySelf()]
+  [package double getOffset(Point point)]
+  [package boolean sameOrientationAs(Hyperplane other)]
+  [package SubHyperplane wholeHyperplane()]
+  [package Region wholeSpace()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.math3.geometry.partitioning
+Class: public interface Hyperplane
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 6
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 6
+
+PACKAGE METHODS:
+  [package Hyperplane copySelf()]
+  [package double getOffset(Point point)]
+  [package double getTolerance()] [ADD]
+  [package boolean sameOrientationAs(Hyperplane other)]
+  [package SubHyperplane wholeHyperplane()]
+  [package Region wholeSpace()]
+
+
+============================================================
+File: src/main/java/org/apache/commons/math3/geometry/spherical/oned/ArcsSet.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 0 members
+  Deleted[DELETE]: 2 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.math3.geometry.spherical.oned
+Class: public class ArcsSet extends AbstractRegion implements Iterable
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 4
+  Total Methods: 23
+    - Public: 6
+    - Private: 16
+    - Protected: 1
+    - Package: 0
+
+FIELDS:
+  private final double tolerance [DELETE]
+
+CONSTRUCTORS:
+  [public ArcsSet(double tolerance)]
+  [public ArcsSet(double lower, double upper, double tolerance)]
+  [public ArcsSet(BSPTree tree, double tolerance)]
+  [public ArcsSet(Collection boundary, double tolerance)]
+
+PUBLIC METHODS:
+  [public double getTolerance()] [DELETE]
+  [public ArcsSet buildNew(BSPTree tree)]
+  [public List asList()]
+  [public Iterator iterator()]
+  [public Side side(Arc arc)]
+  [public Split split(Arc arc)]
+
+PROTECTED METHODS:
+  [protected void computeGeometricalProperties()]
+
+PRIVATE METHODS:
+  [private static BSPTree buildTree(double lower, double upper, double tolerance)]
+  [private BSPTree getFirstArcStart()]
+  [private boolean isArcStart(BSPTree node)]
+  [private boolean isArcEnd(BSPTree node)]
+  [private BSPTree nextInternalNode(BSPTree node)]
+  [private BSPTree previousInternalNode(BSPTree node)]
+  [private BSPTree leafBefore(BSPTree node)]
+  [private BSPTree leafAfter(BSPTree node)]
+  [private boolean isBeforeParent(BSPTree node)]
+  [private boolean isAfterParent(BSPTree node)]
+  [private BSPTree childBefore(BSPTree node)]
+  [private BSPTree childAfter(BSPTree node)]
+  [private boolean isDirect(BSPTree node)]
+  [private double getAngle(BSPTree node)]
+  [private SubLimitAngle arcStart(double alpha)]
+  [private SubLimitAngle arcEnd(double alpha)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.math3.geometry.spherical.oned
+Class: public class ArcsSet extends AbstractRegion implements Iterable
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 4
+  Total Methods: 22
+    - Public: 5
+    - Private: 16
+    - Protected: 1
+    - Package: 0
+
+CONSTRUCTORS:
+  [public ArcsSet(double tolerance)]
+  [public ArcsSet(double lower, double upper, double tolerance)]
+  [public ArcsSet(BSPTree tree, double tolerance)]
+  [public ArcsSet(Collection boundary, double tolerance)]
+
+PUBLIC METHODS:
+  [public ArcsSet buildNew(BSPTree tree)]
+  [public List asList()]
+  [public Iterator iterator()]
+  [public Side side(Arc arc)]
+  [public Split split(Arc arc)]
+
+PROTECTED METHODS:
+  [protected void computeGeometricalProperties()]
+
+PRIVATE METHODS:
+  [private static BSPTree buildTree(double lower, double upper, double tolerance)]
+  [private BSPTree getFirstArcStart()]
+  [private boolean isArcStart(BSPTree node)]
+  [private boolean isArcEnd(BSPTree node)]
+  [private BSPTree nextInternalNode(BSPTree node)]
+  [private BSPTree previousInternalNode(BSPTree node)]
+  [private BSPTree leafBefore(BSPTree node)]
+  [private BSPTree leafAfter(BSPTree node)]
+  [private boolean isBeforeParent(BSPTree node)]
+  [private boolean isAfterParent(BSPTree node)]
+  [private BSPTree childBefore(BSPTree node)]
+  [private BSPTree childAfter(BSPTree node)]
+  [private boolean isDirect(BSPTree node)]
+  [private double getAngle(BSPTree node)]
+  [private SubLimitAngle arcStart(double alpha)]
+  [private SubLimitAngle arcEnd(double alpha)]
+
+
+============================================================
+File: src/main/java/org/apache/commons/math3/geometry/spherical/twod/SphericalPolygonsSet.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.math3.geometry.spherical.twod
+Class: public class SphericalPolygonsSet extends AbstractRegion
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 4
+  Total Methods: 5
+    - Public: 2
+    - Private: 2
+    - Protected: 1
+    - Package: 0
+
+FIELDS:
+  private final double tolerance [DELETE]
+  private List loops
+
+CONSTRUCTORS:
+  [public SphericalPolygonsSet(double tolerance)]
+  [public SphericalPolygonsSet(BSPTree tree, double tolerance)]
+  [public SphericalPolygonsSet(Collection boundary, double tolerance)]
+  [public SphericalPolygonsSet(double hyperplaneThickness, S2Point vertices)]
+
+PUBLIC METHODS:
+  [public SphericalPolygonsSet buildNew(BSPTree tree)]
+  [public List getBoundaryLoops()]
+
+PROTECTED METHODS:
+  [protected void computeGeometricalProperties()]
+
+PRIVATE METHODS:
+  [private static BSPTree verticesToTree(double hyperplaneThickness, S2Point vertices)]
+  [private static void insertEdges(double hyperplaneThickness, BSPTree node, List edges)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.math3.geometry.spherical.twod
+Class: public class SphericalPolygonsSet extends AbstractRegion
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 5
+  Total Methods: 5
+    - Public: 2
+    - Private: 2
+    - Protected: 1
+    - Package: 0
+
+FIELDS:
+  private List loops
+
+CONSTRUCTORS:
+  [public SphericalPolygonsSet(double tolerance)]
+  [public SphericalPolygonsSet(Vector3D pole, double tolerance)] [ADD]
+  [public SphericalPolygonsSet(BSPTree tree, double tolerance)]
+  [public SphericalPolygonsSet(Collection boundary, double tolerance)]
+  [public SphericalPolygonsSet(double hyperplaneThickness, S2Point vertices)]
+
+PUBLIC METHODS:
+  [public SphericalPolygonsSet buildNew(BSPTree tree)]
+  [public List getBoundaryLoops()]
+
+PROTECTED METHODS:
+  [protected void computeGeometricalProperties()]
+
+PRIVATE METHODS:
+  [private static BSPTree verticesToTree(double hyperplaneThickness, S2Point vertices)]
+  [private static void insertEdges(double hyperplaneThickness, BSPTree node, List edges)]
+
+
+============================================================
+File: src/test/java/org/apache/commons/math3/geometry/spherical/twod/SphericalPolygonsSetTest.java
+============================================================
+Status: New file
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 0 members
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.math3.geometry.spherical.twod
+Class: public class SphericalPolygonsSetTest
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 2
+    - Public: 2
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+PUBLIC METHODS:
+  [public void testFullSphere()] [ADD]
+  [public void testSouthHemisphere()] [ADD]
+

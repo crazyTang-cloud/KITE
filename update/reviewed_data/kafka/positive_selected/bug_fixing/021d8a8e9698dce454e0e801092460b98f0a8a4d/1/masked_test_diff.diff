@@ -1,0 +1,34 @@
+diff --git a/clients/src/test/java/org/apache/kafka/common/record/FileRecordsTest.java b/clients/src/test/java/org/apache/kafka/common/record/FileRecordsTest.java
+index 0000000..1111111 100644
+--- a/clients/src/test/java/org/apache/kafka/common/record/FileRecordsTest.java
++++ b/clients/src/test/java/org/apache/kafka/common/record/FileRecordsTest.java
+ package org.apache.kafka.common.record;
+ 
+ import org.apache.kafka.common.KafkaException;
++import org.apache.kafka.common.utils.MockTime;
++import org.apache.kafka.common.utils.Time;
+ import org.apache.kafka.common.utils.Utils;
+ import org.apache.kafka.test.TestUtils;
+ import org.easymock.EasyMock;
+@@ -47,10 +49,12 @@
+             "ijkl".getBytes()
+     };
+     private FileRecords fileRecords;
++    private Time time;
+ 
+     @Before
+     public void setup() throws IOException {
+         this.fileRecords = createFileRecords(values);
++        this.time = new MockTime();
+     }
+ 
+     /**
+@@ -310,7 +314,7 @@
+         int start = fileRecords.searchForOffsetWithSize(1, 0).position;
+         int size = batch.sizeInBytes();
+         FileRecords slice = fileRecords.read(start, size - 1);
+-        Records messageV0 = slice.downConvert(RecordBatch.MAGIC_VALUE_V0, 0);
++        Records messageV0 = slice.downConvert(RecordBatch.MAGIC_VALUE_V0, 0, time).records();
+         assertTrue("No message should be there", batches(messageV0).isEmpty());
+         assertEquals("There should be " + (size - 1) + " bytes", size - 1, messageV0.sizeInBytes());
+     }

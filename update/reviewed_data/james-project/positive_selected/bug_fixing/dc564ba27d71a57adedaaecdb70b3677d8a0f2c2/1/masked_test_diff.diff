@@ -1,0 +1,34 @@
+diff --git a/server/protocols/jmap/src/test/java/org/apache/james/jmap/model/UpdateMessagePatchTest.java b/server/protocols/jmap/src/test/java/org/apache/james/jmap/model/UpdateMessagePatchTest.java
+index 0000000..1111111 100644
+--- a/server/protocols/jmap/src/test/java/org/apache/james/jmap/model/UpdateMessagePatchTest.java
++++ b/server/protocols/jmap/src/test/java/org/apache/james/jmap/model/UpdateMessagePatchTest.java
+     @Test
+     public void applyStateShouldReturnUnreadFlagWhenUnreadSetOnSeenMessage() {
+         UpdateMessagePatch testee = UpdateMessagePatch.builder().isUnread(true).build();
+-        boolean isSeen = true;
+-        List<Flags.Flag> updatedFlags = Arrays.asList(testee.applyToState(isSeen, false, false).getSystemFlags());
++        Flags isSeen = new Flags(Flags.Flag.SEEN);
++        List<Flags.Flag> updatedFlags = Arrays.asList(testee.applyToState(isSeen).getSystemFlags());
+         assertThat(updatedFlags).doesNotContain(Flags.Flag.SEEN);
+     }
+ 
+     @Test
+     public void applyStateShouldReturnFlaggedWhenEmptyPatchOnFlaggedMessage() {
+         UpdateMessagePatch testee = UpdateMessagePatch.builder().build();
+-        boolean isFlagged = true;
+-        List<Flags.Flag> updatedFlags = Arrays.asList(testee.applyToState(false, false, isFlagged).getSystemFlags());
++        Flags isFlagged = new Flags(Flags.Flag.FLAGGED);
++        List<Flags.Flag> updatedFlags = Arrays.asList(testee.applyToState(isFlagged).getSystemFlags());
+         assertThat(updatedFlags).containsExactly(Flags.Flag.FLAGGED);
+     }
+ 
+     @Test
+     public void applyStateShouldReturnSeenWhenPatchSetsSeenOnSeenMessage() {
+         UpdateMessagePatch testee = UpdateMessagePatch.builder().isUnread(false).build();
+-        boolean isSeen = true;
+-        List<Flags.Flag> updatedFlags = Arrays.asList(testee.applyToState(isSeen, false, false).getSystemFlags());
++        Flags isSeen = new Flags(Flags.Flag.SEEN);
++        List<Flags.Flag> updatedFlags = Arrays.asList(testee.applyToState(isSeen).getSystemFlags());
+         assertThat(updatedFlags).containsExactly(Flags.Flag.SEEN);
+     }
+ 

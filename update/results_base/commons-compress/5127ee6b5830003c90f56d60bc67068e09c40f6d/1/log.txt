@@ -1,0 +1,67 @@
+
+============================================================
+Round 0 - outdated test method
+============================================================
+    public void testDuplicateEntry() throws Exception {
+        File archive = getFile("COMPRESS-227.zip");
+        zf = new ZipFile(archive);
+
+        ZipArchiveEntry ze = zf.getEntry("test1.txt");
+        assertNotNull(ze);
+        assertNotNull(zf.getInputStream(ze));
+
+        int numberOfEntries = 0;
+        for (Iterator<ZipArchiveEntry> it = zf.getEntries("test1.txt");
+             it.hasNext(); ) {
+            numberOfEntries++;
+            ze = it.next();
+            assertNotNull(zf.getInputStream(ze));
+        }
+        assertEquals(2, numberOfEntries);
+    }
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+public void testDuplicateEntry() throws Exception {
+    File archive = getFile("COMPRESS-227.zip");
+    zf = new ZipFile(archive);
+
+    ZipArchiveEntry ze = zf.getEntry("test1.txt");
+    assertNotNull(ze);
+    assertNotNull(zf.getInputStream(ze));
+
+    int numberOfEntries = 0;
+    for (ZipArchiveEntry entry : zf.getEntries("test1.txt")) {
+        numberOfEntries++;
+        assertNotNull(zf.getInputStream(entry));
+    }
+    assertEquals(2, numberOfEntries);
+}
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+1. Identified main change points:
+   - The return type of the `getEntries` method in the production code changed from `Iterator<ZipArchiveEntry>` to `Iterable<ZipArchiveEntry>`.
+   - This change affects how the entries are iterated over in the test function.
+
+2. Corresponding test update strategy:
+   - Update the test function to use the enhanced for-loop (for-each loop) which is compatible with `Iterable` instead of using an `Iterator` explicitly.
+   - Ensure that the logic of counting entries and asserting their validity remains intact.
+
+3. Specific content description of updates:
+   - Changed the for-loop from using an `Iterator` to a for-each loop: `for (Iterator<ZipArchiveEntry> it = zf.getEntries("test1.txt"); it.hasNext(); )` was updated to `for (ZipArchiveEntry entry : zf.getEntries("test1.txt"))`.
+   - Updated the variable used inside the loop from `ze = it.next();` to `entry` to match the new loop structure.
+   - These changes ensure that the test function correctly iterates over the entries using the new `Iterable` return type while maintaining the original test logic and assertions.
+============================================================
+

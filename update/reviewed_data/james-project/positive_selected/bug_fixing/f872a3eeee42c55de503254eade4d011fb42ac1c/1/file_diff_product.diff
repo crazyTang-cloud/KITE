@@ -1,0 +1,22 @@
+diff --git a/server/protocols/jmap-draft/src/main/java/org/apache/james/jmap/http/QueryParameterAccessTokenAuthenticationStrategy.java b/server/protocols/jmap-draft/src/main/java/org/apache/james/jmap/http/QueryParameterAccessTokenAuthenticationStrategy.java
+index cc211e5cb96..144bf7fd019 100644
+--- a/server/protocols/jmap-draft/src/main/java/org/apache/james/jmap/http/QueryParameterAccessTokenAuthenticationStrategy.java
++++ b/server/protocols/jmap-draft/src/main/java/org/apache/james/jmap/http/QueryParameterAccessTokenAuthenticationStrategy.java
+@@ -26,7 +26,6 @@
+ 
+ import org.apache.james.core.Username;
+ import org.apache.james.jmap.draft.api.SimpleTokenManager;
+-import org.apache.james.jmap.draft.exceptions.UnauthorizedException;
+ import org.apache.james.jmap.draft.model.AttachmentAccessToken;
+ import org.apache.james.mailbox.MailboxManager;
+ import org.apache.james.mailbox.MailboxSession;
+@@ -56,8 +55,7 @@ public Mono<MailboxSession> createMailboxSession(HttpServerRequest httpRequest)
+             .filter(tokenManager::isValid)
+             .map(AttachmentAccessToken::getUsername)
+             .map(Username::of)
+-            .map(mailboxManager::createSystemSession)
+-            .switchIfEmpty(Mono.error(new UnauthorizedException()));
++            .map(mailboxManager::createSystemSession);
+     }
+ 
+     private Optional<AttachmentAccessToken> getAccessToken(HttpServerRequest httpRequest) {

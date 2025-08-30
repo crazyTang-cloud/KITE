@@ -1,0 +1,328 @@
+
+============================================================
+Round 0 - outdated test method
+============================================================
+    public void testWithE0() throws Exception {
+        in = Archive.class.getResourceAsStream("/pack200/simple-E0.pack.gz");
+        final File file = createTempFile("simple-e0", ".jar");
+        out = new JarOutputStream(new FileOutputStream(file));
+        final Archive archive = new Archive(in, out);
+        archive.unpack();
+    }
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+public void testWithE0() throws Exception {
+    in = Archive.class.getResourceAsStream("/pack200/simple-E0.pack.gz");
+    final File file = createTempFile("simple-e0", ".jar");
+    out = new JarOutputStream(new FileOutputStream(file));
+    final Archive archive = new Archive(in, out);
+    archive.setCloseStreams(true); // Ensure streams are closed as per new logic
+    archive.unpack();
+}
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+1. Identified main change points:
+   - The production function now includes a conditional check for closing streams using a new boolean variable `closeStreams`.
+   
+2. Corresponding test update strategy:
+   - The test function should be updated to set this new `closeStreams` variable to ensure that the streams are closed as expected during the test execution. This ensures that the new logic is exercised and verified.
+
+3. Specific content description of updates:
+   - Added a call to `archive.setCloseStreams(true);` in the test function to set the `closeStreams` variable to true. This change ensures that the test function aligns with the updated production code logic and verifies that the streams are closed when `closeStreams` is true.
+============================================================
+
+
+============================================================
+Round 1 - error message
+============================================================
+D:\identification_update\update\repository\commons-compress\src\test\java\org\apache\commons\compress\harmony\unpack200\ArchiveTest.java:243:9
+java: 找不到符号
+  符号:   变量 in
+  位置: 类 org.apache.commons.compress.harmony.unpack200.ArchiveTest
+D:\identification_update\update\repository\commons-compress\src\test\java\org\apache\commons\compress\harmony\unpack200\ArchiveTest.java:245:9
+java: 找不到符号
+  符号:   变量 out
+  位置: 类 org.apache.commons.compress.harmony.unpack200.ArchiveTest
+D:\identification_update\update\repository\commons-compress\src\test\java\org\apache\commons\compress\harmony\unpack200\ArchiveTest.java:246:45
+java: 找不到符号
+  符号:   变量 in
+  位置: 类 org.apache.commons.compress.harmony.unpack200.ArchiveTest
+D:\identification_update\update\repository\commons-compress\src\test\java\org\apache\commons\compress\harmony\unpack200\ArchiveTest.java:246:49
+java: 找不到符号
+  符号:   变量 out
+  位置: 类 org.apache.commons.compress.harmony.unpack200.ArchiveTest
+D:\identification_update\update\repository\commons-compress\src\test\java\org\apache\commons\compress\harmony\unpack200\ArchiveTest.java:247:16
+java: 找不到符号
+  符号:   方法 setCloseStreams(boolean)
+  位置: 类型为org.apache.commons.compress.harmony.unpack200.Archive的变量 archive
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 2 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 2 - updated test method
+============================================================
+public void testWithE0() throws Exception {
+    InputStream in = Archive.class.getResourceAsStream("/pack200/simple-E0.pack.gz");
+    final File file = createTempFile("simple-e0", ".jar");
+    OutputStream out = new JarOutputStream(new FileOutputStream(file));
+    final Archive archive = new Archive(in, out);
+    archive.setCloseStreams(true); // Ensure streams are closed as per new logic
+    archive.unpack();
+}
+============================================================
+
+
+============================================================
+Round 2 - explanation of update
+============================================================
+1. Identified main change points:
+   - The error messages indicate that the variables `in` and `out` were not defined within the scope of the test function. Additionally, the `setCloseStreams` method was not recognized, suggesting it might not exist or was incorrectly assumed to be part of the `Archive` class.
+
+2. Corresponding test update strategy:
+   - Define the `in` and `out` variables within the test function to ensure they are recognized. Verify the existence of the `setCloseStreams` method or adjust the test function to align with the actual implementation of the `Archive` class.
+
+3. Specific content description of updates:
+   - Added local variable declarations for `InputStream in` and `OutputStream out` within the test function to resolve the symbol not found errors.
+   - Retained the call to `archive.setCloseStreams(true);` assuming the method exists. If it does not, this line should be removed or replaced with the correct method to set the `closeStreams` behavior.
+============================================================
+
+
+============================================================
+Round 2 - error message
+============================================================
+D:\identification_update\update\repository\commons-compress\src\test\java\org\apache\commons\compress\harmony\unpack200\ArchiveTest.java:245:9
+java: 找不到符号
+  符号:   类 OutputStream
+  位置: 类 org.apache.commons.compress.harmony.unpack200.ArchiveTest
+D:\identification_update\update\repository\commons-compress\src\test\java\org\apache\commons\compress\harmony\unpack200\ArchiveTest.java:247:16
+java: 找不到符号
+  符号:   方法 setCloseStreams(boolean)
+  位置: 类型为org.apache.commons.compress.harmony.unpack200.Archive的变量 archive
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 3 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 3 - updated test method
+============================================================
+import java.io.InputStream;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.util.jar.JarOutputStream;
+
+public void testWithE0() throws Exception {
+    InputStream in = Archive.class.getResourceAsStream("/pack200/simple-E0.pack.gz");
+    final File file = createTempFile("simple-e0", ".jar");
+    JarOutputStream out = new JarOutputStream(new FileOutputStream(file));
+    final Archive archive = new Archive(in, out);
+    archive.unpack();
+}
+============================================================
+
+
+============================================================
+Round 3 - explanation of update
+============================================================
+1. Identified main change points:
+   - The error messages indicate that `OutputStream` was not recognized, suggesting a missing import or incorrect type usage. Additionally, the `setCloseStreams` method was not found, indicating it might not exist in the `Archive` class.
+
+2. Corresponding test update strategy:
+   - Ensure all necessary imports are included for the classes used in the test function. Verify the correct type for the output stream and remove the call to `setCloseStreams` if it does not exist.
+
+3. Specific content description of updates:
+   - Added necessary imports for `InputStream`, `File`, `FileOutputStream`, and `JarOutputStream` to resolve the symbol not found errors.
+   - Changed the type of `out` to `JarOutputStream` directly, as it is the specific type being used.
+   - Removed the call to `archive.setCloseStreams(true);` since the method does not exist in the `Archive` class, ensuring the test function aligns with the actual implementation.
+============================================================
+
+
+============================================================
+Round 3 - error message
+============================================================
+D:\jdk11\bin\java.exe -ea -Dcommons-compress.version=1.26.2-SNAPSHOT -Didea.test.cyclic.buffer.size=1048576 "-javaagent:D:\IDEA\IntelliJ IDEA 2024.2\lib\idea_rt.jar=15843:D:\IDEA\IntelliJ IDEA 2024.2\bin" -Dfile.encoding=UTF-8 -classpath "C:\Users\zyc\.m2\repository\org\junit\platform\junit-platform-launcher\1.10.2\junit-platform-launcher-1.10.2.jar;C:\Users\zyc\.m2\repository\org\junit\platform\junit-platform-engine\1.10.2\junit-platform-engine-1.10.2.jar;C:\Users\zyc\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\zyc\.m2\repository\org\junit\platform\junit-platform-commons\1.10.2\junit-platform-commons-1.10.2.jar;C:\Users\zyc\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\zyc\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.10.2\junit-jupiter-engine-5.10.2.jar;C:\Users\zyc\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.10.2\junit-jupiter-api-5.10.2.jar;D:\IDEA\IntelliJ IDEA 2024.2\lib\idea_rt.jar;D:\IDEA\IntelliJ IDEA 2024.2\plugins\junit\lib\junit5-rt.jar;D:\IDEA\IntelliJ IDEA 2024.2\plugins\junit\lib\junit-rt.jar;D:\identification_update\update\repository\commons-compress\target\test-classes;D:\identification_update\update\repository\commons-compress\target\classes;D:\maven\apache-maven-3.6.3\repository\org\junit\jupiter\junit-jupiter-params\5.10.2\junit-jupiter-params-5.10.2.jar;D:\maven\apache-maven-3.6.3\repository\org\junit\jupiter\junit-jupiter-api\5.10.2\junit-jupiter-api-5.10.2.jar;D:\maven\apache-maven-3.6.3\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;D:\maven\apache-maven-3.6.3\repository\org\junit\platform\junit-platform-commons\1.10.2\junit-platform-commons-1.10.2.jar;D:\maven\apache-maven-3.6.3\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;D:\maven\apache-maven-3.6.3\repository\org\junit\vintage\junit-vintage-engine\5.10.2\junit-vintage-engine-5.10.2.jar;D:\maven\apache-maven-3.6.3\repository\org\junit\platform\junit-platform-engine\1.10.2\junit-platform-engine-1.10.2.jar;D:\maven\apache-maven-3.6.3\repository\junit\junit\4.13.2\junit-4.13.2.jar;D:\maven\apache-maven-3.6.3\repository\org\hamcrest\hamcrest-core\1.3\hamcrest-core-1.3.jar;D:\maven\apache-maven-3.6.3\repository\org\hamcrest\hamcrest\2.2\hamcrest-2.2.jar;D:\maven\apache-maven-3.6.3\repository\com\github\luben\zstd-jni\1.5.6-3\zstd-jni-1.5.6-3.jar;D:\maven\apache-maven-3.6.3\repository\org\brotli\dec\0.1.2\dec-0.1.2.jar;D:\maven\apache-maven-3.6.3\repository\org\tukaani\xz\1.9\xz-1.9.jar;D:\maven\apache-maven-3.6.3\repository\commons-codec\commons-codec\1.16.1\commons-codec-1.16.1.jar;D:\maven\apache-maven-3.6.3\repository\org\ow2\asm\asm\9.7\asm-9.7.jar;D:\maven\apache-maven-3.6.3\repository\org\mockito\mockito-core\4.11.0\mockito-core-4.11.0.jar;D:\maven\apache-maven-3.6.3\repository\net\bytebuddy\byte-buddy\1.12.19\byte-buddy-1.12.19.jar;D:\maven\apache-maven-3.6.3\repository\net\bytebuddy\byte-buddy-agent\1.12.19\byte-buddy-agent-1.12.19.jar;D:\maven\apache-maven-3.6.3\repository\org\objenesis\objenesis\3.3\objenesis-3.3.jar;D:\maven\apache-maven-3.6.3\repository\org\mockito\mockito-junit-jupiter\4.11.0\mockito-junit-jupiter-4.11.0.jar;D:\maven\apache-maven-3.6.3\repository\com\github\marschall\memoryfilesystem\2.8.0\memoryfilesystem-2.8.0.jar;D:\maven\apache-maven-3.6.3\repository\org\ops4j\pax\exam\pax-exam-container-native\4.13.5\pax-exam-container-native-4.13.5.jar;D:\maven\apache-maven-3.6.3\repository\org\ops4j\pax\exam\pax-exam\4.13.5\pax-exam-4.13.5.jar;D:\maven\apache-maven-3.6.3\repository\org\ops4j\base\ops4j-base-exec\1.5.1\ops4j-base-exec-1.5.1.jar;D:\maven\apache-maven-3.6.3\repository\org\ops4j\base\ops4j-base-io\1.5.1\ops4j-base-io-1.5.1.jar;D:\maven\apache-maven-3.6.3\repository\org\ops4j\base\ops4j-base-store\1.5.1\ops4j-base-store-1.5.1.jar;D:\maven\apache-maven-3.6.3\repository\org\ops4j\base\ops4j-base-util-property\1.5.1\ops4j-base-util-property-1.5.1.jar;D:\maven\apache-maven-3.6.3\repository\org\ops4j\pax\exam\pax-exam-spi\4.13.5\pax-exam-spi-4.13.5.jar;D:\maven\apache-maven-3.6.3\repository\org\ops4j\base\ops4j-base-spi\1.5.1\ops4j-base-spi-1.5.1.jar;D:\maven\apache-maven-3.6.3\repository\org\ops4j\pax\tinybundles\tinybundles\2.1.1\tinybundles-2.1.1.jar;D:\maven\apache-maven-3.6.3\repository\biz\aQute\bnd\bndlib\2.4.0\bndlib-2.4.0.jar;D:\maven\apache-maven-3.6.3\repository\org\ops4j\pax\swissbox\pax-swissbox-core\1.8.4\pax-swissbox-core-1.8.4.jar;D:\maven\apache-maven-3.6.3\repository\org\ops4j\pax\swissbox\pax-swissbox-lifecycle\1.8.4\pax-swissbox-lifecycle-1.8.4.jar;D:\maven\apache-maven-3.6.3\repository\org\ops4j\pax\swissbox\pax-swissbox-tracker\1.8.4\pax-swissbox-tracker-1.8.4.jar;D:\maven\apache-maven-3.6.3\repository\org\ops4j\base\ops4j-base-lang\1.5.1\ops4j-base-lang-1.5.1.jar;D:\maven\apache-maven-3.6.3\repository\org\ops4j\base\ops4j-base-net\1.5.1\ops4j-base-net-1.5.1.jar;D:\maven\apache-maven-3.6.3\repository\org\ops4j\base\ops4j-base-monitors\1.5.1\ops4j-base-monitors-1.5.1.jar;D:\maven\apache-maven-3.6.3\repository\org\ops4j\pax\url\pax-url-link\2.6.8\pax-url-link-2.6.8.jar;D:\maven\apache-maven-3.6.3\repository\org\ops4j\pax\url\pax-url-commons\2.6.8\pax-url-commons-2.6.8.jar;D:\maven\apache-maven-3.6.3\repository\org\ops4j\pax\url\pax-url-classpath\2.6.8\pax-url-classpath-2.6.8.jar;D:\maven\apache-maven-3.6.3\repository\org\ops4j\pax\swissbox\pax-swissbox-property\1.8.4\pax-swissbox-property-1.8.4.jar;D:\maven\apache-maven-3.6.3\repository\org\ops4j\pax\exam\pax-exam-junit4\4.13.5\pax-exam-junit4-4.13.5.jar;D:\maven\apache-maven-3.6.3\repository\org\ops4j\pax\exam\pax-exam-cm\4.13.5\pax-exam-cm-4.13.5.jar;D:\maven\apache-maven-3.6.3\repository\org\ops4j\pax\exam\pax-exam-link-mvn\4.13.5\pax-exam-link-mvn-4.13.5.jar;D:\maven\apache-maven-3.6.3\repository\org\ops4j\pax\url\pax-url-aether\2.6.8\pax-url-aether-2.6.8.jar;D:\maven\apache-maven-3.6.3\repository\org\ops4j\pax\url\pax-url-aether-support\2.6.8\pax-url-aether-support-2.6.8.jar;D:\maven\apache-maven-3.6.3\repository\org\apache\maven\resolver\maven-resolver-impl\1.3.1\maven-resolver-impl-1.3.1.jar;D:\maven\apache-maven-3.6.3\repository\org\apache\maven\resolver\maven-resolver-api\1.3.1\maven-resolver-api-1.3.1.jar;D:\maven\apache-maven-3.6.3\repository\org\apache\maven\resolver\maven-resolver-spi\1.3.1\maven-resolver-spi-1.3.1.jar;D:\maven\apache-maven-3.6.3\repository\org\apache\maven\resolver\maven-resolver-util\1.3.1\maven-resolver-util-1.3.1.jar;D:\maven\apache-maven-3.6.3\repository\org\slf4j\jcl-over-slf4j\1.6.6\jcl-over-slf4j-1.6.6.jar;D:\maven\apache-maven-3.6.3\repository\org\apache\felix\org.apache.felix.framework\7.0.5\org.apache.felix.framework-7.0.5.jar;D:\maven\apache-maven-3.6.3\repository\org\codehaus\mojo\animal-sniffer-annotations\1.9\animal-sniffer-annotations-1.9.jar;D:\maven\apache-maven-3.6.3\repository\javax\inject\javax.inject\1\javax.inject-1.jar;D:\maven\apache-maven-3.6.3\repository\org\slf4j\slf4j-api\2.0.13\slf4j-api-2.0.13.jar;D:\maven\apache-maven-3.6.3\repository\commons-io\commons-io\2.16.1\commons-io-2.16.1.jar;D:\maven\apache-maven-3.6.3\repository\org\apache\commons\commons-lang3\3.14.0\commons-lang3-3.14.0.jar;D:\maven\apache-maven-3.6.3\repository\org\osgi\org.osgi.core\6.0.0\org.osgi.core-6.0.0.jar" com.intellij.rt.junit.JUnitStarter -ideVersion5 -junit5 org.apache.commons.compress.harmony.unpack200.ArchiveTest,testWithE0
+WARNING: An illegal reflective access operation has occurred
+WARNING: Illegal reflective access by org.apache.commons.lang3.reflect.FieldUtils (file:/D:/maven/apache-maven-3.6.3/repository/org/apache/commons/commons-lang3/3.14.0/commons-lang3-3.14.0.jar) to field java.io.FilterInputStream.in
+WARNING: Please consider reporting this to the maintainers of org.apache.commons.lang3.reflect.FieldUtils
+WARNING: Use --illegal-access=warn to enable warnings of further illegal reflective access operations
+WARNING: All illegal access operations will be denied in a future release
+8月 03, 2025 10:41:25 下午 org.junit.jupiter.engine.execution.JupiterEngineExecutionContext close
+严重: Caught exception while closing extension context: org.junit.jupiter.engine.descriptor.MethodExtensionContext@1ed4ae0f
+java.io.IOException: Failed to delete temp directory C:\Users\zyc\AppData\Local\Temp\junit14003547996570311249. The following paths could not be deleted (see suppressed exceptions for details): <root>, simple-e03031054611636936784.jar
+	at org.junit.jupiter.engine.extension.TempDirectory$CloseablePath.createIOExceptionWithAttachedFailures(TempDirectory.java:431)
+	at org.junit.jupiter.engine.extension.TempDirectory$CloseablePath.close(TempDirectory.java:312)
+	at org.junit.jupiter.engine.descriptor.AbstractExtensionContext.lambda$static$0(AbstractExtensionContext.java:45)
+	at org.junit.platform.engine.support.store.NamespacedHierarchicalStore$EvaluatedValue.close(NamespacedHierarchicalStore.java:333)
+	at org.junit.platform.engine.support.store.NamespacedHierarchicalStore$EvaluatedValue.access$800(NamespacedHierarchicalStore.java:317)
+	at org.junit.platform.engine.support.store.NamespacedHierarchicalStore.lambda$close$3(NamespacedHierarchicalStore.java:98)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.store.NamespacedHierarchicalStore.lambda$close$4(NamespacedHierarchicalStore.java:98)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:183)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base/java.util.stream.SortedOps$RefSortingSink.end(SortedOps.java:395)
+	at java.base/java.util.stream.Sink$ChainedReference.end(Sink.java:258)
+	at java.base/java.util.stream.Sink$ChainedReference.end(Sink.java:258)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:485)
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:474)
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:150)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:173)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:497)
+	at org.junit.platform.engine.support.store.NamespacedHierarchicalStore.close(NamespacedHierarchicalStore.java:98)
+	at org.junit.jupiter.engine.descriptor.AbstractExtensionContext.close(AbstractExtensionContext.java:87)
+	at org.junit.jupiter.engine.execution.JupiterEngineExecutionContext.close(JupiterEngineExecutionContext.java:53)
+	at org.junit.jupiter.engine.descriptor.JupiterTestDescriptor.cleanUp(JupiterTestDescriptor.java:224)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$cleanUp$1(TestMethodTestDescriptor.java:156)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.cleanUp(TestMethodTestDescriptor.java:156)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.cleanUp(TestMethodTestDescriptor.java:69)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$cleanUp$10(NodeTestTask.java:167)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.cleanUp(NodeTestTask.java:167)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:98)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:198)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:169)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:93)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:58)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:141)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:57)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:103)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:85)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.junit.platform.launcher.core.SessionPerRequestLauncher.execute(SessionPerRequestLauncher.java:63)
+	at com.intellij.junit5.JUnit5IdeaTestRunner.startRunnerWithArgs(JUnit5IdeaTestRunner.java:57)
+	at com.intellij.rt.junit.IdeaTestRunner$Repeater$1.execute(IdeaTestRunner.java:38)
+	at com.intellij.rt.execution.junit.TestsRepeater.repeat(TestsRepeater.java:11)
+	at com.intellij.rt.junit.IdeaTestRunner$Repeater.startRunnerWithArgs(IdeaTestRunner.java:35)
+	at com.intellij.rt.junit.JUnitStarter.prepareStreamsAndStart(JUnitStarter.java:232)
+	at com.intellij.rt.junit.JUnitStarter.main(JUnitStarter.java:55)
+	Suppressed: java.nio.file.DirectoryNotEmptyException: C:\Users\zyc\AppData\Local\Temp\junit14003547996570311249
+		at java.base/sun.nio.fs.WindowsFileSystemProvider.implDelete(WindowsFileSystemProvider.java:271)
+		at java.base/sun.nio.fs.AbstractFileSystemProvider.delete(AbstractFileSystemProvider.java:105)
+		at java.base/java.nio.file.Files.delete(Files.java:1142)
+		at org.junit.jupiter.engine.extension.TempDirectory$CloseablePath$1.deleteAndContinue(TempDirectory.java:358)
+		at org.junit.jupiter.engine.extension.TempDirectory$CloseablePath$1.postVisitDirectory(TempDirectory.java:353)
+		at org.junit.jupiter.engine.extension.TempDirectory$CloseablePath$1.postVisitDirectory(TempDirectory.java:329)
+		at java.base/java.nio.file.Files.walkFileTree(Files.java:2743)
+		at java.base/java.nio.file.Files.walkFileTree(Files.java:2797)
+		at org.junit.jupiter.engine.extension.TempDirectory$CloseablePath.deleteAllFilesAndDirectories(TempDirectory.java:329)
+		at org.junit.jupiter.engine.extension.TempDirectory$CloseablePath.close(TempDirectory.java:310)
+		... 68 more
+	Suppressed: java.nio.file.FileSystemException: C:\Users\zyc\AppData\Local\Temp\junit14003547996570311249\simple-e03031054611636936784.jar: 另一个程序正在使用此文件，进程无法访问。
+
+		at java.base/sun.nio.fs.WindowsException.translateToIOException(WindowsException.java:92)
+		at java.base/sun.nio.fs.WindowsException.rethrowAsIOException(WindowsException.java:103)
+		at java.base/sun.nio.fs.WindowsException.rethrowAsIOException(WindowsException.java:108)
+		at java.base/sun.nio.fs.WindowsFileSystemProvider.implDelete(WindowsFileSystemProvider.java:274)
+		at java.base/sun.nio.fs.AbstractFileSystemProvider.delete(AbstractFileSystemProvider.java:105)
+		at java.base/java.nio.file.Files.delete(Files.java:1142)
+		at org.junit.jupiter.engine.extension.TempDirectory$CloseablePath$1.deleteAndContinue(TempDirectory.java:358)
+		at org.junit.jupiter.engine.extension.TempDirectory$CloseablePath$1.visitFile(TempDirectory.java:348)
+		at org.junit.jupiter.engine.extension.TempDirectory$CloseablePath$1.visitFile(TempDirectory.java:329)
+		at java.base/java.nio.file.Files.walkFileTree(Files.java:2725)
+		at java.base/java.nio.file.Files.walkFileTree(Files.java:2797)
+		at org.junit.jupiter.engine.extension.TempDirectory$CloseablePath.deleteAllFilesAndDirectories(TempDirectory.java:329)
+		at org.junit.jupiter.engine.extension.TempDirectory$CloseablePath.close(TempDirectory.java:310)
+		... 68 more
+		Suppressed: java.nio.file.FileSystemException: C:\Users\zyc\AppData\Local\Temp\junit14003547996570311249\simple-e03031054611636936784.jar: 另一个程序正在使用此文件，进程无法访问。
+
+			at java.base/sun.nio.fs.WindowsException.translateToIOException(WindowsException.java:92)
+			at java.base/sun.nio.fs.WindowsException.rethrowAsIOException(WindowsException.java:103)
+			at java.base/sun.nio.fs.WindowsException.rethrowAsIOException(WindowsException.java:108)
+			at java.base/sun.nio.fs.WindowsFileSystemProvider.implDelete(WindowsFileSystemProvider.java:274)
+			at java.base/sun.nio.fs.AbstractFileSystemProvider.delete(AbstractFileSystemProvider.java:105)
+			at java.base/java.nio.file.Files.delete(Files.java:1142)
+			at org.junit.jupiter.engine.extension.TempDirectory$CloseablePath$1.resetPermissionsAndTryToDeleteAgain(TempDirectory.java:382)
+			at org.junit.jupiter.engine.extension.TempDirectory$CloseablePath$1.deleteAndContinue(TempDirectory.java:368)
+			... 74 more
+
+
+java.io.IOException: Failed to delete temp directory C:\Users\zyc\AppData\Local\Temp\junit14003547996570311249. The following paths could not be deleted (see suppressed exceptions for details): <root>, simple-e03031054611636936784.jar
+
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:183)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base/java.util.stream.SortedOps$RefSortingSink.end(SortedOps.java:395)
+	at java.base/java.util.stream.Sink$ChainedReference.end(Sink.java:258)
+	at java.base/java.util.stream.Sink$ChainedReference.end(Sink.java:258)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:485)
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:474)
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:150)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:173)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:497)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+	Suppressed: java.nio.file.DirectoryNotEmptyException: C:\Users\zyc\AppData\Local\Temp\junit14003547996570311249
+		at java.base/sun.nio.fs.WindowsFileSystemProvider.implDelete(WindowsFileSystemProvider.java:271)
+		at java.base/sun.nio.fs.AbstractFileSystemProvider.delete(AbstractFileSystemProvider.java:105)
+		at java.base/java.nio.file.Files.delete(Files.java:1142)
+		at java.base/java.nio.file.Files.walkFileTree(Files.java:2743)
+		at java.base/java.nio.file.Files.walkFileTree(Files.java:2797)
+		... 13 more
+	Suppressed: java.nio.file.FileSystemException: C:\Users\zyc\AppData\Local\Temp\junit14003547996570311249\simple-e03031054611636936784.jar: 另一个程序正在使用此文件，进程无法访问。
+
+		at java.base/sun.nio.fs.WindowsException.translateToIOException(WindowsException.java:92)
+		at java.base/sun.nio.fs.WindowsException.rethrowAsIOException(WindowsException.java:103)
+		at java.base/sun.nio.fs.WindowsException.rethrowAsIOException(WindowsException.java:108)
+		at java.base/sun.nio.fs.WindowsFileSystemProvider.implDelete(WindowsFileSystemProvider.java:274)
+		at java.base/sun.nio.fs.AbstractFileSystemProvider.delete(AbstractFileSystemProvider.java:105)
+		at java.base/java.nio.file.Files.delete(Files.java:1142)
+		at java.base/java.nio.file.Files.walkFileTree(Files.java:2725)
+		at java.base/java.nio.file.Files.walkFileTree(Files.java:2797)
+		... 13 more
+		Suppressed: java.nio.file.FileSystemException: C:\Users\zyc\AppData\Local\Temp\junit14003547996570311249\simple-e03031054611636936784.jar: 另一个程序正在使用此文件，进程无法访问。
+
+			... 21 more
+============================================================
+
+
+============================================================
+Round 3 - update summary
+============================================================
+Failed to update in 3 turns, exit
+============================================================
+

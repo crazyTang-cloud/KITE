@@ -1,0 +1,120 @@
+diff --git a/httpclient-cache/src/test/java/org/apache/http/impl/client/cache/TestAsynchronousValidator.java b/httpclient-cache/src/test/java/org/apache/http/impl/client/cache/TestAsynchronousValidator.java
+index 0000000..1111111 100644
+--- a/httpclient-cache/src/test/java/org/apache/http/impl/client/cache/TestAsynchronousValidator.java
++++ b/httpclient-cache/src/test/java/org/apache/http/impl/client/cache/TestAsynchronousValidator.java
+  */
+ package org.apache.http.impl.client.cache;
+ 
++import java.io.IOException;
+ import java.util.concurrent.ExecutorService;
+ import java.util.concurrent.RejectedExecutionException;
+ import java.util.concurrent.TimeUnit;
+@@ -77,14 +78,14 @@
+ 
+     @Test
+     public void testMarkCompleteRemovesIdentifier() {
+-        impl = new AsynchronousValidator(mockClient, mockExecutor);
++        impl = new AsynchronousValidator(mockExecutor);
+ 
+         EasyMock.expect(mockCacheEntry.hasVariants()).andReturn(false);
+         final Capture<AsynchronousValidationRequest> cap = new Capture<AsynchronousValidationRequest>();
+         mockExecutor.execute(EasyMock.capture(cap));
+ 
+         replayMocks();
+-        impl.revalidateCacheEntry(route, request, context, mockExecAware, mockCacheEntry);
++        impl.revalidateCacheEntry(mockClient, route, request, context, mockExecAware, mockCacheEntry);
+         verifyMocks();
+ 
+         Assert.assertEquals(1, impl.getScheduledIdentifiers().size());
+@@ -96,14 +97,14 @@
+ 
+     @Test
+     public void testRevalidateCacheEntryDoesNotPopulateIdentifierOnRejectedExecutionException() {
+-        impl = new AsynchronousValidator(mockClient, mockExecutor);
++        impl = new AsynchronousValidator(mockExecutor);
+ 
+         EasyMock.expect(mockCacheEntry.hasVariants()).andReturn(false);
+         mockExecutor.execute(EasyMock.isA(AsynchronousValidationRequest.class));
+         EasyMock.expectLastCall().andThrow(new RejectedExecutionException());
+ 
+         replayMocks();
+-        impl.revalidateCacheEntry(route, request, context, mockExecAware, mockCacheEntry);
++        impl.revalidateCacheEntry(mockClient, route, request, context, mockExecAware, mockCacheEntry);
+         verifyMocks();
+ 
+         Assert.assertEquals(0, impl.getScheduledIdentifiers().size());
+@@ -111,7 +112,7 @@
+ 
+     @Test
+     public void testRevalidateCacheEntryProperlyCollapsesRequest() {
+-        impl = new AsynchronousValidator(mockClient, mockExecutor);
++        impl = new AsynchronousValidator(mockExecutor);
+ 
+         EasyMock.expect(mockCacheEntry.hasVariants()).andReturn(false);
+         mockExecutor.execute(EasyMock.isA(AsynchronousValidationRequest.class));
+@@ -119,8 +120,8 @@
+         EasyMock.expect(mockCacheEntry.hasVariants()).andReturn(false);
+ 
+         replayMocks();
+-        impl.revalidateCacheEntry(route, request, context, mockExecAware, mockCacheEntry);
+-        impl.revalidateCacheEntry(route, request, context, mockExecAware, mockCacheEntry);
++        impl.revalidateCacheEntry(mockClient, route, request, context, mockExecAware, mockCacheEntry);
++        impl.revalidateCacheEntry(mockClient, route, request, context, mockExecAware, mockCacheEntry);
+         verifyMocks();
+ 
+         Assert.assertEquals(1, impl.getScheduledIdentifiers().size());
+@@ -128,7 +129,7 @@
+ 
+     @Test
+     public void testVariantsBothRevalidated() {
+-        impl = new AsynchronousValidator(mockClient, mockExecutor);
++        impl = new AsynchronousValidator(mockExecutor);
+ 
+         final HttpRequest req1 = new HttpGet("/");
+         req1.addHeader(new BasicHeader("Accept-Encoding", "identity"));
+@@ -146,8 +147,8 @@
+         EasyMock.expectLastCall().times(2);
+ 
+         replayMocks();
+-        impl.revalidateCacheEntry(route, HttpRequestWrapper.wrap(req1), context, mockExecAware, mockCacheEntry);
+-        impl.revalidateCacheEntry(route, HttpRequestWrapper.wrap(req2), context, mockExecAware, mockCacheEntry);
++        impl.revalidateCacheEntry(mockClient, route, HttpRequestWrapper.wrap(req1), context, mockExecAware, mockCacheEntry);
++        impl.revalidateCacheEntry(mockClient, route, HttpRequestWrapper.wrap(req2), context, mockExecAware, mockCacheEntry);
+         verifyMocks();
+ 
+         Assert.assertEquals(2, impl.getScheduledIdentifiers().size());
+@@ -160,14 +161,14 @@
+             .setAsynchronousWorkersMax(1)
+             .setAsynchronousWorkersCore(1)
+             .build();
+-        impl = new AsynchronousValidator(mockClient, config);
++        impl = new AsynchronousValidator(config);
+ 
+         EasyMock.expect(mockCacheEntry.hasVariants()).andReturn(false);
+         EasyMock.expect(mockClient.revalidateCacheEntry(
+                 route, request, context, mockExecAware, mockCacheEntry)).andReturn(null);
+ 
+         replayMocks();
+-        impl.revalidateCacheEntry(route, request, context, mockExecAware, mockCacheEntry);
++        impl.revalidateCacheEntry(mockClient, route, request, context, mockExecAware, mockCacheEntry);
+ 
+         try {
+             // shut down backend executor and make sure all finishes properly, 1 second should be sufficient
+@@ -183,6 +184,17 @@
+         }
+     }
+ 
++    @Test
++    public void testExecutorShutdownOnClose() throws IOException {
++        impl = new AsynchronousValidator(mockExecutor);
++
++        mockExecutor.shutdown();
++
++        replayMocks();
++        impl.close();
++        verifyMocks();
++    }
++
+     public void replayMocks() {
+         EasyMock.replay(mockExecutor);
+         EasyMock.replay(mockClient);

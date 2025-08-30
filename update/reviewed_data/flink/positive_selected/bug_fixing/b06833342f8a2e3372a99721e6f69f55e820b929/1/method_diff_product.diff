@@ -1,0 +1,17 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,10 +1,5 @@
+-		public Iterator<KeyValuePair<JsonNode, JsonNode>> iterator() {
+-			return new ConversionIterator<KeyValuePair<JsonNode, JsonNode>, KeyValuePair<JsonNode, JsonNode>>(
+-				this.pairs.iterator()) {
+-				@Override
+-				protected KeyValuePair<JsonNode, JsonNode> convert(KeyValuePair<JsonNode, JsonNode> inputObject) {
+-					return new KeyValuePair<JsonNode, JsonNode>(SopremoUtil.unwrap(inputObject.getKey()),
+-						SopremoUtil.unwrap(inputObject.getValue()));
+-				}
+-			};
++		public Iterator<JsonNode> iterator() {
++			RecordToJsonIterator iterator = new RecordToJsonIterator(schema);
++			iterator.setIterator(this.pairs.iterator());
++			return iterator;
+ 		}

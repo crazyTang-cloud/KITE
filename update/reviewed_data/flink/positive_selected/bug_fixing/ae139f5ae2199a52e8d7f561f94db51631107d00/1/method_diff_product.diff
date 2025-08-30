@@ -1,0 +1,26 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,20 +1,20 @@
+-	public TaskOperationResult cancelTask(JobVertexID vertexId, int subtaskIndex, ExecutionAttemptID executionId) throws IOException {
++	public TaskOperationResult cancelTask(ExecutionAttemptID executionId) throws IOException {
+ 
+ 		final Task task = this.runningTasks.get(executionId);
+ 
+ 		if (task == null) {
+-			return new TaskOperationResult(vertexId, subtaskIndex, executionId, false, "No task with that execution ID was found.");
++			return new TaskOperationResult(executionId, false, "No task with that execution ID was found.");
+ 		}
+ 
+ 		// Pass call to executor service so IPC thread can return immediately
+ 		final Runnable r = new Runnable() {
+ 			@Override
+ 			public void run() {
+ 				task.cancelExecution();
+ 			}
+ 		};
+ 		this.executorService.execute(r);
+ 
+ 		// return success
+-		return new TaskOperationResult(vertexId, subtaskIndex, executionId, true);
++		return new TaskOperationResult(executionId, true);
+ 	}

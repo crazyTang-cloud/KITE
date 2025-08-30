@@ -1,0 +1,21 @@
+diff --git a/src/test/java/org/apache/commons/configuration/builder/TestBasicConfigurationBuilder.java b/src/test/java/org/apache/commons/configuration/builder/TestBasicConfigurationBuilder.java
+index 0000000..1111111 100644
+--- a/src/test/java/org/apache/commons/configuration/builder/TestBasicConfigurationBuilder.java
++++ b/src/test/java/org/apache/commons/configuration/builder/TestBasicConfigurationBuilder.java
+         EasyMock.replay(l1, l2);
+         BasicConfigurationBuilder<PropertiesConfiguration> builder =
+                 new BasicConfigurationBuilder<PropertiesConfiguration>(
+-                        PropertiesConfiguration.class)
+-                        .addConfigurationListener(
+-                                ConfigurationEvent.ANY_HIERARCHICAL, l1)
+-                        .addConfigurationListener(ConfigurationEvent.ANY, l2);
+-        builder.removeConfigurationListener(ConfigurationEvent.ANY, l2);
++                        PropertiesConfiguration.class);
++        builder.addConfigurationListener(ConfigurationEvent.ANY_HIERARCHICAL,
++                l1);
++        builder.addConfigurationListener(ConfigurationEvent.ANY, l2);
++        assertTrue("Wrong result",
++                builder.removeConfigurationListener(ConfigurationEvent.ANY, l2));
+         PropertiesConfiguration config = builder.getConfiguration();
+         assertFalse("Removed listener was registered", config
+                 .getEventListeners(ConfigurationEvent.ANY).contains(l2));

@@ -1,0 +1,47 @@
+diff --git a/mailbox/cassandra/src/test/java/org/apache/james/mailbox/cassandra/mail/CassandraMessageDAOTest.java b/mailbox/cassandra/src/test/java/org/apache/james/mailbox/cassandra/mail/CassandraMessageDAOTest.java
+index 0000000..1111111 100644
+--- a/mailbox/cassandra/src/test/java/org/apache/james/mailbox/cassandra/mail/CassandraMessageDAOTest.java
++++ b/mailbox/cassandra/src/test/java/org/apache/james/mailbox/cassandra/mail/CassandraMessageDAOTest.java
+ import org.apache.james.mailbox.MessageUid;
+ import org.apache.james.mailbox.cassandra.CassandraId;
+ import org.apache.james.mailbox.cassandra.CassandraMessageId;
++import org.apache.james.mailbox.cassandra.Limit;
+ import org.apache.james.mailbox.cassandra.modules.CassandraMessageModule;
+ import org.apache.james.mailbox.model.Attachment;
+ import org.apache.james.mailbox.model.AttachmentId;
+@@ -106,7 +107,8 @@
+ 
+         testee.save(messageWith1Attachment).join();
+ 
+-        List<Optional<MessageAttachmentRepresentation>> attachmentRepresentation = testee.retrieveMessages(messageIds, MessageMapper.FetchType.Body, Optional.empty())
++        List<Optional<MessageAttachmentRepresentation>> attachmentRepresentation =
++            testee.retrieveMessages(messageIds, MessageMapper.FetchType.Body, Limit.unlimited())
+                 .get()
+                 .map(pair -> pair.getRight())
+                 .map(streamAttachemnt -> streamAttachemnt.findFirst())
+@@ -121,8 +123,23 @@
+     @Test
+     
+ 
+-    private SimpleMailboxMessage createMessage(MessageId messageId, String content, int bodyStart, PropertyBuilder propertyBuilder, List<MessageAttachment> attachments) {
+-        return new SimpleMailboxMessage(messageId, new Date(), content.length(), bodyStart, new SharedByteArrayInputStream(content.getBytes()), new Flags(), propertyBuilder, MAILBOX_ID, attachments);
++    private SimpleMailboxMessage createMessage(
++        MessageId messageId,
++        String content,
++        int bodyStart,
++        PropertyBuilder propertyBuilder,
++        List<MessageAttachment> attachments
++    ) {
++        return new SimpleMailboxMessage(
++            messageId,
++            new Date(),
++            content.length(),
++            bodyStart,
++            new SharedByteArrayInputStream(content.getBytes()),
++            new Flags(),
++            propertyBuilder,
++            MAILBOX_ID,
++            attachments);
+     }
+ 
+ }

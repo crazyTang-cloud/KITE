@@ -1,0 +1,29 @@
+diff --git a/flink-connectors/flink-connector-kafka-0.9/src/main/java/org/apache/flink/streaming/connectors/kafka/internal/Kafka09Fetcher.java b/flink-connectors/flink-connector-kafka-0.9/src/main/java/org/apache/flink/streaming/connectors/kafka/internal/Kafka09Fetcher.java
+index 68f54ed726326..db7d63b45f9c7 100644
+--- a/flink-connectors/flink-connector-kafka-0.9/src/main/java/org/apache/flink/streaming/connectors/kafka/internal/Kafka09Fetcher.java
++++ b/flink-connectors/flink-connector-kafka-0.9/src/main/java/org/apache/flink/streaming/connectors/kafka/internal/Kafka09Fetcher.java
+@@ -23,6 +23,7 @@
+ import org.apache.flink.streaming.api.functions.AssignerWithPunctuatedWatermarks;
+ import org.apache.flink.streaming.api.functions.source.SourceFunction.SourceContext;
+ import org.apache.flink.streaming.connectors.kafka.internals.AbstractFetcher;
++import org.apache.flink.streaming.connectors.kafka.internals.KafkaCommitCallback;
+ import org.apache.flink.streaming.connectors.kafka.internals.KafkaTopicPartition;
+ import org.apache.flink.streaming.connectors.kafka.internals.KafkaTopicPartitionState;
+ import org.apache.flink.streaming.runtime.tasks.ProcessingTimeService;
+@@ -209,7 +210,7 @@ public TopicPartition createKafkaPartitionHandle(KafkaTopicPartition partition)
+ 	}
+ 
+ 	@Override
+-	public void commitInternalOffsetsToKafka(Map<KafkaTopicPartition, Long> offsets) throws Exception {
++	public void commitInternalOffsetsToKafka(Map<KafkaTopicPartition, Long> offsets, KafkaCommitCallback commitCallback) throws Exception {
+ 		@SuppressWarnings("unchecked")
+ 		List<KafkaTopicPartitionState<TopicPartition>> partitions = subscribedPartitionStates();
+ 
+@@ -228,6 +229,6 @@ public void commitInternalOffsetsToKafka(Map<KafkaTopicPartition, Long> offsets)
+ 		}
+ 
+ 		// record the work to be committed by the main consumer thread and make sure the consumer notices that
+-		consumerThread.setOffsetsToCommit(offsetsToCommit);
++		consumerThread.setOffsetsToCommit(offsetsToCommit, commitCallback);
+ 	}
+ }

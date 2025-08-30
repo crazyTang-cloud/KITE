@@ -1,0 +1,31 @@
+	protected CompletableFuture<JarUploadResponseBody> handleRequest(
+			@Nonnull final HandlerRequest<EmptyRequestBody, EmptyMessageParameters> request,
+			@Nonnull final RestfulGateway gateway) throws RestHandlerException {
+		Collection<Path> uploadedFiles = request.getUploadedFiles();
+		if (uploadedFiles.size() != 1) {
+			throw new RestHandlerException("Exactly 1 file must be sent, received " + uploadedFiles.size() + '.', HttpResponseStatus.BAD_REQUEST);
+		}
+		final Path fileUpload = uploadedFiles.iterator().next();
+		return CompletableFuture.supplyAsync(() -> {
+			if (!fileUpload.getFileName().toString().endsWith(".jar")) {
+				throw new CompletionException(new RestHandlerException(
+					"Only Jar files are allowed.",
+					HttpResponseStatus.BAD_REQUEST));
+			} else {
+				final Path destination = jarDir.resolve(fileUpload.getFileName());
+				try {
+					Files.move(fileUpload, destination);
+				} catch (IOException e) {
+					throw new CompletionException(new RestHandlerException(
+						String.format("Could not move uploaded jar file [%s] to [%s].",
+							fileUpload,
+							destination),
+						HttpResponseStatus.INTERNAL_SERVER_ERROR,
+						e));
+				}
+				return new JarUploadResponseBody(fileUpload
+					.normalize()
+					.toString());
+			}
+		}, executor);
+	}

@@ -1,0 +1,51 @@
+diff --git a/stratosphere-addons/jdbc/src/test/java/eu/stratosphere/api/io/jdbc/JDBCInputFormatTest.java b/stratosphere-addons/jdbc/src/test/java/eu/stratosphere/api/io/jdbc/JDBCInputFormatTest.java
+index 0000000..1111111 100644
+--- a/stratosphere-addons/jdbc/src/test/java/eu/stratosphere/api/io/jdbc/JDBCInputFormatTest.java
++++ b/stratosphere-addons/jdbc/src/test/java/eu/stratosphere/api/io/jdbc/JDBCInputFormatTest.java
+ 
+ import eu.stratosphere.api.io.jdbc.JDBCInputFormat;
+ import eu.stratosphere.configuration.Configuration;
+-import eu.stratosphere.types.PactDouble;
+-import eu.stratosphere.types.PactInteger;
+-import eu.stratosphere.types.PactRecord;
+-import eu.stratosphere.types.PactString;
++import eu.stratosphere.types.DoubleValue;
++import eu.stratosphere.types.IntValue;
++import eu.stratosphere.types.Record;
++import eu.stratosphere.types.StringValue;
+ import eu.stratosphere.types.Value;
+ 
+ public class JDBCInputFormatTest {
+@@ -39,11 +39,11 @@
+     Configuration config;
+     static Connection conn;
+     static final Value[][] dbData = {
+-        {new PactInteger(1001), new PactString("Java for dummies"), new PactString("Tan Ah Teck"), new PactDouble(11.11), new PactInteger(11)},
+-        {new PactInteger(1002), new PactString("More Java for dummies"), new PactString("Tan Ah Teck"), new PactDouble(22.22), new PactInteger(22)},
+-        {new PactInteger(1003), new PactString("More Java for more dummies"), new PactString("Mohammad Ali"), new PactDouble(33.33), new PactInteger(33)},
+-        {new PactInteger(1004), new PactString("A Cup of Java"), new PactString("Kumar"), new PactDouble(44.44), new PactInteger(44)},
+-        {new PactInteger(1005), new PactString("A Teaspoon of Java"), new PactString("Kevin Jones"), new PactDouble(55.55), new PactInteger(55)}};
++        {new IntValue(1001), new StringValue("Java for dummies"), new StringValue("Tan Ah Teck"), new DoubleValue(11.11), new IntValue(11)},
++        {new IntValue(1002), new StringValue("More Java for dummies"), new StringValue("Tan Ah Teck"), new DoubleValue(22.22), new IntValue(22)},
++        {new IntValue(1003), new StringValue("More Java for more dummies"), new StringValue("Mohammad Ali"), new DoubleValue(33.33), new IntValue(33)},
++        {new IntValue(1004), new StringValue("A Cup of Java"), new StringValue("Kumar"), new DoubleValue(44.44), new IntValue(44)},
++        {new IntValue(1005), new StringValue("A Teaspoon of Java"), new StringValue("Kevin Jones"), new DoubleValue(55.55), new IntValue(55)}};
+ 
+     @BeforeClass
+     public static void setUpClass() {
+@@ -158,13 +158,13 @@
+     public void testUnsupportedSQLType() {
+         jdbcInputFormat = new JDBCInputFormat("org.apache.derby.jdbc.EmbeddedDriver", "jdbc:derby:memory:ebookshop", "select * from bookscontent");
+         jdbcInputFormat.configure(null);
+-        jdbcInputFormat.nextRecord(new PactRecord());
++        jdbcInputFormat.nextRecord(new Record());
+     }
+ 
+     @Test(expected = IllegalArgumentException.class)
+     public void testNotConfiguredFormatNext() {
+         jdbcInputFormat = new JDBCInputFormat("org.apache.derby.jdbc.EmbeddedDriver", "jdbc:derby:memory:ebookshop", "select * from books");
+-        jdbcInputFormat.nextRecord(new PactRecord());
++        jdbcInputFormat.nextRecord(new Record());
+     }
+ 
+     @Test(expected = IllegalArgumentException.class)

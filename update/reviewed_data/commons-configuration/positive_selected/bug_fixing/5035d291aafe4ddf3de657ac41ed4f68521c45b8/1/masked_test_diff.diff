@@ -1,0 +1,94 @@
+diff --git a/src/test/java/org/apache/commons/configuration/TestINIConfiguration.java b/src/test/java/org/apache/commons/configuration/TestINIConfiguration.java
+index 0000000..1111111 100644
+--- a/src/test/java/org/apache/commons/configuration/TestINIConfiguration.java
++++ b/src/test/java/org/apache/commons/configuration/TestINIConfiguration.java
+ import org.apache.commons.configuration.convert.DefaultListDelimiterHandler;
+ import org.apache.commons.configuration.ex.ConfigurationException;
+ import org.apache.commons.configuration.sync.ReadWriteSynchronizer;
++import org.apache.commons.configuration.tree.ImmutableNode;
+ import org.junit.Rule;
+ import org.junit.Test;
+ import org.junit.rules.TemporaryFolder;
+ 
+ /**
+- * Test class for INIConfiguration.
++ * Test class for {@code INIConfiguration}.
+  *
+- * @author <a
+- *         href="http://commons.apache.org/configuration/team-list.html">Commons
+- *         Configuration team</a>
+  * @version $Id$
+  */
+ public class TestINIConfiguration
+@@ -617,7 +615,7 @@
+         final String data = INI_DATA + "[section1]" + LINE_SEPARATOR
+                 + "var3 = merged" + LINE_SEPARATOR;
+         INIConfiguration config = setUpConfig(data);
+-        SubnodeConfiguration section = config.getSection("section1");
++        HierarchicalConfiguration<ImmutableNode> section = config.getSection("section1");
+         assertEquals("Wrong value of var1", "foo", section.getString("var1"));
+         assertEquals("Wrong value of var2", "451", section.getString("var2"));
+         assertEquals("Wrong value of var3", "merged", section.getString("var3"));
+@@ -630,7 +628,7 @@
+     public void testGetSectionGlobal() throws ConfigurationException
+     {
+         INIConfiguration config = setUpConfig(INI_DATA_GLOBAL);
+-        SubnodeConfiguration section = config.getSection(null);
++        HierarchicalConfiguration<ImmutableNode> section = config.getSection(null);
+         assertEquals("Wrong value of global variable", "testGlobal", section
+                 .getString("globalVar"));
+     }
+@@ -665,7 +663,7 @@
+     public void testGetSectionGlobalNonExisting() throws ConfigurationException
+     {
+         INIConfiguration config = setUpConfig(INI_DATA);
+-        SubnodeConfiguration section = config.getSection(null);
++        HierarchicalConfiguration<ImmutableNode> section = config.getSection(null);
+         assertTrue("Sub config not empty", section.isEmpty());
+     }
+ 
+@@ -676,7 +674,7 @@
+     public void testGetSectionNonExisting() throws ConfigurationException
+     {
+         INIConfiguration config = setUpConfig(INI_DATA);
+-        SubnodeConfiguration section = config
++        HierarchicalConfiguration<ImmutableNode> section = config
+                 .getSection("Non existing section");
+         assertTrue("Sub config not empty", section.isEmpty());
+     }
+@@ -855,7 +853,7 @@
+     {
+         final String data = "[section]\ntest = failed\n";
+         INIConfiguration config = setUpConfig(data);
+-        SubnodeConfiguration sub = config.getSection("section");
++        HierarchicalConfiguration<ImmutableNode> sub = config.getSection("section");
+         assertFalse("No content", sub.isEmpty());
+         sub.clear();
+         sub.setProperty("test", "success");
+@@ -877,7 +875,7 @@
+         INIConfiguration config = setUpConfig(data);
+         assertEquals("Wrong value 1", "sec1", config.getString("section.var1"));
+         assertEquals("Wrong value 2", "sec2", config.getString("section.var2"));
+-        SubnodeConfiguration sub = config.getSection("section");
++        HierarchicalConfiguration<ImmutableNode> sub = config.getSection("section");
+         assertEquals("Wrong sub value 1", "sec1", sub.getString("var1"));
+         assertEquals("Wrong sub value 2", "sec2", sub.getString("var2"));
+         StringWriter writer = new StringWriter();
+@@ -898,7 +896,7 @@
+             throws ConfigurationException, IOException
+     {
+         INIConfiguration config = setUpConfig(INI_DATA);
+-        SubnodeConfiguration section = config.getSection("newSection");
++        HierarchicalConfiguration<ImmutableNode> section = config.getSection("newSection");
+         section.addProperty("test", "success");
+         assertEquals("Main config not updated", "success",
+                 config.getString("newSection.test"));
+@@ -919,7 +917,7 @@
+                 new INIConfiguration();
+         config.addProperty("section.var1", "value1");
+         config.addProperty("section(-1).var2", "value2");
+-        SubnodeConfiguration section = config.getSection("section");
++        HierarchicalConfiguration<ImmutableNode> section = config.getSection("section");
+         Iterator<String> keys = section.getKeys();
+         assertEquals("Wrong key", "var1", keys.next());
+         assertFalse("Too many keys", keys.hasNext());

@@ -1,0 +1,28 @@
+diff --git a/mailbox/elasticsearch/src/test/java/org/apache/james/mailbox/elasticsearch/json/HeaderCollectionTest.java b/mailbox/elasticsearch/src/test/java/org/apache/james/mailbox/elasticsearch/json/HeaderCollectionTest.java
+index 0000000..1111111 100644
+--- a/mailbox/elasticsearch/src/test/java/org/apache/james/mailbox/elasticsearch/json/HeaderCollectionTest.java
++++ b/mailbox/elasticsearch/src/test/java/org/apache/james/mailbox/elasticsearch/json/HeaderCollectionTest.java
+             .add(new FieldImpl("From", "=?UTF-8?B?RnLDqWTDqXJpYyBNQVJUSU4=?= <fmartin@linagora.com>, Graham CROSMARIE <gcrosmarie@linagora.com>"))
+             .build();
+ 
+-        assertThat(headerCollection.getHeaders().get("from"))
+-            .containsExactly("Frédéric MARTIN <fmartin@linagora.com>, Graham CROSMARIE <gcrosmarie@linagora.com>");
++        assertThat(headerCollection.getHeaders())
++            .containsExactly(new HeaderCollection.Header("from",
++                "Frédéric MARTIN <fmartin@linagora.com>, Graham CROSMARIE <gcrosmarie@linagora.com>"));
+     }
+ 
+     @Test
+@@ -148,8 +149,10 @@
+                 " Graham CROSMARIE <grah.crosmarie@linagora.com>"))
+             .build();
+ 
+-        assertThat(headerCollection.getHeaders().get("from"))
+-            .containsOnly("Christophe Hamerling <chri.hamerling@linagora.com>, Graham CROSMARIE <grah.crosmarie@linagora.com>");
++
++        assertThat(headerCollection.getHeaders())
++            .containsExactly(new HeaderCollection.Header("from",
++                "Christophe Hamerling <chri.hamerling@linagora.com>, Graham CROSMARIE <grah.crosmarie@linagora.com>"));
+     }
+ 
+     @Test

@@ -1,0 +1,44 @@
+diff --git a/flink-clients/src/main/java/org/apache/flink/client/cli/DefaultCLI.java b/flink-clients/src/main/java/org/apache/flink/client/cli/DefaultCLI.java
+index 5660765e9cbab..d2694b88facc7 100644
+--- a/flink-clients/src/main/java/org/apache/flink/client/cli/DefaultCLI.java
++++ b/flink-clients/src/main/java/org/apache/flink/client/cli/DefaultCLI.java
+@@ -18,9 +18,9 @@
+ 
+ package org.apache.flink.client.cli;
+ 
+-import org.apache.flink.client.deployment.ClusterDescriptor;
+ import org.apache.flink.client.deployment.ClusterSpecification;
+ import org.apache.flink.client.deployment.StandaloneClusterDescriptor;
++import org.apache.flink.client.deployment.StandaloneClusterId;
+ import org.apache.flink.configuration.Configuration;
+ import org.apache.flink.util.FlinkException;
+ 
+@@ -31,7 +31,7 @@
+ /**
+  * The default CLI which is used for interaction with standalone clusters.
+  */
+-public class DefaultCLI extends AbstractCustomCommandLine {
++public class DefaultCLI extends AbstractCustomCommandLine<StandaloneClusterId> {
+ 
+ 	public DefaultCLI(Configuration configuration) {
+ 		super(configuration);
+@@ -49,7 +49,7 @@ public String getId() {
+ 	}
+ 
+ 	@Override
+-	public ClusterDescriptor createClusterDescriptor(
++	public StandaloneClusterDescriptor createClusterDescriptor(
+ 			CommandLine commandLine) throws FlinkException {
+ 		final Configuration effectiveConfiguration = applyCommandLineOptionsToConfiguration(commandLine);
+ 
+@@ -58,8 +58,8 @@ public ClusterDescriptor createClusterDescriptor(
+ 
+ 	@Override
+ 	@Nullable
+-	public String getClusterId(CommandLine commandLine) {
+-		return "standalone";
++	public StandaloneClusterId getClusterId(CommandLine commandLine) {
++		return StandaloneClusterId.getInstance();
+ 	}
+ 
+ 	@Override

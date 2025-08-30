@@ -1,0 +1,51 @@
+
+============================================================
+Round 0 - outdated test method
+============================================================
+    public void testIsAllowable() throws Exception {
+        statItem = new StatItem("test", 5, 1000L);
+        long lastResetTime = statItem.getLastResetTime();
+        assertEquals(true, statItem.isAllowable(url, invocation));
+        Thread.sleep(1100L);
+        assertEquals(true, statItem.isAllowable(url, invocation));
+        assertTrue(lastResetTime != statItem.getLastResetTime());
+        assertEquals(4, statItem.getToken());
+    }
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+public void testIsAllowable() throws Exception {
+    statItem = new StatItem("test", 5, 1000L);
+    long lastResetTime = statItem.getLastResetTime();
+    assertEquals(true, statItem.isAllowable());
+    Thread.sleep(1100L);
+    assertEquals(true, statItem.isAllowable());
+    assertTrue(lastResetTime != statItem.getLastResetTime());
+    assertEquals(4, statItem.getToken());
+}
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+1. Identified main change points:
+   - The production function `isAllowable` no longer accepts parameters `URL url` and `Invocation invocation`. It has been simplified to a parameterless method.
+   
+2. Corresponding test update strategy:
+   - Remove the parameters from the test function calls to `isAllowable` to match the updated production function signature.
+   - Ensure the test logic remains consistent with the original intent, verifying the behavior of the `isAllowable` method after the time interval and token decrement.
+
+3. Specific content description of updates:
+   - Removed `url` and `invocation` parameters from the `isAllowable` method calls within the test function.
+   - Maintained the original test structure and assertions to verify the functionality of the `isAllowable` method, including checking the token count and last reset time.
+============================================================
+

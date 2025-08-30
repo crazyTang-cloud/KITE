@@ -1,0 +1,340 @@
+================================================================================
+JAVA FILE COMMIT DIFFERENCE ANALYSIS REPORT
+================================================================================
+Old commit: 65ec9a8e7a447cfd2a9dffdabcafdb8be1f70c62
+New commit: 5ba07015356816589cb6ae579eb842e811572928
+Scanned file count: 4
+Files with AST changes: 3
+
+============================================================
+File: httpclient5-cache/src/main/java/org/apache/hc/client5/http/impl/cache/CacheValidityPolicy.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 6 members
+  Deleted[DELETE]: 2 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cache
+Class: class CacheValidityPolicy
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 1
+  Total Methods: 17
+    - Public: 9
+    - Private: 1
+    - Protected: 7
+    - Package: 0
+
+FIELDS:
+  public final static TimeValue MAX_AGE
+
+CONSTRUCTORS:
+  [package CacheValidityPolicy()]
+
+PUBLIC METHODS:
+  [public TimeValue getCurrentAge(HttpCacheEntry entry, Instant now)]
+  [public TimeValue getFreshnessLifetime(ResponseCacheControl responseCacheControl, HttpCacheEntry entry)]
+  [public boolean isResponseFresh(ResponseCacheControl responseCacheControl, HttpCacheEntry entry, Instant now)]
+  [public boolean isResponseHeuristicallyFresh(HttpCacheEntry entry, Instant now, float coefficient, TimeValue defaultLifetime)] [DELETE]
+  [public TimeValue getHeuristicFreshnessLifetime(HttpCacheEntry entry, float coefficient, TimeValue defaultLifetime)] [DELETE]
+  [public boolean isRevalidatable(HttpCacheEntry entry)]
+  [public boolean mayReturnStaleWhileRevalidating(ResponseCacheControl responseCacheControl, HttpCacheEntry entry, Instant now)]
+  [public boolean mayReturnStaleIfError(RequestCacheControl requestCacheControl, ResponseCacheControl responseCacheControl, HttpCacheEntry entry, Instant now)]
+  [public TimeValue getStaleness(ResponseCacheControl responseCacheControl, HttpCacheEntry entry, Instant now)]
+
+PROTECTED METHODS:
+  [protected TimeValue getApparentAge(HttpCacheEntry entry)]
+  [protected long getAgeValue(HttpCacheEntry entry)]
+  [protected TimeValue getCorrectedReceivedAge(HttpCacheEntry entry)]
+  [protected TimeValue getResponseDelay(HttpCacheEntry entry)]
+  [protected TimeValue getCorrectedInitialAge(HttpCacheEntry entry)]
+  [protected TimeValue getResidentTime(HttpCacheEntry entry, Instant now)]
+  [protected long getMaxAge(ResponseCacheControl responseCacheControl)]
+
+PRIVATE METHODS:
+  [private boolean mayReturnStaleIfError(CacheControl responseCacheControl, TimeValue staleness)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cache
+Class: class CacheValidityPolicy
+
+OVERVIEW:
+  Total Fields: 4
+  Total Constructors: 2
+  Total Methods: 17
+    - Public: 9
+    - Private: 1
+    - Protected: 7
+    - Package: 0
+
+FIELDS:
+  private final static Logger LOG [ADD]
+  public final static TimeValue MAX_AGE
+  private final float heuristicCoefficient [ADD]
+  private final TimeValue heuristicDefaultLifetime [ADD]
+
+CONSTRUCTORS:
+  [package CacheValidityPolicy(CacheConfig config)] [ADD]
+  [package CacheValidityPolicy()]
+
+PUBLIC METHODS:
+  [public TimeValue getCurrentAge(HttpCacheEntry entry, Instant now)]
+  [public TimeValue getFreshnessLifetime(ResponseCacheControl responseCacheControl, HttpCacheEntry entry)]
+  [public boolean isResponseFresh(ResponseCacheControl responseCacheControl, HttpCacheEntry entry, Instant now)]
+  [public boolean isResponseHeuristicallyFresh(HttpCacheEntry entry, Instant now)] [ADD]
+  [public TimeValue getHeuristicFreshnessLifetime(HttpCacheEntry entry)] [ADD]
+  [public boolean isRevalidatable(HttpCacheEntry entry)]
+  [public boolean mayReturnStaleWhileRevalidating(ResponseCacheControl responseCacheControl, HttpCacheEntry entry, Instant now)]
+  [public boolean mayReturnStaleIfError(RequestCacheControl requestCacheControl, ResponseCacheControl responseCacheControl, HttpCacheEntry entry, Instant now)]
+  [public TimeValue getStaleness(ResponseCacheControl responseCacheControl, HttpCacheEntry entry, Instant now)]
+
+PROTECTED METHODS:
+  [protected TimeValue getApparentAge(HttpCacheEntry entry)]
+  [protected long getAgeValue(HttpCacheEntry entry)]
+  [protected TimeValue getCorrectedReceivedAge(HttpCacheEntry entry)]
+  [protected TimeValue getResponseDelay(HttpCacheEntry entry)]
+  [protected TimeValue getCorrectedInitialAge(HttpCacheEntry entry)]
+  [protected TimeValue getResidentTime(HttpCacheEntry entry, Instant now)]
+  [protected long getMaxAge(ResponseCacheControl responseCacheControl)]
+
+PRIVATE METHODS:
+  [private boolean mayReturnStaleIfError(CacheControl responseCacheControl, TimeValue staleness)]
+
+
+============================================================
+File: httpclient5-cache/src/main/java/org/apache/hc/client5/http/impl/cache/CachedResponseSuitabilityChecker.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 0 members
+  Deleted[DELETE]: 2 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cache
+Class: class CachedResponseSuitabilityChecker
+
+OVERVIEW:
+  Total Fields: 6
+  Total Constructors: 2
+  Total Methods: 16
+    - Public: 4
+    - Private: 12
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final static Logger LOG
+  private final boolean sharedCache
+  private final boolean useHeuristicCaching
+  private final float heuristicCoefficient [DELETE]
+  private final TimeValue heuristicDefaultLifetime [DELETE]
+  private final CacheValidityPolicy validityStrategy
+
+CONSTRUCTORS:
+  [package CachedResponseSuitabilityChecker(CacheValidityPolicy validityStrategy, CacheConfig config)]
+  [package CachedResponseSuitabilityChecker(CacheConfig config)]
+
+PUBLIC METHODS:
+  [public boolean canCachedResponseBeUsed(RequestCacheControl requestCacheControl, ResponseCacheControl responseCacheControl, HttpRequest request, HttpCacheEntry entry, Instant now)]
+  [public boolean isConditional(HttpRequest request)]
+  [public boolean isGetRequestWithHeadCacheEntry(HttpRequest request, HttpCacheEntry entry)]
+  [public boolean allConditionalsMatch(HttpRequest request, HttpCacheEntry entry, Instant now)]
+
+PRIVATE METHODS:
+  [private boolean isFreshEnough(RequestCacheControl requestCacheControl, ResponseCacheControl responseCacheControl, HttpCacheEntry entry, Instant now)]
+  [private boolean originInsistsOnFreshness(ResponseCacheControl responseCacheControl)]
+  [private boolean isGet(HttpRequest request)]
+  [private boolean entryIsNotA204Response(HttpCacheEntry entry)]
+  [private boolean cacheEntryDoesNotContainMethodAndEntity(HttpCacheEntry entry)]
+  [private boolean hasUnsupportedCacheEntryForGet(HttpRequest request, HttpCacheEntry entry)]
+  [private boolean hasUnsupportedConditionalHeaders(HttpRequest request)]
+  [private boolean hasSupportedEtagValidator(HttpRequest request)]
+  [private boolean hasSupportedLastModifiedValidator(HttpRequest request)]
+  [private boolean etagValidatorMatches(HttpRequest request, HttpCacheEntry entry)]
+  [private boolean lastModifiedValidatorMatches(HttpRequest request, HttpCacheEntry entry, Instant now)]
+  [private boolean hasValidDateField(HttpRequest request, String headerName)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cache
+Class: class CachedResponseSuitabilityChecker
+
+OVERVIEW:
+  Total Fields: 4
+  Total Constructors: 2
+  Total Methods: 16
+    - Public: 4
+    - Private: 12
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final static Logger LOG
+  private final boolean sharedCache
+  private final boolean useHeuristicCaching
+  private final CacheValidityPolicy validityStrategy
+
+CONSTRUCTORS:
+  [package CachedResponseSuitabilityChecker(CacheValidityPolicy validityStrategy, CacheConfig config)]
+  [package CachedResponseSuitabilityChecker(CacheConfig config)]
+
+PUBLIC METHODS:
+  [public boolean canCachedResponseBeUsed(RequestCacheControl requestCacheControl, ResponseCacheControl responseCacheControl, HttpRequest request, HttpCacheEntry entry, Instant now)]
+  [public boolean isConditional(HttpRequest request)]
+  [public boolean isGetRequestWithHeadCacheEntry(HttpRequest request, HttpCacheEntry entry)]
+  [public boolean allConditionalsMatch(HttpRequest request, HttpCacheEntry entry, Instant now)]
+
+PRIVATE METHODS:
+  [private boolean isFreshEnough(RequestCacheControl requestCacheControl, ResponseCacheControl responseCacheControl, HttpCacheEntry entry, Instant now)]
+  [private boolean originInsistsOnFreshness(ResponseCacheControl responseCacheControl)]
+  [private boolean isGet(HttpRequest request)]
+  [private boolean entryIsNotA204Response(HttpCacheEntry entry)]
+  [private boolean cacheEntryDoesNotContainMethodAndEntity(HttpCacheEntry entry)]
+  [private boolean hasUnsupportedCacheEntryForGet(HttpRequest request, HttpCacheEntry entry)]
+  [private boolean hasUnsupportedConditionalHeaders(HttpRequest request)]
+  [private boolean hasSupportedEtagValidator(HttpRequest request)]
+  [private boolean hasSupportedLastModifiedValidator(HttpRequest request)]
+  [private boolean etagValidatorMatches(HttpRequest request, HttpCacheEntry entry)]
+  [private boolean lastModifiedValidatorMatches(HttpRequest request, HttpCacheEntry entry, Instant now)]
+  [private boolean hasValidDateField(HttpRequest request, String headerName)]
+
+
+============================================================
+File: httpclient5-cache/src/test/java/org/apache/hc/client5/http/impl/cache/TestCacheValidityPolicy.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cache
+Class: public class TestCacheValidityPolicy
+
+OVERVIEW:
+  Total Fields: 6
+  Total Constructors: 0
+  Total Methods: 35
+    - Public: 35
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private CacheValidityPolicy impl
+  private Instant now
+  private Instant oneSecondAgo
+  private Instant sixSecondsAgo
+  private Instant tenSecondsAgo
+  private Instant elevenSecondsAgo
+
+PUBLIC METHODS:
+  [public void setUp()]
+  [public void testApparentAgeIsMaxIntIfDateHeaderNotPresent()]
+  [public void testApparentAgeIsResponseReceivedTimeLessDateHeader()]
+  [public void testNegativeApparentAgeIsBroughtUpToZero()]
+  [public void testCorrectedReceivedAgeIsAgeHeaderIfLarger()]
+  [public void testCorrectedReceivedAgeIsApparentAgeIfLarger()]
+  [public void testResponseDelayIsDifferenceBetweenResponseAndRequestTimes()]
+  [public void testCorrectedInitialAgeIsCorrectedReceivedAgePlusResponseDelay()]
+  [public void testResidentTimeSecondsIsTimeSinceResponseTime()]
+  [public void testCurrentAgeIsCorrectedInitialAgePlusResidentTime()]
+  [public void testFreshnessLifetimeIsSMaxAgeIfPresent()]
+  [public void testFreshnessLifetimeIsMaxAgeIfPresent()]
+  [public void testFreshnessLifetimeIsMostRestrictiveOfMaxAgeAndSMaxAge()] [DELETE]
+  [public void testFreshnessLifetimeIsMaxAgeEvenIfExpiresIsPresent()]
+  [public void testFreshnessLifetimeIsSMaxAgeEvenIfExpiresIsPresent()]
+  [public void testFreshnessLifetimeIsFromExpiresHeaderIfNoMaxAge()]
+  [public void testHeuristicFreshnessLifetime()]
+  [public void testHeuristicFreshnessLifetimeDefaultsProperly()]
+  [public void testHeuristicFreshnessLifetimeIsNonNegative()]
+  [public void testResponseIsFreshIfFreshnessLifetimeExceedsCurrentAge()]
+  [public void testResponseIsNotFreshIfFreshnessLifetimeEqualsCurrentAge()]
+  [public void testResponseIsNotFreshIfCurrentAgeExceedsFreshnessLifetime()]
+  [public void testCacheEntryIsRevalidatableIfHeadersIncludeETag()]
+  [public void testCacheEntryIsRevalidatableIfHeadersIncludeLastModifiedDate()]
+  [public void testCacheEntryIsNotRevalidatableIfNoAppropriateHeaders()]
+  [public void testNegativeAgeHeaderValueReturnsMaxAge()]
+  [public void testMalformedAgeHeaderValueReturnsMaxAge()]
+  [public void testMayReturnStaleIfErrorInResponseIsTrueWithinStaleness()]
+  [public void testMayReturnStaleIfErrorInRequestIsTrueWithinStaleness()]
+  [public void testMayNotReturnStaleIfErrorInResponseAndAfterResponseWindow()]
+  [public void testMayNotReturnStaleIfErrorInResponseAndAfterRequestWindow()]
+  [public void testMayReturnStaleWhileRevalidatingIsFalseWhenDirectiveIsAbsent()]
+  [public void testMayReturnStaleWhileRevalidatingIsTrueWhenWithinStaleness()]
+  [public void testMayReturnStaleWhileRevalidatingIsFalseWhenPastStaleness()]
+  [public void testMayReturnStaleWhileRevalidatingIsFalseWhenDirectiveEmpty()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cache
+Class: public class TestCacheValidityPolicy
+
+OVERVIEW:
+  Total Fields: 6
+  Total Constructors: 0
+  Total Methods: 37
+    - Public: 37
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private CacheValidityPolicy impl
+  private Instant now
+  private Instant oneSecondAgo
+  private Instant sixSecondsAgo
+  private Instant tenSecondsAgo
+  private Instant elevenSecondsAgo
+
+PUBLIC METHODS:
+  [public void setUp()]
+  [public void testApparentAgeIsMaxIntIfDateHeaderNotPresent()]
+  [public void testApparentAgeIsResponseReceivedTimeLessDateHeader()]
+  [public void testNegativeApparentAgeIsBroughtUpToZero()]
+  [public void testCorrectedReceivedAgeIsAgeHeaderIfLarger()]
+  [public void testCorrectedReceivedAgeIsApparentAgeIfLarger()]
+  [public void testResponseDelayIsDifferenceBetweenResponseAndRequestTimes()]
+  [public void testCorrectedInitialAgeIsCorrectedReceivedAgePlusResponseDelay()]
+  [public void testResidentTimeSecondsIsTimeSinceResponseTime()]
+  [public void testCurrentAgeIsCorrectedInitialAgePlusResidentTime()]
+  [public void testFreshnessLifetimeIsSMaxAgeIfPresent()]
+  [public void testFreshnessLifetimeIsMaxAgeIfPresent()]
+  [public void testFreshnessLifetimeUsesSharedMaxAgeInSharedCache()] [ADD]
+  [public void testFreshnessLifetimeUsesMaxAgeWhenSharedMaxAgeNotPresent()] [ADD]
+  [public void testFreshnessLifetimeIsMaxAgeEvenIfExpiresIsPresent()]
+  [public void testFreshnessLifetimeIsSMaxAgeEvenIfExpiresIsPresent()]
+  [public void testFreshnessLifetimeIsFromExpiresHeaderIfNoMaxAge()]
+  [public void testHeuristicFreshnessLifetime()]
+  [public void testHeuristicFreshnessLifetimeDefaultsProperly()]
+  [public void testHeuristicFreshnessLifetimeIsNonNegative()]
+  [public void testResponseIsFreshIfFreshnessLifetimeExceedsCurrentAge()]
+  [public void testHeuristicFreshnessLifetimeCustomProperly()] [ADD]
+  [public void testResponseIsNotFreshIfFreshnessLifetimeEqualsCurrentAge()]
+  [public void testResponseIsNotFreshIfCurrentAgeExceedsFreshnessLifetime()]
+  [public void testCacheEntryIsRevalidatableIfHeadersIncludeETag()]
+  [public void testCacheEntryIsRevalidatableIfHeadersIncludeLastModifiedDate()]
+  [public void testCacheEntryIsNotRevalidatableIfNoAppropriateHeaders()]
+  [public void testNegativeAgeHeaderValueReturnsMaxAge()]
+  [public void testMalformedAgeHeaderValueReturnsMaxAge()]
+  [public void testMayReturnStaleIfErrorInResponseIsTrueWithinStaleness()]
+  [public void testMayReturnStaleIfErrorInRequestIsTrueWithinStaleness()]
+  [public void testMayNotReturnStaleIfErrorInResponseAndAfterResponseWindow()]
+  [public void testMayNotReturnStaleIfErrorInResponseAndAfterRequestWindow()]
+  [public void testMayReturnStaleWhileRevalidatingIsFalseWhenDirectiveIsAbsent()]
+  [public void testMayReturnStaleWhileRevalidatingIsTrueWhenWithinStaleness()]
+  [public void testMayReturnStaleWhileRevalidatingIsFalseWhenPastStaleness()]
+  [public void testMayReturnStaleWhileRevalidatingIsFalseWhenDirectiveEmpty()]
+

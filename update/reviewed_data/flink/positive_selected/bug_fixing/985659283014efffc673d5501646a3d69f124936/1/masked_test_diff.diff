@@ -1,0 +1,138 @@
+diff --git a/flink-runtime/src/test/java/org/apache/flink/runtime/jobmaster/JobMasterTest.java b/flink-runtime/src/test/java/org/apache/flink/runtime/jobmaster/JobMasterTest.java
+index 0000000..1111111 100644
+--- a/flink-runtime/src/test/java/org/apache/flink/runtime/jobmaster/JobMasterTest.java
++++ b/flink-runtime/src/test/java/org/apache/flink/runtime/jobmaster/JobMasterTest.java
+ 				}
+ 			};
+ 
+-			jobMaster.start(jobMasterId, testingTimeout).get();
++			jobMaster.start(jobMasterId).get();
+ 
+ 			final String className = "UserException";
+ 			final URLClassLoader userClassLoader = ClassLoaderUtils.compileAndLoadJava(
+@@ -334,7 +334,7 @@
+ 			haServices,
+ 			jobManagerSharedServices);
+ 
+-		CompletableFuture<Acknowledge> startFuture = jobMaster.start(jobMasterId, testingTimeout);
++		CompletableFuture<Acknowledge> startFuture = jobMaster.start(jobMasterId);
+ 
+ 		try {
+ 			// wait for the start to complete
+@@ -401,7 +401,7 @@
+ 			haServices,
+ 			jobManagerSharedServices);
+ 
+-		CompletableFuture<Acknowledge> startFuture = jobMaster.start(jobMasterId, testingTimeout);
++		CompletableFuture<Acknowledge> startFuture = jobMaster.start(jobMasterId);
+ 
+ 		try {
+ 			// wait for the start operation to complete
+@@ -640,7 +640,7 @@
+ 
+ 		try {
+ 			final long start = System.nanoTime();
+-			jobMaster.start(JobMasterId.generate(), testingTimeout).get();
++			jobMaster.start(JobMasterId.generate()).get();
+ 
+ 			final TestingResourceManagerGateway resourceManagerGateway = new TestingResourceManagerGateway();
+ 			final ArrayBlockingQueue<SlotRequest> blockingQueue = new ArrayBlockingQueue<>(2);
+@@ -706,7 +706,7 @@
+ 			new TestingJobManagerSharedServicesBuilder().build());
+ 
+ 		try {
+-			jobMaster.start(JobMasterId.generate(), testingTimeout).get();
++			jobMaster.start(JobMasterId.generate()).get();
+ 			final ResourceManagerId resourceManagerId = ResourceManagerId.generate();
+ 			final String firstResourceManagerAddress = "address1";
+ 			final String secondResourceManagerAddress = "address2";
+@@ -755,7 +755,7 @@
+ 
+ 		final JobMasterGateway jobMasterGateway = jobMaster.getSelfGateway(JobMasterGateway.class);
+ 
+-		CompletableFuture<Acknowledge> startFuture = jobMaster.start(jobMasterId, testingTimeout);
++		CompletableFuture<Acknowledge> startFuture = jobMaster.start(jobMasterId);
+ 
+ 		try {
+ 			// wait for the start to complete
+@@ -826,7 +826,7 @@
+ 			haServices,
+ 			jobManagerSharedServices);
+ 
+-		CompletableFuture<Acknowledge> startFuture = jobMaster.start(jobMasterId, testingTimeout);
++		CompletableFuture<Acknowledge> startFuture = jobMaster.start(jobMasterId);
+ 
+ 		try {
+ 			// wait for the start to complete
+@@ -951,7 +951,7 @@
+ 			new TestingJobManagerSharedServicesBuilder().build(),
+ 			heartbeatServices);
+ 
+-		CompletableFuture<Acknowledge> startFuture = jobMaster.start(jobMasterId, testingTimeout);
++		CompletableFuture<Acknowledge> startFuture = jobMaster.start(jobMasterId);
+ 		final JobMasterGateway jobMasterGateway = jobMaster.getSelfGateway(JobMasterGateway.class);
+ 
+ 		try {
+@@ -981,7 +981,7 @@
+ 			new TestingJobManagerSharedServicesBuilder().build(),
+ 			heartbeatServices);
+ 
+-		CompletableFuture<Acknowledge> startFuture = jobMaster.start(jobMasterId, testingTimeout);
++		CompletableFuture<Acknowledge> startFuture = jobMaster.start(jobMasterId);
+ 		final JobMasterGateway jobMasterGateway = jobMaster.getSelfGateway(JobMasterGateway.class);
+ 
+ 		try {
+@@ -1026,7 +1026,7 @@
+ 			new TestingJobManagerSharedServicesBuilder().build(),
+ 			heartbeatServices);
+ 
+-		CompletableFuture<Acknowledge> startFuture = jobMaster.start(jobMasterId, testingTimeout);
++		CompletableFuture<Acknowledge> startFuture = jobMaster.start(jobMasterId);
+ 		final JobMasterGateway jobMasterGateway = jobMaster.getSelfGateway(JobMasterGateway.class);
+ 
+ 		try {
+@@ -1064,7 +1064,7 @@
+ 			new TestingJobManagerSharedServicesBuilder().build(),
+ 			heartbeatServices);
+ 
+-		CompletableFuture<Acknowledge> startFuture = jobMaster.start(jobMasterId, testingTimeout);
++		CompletableFuture<Acknowledge> startFuture = jobMaster.start(jobMasterId);
+ 		final JobMasterGateway jobMasterGateway = jobMaster.getSelfGateway(JobMasterGateway.class);
+ 
+ 		try {
+@@ -1127,7 +1127,7 @@
+ 			new TestingJobManagerSharedServicesBuilder().build(),
+ 			heartbeatServices);
+ 
+-		CompletableFuture<Acknowledge> startFuture = jobMaster.start(jobMasterId, testingTimeout);
++		CompletableFuture<Acknowledge> startFuture = jobMaster.start(jobMasterId);
+ 		final JobMasterGateway jobMasterGateway = jobMaster.getSelfGateway(JobMasterGateway.class);
+ 
+ 		try {
+@@ -1182,7 +1182,7 @@
+ 			new TestingJobManagerSharedServicesBuilder().build(),
+ 			heartbeatServices);
+ 
+-		CompletableFuture<Acknowledge> startFuture = jobMaster.start(jobMasterId, testingTimeout);
++		CompletableFuture<Acknowledge> startFuture = jobMaster.start(jobMasterId);
+ 
+ 		try {
+ 			// wait for the start to complete
+@@ -1302,7 +1302,7 @@
+ 		};
+ 
+ 		try {
+-			final CompletableFuture<Acknowledge> startFuture = jobMaster.start(jobMasterId, testingTimeout);
++			final CompletableFuture<Acknowledge> startFuture = jobMaster.start(jobMasterId);
+ 			startFuture.get(testingTimeout.toMilliseconds(), TimeUnit.MILLISECONDS);
+ 
+ 			final JobMasterGateway jobMasterGateway = jobMaster.getSelfGateway(JobMasterGateway.class);
+@@ -1362,7 +1362,7 @@
+ 		rpcService.registerGateway(testingTaskExecutorGateway.getAddress(), testingTaskExecutorGateway);
+ 
+ 		try {
+-			jobMaster.start(jobMasterId, testingTimeout).get();
++			jobMaster.start(jobMasterId).get();
+ 
+ 			final JobMasterGateway jobMasterGateway = jobMaster.getSelfGateway(JobMasterGateway.class);
+ 

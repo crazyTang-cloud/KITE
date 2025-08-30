@@ -1,0 +1,34 @@
+diff --git a/src/main/java/org/mockito/internal/invocation/InvocationMarker.java b/src/main/java/org/mockito/internal/invocation/InvocationMarker.java
+index 882ccf2681..f05a22158b 100644
+--- a/src/main/java/org/mockito/internal/invocation/InvocationMarker.java
++++ b/src/main/java/org/mockito/internal/invocation/InvocationMarker.java
+@@ -11,22 +11,24 @@
+ 
+ public class InvocationMarker {
+ 
+-    public void markVerified(List<Invocation> invocations, CapturesArgumentsFromInvocation wanted) {
++    private InvocationMarker(){}
++	
++    public static void markVerified(List<Invocation> invocations, CapturesArgumentsFromInvocation wanted) {
+         for (Invocation invocation : invocations) {
+             markVerified(invocation, wanted);
+         }
+     }
+ 
+-    public void markVerified(Invocation invocation, CapturesArgumentsFromInvocation wanted) {
++    public static void markVerified(Invocation invocation, CapturesArgumentsFromInvocation wanted) {
+         invocation.markVerified();
+         wanted.captureArgumentsFrom(invocation);
+     }
+ 
+-    public void markVerifiedInOrder(List<Invocation> chunk, CapturesArgumentsFromInvocation wanted, InOrderContext context) {
++    public static void markVerifiedInOrder(List<Invocation> chunk, CapturesArgumentsFromInvocation wanted, InOrderContext context) {
+         markVerified(chunk, wanted);
+ 
+         for (Invocation i : chunk) {
+             context.markVerified(i);
+         }
+     }
+-}
++}
+\ No newline at end of file

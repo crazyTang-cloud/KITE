@@ -1,0 +1,25 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,11 +1,14 @@
+-  public Vector3D getAxis() {
+-    double squaredSine = q1 * q1 + q2 * q2 + q3 * q3;
++  public Vector3D getAxis(final RotationConvention convention) {
++    final double squaredSine = q1 * q1 + q2 * q2 + q3 * q3;
+     if (squaredSine == 0) {
+-      return new Vector3D(1, 0, 0);
+-    } else if (q0 < 0) {
+-      double inverse = 1 / FastMath.sqrt(squaredSine);
+-      return new Vector3D(q1 * inverse, q2 * inverse, q3 * inverse);
++      return convention == RotationConvention.VECTOR_OPERATOR ? Vector3D.PLUS_I : Vector3D.MINUS_I;
++    } else {
++        final double sgn = convention == RotationConvention.VECTOR_OPERATOR ? +1 : -1;
++        if (q0 < 0) {
++            final double inverse = sgn / FastMath.sqrt(squaredSine);
++            return new Vector3D(q1 * inverse, q2 * inverse, q3 * inverse);
++        }
++        final double inverse = -sgn / FastMath.sqrt(squaredSine);
++        return new Vector3D(q1 * inverse, q2 * inverse, q3 * inverse);
+     }
+-    double inverse = -1 / FastMath.sqrt(squaredSine);
+-    return new Vector3D(q1 * inverse, q2 * inverse, q3 * inverse);
+   }

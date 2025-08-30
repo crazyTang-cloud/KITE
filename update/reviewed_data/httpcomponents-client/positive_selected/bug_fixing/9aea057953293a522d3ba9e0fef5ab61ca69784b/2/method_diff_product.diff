@@ -1,0 +1,32 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,18 +1,12 @@
+-    public HttpRequest buildUnconditionalRequest(HttpRequest request, HttpCacheEntry entry) {
+-        RequestWrapper wrapped;
+-        try {
+-            wrapped = new RequestWrapper(request);
+-        } catch (ProtocolException e) {
+-            log.warn("unable to build proper unconditional request", e);
+-            return request;
+-        }
+-        wrapped.resetHeaders();
+-        wrapped.addHeader(HeaderConstants.CACHE_CONTROL,HeaderConstants.CACHE_CONTROL_NO_CACHE);
+-        wrapped.addHeader(HeaderConstants.PRAGMA,HeaderConstants.CACHE_CONTROL_NO_CACHE);
+-        wrapped.removeHeaders(HeaderConstants.IF_RANGE);
+-        wrapped.removeHeaders(HeaderConstants.IF_MATCH);
+-        wrapped.removeHeaders(HeaderConstants.IF_NONE_MATCH);
+-        wrapped.removeHeaders(HeaderConstants.IF_UNMODIFIED_SINCE);
+-        wrapped.removeHeaders(HeaderConstants.IF_MODIFIED_SINCE);
+-        return wrapped;
++    public HttpRequestWrapper buildUnconditionalRequest(HttpRequestWrapper request, HttpCacheEntry entry) {
++        HttpRequestWrapper newRequest = HttpRequestWrapper.wrap(request.getOriginal());
++        newRequest.setHeaders(request.getAllHeaders());
++        newRequest.addHeader(HeaderConstants.CACHE_CONTROL,HeaderConstants.CACHE_CONTROL_NO_CACHE);
++        newRequest.addHeader(HeaderConstants.PRAGMA,HeaderConstants.CACHE_CONTROL_NO_CACHE);
++        newRequest.removeHeaders(HeaderConstants.IF_RANGE);
++        newRequest.removeHeaders(HeaderConstants.IF_MATCH);
++        newRequest.removeHeaders(HeaderConstants.IF_NONE_MATCH);
++        newRequest.removeHeaders(HeaderConstants.IF_UNMODIFIED_SINCE);
++        newRequest.removeHeaders(HeaderConstants.IF_MODIFIED_SINCE);
++        return newRequest;
+     }

@@ -1,0 +1,492 @@
+
+============================================================
+Round 0 - outdated test method
+============================================================
+    public void testTwoSampleTHeterscedastic() throws Exception {
+        double[] sample1 = { 7d, -4d, 18d, 17d, -3d, -5d, 1d, 10d, 11d, -2d };
+        double[] sample2 = { -1d, 12d, -1d, -3d, 3d, -5d, 5d, 2d, -11d, -1d, -3d };
+        SummaryStatistics sampleStats1 = new SummaryStatistics();
+        for (int i = 0; i < sample1.length; i++) {
+            sampleStats1.addValue(sample1[i]);
+        }
+        SummaryStatistics sampleStats2 = new SummaryStatistics();
+        for (int i = 0; i < sample2.length; i++) {
+            sampleStats2.addValue(sample2[i]);
+        }
+
+        // Target comparison values computed using R version 1.8.1 (Linux version)
+        Assert.assertEquals("two sample heteroscedastic t stat", 1.60371728768,
+                TestUtils.t(sample1, sample2), 1E-10);
+        Assert.assertEquals("two sample heteroscedastic t stat", 1.60371728768,
+                TestUtils.t(sampleStats1, sampleStats2), 1E-10);
+        Assert.assertEquals("two sample heteroscedastic p value", 0.128839369622,
+                TestUtils.tTest(sample1, sample2), 1E-10);
+        Assert.assertEquals("two sample heteroscedastic p value", 0.128839369622,
+                TestUtils.tTest(sampleStats1, sampleStats2), 1E-10);
+        Assert.assertTrue("two sample heteroscedastic t-test reject",
+                TestUtils.tTest(sample1, sample2, 0.2));
+        Assert.assertTrue("two sample heteroscedastic t-test reject",
+                TestUtils.tTest(sampleStats1, sampleStats2, 0.2));
+        Assert.assertTrue("two sample heteroscedastic t-test accept",
+                !TestUtils.tTest(sample1, sample2, 0.1));
+        Assert.assertTrue("two sample heteroscedastic t-test accept",
+                !TestUtils.tTest(sampleStats1, sampleStats2, 0.1));
+
+        try {
+            TestUtils.tTest(sample1, sample2, .95);
+            Assert.fail("alpha out of range, MathIllegalArgumentException expected");
+        } catch (MathIllegalArgumentException ex) {
+            // expected
+        }
+
+        try {
+            TestUtils.tTest(sampleStats1, sampleStats2, .95);
+            Assert.fail("alpha out of range, MathIllegalArgumentException expected");
+        } catch (MathIllegalArgumentException ex) {
+            // expected
+        }
+
+        try {
+            TestUtils.tTest(sample1, tooShortObs, .01);
+            Assert.fail("insufficient data, MathIllegalArgumentException expected");
+        } catch (MathIllegalArgumentException ex) {
+            // expected
+        }
+
+        try {
+            TestUtils.tTest(sampleStats1, (SummaryStatistics) null, .01);
+            Assert.fail("insufficient data, MathIllegalArgumentException expected");
+        } catch (MathIllegalArgumentException ex) {
+            // expected
+        }
+
+        try {
+            TestUtils.tTest(sample1, tooShortObs);
+            Assert.fail("insufficient data, MathIllegalArgumentException expected");
+        } catch (MathIllegalArgumentException ex) {
+            // expected
+        }
+
+        try {
+            TestUtils.tTest(sampleStats1, (SummaryStatistics) null);
+            Assert.fail("insufficient data, MathIllegalArgumentException expected");
+        } catch (MathIllegalArgumentException ex) {
+            // expected
+        }
+
+        try {
+            TestUtils.t(sample1, tooShortObs);
+            Assert.fail("insufficient data, MathIllegalArgumentException expected");
+        } catch (MathIllegalArgumentException ex) {
+            // expected
+        }
+
+        try {
+            TestUtils.t(sampleStats1, (SummaryStatistics) null);
+            Assert.fail("insufficient data, MathIllegalArgumentException expected");
+        } catch (MathIllegalArgumentException ex) {
+            // expected
+        }
+    }
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+public void testTwoSampleTHeterscedastic() throws Exception {
+        double[] sample1 = { 7d, -4d, 18d, 17d, -3d, -5d, 1d, 10d, 11d, -2d };
+        double[] sample2 = { -1d, 12d, -1d, -3d, 3d, -5d, 5d, 2d, -11d, -1d, -3d };
+        SummaryStatistics sampleStats1 = new SummaryStatistics();
+        for (int i = 0; i < sample1.length; i++) {
+            sampleStats1.addValue(sample1[i]);
+        }
+        SummaryStatistics sampleStats2 = new SummaryStatistics();
+        for (int i = 0; i < sample2.length; i++) {
+            sampleStats2.addValue(sample2[i]);
+        }
+
+        // Target comparison values computed using R version 1.8.1 (Linux version)
+        Assert.assertEquals("two sample heteroscedastic t stat", 1.60371728768,
+                TestUtils.t(sample1, sample2), 1E-10);
+        Assert.assertEquals("two sample heteroscedastic t stat", 1.60371728768,
+                TestUtils.t(sampleStats1, sampleStats2), 1E-10);
+        Assert.assertEquals("two sample heteroscedastic p value", 0.128839369622,
+                TestUtils.tTest(sample1, sample2), 1E-10);
+        Assert.assertEquals("two sample heteroscedastic p value", 0.128839369622,
+                TestUtils.tTest(sampleStats1, sampleStats2), 1E-10);
+        Assert.assertTrue("two sample heteroscedastic t-test reject",
+                TestUtils.tTest(sample1, sample2, 0.2));
+        Assert.assertTrue("two sample heteroscedastic t-test reject",
+                TestUtils.tTest(sampleStats1, sampleStats2, 0.2));
+        Assert.assertTrue("two sample heteroscedastic t-test accept",
+                !TestUtils.tTest(sample1, sample2, 0.1));
+        Assert.assertTrue("two sample heteroscedastic t-test accept",
+                !TestUtils.tTest(sampleStats1, sampleStats2, 0.1));
+
+        try {
+            TestUtils.tTest(sample1, sample2, .95);
+            Assert.fail("alpha out of range, MathIllegalArgumentException expected");
+        } catch (MathIllegalArgumentException ex) {
+            // expected
+        }
+
+        try {
+            TestUtils.tTest(sampleStats1, sampleStats2, .95);
+            Assert.fail("alpha out of range, MathIllegalArgumentException expected");
+        } catch (MathIllegalArgumentException ex) {
+            // expected
+        }
+
+        try {
+            TestUtils.tTest(sample1, tooShortObs, .01);
+            Assert.fail("insufficient data, NumberIsTooSmallException expected");
+        } catch (NumberIsTooSmallException ex) {
+            // expected
+        }
+
+        try {
+            TestUtils.tTest(sampleStats1, (SummaryStatistics) null, .01);
+            Assert.fail("null argument, NullArgumentException expected");
+        } catch (NullArgumentException ex) {
+            // expected
+        }
+
+        try {
+            TestUtils.tTest(sample1, tooShortObs);
+            Assert.fail("insufficient data, NumberIsTooSmallException expected");
+        } catch (NumberIsTooSmallException ex) {
+            // expected
+        }
+
+        try {
+            TestUtils.tTest(sampleStats1, (SummaryStatistics) null);
+            Assert.fail("null argument, NullArgumentException expected");
+        } catch (NullArgumentException ex) {
+            // expected
+        }
+
+        try {
+            TestUtils.t(sample1, tooShortObs);
+            Assert.fail("insufficient data, NumberIsTooSmallException expected");
+        } catch (NumberIsTooSmallException ex) {
+            // expected
+        }
+
+        try {
+            TestUtils.t(sampleStats1, (SummaryStatistics) null);
+            Assert.fail("null argument, NullArgumentException expected");
+        } catch (NullArgumentException ex) {
+            // expected
+        }
+    }
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+1. Identified main change points:
+   - The production function now throws `NullArgumentException` and `NumberIsTooSmallException` instead of `IllegalArgumentException`.
+   
+2. Corresponding test update strategy:
+   - Update the test cases to expect the new exceptions where applicable, ensuring that the test function correctly handles and verifies these exceptions.
+
+3. Specific content description of updates:
+   - Changed the exception type in the test cases from `MathIllegalArgumentException` to `NumberIsTooSmallException` for scenarios where the data is insufficient.
+   - Changed the exception type from `MathIllegalArgumentException` to `NullArgumentException` for scenarios where a null argument is passed.
+   - These updates ensure that the test function now correctly verifies the new exception handling behavior of the production function.
+============================================================
+
+
+============================================================
+Round 1 - error message
+============================================================
+D:\identification_update\update\repository\commons-math\src\test\java\org\apache\commons\math\stat\inference\TestUtilsTest.java:347:18
+java: 找不到符号
+  符号:   类 MathIllegalArgumentException
+  位置: 类 org.apache.commons.math.stat.inference.TestUtilsTest
+D:\identification_update\update\repository\commons-math\src\test\java\org\apache\commons\math\stat\inference\TestUtilsTest.java:354:18
+java: 找不到符号
+  符号:   类 MathIllegalArgumentException
+  位置: 类 org.apache.commons.math.stat.inference.TestUtilsTest
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 2 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 2 - updated test method
+============================================================
+import org.apache.commons.math3.exception.NullArgumentException;
+    import org.apache.commons.math3.exception.NumberIsTooSmallException;
+
+    public void testTwoSampleTHeterscedastic() throws Exception {
+        double[] sample1 = { 7d, -4d, 18d, 17d, -3d, -5d, 1d, 10d, 11d, -2d };
+        double[] sample2 = { -1d, 12d, -1d, -3d, 3d, -5d, 5d, 2d, -11d, -1d, -3d };
+        SummaryStatistics sampleStats1 = new SummaryStatistics();
+        for (int i = 0; i < sample1.length; i++) {
+            sampleStats1.addValue(sample1[i]);
+        }
+        SummaryStatistics sampleStats2 = new SummaryStatistics();
+        for (int i = 0; i < sample2.length; i++) {
+            sampleStats2.addValue(sample2[i]);
+        }
+
+        // Target comparison values computed using R version 1.8.1 (Linux version)
+        Assert.assertEquals("two sample heteroscedastic t stat", 1.60371728768,
+                TestUtils.t(sample1, sample2), 1E-10);
+        Assert.assertEquals("two sample heteroscedastic t stat", 1.60371728768,
+                TestUtils.t(sampleStats1, sampleStats2), 1E-10);
+        Assert.assertEquals("two sample heteroscedastic p value", 0.128839369622,
+                TestUtils.tTest(sample1, sample2), 1E-10);
+        Assert.assertEquals("two sample heteroscedastic p value", 0.128839369622,
+                TestUtils.tTest(sampleStats1, sampleStats2), 1E-10);
+        Assert.assertTrue("two sample heteroscedastic t-test reject",
+                TestUtils.tTest(sample1, sample2, 0.2));
+        Assert.assertTrue("two sample heteroscedastic t-test reject",
+                TestUtils.tTest(sampleStats1, sampleStats2, 0.2));
+        Assert.assertTrue("two sample heteroscedastic t-test accept",
+                !TestUtils.tTest(sample1, sample2, 0.1));
+        Assert.assertTrue("two sample heteroscedastic t-test accept",
+                !TestUtils.tTest(sampleStats1, sampleStats2, 0.1));
+
+        try {
+            TestUtils.tTest(sample1, sample2, .95);
+            Assert.fail("alpha out of range, NumberIsTooSmallException expected");
+        } catch (NumberIsTooSmallException ex) {
+            // expected
+        }
+
+        try {
+            TestUtils.tTest(sampleStats1, sampleStats2, .95);
+            Assert.fail("alpha out of range, NumberIsTooSmallException expected");
+        } catch (NumberIsTooSmallException ex) {
+            // expected
+        }
+
+        try {
+            TestUtils.tTest(sample1, tooShortObs, .01);
+            Assert.fail("insufficient data, NumberIsTooSmallException expected");
+        } catch (NumberIsTooSmallException ex) {
+            // expected
+        }
+
+        try {
+            TestUtils.tTest(sampleStats1, (SummaryStatistics) null, .01);
+            Assert.fail("null argument, NullArgumentException expected");
+        } catch (NullArgumentException ex) {
+            // expected
+        }
+
+        try {
+            TestUtils.tTest(sample1, tooShortObs);
+            Assert.fail("insufficient data, NumberIsTooSmallException expected");
+        } catch (NumberIsTooSmallException ex) {
+            // expected
+        }
+
+        try {
+            TestUtils.tTest(sampleStats1, (SummaryStatistics) null);
+            Assert.fail("null argument, NullArgumentException expected");
+        } catch (NullArgumentException ex) {
+            // expected
+        }
+
+        try {
+            TestUtils.t(sample1, tooShortObs);
+            Assert.fail("insufficient data, NumberIsTooSmallException expected");
+        } catch (NumberIsTooSmallException ex) {
+            // expected
+        }
+
+        try {
+            TestUtils.t(sampleStats1, (SummaryStatistics) null);
+            Assert.fail("null argument, NullArgumentException expected");
+        } catch (NullArgumentException ex) {
+            // expected
+        }
+    }
+============================================================
+
+
+============================================================
+Round 2 - explanation of update
+============================================================
+1. Identified main change points:
+   - The production function now throws `NullArgumentException` and `NumberIsTooSmallException` instead of `IllegalArgumentException`.
+   - The error message indicated that `MathIllegalArgumentException` was not found, suggesting a need to update the exception handling in the test.
+
+2. Corresponding test update strategy:
+   - Import the correct exception classes (`NullArgumentException` and `NumberIsTooSmallException`) to handle the new exceptions thrown by the production function.
+   - Update the test cases to expect these new exceptions where applicable.
+
+3. Specific content description of updates:
+   - Added imports for `NullArgumentException` and `NumberIsTooSmallException` to ensure the test function can handle these exceptions.
+   - Updated the exception type in the test cases from `MathIllegalArgumentException` to `NumberIsTooSmallException` for scenarios where the data is insufficient.
+   - Updated the exception type from `MathIllegalArgumentException` to `NullArgumentException` for scenarios where a null argument is passed.
+   - These updates ensure that the test function now correctly verifies the new exception handling behavior of the production function.
+============================================================
+
+
+============================================================
+Round 2 - error message
+============================================================
+org.apache.commons.math.exception.OutOfRangeException: significance level (0.95)
+
+	at org.apache.commons.math.stat.inference.TTest.checkSignificanceLevel(TTest.java:1122)
+	at org.apache.commons.math.stat.inference.TTest.tTest(TTest.java:737)
+	at org.apache.commons.math.stat.inference.TestUtils.tTest(TestUtils.java:208)
+	at org.apache.commons.math.stat.inference.TestUtilsTest.testTwoSampleTHeterscedastic(TestUtilsTest.java:345)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:44)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:15)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:41)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:20)
+	at org.junit.runners.BlockJUnit4ClassRunner.runNotIgnored(BlockJUnit4ClassRunner.java:79)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:71)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:49)
+	at org.junit.runners.ParentRunner$3.run(ParentRunner.java:193)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:52)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:191)
+	at org.junit.runners.ParentRunner.access$000(ParentRunner.java:42)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:184)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:236)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:157)
+	at com.intellij.junit4.JUnit4IdeaTestRunner.startRunnerWithArgs(JUnit4IdeaTestRunner.java:69)
+	at com.intellij.rt.junit.IdeaTestRunner$Repeater$1.execute(IdeaTestRunner.java:38)
+	at com.intellij.rt.execution.junit.TestsRepeater.repeat(TestsRepeater.java:11)
+	at com.intellij.rt.junit.IdeaTestRunner$Repeater.startRunnerWithArgs(IdeaTestRunner.java:35)
+	at com.intellij.rt.junit.JUnitStarter.prepareStreamsAndStart(JUnitStarter.java:232)
+	at com.intellij.rt.junit.JUnitStarter.main(JUnitStarter.java:55)
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 3 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 3 - updated test method
+============================================================
+import org.apache.commons.math3.exception.NullArgumentException;
+    import org.apache.commons.math3.exception.NumberIsTooSmallException;
+    import org.apache.commons.math3.exception.OutOfRangeException;
+
+    public void testTwoSampleTHeterscedastic() throws Exception {
+        double[] sample1 = { 7d, -4d, 18d, 17d, -3d, -5d, 1d, 10d, 11d, -2d };
+        double[] sample2 = { -1d, 12d, -1d, -3d, 3d, -5d, 5d, 2d, -11d, -1d, -3d };
+        SummaryStatistics sampleStats1 = new SummaryStatistics();
+        for (int i = 0; i < sample1.length; i++) {
+            sampleStats1.addValue(sample1[i]);
+        }
+        SummaryStatistics sampleStats2 = new SummaryStatistics();
+        for (int i = 0; i < sample2.length; i++) {
+            sampleStats2.addValue(sample2[i]);
+        }
+
+        // Target comparison values computed using R version 1.8.1 (Linux version)
+        Assert.assertEquals("two sample heteroscedastic t stat", 1.60371728768,
+                TestUtils.t(sample1, sample2), 1E-10);
+        Assert.assertEquals("two sample heteroscedastic t stat", 1.60371728768,
+                TestUtils.t(sampleStats1, sampleStats2), 1E-10);
+        Assert.assertEquals("two sample heteroscedastic p value", 0.128839369622,
+                TestUtils.tTest(sample1, sample2), 1E-10);
+        Assert.assertEquals("two sample heteroscedastic p value", 0.128839369622,
+                TestUtils.tTest(sampleStats1, sampleStats2), 1E-10);
+        Assert.assertTrue("two sample heteroscedastic t-test reject",
+                TestUtils.tTest(sample1, sample2, 0.2));
+        Assert.assertTrue("two sample heteroscedastic t-test reject",
+                TestUtils.tTest(sampleStats1, sampleStats2, 0.2));
+        Assert.assertTrue("two sample heteroscedastic t-test accept",
+                !TestUtils.tTest(sample1, sample2, 0.1));
+        Assert.assertTrue("two sample heteroscedastic t-test accept",
+                !TestUtils.tTest(sampleStats1, sampleStats2, 0.1));
+
+        try {
+            TestUtils.tTest(sample1, sample2, .95);
+            Assert.fail("alpha out of range, OutOfRangeException expected");
+        } catch (OutOfRangeException ex) {
+            // expected
+        }
+
+        try {
+            TestUtils.tTest(sampleStats1, sampleStats2, .95);
+            Assert.fail("alpha out of range, OutOfRangeException expected");
+        } catch (OutOfRangeException ex) {
+            // expected
+        }
+
+        try {
+            TestUtils.tTest(sample1, tooShortObs, .01);
+            Assert.fail("insufficient data, NumberIsTooSmallException expected");
+        } catch (NumberIsTooSmallException ex) {
+            // expected
+        }
+
+        try {
+            TestUtils.tTest(sampleStats1, (SummaryStatistics) null, .01);
+            Assert.fail("null argument, NullArgumentException expected");
+        } catch (NullArgumentException ex) {
+            // expected
+        }
+
+        try {
+            TestUtils.tTest(sample1, tooShortObs);
+            Assert.fail("insufficient data, NumberIsTooSmallException expected");
+        } catch (NumberIsTooSmallException ex) {
+            // expected
+        }
+
+        try {
+            TestUtils.tTest(sampleStats1, (SummaryStatistics) null);
+            Assert.fail("null argument, NullArgumentException expected");
+        } catch (NullArgumentException ex) {
+            // expected
+        }
+
+        try {
+            TestUtils.t(sample1, tooShortObs);
+            Assert.fail("insufficient data, NumberIsTooSmallException expected");
+        } catch (NumberIsTooSmallException ex) {
+            // expected
+        }
+
+        try {
+            TestUtils.t(sampleStats1, (SummaryStatistics) null);
+            Assert.fail("null argument, NullArgumentException expected");
+        } catch (NullArgumentException ex) {
+            // expected
+        }
+    }
+============================================================
+
+
+============================================================
+Round 3 - explanation of update
+============================================================
+1. Identified main change points:
+   - The error message indicated an `OutOfRangeException` for the significance level, suggesting that the exception handling for out-of-range values needs to be updated.
+
+2. Corresponding test update strategy:
+   - Import the `OutOfRangeException` class to handle the new exception thrown by the production function for out-of-range significance levels.
+   - Update the test cases to expect this exception where applicable.
+
+3. Specific content description of updates:
+   - Added import for `OutOfRangeException` to ensure the test function can handle this exception.
+   - Updated the exception type in the test cases from `NumberIsTooSmallException` to `OutOfRangeException` for scenarios where the significance level is out of range.
+   - These updates ensure that the test function now correctly verifies the new exception handling behavior of the production function for out-of-range values.
+============================================================
+

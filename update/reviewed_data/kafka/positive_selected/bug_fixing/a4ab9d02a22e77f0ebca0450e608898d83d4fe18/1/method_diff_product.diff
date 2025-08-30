@@ -1,0 +1,26 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,19 +1,15 @@
+-    public static <C, T extends Comparable<T>> Map<C, ClientState<T>> assign(Map<C, ClientState<T>> states, Set<T> tasks, int numStandbyReplicas, String streamThreadId) {
++    public static <C, T extends Comparable<T>> void assign(Map<C, ClientState<T>> states, Set<T> tasks, int numStandbyReplicas) {
+         long seed = 0L;
+         for (C client : states.keySet()) {
+             seed += client.hashCode();
+         }
+ 
+         TaskAssignor<C, T> assignor = new TaskAssignor<>(states, tasks, seed);
+-        log.info("stream-thread [{}] Assigning tasks to clients: {}, prevAssignmentBalanced: {}, " +
+-            "prevClientsUnchanged: {}, tasks: {}, replicas: {}",
+-            streamThreadId, states, assignor.prevAssignmentBalanced, assignor.prevClientsUnchanged,
+-            tasks, numStandbyReplicas);
+ 
++        // assign active tasks
+         assignor.assignTasks();
++
++        // assign standby tasks
+         if (numStandbyReplicas > 0)
+             assignor.assignStandbyTasks(numStandbyReplicas);
+-
+-        log.info("stream-thread [{}] Assigned with: {}", streamThreadId, assignor.states);
+-        return assignor.states;
+     }

@@ -1,0 +1,332 @@
+--------------------------------------------------
+Block 1:
+Path: File: httpclient/src/main/java/org/apache/http/auth/AuthScheme.java
+Content: Status: Modified file
+Package: org.apache.http.auth
+Class: AuthScheme
+
+Changed AST nodes:
+  METHODS:
+    package void processChallenge(ChallengeType challengeType, AuthChallenge authChallenge) [ADD]
+    package void processChallenge(Header header) [DELETE]
+--------------------------------------------------
+Block 2:
+Path: File: httpclient/src/main/java/org/apache/http/client/AuthenticationStrategy.java
+Content: Status: Modified file
+Package: org.apache.http.client
+Class: AuthenticationStrategy
+
+Changed AST nodes:
+  METHODS:
+    package Queue select(ChallengeType challengeType, HttpHost host, Map challenges, HttpContext context) [ADD]
+    package void authFailed(HttpHost authhost, AuthScheme authScheme, HttpContext context) [DELETE]
+    package boolean isAuthenticationRequested(HttpHost authhost, HttpResponse response, HttpContext context) [DELETE]
+    package Queue select(Map challenges, HttpHost authhost, HttpResponse response, HttpContext context) [DELETE]
+    package Map getChallenges(HttpHost authhost, HttpResponse response, HttpContext context) [DELETE]
+    package void authSucceeded(HttpHost authhost, AuthScheme authScheme, HttpContext context) [DELETE]
+--------------------------------------------------
+Block 3:
+Path: File: httpclient/src/main/java/org/apache/http/impl/auth/AuthChallengeParser.java
+Content: Status: Modified file
+Package: org.apache.http.impl.auth
+Class: AuthChallengeParser
+
+Changed AST nodes:
+  FIELDS:
+    public static final AuthChallengeParser INSTANCE [ADD]
+--------------------------------------------------
+Block 4:
+Path: File: httpclient/src/main/java/org/apache/http/impl/auth/AuthSchemeBase.java
+Content: Status: Deleted file
+Package: org.apache.http.impl.auth
+Class: AuthSchemeBase
+
+Changed AST nodes:
+  FIELDS:
+    protected ChallengeState challengeState [DELETE]
+  CONSTRUCTORS:
+    public AuthSchemeBase() [DELETE]
+  METHODS:
+    public void processChallenge(Header header) [DELETE]
+    protected abstract void parseChallenge(CharArrayBuffer buffer, int beginIndex, int endIndex) [DELETE]
+    public ChallengeState getChallengeState() [DELETE]
+    public String toString() [DELETE]
+    public boolean isProxy() [DELETE]
+--------------------------------------------------
+Block 5:
+Path: File: httpclient/src/main/java/org/apache/http/impl/auth/BasicScheme.java
+Content: Status: Modified file
+Package: org.apache.http.impl.auth
+Class: BasicScheme
+
+Changed AST nodes:
+  FIELDS:
+    private transient Charset charset [ADD]
+  CONSTRUCTORS:
+    public BasicScheme(Charset charset) [ADD]
+    public BasicScheme(Charset credentialsCharset) [DELETE]
+  METHODS:
+    public String toString() [DELETE]
+    public void processChallenge(ChallengeType challengeType, AuthChallenge authChallenge) [ADD]
+    private void readObject(ObjectInputStream in) [ADD]
+    private void readObjectNoData() [ADD]
+    private void writeObject(ObjectOutputStream out) [ADD]
+    public void processChallenge(Header header) [DELETE]
+--------------------------------------------------
+Block 6:
+Path: File: httpclient/src/main/java/org/apache/http/impl/auth/DigestScheme.java
+Content: Status: Modified file
+Package: org.apache.http.impl.auth
+Class: DigestScheme
+
+Changed AST nodes:
+  CONSTRUCTORS:
+    public DigestScheme(Charset credentialsCharset) [DELETE]
+  METHODS:
+    public void processChallenge(ChallengeType challengeType, AuthChallenge authChallenge) [ADD]
+    public void processChallenge(Header header) [DELETE]
+    public String toString() [DELETE]
+--------------------------------------------------
+Block 7:
+Path: File: httpclient/src/main/java/org/apache/http/impl/auth/DigestSchemeFactory.java
+Content: Status: Modified file
+Package: org.apache.http.impl.auth
+Class: DigestSchemeFactory
+
+Changed AST nodes:
+  FIELDS:
+    private final Charset charset [DELETE]
+  CONSTRUCTORS:
+    public DigestSchemeFactory() [DELETE]
+    public DigestSchemeFactory(Charset charset) [DELETE]
+--------------------------------------------------
+Block 8:
+Path: File: httpclient/src/main/java/org/apache/http/impl/auth/GGSSchemeBase.java
+Content: Status: Modified file
+Package: org.apache.http.impl.auth
+Class: GGSSchemeBase
+
+Changed AST nodes:
+  FIELDS:
+    private final Base64 base64codec [DELETE]
+  METHODS:
+    public void processChallenge(ChallengeType challengeType, AuthChallenge authChallenge) [ADD]
+    protected void parseChallenge(CharArrayBuffer buffer, int beginIndex, int endIndex) [DELETE]
+--------------------------------------------------
+Block 9:
+Path: File: httpclient/src/main/java/org/apache/http/impl/auth/HttpAuthenticator.java
+Content: Status: Modified file
+Package: org.apache.http.impl.auth
+Class: HttpAuthenticator
+
+Changed AST nodes:
+  FIELDS:
+    private final AuthChallengeParser parser [ADD]
+  METHODS:
+    private void updateCache(HttpHost host, AuthScheme authScheme, HttpContext context) [ADD]
+    public boolean updateAuthState(HttpHost host, ChallengeType challengeType, HttpResponse response, AuthState authState, HttpContext context) [ADD]
+    private void ensureAuthScheme(AuthScheme authScheme) [DELETE]
+    public boolean handleAuthChallenge(HttpHost host, ChallengeType challengeType, HttpResponse response, AuthenticationStrategy authStrategy, AuthState authState, HttpContext context) [ADD]
+    public boolean handleAuthChallenge(HttpHost host, HttpResponse response, AuthenticationStrategy authStrategy, AuthState authState, HttpContext context) [DELETE]
+    private boolean isCachable(AuthScheme authScheme) [ADD]
+    public boolean isAuthenticationRequested(HttpHost host, HttpResponse response, AuthenticationStrategy authStrategy, AuthState authState, HttpContext context) [DELETE]
+    private void clearCache(HttpHost host, HttpContext context) [ADD]
+--------------------------------------------------
+Block 10:
+Path: File: httpclient/src/main/java/org/apache/http/impl/auth/KerberosScheme.java
+Content: Status: Modified file
+Package: org.apache.http.impl.auth
+Class: KerberosScheme
+
+Changed AST nodes:
+  METHODS:
+    public Header authenticate(Credentials credentials, HttpRequest request, HttpContext context) [DELETE]
+    public String getRealm() [DELETE]
+    public String getParameter(String name) [DELETE]
+--------------------------------------------------
+Block 11:
+Path: File: httpclient/src/main/java/org/apache/http/impl/auth/NTLMScheme.java
+Content: Status: Modified file
+Package: org.apache.http.impl.auth
+Class: NTLMScheme
+
+Changed AST nodes:
+  FIELDS:
+    private String challenge [DELETE]
+  METHODS:
+    public String getRealm() [DELETE]
+    public void processChallenge(ChallengeType challengeType, AuthChallenge authChallenge) [ADD]
+    protected void parseChallenge(CharArrayBuffer buffer, int beginIndex, int endIndex) [DELETE]
+    public String getParameter(String name) [DELETE]
+--------------------------------------------------
+Block 12:
+Path: File: httpclient/src/main/java/org/apache/http/impl/auth/NonStandardAuthScheme.java
+Content: Status: New file
+Package: org.apache.http.impl.auth
+Class: NonStandardAuthScheme
+
+Changed AST nodes:
+  FIELDS:
+    private String challenge [ADD]
+    private ChallengeType challengeType [ADD]
+  METHODS:
+    protected String getChallenge() [ADD]
+    public String toString() [ADD]
+    public String getParameter(String name) [ADD]
+    protected void update(ChallengeType challengeType, AuthChallenge authChallenge) [ADD]
+    public String getRealm() [ADD]
+    public boolean isProxy() [ADD]
+--------------------------------------------------
+Block 13:
+Path: File: httpclient/src/main/java/org/apache/http/impl/auth/RFC2617Scheme.java
+Content: Status: Deleted file
+Package: org.apache.http.impl.auth
+Class: RFC2617Scheme
+
+Changed AST nodes:
+  FIELDS:
+    private static final long serialVersionUID [DELETE]
+    private final Map params [DELETE]
+    private transient Charset credentialsCharset [DELETE]
+  CONSTRUCTORS:
+    public RFC2617Scheme(Charset credentialsCharset) [DELETE]
+    public RFC2617Scheme() [DELETE]
+  METHODS:
+    protected Map getParameters() [DELETE]
+    public String getParameter(String name) [DELETE]
+    public Charset getCredentialsCharset() [DELETE]
+    private void readObject(ObjectInputStream in) [DELETE]
+    package String getCredentialsCharset(HttpRequest request) [DELETE]
+    private void readObjectNoData() [DELETE]
+    protected void parseChallenge(CharArrayBuffer buffer, int pos, int len) [DELETE]
+    public String getRealm() [DELETE]
+    private void writeObject(ObjectOutputStream out) [DELETE]
+--------------------------------------------------
+Block 14:
+Path: File: httpclient/src/main/java/org/apache/http/impl/auth/SPNegoScheme.java
+Content: Status: Modified file
+Package: org.apache.http.impl.auth
+Class: SPNegoScheme
+
+Changed AST nodes:
+  METHODS:
+    public Header authenticate(Credentials credentials, HttpRequest request, HttpContext context) [DELETE]
+    public String getRealm() [DELETE]
+    public String getParameter(String name) [DELETE]
+--------------------------------------------------
+Block 15:
+Path: File: httpclient/src/main/java/org/apache/http/impl/auth/StandardAuthScheme.java
+Content: Status: New file
+Package: org.apache.http.impl.auth
+Class: StandardAuthScheme
+
+Changed AST nodes:
+  FIELDS:
+    private final Map paramMap [ADD]
+    private static final long serialVersionUID [ADD]
+    private ChallengeType challengeType [ADD]
+  CONSTRUCTORS:
+    public StandardAuthScheme() [ADD]
+  METHODS:
+    protected Map getParameters() [ADD]
+    public String toString() [ADD]
+    public String getParameter(String name) [ADD]
+    protected void update(ChallengeType challengeType, AuthChallenge authChallenge) [ADD]
+    public String getRealm() [ADD]
+    public boolean isProxy() [ADD]
+--------------------------------------------------
+Block 16:
+Path: File: httpclient/src/main/java/org/apache/http/impl/client/DefaultAuthenticationStrategy.java
+Content: Status: New file
+Package: org.apache.http.impl.client
+Class: DefaultAuthenticationStrategy
+
+Changed AST nodes:
+  FIELDS:
+    public static final DefaultAuthenticationStrategy INSTANCE [ADD]
+    private static final List DEFAULT_SCHEME_PRIORITY [ADD]
+    private final Log log [ADD]
+  METHODS:
+    public Queue select(ChallengeType challengeType, HttpHost authhost, Map challenges, HttpContext context) [ADD]
+--------------------------------------------------
+Block 17:
+Path: File: httpclient/src/main/java/org/apache/http/impl/client/TargetAuthenticationStrategy.java
+Content: Status: Deleted file
+Package: org.apache.http.impl.client
+Class: TargetAuthenticationStrategy
+
+Changed AST nodes:
+  FIELDS:
+    public static final TargetAuthenticationStrategy INSTANCE [DELETE]
+  CONSTRUCTORS:
+    public TargetAuthenticationStrategy() [DELETE]
+  METHODS:
+    package Collection getPreferredAuthSchemes(RequestConfig config) [DELETE]
+--------------------------------------------------
+Block 18:
+Path: File: httpclient/src/test/java/org/apache/http/impl/auth/TestAuthChallengeParser.java
+Content: Status: Modified file
+Package: org.apache.http.impl.auth
+Class: TestAuthChallengeParser
+
+Changed AST nodes:
+  METHODS:
+    public void testParseTokenWithBlank() [ADD]
+--------------------------------------------------
+Block 19:
+Path: File: httpclient/src/test/java/org/apache/http/impl/auth/TestBasicScheme.java
+Content: Status: Modified file
+Package: org.apache.http.impl.auth
+Class: TestBasicScheme
+
+Changed AST nodes:
+  METHODS:
+    private static AuthChallenge parse(String s) [ADD]
+--------------------------------------------------
+Block 20:
+Path: File: httpclient/src/test/java/org/apache/http/impl/auth/TestDigestScheme.java
+Content: Status: Modified file
+Package: org.apache.http.impl.auth
+Class: TestDigestScheme
+
+Changed AST nodes:
+  METHODS:
+    private static AuthChallenge parse(String s) [ADD]
+    public void testDigestAuthenticationOverrideParameter() [DELETE]
+--------------------------------------------------
+Block 21:
+Path: File: httpclient/src/test/java/org/apache/http/impl/auth/TestNonStandardHttpScheme.java
+Content: Status: New file
+Package: org.apache.http.impl.auth
+Class: TestNonStandardHttpScheme
+
+Changed AST nodes:
+  METHODS:
+    public void testProcessChallenge() [ADD]
+--------------------------------------------------
+Block 22:
+Path: File: httpclient/src/test/java/org/apache/http/impl/auth/TestRFC2617Scheme.java
+Content: Status: Deleted file
+Package: org.apache.http.impl.auth
+Class: TestRFC2617Scheme
+
+Changed AST nodes:
+  METHODS:
+    public void testProcessChallenge() [DELETE]
+    public void testNullHeader() [DELETE]
+    public void testProcessChallengeWithLotsOfBlanks() [DELETE]
+    public void testInvalidHeaderValue() [DELETE]
+    public void testInvalidSchemeName() [DELETE]
+    public void testSerialization() [DELETE]
+    public void testInvalidHeader() [DELETE]
+--------------------------------------------------
+Block 23:
+Path: File: httpclient/src/test/java/org/apache/http/impl/auth/TestStandardHttpScheme.java
+Content: Status: New file
+Package: org.apache.http.impl.auth
+Class: TestStandardHttpScheme
+
+Changed AST nodes:
+  METHODS:
+    public void testProcessChallenge() [ADD]
+--------------------------------------------------

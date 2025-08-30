@@ -1,0 +1,45 @@
+diff --git a/src/test/java/org/apache/commons/compress/archivers/sevenz/SevenZArchiveEntryTest.java b/src/test/java/org/apache/commons/compress/archivers/sevenz/SevenZArchiveEntryTest.java
+index 0000000..1111111 100644
+--- a/src/test/java/org/apache/commons/compress/archivers/sevenz/SevenZArchiveEntryTest.java
++++ b/src/test/java/org/apache/commons/compress/archivers/sevenz/SevenZArchiveEntryTest.java
+     public void methodOrderMattersInEquals() {
+         final SevenZArchiveEntry z1 = new SevenZArchiveEntry();
+         final SevenZArchiveEntry z2 = new SevenZArchiveEntry();
+-        z1.setContentMethods(Arrays.asList(new SevenZMethodConfiguration(SevenZMethod.LZMA2), new SevenZMethodConfiguration(SevenZMethod.DELTA_FILTER)));
+-        z2.setContentMethods(Arrays.asList(new SevenZMethodConfiguration(SevenZMethod.DELTA_FILTER), new SevenZMethodConfiguration(SevenZMethod.LZMA2)));
++        z1.setContentMethods(new SevenZMethodConfiguration(SevenZMethod.LZMA2), new SevenZMethodConfiguration(SevenZMethod.DELTA_FILTER));
++        z2.setContentMethods(new SevenZMethodConfiguration(SevenZMethod.DELTA_FILTER), new SevenZMethodConfiguration(SevenZMethod.LZMA2));
+         assertNotEquals(z1, z2);
+         assertNotEquals(z2, z1);
+     }
+@@ -47,7 +47,7 @@
+     public void noMethodsIsDifferentFromSomeMethods() {
+         final SevenZArchiveEntry z1 = new SevenZArchiveEntry();
+         final SevenZArchiveEntry z2 = new SevenZArchiveEntry();
+-        z2.setContentMethods(Arrays.asList(new SevenZMethodConfiguration(SevenZMethod.COPY)));
++        z2.setContentMethods(new SevenZMethodConfiguration(SevenZMethod.COPY));
+         assertNotEquals(z1, z2);
+         assertNotEquals(z2, z1);
+     }
+@@ -56,8 +56,8 @@
+     public void oneMethodsIsDifferentFromTwoMethods() {
+         final SevenZArchiveEntry z1 = new SevenZArchiveEntry();
+         final SevenZArchiveEntry z2 = new SevenZArchiveEntry();
+-        z1.setContentMethods(Arrays.asList(new SevenZMethodConfiguration(SevenZMethod.COPY)));
+-        z2.setContentMethods(Arrays.asList(new SevenZMethodConfiguration(SevenZMethod.DELTA_FILTER), new SevenZMethodConfiguration(SevenZMethod.LZMA2)));
++        z1.setContentMethods(new SevenZMethodConfiguration(SevenZMethod.COPY));
++        z2.setContentMethods(new SevenZMethodConfiguration(SevenZMethod.DELTA_FILTER), new SevenZMethodConfiguration(SevenZMethod.LZMA2));
+         assertNotEquals(z1, z2);
+         assertNotEquals(z2, z1);
+     }
+@@ -66,8 +66,8 @@
+     public void sameMethodsYieldEqualEntries() {
+         final SevenZArchiveEntry z1 = new SevenZArchiveEntry();
+         final SevenZArchiveEntry z2 = new SevenZArchiveEntry();
+-        z1.setContentMethods(Arrays.asList(new SevenZMethodConfiguration(SevenZMethod.DELTA_FILTER), new SevenZMethodConfiguration(SevenZMethod.LZMA2)));
+-        z2.setContentMethods(Arrays.asList(new SevenZMethodConfiguration(SevenZMethod.DELTA_FILTER), new SevenZMethodConfiguration(SevenZMethod.LZMA2)));
++        z1.setContentMethods(new SevenZMethodConfiguration(SevenZMethod.DELTA_FILTER), new SevenZMethodConfiguration(SevenZMethod.LZMA2));
++        z2.setContentMethods(new SevenZMethodConfiguration(SevenZMethod.DELTA_FILTER), new SevenZMethodConfiguration(SevenZMethod.LZMA2));
+         assertEquals(z1, z2);
+         assertEquals(z2, z1);
+     }

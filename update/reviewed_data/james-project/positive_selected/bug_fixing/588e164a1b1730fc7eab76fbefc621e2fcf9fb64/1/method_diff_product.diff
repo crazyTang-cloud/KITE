@@ -1,0 +1,12 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,7 +1,7 @@
+-    public CompletableFuture<Optional<Attachment>> getAttachment(AttachmentId attachmentId) {
++    public CompletableFuture<Optional<DAOAttachmentModel>> getAttachment(AttachmentId attachmentId) {
+         Preconditions.checkArgument(attachmentId != null);
+         return cassandraAsyncExecutor.executeSingleRow(
+             selectStatement.bind()
+                 .setUUID(ID_AS_UUID, attachmentId.asUUID()))
+-            .thenCompose(this::attachment);
++            .thenApply(row -> row.map(CassandraAttachmentDAOV2::fromRow));
+     }

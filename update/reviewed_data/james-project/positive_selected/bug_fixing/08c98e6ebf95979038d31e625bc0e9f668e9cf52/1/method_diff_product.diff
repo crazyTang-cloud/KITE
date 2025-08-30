@@ -1,0 +1,13 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,8 +1,8 @@
+-    public void deleteAll(MailboxSession session, MailboxId mailboxId) {
++    public Mono<Void> deleteAll(MailboxSession session, MailboxId mailboxId) {
+         TermQueryBuilder queryBuilder = termQuery(
+             JsonMessageConstants.MAILBOX_ID,
+             mailboxId.serialize());
+ 
+-        elasticSearchIndexer
++        return elasticSearchIndexer
+                 .deleteAllMatchingQuery(queryBuilder, routingKeyFactory.from(mailboxId));
+     }

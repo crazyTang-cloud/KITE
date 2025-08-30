@@ -1,0 +1,21 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,10 +1,11 @@
+-    public synchronized void upgradeToVersion(int newVersion) {
+-        int currentVersion = schemaVersionDAO.getCurrentSchemaVersion().join().orElse(CassandraSchemaVersionManager.DEFAULT_VERSION);
+-        if (currentVersion >= newVersion) {
+-            throw new IllegalStateException("Current version is already up to date");
+-        }
++    public Migration upgradeToVersion(int newVersion) {
++        int currentVersion = getCurrentVersion().orElse(DEFAULT_VERSION);
++        assertMigrationNeeded(newVersion, currentVersion);
+ 
+-        IntStream.range(currentVersion, newVersion)
++        Migration migrationCombination = IntStream.range(currentVersion, newVersion)
+             .boxed()
+-            .forEach(this::doMigration);
++            .map(this::validateVersionNumber)
++            .map(this::toMigration)
++            .reduce(Migration.IDENTITY, Migration::combine);
++        return new MigrationTask(migrationCombination, newVersion);
+     }

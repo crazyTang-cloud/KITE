@@ -1,0 +1,49 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,43 +1,43 @@
+-    boolean propertyLoaded(final String key, final String value)
++    boolean propertyLoaded(final String key, final String value, final Deque<URL> seenStack)
+             throws ConfigurationException
+     {
+         boolean result;
+ 
+         if (StringUtils.isNotEmpty(getInclude())
+                 && key.equalsIgnoreCase(getInclude()))
+         {
+             if (isIncludesAllowed())
+             {
+                 final Collection<String> files =
+                         getListDelimiterHandler().split(value, true);
+                 for (final String f : files)
+                 {
+-                    loadIncludeFile(interpolate(f), false);
++                    loadIncludeFile(interpolate(f), false, seenStack);
+                 }
+             }
+             result = false;
+         }
+ 
+         else if (StringUtils.isNotEmpty(getIncludeOptional())
+             && key.equalsIgnoreCase(getIncludeOptional()))
+         {
+             if (isIncludesAllowed())
+             {
+                 final Collection<String> files =
+                         getListDelimiterHandler().split(value, true);
+                 for (final String f : files)
+                 {
+-                    loadIncludeFile(interpolate(f), true);
++                    loadIncludeFile(interpolate(f), true, seenStack);
+                 }
+             }
+             result = false;
+         }
+ 
+         else
+         {
+             addPropertyInternal(key, value);
+             result = true;
+         }
+ 
+         return result;
+     }

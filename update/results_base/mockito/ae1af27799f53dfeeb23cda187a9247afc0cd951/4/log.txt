@@ -1,0 +1,103 @@
+
+============================================================
+Round 0 - outdated test method
+============================================================
+    public void shouldFindActualInvocations() throws Exception {
+        List<Invocation> actual = finder.findInvocations(invocations, new InvocationMatcher(simpleMethodInvocation));
+        assertThat(actual, hasExactlyInOrder(simpleMethodInvocation, simpleMethodInvocationTwo));
+        
+        actual = finder.findInvocations(invocations, new InvocationMatcher(differentMethodInvocation));
+        assertThat(actual, hasExactlyInOrder(differentMethodInvocation));
+    }
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+public void shouldFindActualInvocations() throws Exception {
+    List<Invocation> actual = findInvocations(invocations, new InvocationMatcher(simpleMethodInvocation));
+    assertThat(actual, hasExactlyInOrder(simpleMethodInvocation, simpleMethodInvocationTwo));
+    
+    actual = findInvocations(invocations, new InvocationMatcher(differentMethodInvocation));
+    assertThat(actual, hasExactlyInOrder(differentMethodInvocation));
+}
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+1. Identified main change points:
+   - The production function `findInvocations` was changed from an instance method to a static method. This means it should now be called on the class itself rather than on an instance of the class.
+
+2. Corresponding test update strategy:
+   - Update the test function to call the `findInvocations` method as a static method. This involves removing the instance reference (`finder`) and calling the method directly.
+
+3. Specific content description of updates:
+   - Removed the `finder` instance reference from the method calls in the test function. The method `findInvocations` is now called directly as it is a static method. This change ensures that the test function correctly reflects the updated static nature of the production method.
+============================================================
+
+
+============================================================
+Round 1 - error message
+============================================================
+:compileTestJavaD:\identification_update\update\repository\mockito\src\test\java\org\mockito\internal\invocation\InvocationsFinderTest.java:50: 错误: 找不到符号
+    List<Invocation> actual = findInvocations(invocations, new InvocationMatcher(simpleMethodInvocation));
+                              ^
+  符号:   方法 findInvocations(LinkedList<Invocation>,InvocationMatcher)
+  位置: 类 InvocationsFinderTest
+D:\identification_update\update\repository\mockito\src\test\java\org\mockito\internal\invocation\InvocationsFinderTest.java:53: 错误: 找不到符号
+    actual = findInvocations(invocations, new InvocationMatcher(differentMethodInvocation));
+             ^
+  符号:   方法 findInvocations(LinkedList<Invocation>,InvocationMatcher)
+  位置: 类 InvocationsFinderTest
+2 个错误
+ FAILED
+FAILURE: Build failed with an exception.
+* What went wrong:
+Execution failed for task ':compileTestJava'.
+> Compilation failed; see the compiler error output for details.
+* Try:
+Run with --stacktrace option to get the stack trace. Run with --info or --debug option to get more log output. Run with --scan to get full insights.
+* Get more help at https://help.gradle.org
+BUILD FAILED in 0s
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 2 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 2 - updated test method
+============================================================
+public void shouldFindActualInvocations() throws Exception {
+    List<Invocation> actual = InvocationsFinder.findInvocations(invocations, new InvocationMatcher(simpleMethodInvocation));
+    assertThat(actual, hasExactlyInOrder(simpleMethodInvocation, simpleMethodInvocationTwo));
+    
+    actual = InvocationsFinder.findInvocations(invocations, new InvocationMatcher(differentMethodInvocation));
+    assertThat(actual, hasExactlyInOrder(differentMethodInvocation));
+}
+============================================================
+
+
+============================================================
+Round 2 - explanation of update
+============================================================
+1. Identified main change points:
+   - The error indicates that the method `findInvocations` is not recognized as a static method call. This suggests that the method should be called on the class `InvocationsFinder`.
+
+2. Corresponding test update strategy:
+   - Update the test function to call the `findInvocations` method using the class name `InvocationsFinder`, which is the correct way to call a static method.
+
+3. Specific content description of updates:
+   - Added the class name `InvocationsFinder` before the method `findInvocations` in the test function. This change ensures that the static method is correctly referenced, allowing the test to compile and run successfully.
+============================================================
+

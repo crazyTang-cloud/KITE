@@ -1,0 +1,3 @@
+    public void testDefinedTwice() {
+        new ConfigDef().define("a", Type.STRING, Importance.HIGH, "docs").define("a", Type.INT, Importance.HIGH, "docs");
+    }

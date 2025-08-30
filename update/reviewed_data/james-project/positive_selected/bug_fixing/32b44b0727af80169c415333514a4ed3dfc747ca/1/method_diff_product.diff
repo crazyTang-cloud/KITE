@@ -1,0 +1,12 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,7 +1,6 @@
+-    public ProtocolResponse handle(AuthenticatedProtocolRequest request) {
+-        Builder responseBuilder = JmapResponse.builder().clientId(request.getClientId());
++    public Stream<ProtocolResponse> handle(AuthenticatedProtocolRequest request) {
+         return Optional.ofNullable(methods.get(request.getMethodName()))
+-                        .map(extractAndProcess(request, responseBuilder))
++                        .map(extractAndProcess(request))
+                         .map(jmapResponseWriter::formatMethodResponse)
+                         .orElseThrow(() -> new IllegalStateException("unknown method"));
+     }

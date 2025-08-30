@@ -1,0 +1,17 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,9 +1,8 @@
+-    public static Sensor throttleTimeSensor(Metrics metrics) {
+-        String metricGrpName = SenderMetrics.METRIC_GROUP_NAME;
++    public static Sensor throttleTimeSensor(Metrics metrics, SenderMetricsRegistry metricsRegistry) {
+         Sensor produceThrottleTimeSensor = metrics.sensor("produce-throttle-time");
+-        produceThrottleTimeSensor.add(metrics.metricName("produce-throttle-time-avg",
+-                metricGrpName, "The average throttle time in ms"), new Avg());
+-        produceThrottleTimeSensor.add(metrics.metricName("produce-throttle-time-max",
+-                metricGrpName, "The maximum throttle time in ms"), new Max());
++        MetricName m = metrics.metricInstance(metricsRegistry.produceThrottleTimeAvg);
++        produceThrottleTimeSensor.add(m, new Avg());
++        m = metrics.metricInstance(metricsRegistry.produceThrottleTimeMax);
++        produceThrottleTimeSensor.add(m, new Max());
+         return produceThrottleTimeSensor;
+     }

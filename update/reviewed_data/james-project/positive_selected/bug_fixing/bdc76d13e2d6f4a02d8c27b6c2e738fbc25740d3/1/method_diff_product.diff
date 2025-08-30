@@ -1,0 +1,15 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,8 +1,10 @@
+-    @VisibleForTesting Optional<MailboxId> getParentIdFromMailboxPath(MailboxPath mailboxPath, MailboxSession mailboxSession) throws MailboxException {
++    @VisibleForTesting Optional<MailboxId> getParentIdFromMailboxPath(MailboxPath mailboxPath, Optional<List<MailboxMetaData>> userMailboxesMetadata,
++                                                                      MailboxSession mailboxSession) throws MailboxException {
+         List<MailboxPath> levels = mailboxPath.getHierarchyLevels(mailboxSession.getPathDelimiter());
+         if (levels.size() <= 1) {
+             return Optional.empty();
+         }
+         MailboxPath parent = levels.get(levels.size() - 2);
+-        return Optional.of(getMailboxId(parent, mailboxSession));
++        return userMailboxesMetadata.map(list -> retrieveParentFromMetadata(parent, list))
++            .orElse(retrieveParentFromBackend(mailboxSession, parent));
+     }

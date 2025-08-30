@@ -1,0 +1,31 @@
+diff --git a/flink-runtime/src/main/java/org/apache/flink/runtime/checkpoint/savepoint/SavepointV1Serializer.java b/flink-runtime/src/main/java/org/apache/flink/runtime/checkpoint/savepoint/SavepointV1Serializer.java
+index 89f1f42b2157f..cd3e87f25453b 100644
+--- a/flink-runtime/src/main/java/org/apache/flink/runtime/checkpoint/savepoint/SavepointV1Serializer.java
++++ b/flink-runtime/src/main/java/org/apache/flink/runtime/checkpoint/savepoint/SavepointV1Serializer.java
+@@ -94,7 +94,7 @@ public void serialize(SavepointV1 savepoint, DataOutputStream dos) throws IOExce
+ 	}
+ 
+ 	@Override
+-	public SavepointV1 deserialize(DataInputStream dis) throws IOException {
++	public SavepointV1 deserialize(DataInputStream dis, ClassLoader cl) throws IOException {
+ 		long checkpointId = dis.readLong();
+ 
+ 		// Task states
+@@ -124,7 +124,7 @@ public SavepointV1 deserialize(DataInputStream dis) throws IOException {
+ 		return new SavepointV1(checkpointId, taskStates);
+ 	}
+ 
+-	public static void serializeSubtaskState(SubtaskState subtaskState, DataOutputStream dos) throws IOException {
++	private static void serializeSubtaskState(SubtaskState subtaskState, DataOutputStream dos) throws IOException {
+ 
+ 		dos.writeLong(subtaskState.getDuration());
+ 
+@@ -163,7 +163,7 @@ public static void serializeSubtaskState(SubtaskState subtaskState, DataOutputSt
+ 
+ 	}
+ 
+-	public static SubtaskState deserializeSubtaskState(DataInputStream dis) throws IOException {
++	private static SubtaskState deserializeSubtaskState(DataInputStream dis) throws IOException {
+ 
+ 		long duration = dis.readLong();
+ 

@@ -1,0 +1,21 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,9 +1,10 @@
+-    public static double solve(UnivariateRealFunction f, double x0, double x1,
+-            double absoluteAccuracy) throws ConvergenceException,
+-            MathUserException {
+-
+-        setup(f);
+-        UnivariateRealSolver solver = LazyHolder.FACTORY.newDefaultSolver();
+-        solver.setAbsoluteAccuracy(absoluteAccuracy);
+-        return solver.solve(f, x0, x1);
++    public static double solve(UnivariateRealFunction function,
++                               double x0, double x1,
++                               double absoluteAccuracy) {
++        if (function == null) {
++            throw new NullArgumentException(LocalizedFormats.FUNCTION);
++        }
++        final UnivariateRealSolver solver = new BrentSolver(absoluteAccuracy);
++        solver.setMaxEvaluations(Integer.MAX_VALUE);
++        return solver.solve(function, x0, x1);
+     }

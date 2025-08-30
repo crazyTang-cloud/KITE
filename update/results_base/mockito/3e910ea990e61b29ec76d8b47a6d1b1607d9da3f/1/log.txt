@@ -1,0 +1,108 @@
+
+============================================================
+Round 0 - outdated test method
+============================================================
+    public void should_know_if_type_is_mockable() throws Exception {
+        Assertions.assertThat(MockUtil.typeMockabilityOf(FinalClass.class).mockable())
+                .isEqualTo(Plugins.getMockMaker().isTypeMockable(FinalClass.class).mockable());
+
+        assertFalse(MockUtil.typeMockabilityOf(int.class).mockable());
+
+        assertTrue(MockUtil.typeMockabilityOf(SomeClass.class).mockable());
+        assertTrue(MockUtil.typeMockabilityOf(SomeInterface.class).mockable());
+    }
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+public void should_know_if_type_is_mockable() throws Exception {
+    Assertions.assertThat(MockUtil.typeMockabilityOf(FinalClass.class, Plugins.getMockMaker()).mockable())
+            .isEqualTo(Plugins.getMockMaker().isTypeMockable(FinalClass.class).mockable());
+
+    assertFalse(MockUtil.typeMockabilityOf(int.class, Plugins.getMockMaker()).mockable());
+
+    assertTrue(MockUtil.typeMockabilityOf(SomeClass.class, Plugins.getMockMaker()).mockable());
+    assertTrue(MockUtil.typeMockabilityOf(SomeInterface.class, Plugins.getMockMaker()).mockable());
+}
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+1. Identified main change points:
+   - The production function `typeMockabilityOf` now requires an additional parameter `mockMaker` of type `String`.
+   - The logic for determining mockability now involves calling `getMockMaker(mockMaker)`.
+
+2. Corresponding test update strategy:
+   - Update the test function to pass the additional `mockMaker` parameter to the `typeMockabilityOf` method.
+   - Ensure that the test function uses the same `mockMaker` instance as used in the production function to maintain consistency in testing.
+
+3. Specific content description of updates:
+   - Modified calls to `MockUtil.typeMockabilityOf` in the test function to include the `mockMaker` parameter, using `Plugins.getMockMaker()` as the argument.
+   - This ensures that the test function correctly reflects the updated signature of the production function and tests the new logic involving `getMockMaker(mockMaker)`.
+============================================================
+
+
+============================================================
+Round 1 - error message
+============================================================
+D:\identification_update\update\repository\mockito\src\test\java\org\mockito\internal\util\MockUtilTest.java:103: 错误: 不兼容的类型: org.mockito.plugins.MockMaker无法转换为java.lang.String
+    Assertions.assertThat(MockUtil.typeMockabilityOf(FinalClass.class, Plugins.getMockMaker()).mockable())
+                                                                                           ^
+D:\identification_update\update\repository\mockito\src\test\java\org\mockito\internal\util\MockUtilTest.java:106: 错误: 不兼容的类型: org.mockito.plugins.MockMaker无法转换为java.lang.String
+    assertFalse(MockUtil.typeMockabilityOf(int.class, Plugins.getMockMaker()).mockable());
+                                                                          ^
+D:\identification_update\update\repository\mockito\src\test\java\org\mockito\internal\util\MockUtilTest.java:108: 错误: 不兼容的类型: org.mockito.plugins.MockMaker无法转换为java.lang.String
+    assertTrue(MockUtil.typeMockabilityOf(SomeClass.class, Plugins.getMockMaker()).mockable());
+                                                                               ^
+D:\identification_update\update\repository\mockito\src\test\java\org\mockito\internal\util\MockUtilTest.java:109: 错误: 不兼容的类型: org.mockito.plugins.MockMaker无法转换为java.lang.String
+    assertTrue(MockUtil.typeMockabilityOf(SomeInterface.class, Plugins.getMockMaker()).mockable());
+                                                                                   ^
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 2 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 2 - updated test method
+============================================================
+public void should_know_if_type_is_mockable() throws Exception {
+    String mockMakerName = Plugins.getMockMaker().getClass().getName();
+    Assertions.assertThat(MockUtil.typeMockabilityOf(FinalClass.class, mockMakerName).mockable())
+            .isEqualTo(Plugins.getMockMaker().isTypeMockable(FinalClass.class).mockable());
+
+    assertFalse(MockUtil.typeMockabilityOf(int.class, mockMakerName).mockable());
+
+    assertTrue(MockUtil.typeMockabilityOf(SomeClass.class, mockMakerName).mockable());
+    assertTrue(MockUtil.typeMockabilityOf(SomeInterface.class, mockMakerName).mockable());
+}
+============================================================
+
+
+============================================================
+Round 2 - explanation of update
+============================================================
+1. Identified main change points:
+   - The error indicates a type mismatch where `MockMaker` cannot be directly used as a `String`.
+   - The production function requires a `String` parameter representing the mock maker.
+
+2. Corresponding test update strategy:
+   - Extract the class name of the `MockMaker` instance as a `String` to pass to the `typeMockabilityOf` method.
+   - This ensures the test function provides the correct type expected by the updated production function.
+
+3. Specific content description of updates:
+   - Introduced a variable `mockMakerName` to store the class name of the `MockMaker` instance as a `String`.
+   - Updated all calls to `MockUtil.typeMockabilityOf` to use `mockMakerName` as the second argument, ensuring compatibility with the new method signature.
+============================================================
+

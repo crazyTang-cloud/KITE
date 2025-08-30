@@ -1,0 +1,103 @@
+diff --git a/server/mailet/mailets/src/test/java/org/apache/james/transport/mailets/delivery/MailDispatcherTest.java b/server/mailet/mailets/src/test/java/org/apache/james/transport/mailets/delivery/MailDispatcherTest.java
+index 0000000..1111111 100644
+--- a/server/mailet/mailets/src/test/java/org/apache/james/transport/mailets/delivery/MailDispatcherTest.java
++++ b/server/mailet/mailets/src/test/java/org/apache/james/transport/mailets/delivery/MailDispatcherTest.java
+ 
+ public class MailDispatcherTest {
+     private FakeMailContext fakeMailContext;
+-    private MailStorer mailStorer;
++    private MailStore mailStore;
+ 
+     @Before
+     public void setUp() throws Exception {
+         fakeMailContext = FakeMailContext.defaultContext();
+-        mailStorer = mock(MailStorer.class);
++        mailStore = mock(MailStore.class);
+     }
+ 
+     @Test
+@@ -69,7 +69,7 @@
+         MailDispatcher testee = MailDispatcher.builder()
+             .log(mock(Log.class))
+             .mailetContext(fakeMailContext)
+-            .mailStorer(mailStorer)
++            .mailStorer(mailStore)
+             .consume(true)
+             .build();
+ 
+@@ -81,9 +81,9 @@
+             .build();
+         testee.dispatch(mail);
+ 
+-        verify(mailStorer).storeMail(MailAddressFixture.OTHER_AT_JAMES, MailAddressFixture.ANY_AT_JAMES, mail);
+-        verify(mailStorer).storeMail(MailAddressFixture.OTHER_AT_JAMES, MailAddressFixture.ANY_AT_JAMES2, mail);
+-        verifyNoMoreInteractions(mailStorer);
++        verify(mailStore).storeMail(MailAddressFixture.OTHER_AT_JAMES, MailAddressFixture.ANY_AT_JAMES, mail);
++        verify(mailStore).storeMail(MailAddressFixture.OTHER_AT_JAMES, MailAddressFixture.ANY_AT_JAMES2, mail);
++        verifyNoMoreInteractions(mailStore);
+     }
+ 
+     @Test
+@@ -91,7 +91,7 @@
+         MailDispatcher testee = MailDispatcher.builder()
+             .log(mock(Log.class))
+             .mailetContext(fakeMailContext)
+-            .mailStorer(mailStorer)
++            .mailStorer(mailStore)
+             .consume(true)
+             .build();
+ 
+@@ -110,7 +110,7 @@
+         MailDispatcher testee = MailDispatcher.builder()
+             .log(mock(Log.class))
+             .mailetContext(fakeMailContext)
+-            .mailStorer(mailStorer)
++            .mailStorer(mailStore)
+             .consume(false)
+             .build();
+ 
+@@ -130,11 +130,11 @@
+         MailDispatcher testee = MailDispatcher.builder()
+             .log(mock(Log.class))
+             .mailetContext(fakeMailContext)
+-            .mailStorer(mailStorer)
++            .mailStorer(mailStore)
+             .consume(true)
+             .build();
+         doThrow(new MessagingException())
+-            .when(mailStorer)
++            .when(mailStore)
+             .storeMail(any(MailAddress.class), any(MailAddress.class), any(Mail.class));
+ 
+         MimeMessage mimeMessage = new MimeMessage(Session.getDefaultInstance(new Properties()));
+@@ -176,7 +176,7 @@
+         MailDispatcher testee = MailDispatcher.builder()
+             .log(mock(Log.class))
+             .mailetContext(fakeMailContext)
+-            .mailStorer(mailStorer)
++            .mailStorer(mailStore)
+             .consume(false)
+             .build();
+ 
+@@ -198,7 +198,7 @@
+ 
+     @Test
+     public void dispatchShouldCustomizeDeliveredToHeader() throws Exception {
+-        AccumulatorDeliveredToHeaderMailStorer accumulator = new AccumulatorDeliveredToHeaderMailStorer();
++        AccumulatorDeliveredToHeaderMailStore accumulator = new AccumulatorDeliveredToHeaderMailStore();
+         MailDispatcher testee = MailDispatcher.builder()
+             .log(mock(Log.class))
+             .mailetContext(fakeMailContext)
+@@ -219,10 +219,10 @@
+                 new String[]{MailAddressFixture.ANY_AT_JAMES2.toString()});
+     }
+ 
+-    public static class AccumulatorDeliveredToHeaderMailStorer implements MailStorer {
++    public static class AccumulatorDeliveredToHeaderMailStore implements MailStore {
+         public final List<String[]> deliveredToHeaderValues;
+ 
+-        public AccumulatorDeliveredToHeaderMailStorer() {
++        public AccumulatorDeliveredToHeaderMailStore() {
+             this.deliveredToHeaderValues = new ArrayList<String[]>();
+         }
+ 

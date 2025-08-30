@@ -1,0 +1,120 @@
+
+============================================================
+Round 0 - outdated test method
+============================================================
+    public void testToString() {
+        new Assertion<>(
+            "toString() must be concatenation of nested elements",
+            new Immutable<>("a", "b", "c").toString(),
+            new IsEqual<>("a, b, c")
+        ).affirm();
+    }
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+public void testToString() {
+    new Assertion<>(
+        "toString() must be equals to original list string representation",
+        new Immutable<>(new ListOf<>("a", "b", "c")).toString(),
+        new IsEqual<>("a, b, c")
+    ).affirm();
+}
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+1. Identified main change points:
+   - The production function's `toString()` method was changed from using `UncheckedText(new TextOf(this)).asString()` to `this.list.toString()`. This indicates that the `toString()` method now directly returns the string representation of the list contained within the object.
+
+2. Corresponding test update strategy:
+   - The test function needs to verify that the `toString()` method correctly returns the string representation of the list. The test should ensure that the output matches the expected format of the list's string representation.
+
+3. Specific content description of updates:
+   - The test function was updated to use `new Immutable<>(new ListOf<>("a", "b", "c"))` to create the object being tested, ensuring it matches the production function's expected input structure.
+   - The expected result in the assertion was updated to `"a, b, c"`, which is the string representation of the list, matching the new behavior of the production function.
+============================================================
+
+
+============================================================
+Round 1 - error message
+============================================================
+java.lang.AssertionError: toString() must be equals to original list string representation
+Expected: "a, b, c"
+ but was: was "[a, b, c]"
+<点击以查看差异>
+
+
+	at org.llorllale.cactoos.matchers.Assertion.lambda$new$1(Assertion.java:99)
+	at org.cactoos.scalar.Checked.value(Checked.java:76)
+	at org.cactoos.scalar.IoChecked.value(IoChecked.java:63)
+	at org.cactoos.scalar.Unchecked.value(Unchecked.java:56)
+	at org.llorllale.cactoos.matchers.Assertion.affirm(Assertion.java:110)
+	at org.cactoos.list.ImmutableTest.testToString(ImmutableTest.java:469)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:50)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:47)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:325)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:78)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:57)
+	at org.junit.runners.ParentRunner$3.run(ParentRunner.java:290)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:71)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:288)
+	at org.junit.runners.ParentRunner.access$000(ParentRunner.java:58)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:268)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:363)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+	at com.intellij.junit4.JUnit4IdeaTestRunner.startRunnerWithArgs(JUnit4IdeaTestRunner.java:69)
+	at com.intellij.rt.junit.IdeaTestRunner$Repeater$1.execute(IdeaTestRunner.java:38)
+	at com.intellij.rt.execution.junit.TestsRepeater.repeat(TestsRepeater.java:11)
+	at com.intellij.rt.junit.IdeaTestRunner$Repeater.startRunnerWithArgs(IdeaTestRunner.java:35)
+	at com.intellij.rt.junit.JUnitStarter.prepareStreamsAndStart(JUnitStarter.java:232)
+	at com.intellij.rt.junit.JUnitStarter.main(JUnitStarter.java:55)
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 2 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 2 - updated test method
+============================================================
+public void testToString() {
+    new Assertion<>(
+        "toString() must be equals to original list string representation",
+        new Immutable<>(new ListOf<>("a", "b", "c")).toString(),
+        new IsEqual<>("[a, b, c]")
+    ).affirm();
+}
+============================================================
+
+
+============================================================
+Round 2 - explanation of update
+============================================================
+1. Identified main change points:
+   - The error message indicates that the expected string representation of the list should include square brackets, i.e., "[a, b, c]", which is the default format for a list's `toString()` method in Java.
+
+2. Corresponding test update strategy:
+   - The test function needs to be updated to expect the list's string representation with square brackets, matching the actual output of the `toString()` method.
+
+3. Specific content description of updates:
+   - The expected result in the assertion was updated from `"a, b, c"` to `"[a, b, c]"` to match the actual output format of the list's `toString()` method, ensuring the test passes successfully.
+============================================================
+

@@ -1,0 +1,48 @@
+
+============================================================
+Round 0 - outdated test method
+============================================================
+    public void readSimplePaxHeader() throws Exception {
+        Map<String, String> headers = new TarArchiveInputStream(null)
+            .parsePaxHeaders(new StringReader("30 atime=1321711775.972059463\n"));
+        assertEquals(1, headers.size());
+        assertEquals("1321711775.972059463", headers.get("atime"));
+    }
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+public void readSimplePaxHeader() throws Exception {
+    ByteArrayInputStream inputStream = new ByteArrayInputStream("30 atime=1321711775.972059463\n".getBytes("UTF-8"));
+    Map<String, String> headers = new TarArchiveInputStream(null)
+        .parsePaxHeaders(inputStream);
+    assertEquals(1, headers.size());
+    assertEquals("1321711775.972059463", headers.get("atime"));
+}
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+1. Identified main change points:
+   - The production function `parsePaxHeaders` now accepts an `InputStream` instead of a `Reader`.
+   - The keyword and value extraction now uses `ByteArrayOutputStream` and handles byte arrays with UTF-8 encoding.
+
+2. Corresponding test update strategy:
+   - Update the test function to use `ByteArrayInputStream` to match the new `InputStream` parameter type.
+   - Ensure the input data is correctly encoded in UTF-8 to match the production function's expectations.
+
+3. Specific content description of updates:
+   - Replaced `StringReader` with `ByteArrayInputStream` to provide the input as an `InputStream`.
+   - Used `getBytes("UTF-8")` to encode the test string, ensuring compatibility with the production function's UTF-8 handling.
+   - Maintained the original assertions to verify the correctness of the header parsing logic.
+============================================================
+

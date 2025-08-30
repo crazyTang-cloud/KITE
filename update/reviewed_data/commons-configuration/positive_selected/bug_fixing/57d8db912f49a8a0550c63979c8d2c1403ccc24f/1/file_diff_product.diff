@@ -1,0 +1,29 @@
+diff --git a/src/main/java/org/apache/commons/configuration/reloading/ReloadingController.java b/src/main/java/org/apache/commons/configuration/reloading/ReloadingController.java
+index d5ba115912..fb40147660 100644
+--- a/src/main/java/org/apache/commons/configuration/reloading/ReloadingController.java
++++ b/src/main/java/org/apache/commons/configuration/reloading/ReloadingController.java
+@@ -142,11 +142,12 @@ public synchronized boolean isInReloadingState()
+      * to the associated {@link ReloadingDetector} and sends out notifications
+      * if necessary. The argument can be an arbitrary data object; it will be
+      * part of the event notification sent out when a reload operation should be
+-     * performed.
++     * performed. The return value indicates whether a change was detected and
++     * an event was sent.
+      *
+      * @param data additional data for an event notification
+      */
+-    public void checkForReloading(Object data)
++    public boolean checkForReloading(Object data)
+     {
+         boolean sendEvent = false;
+         synchronized (this)
+@@ -164,7 +165,9 @@ public void checkForReloading(Object data)
+         if (sendEvent)
+         {
+             listeners.fire().reloadingRequired(new ReloadingEvent(this, data));
++            return true;
+         }
++        return false;
+     }
+ 
+     /**

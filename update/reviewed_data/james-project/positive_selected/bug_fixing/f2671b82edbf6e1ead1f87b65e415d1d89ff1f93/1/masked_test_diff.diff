@@ -1,0 +1,42 @@
+diff --git a/server/mailet/mailets/src/test/java/org/apache/james/transport/util/ReplyToUtilsTest.java b/server/mailet/mailets/src/test/java/org/apache/james/transport/util/ReplyToUtilsTest.java
+index 0000000..1111111 100644
+--- a/server/mailet/mailets/src/test/java/org/apache/james/transport/util/ReplyToUtilsTest.java
++++ b/server/mailet/mailets/src/test/java/org/apache/james/transport/util/ReplyToUtilsTest.java
+  ****************************************************************/
+ package org.apache.james.transport.util;
+ 
+-import static org.assertj.core.api.Assertions.assertThat;
++import static org.assertj.guava.api.Assertions.assertThat;
+ 
+ import org.apache.james.transport.mailets.redirect.SpecialAddress;
+ import org.apache.mailet.MailAddress;
+ import org.apache.mailet.base.test.FakeMail;
+ import org.junit.Test;
++
++import com.google.common.base.Optional;
+ 
+ public class ReplyToUtilsTest {
+ 
+@@ -33,9 +35,9 @@
+ 
+         FakeMail fakeMail = FakeMail.defaultFakeMail();
+ 
+-        MailAddress replyTo = testee.getReplyTo(fakeMail);
++        Optional<MailAddress> replyTo = testee.getReplyTo(fakeMail);
+ 
+-        assertThat(replyTo).isNull();
++        assertThat(replyTo).isAbsent();
+     }
+ 
+     @Test
+@@ -51,8 +53,8 @@
+                 .sender(expectedMailAddress)
+                 .build();
+ 
+-        MailAddress replyTo = testee.getReplyTo(fakeMail);
++        Optional<MailAddress> replyTo = testee.getReplyTo(fakeMail);
+ 
+-        assertThat(replyTo).isEqualTo(expectedMailAddress);
++        assertThat(replyTo).contains(expectedMailAddress);
+     }
+ }

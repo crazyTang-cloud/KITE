@@ -1,0 +1,59 @@
+diff --git a/flink-runtime/src/test/java/org/apache/flink/runtime/net/SSLUtilsTest.java b/flink-runtime/src/test/java/org/apache/flink/runtime/net/SSLUtilsTest.java
+index 0000000..1111111 100644
+--- a/flink-runtime/src/test/java/org/apache/flink/runtime/net/SSLUtilsTest.java
++++ b/flink-runtime/src/test/java/org/apache/flink/runtime/net/SSLUtilsTest.java
+ import org.apache.flink.configuration.Configuration;
+ import org.apache.flink.configuration.IllegalConfigurationException;
+ import org.apache.flink.configuration.SecurityOptions;
++import org.apache.flink.runtime.io.network.netty.SSLHandlerFactory;
+ import org.apache.flink.util.TestLogger;
+ 
++import org.apache.flink.shaded.netty4.io.netty.handler.ssl.SslHandler;
++
+ import org.junit.Test;
+ 
+-import javax.net.ssl.SSLEngine;
+ import javax.net.ssl.SSLServerSocket;
+ 
+ import java.net.ServerSocket;
+@@ -124,7 +126,7 @@
+ 	public void testRESTClientSSL() throws Exception {
+ 		Configuration clientConfig = createRestSslConfigWithTrustStore();
+ 
+-		SSLEngineFactory ssl = SSLUtils.createRestClientSSLEngineFactory(clientConfig);
++		SSLHandlerFactory ssl = SSLUtils.createRestClientSSLEngineFactory(clientConfig);
+ 		assertNotNull(ssl);
+ 	}
+ 
+@@ -368,7 +370,7 @@
+ 	}
+ 
+ 	/**
+-	 * Tests that {@link SSLEngineFactory} is created correctly.
++	 * Tests that {@link SSLHandlerFactory} is created correctly.
+ 	 */
+ 	@Test
+ 	public void testCreateSSLEngineFactory() throws Exception {
+@@ -378,14 +380,14 @@
+ 		serverConfig.setString(SecurityOptions.SSL_PROTOCOL, "TLSv1");
+ 		serverConfig.setString(SecurityOptions.SSL_ALGORITHMS, "TLS_DHE_RSA_WITH_AES_128_CBC_SHA,TLS_DHE_RSA_WITH_AES_128_CBC_SHA256");
+ 
+-		final SSLEngineFactory serverSSLEngineFactory = SSLUtils.createInternalServerSSLEngineFactory(serverConfig);
+-		final SSLEngine sslEngine = serverSSLEngineFactory.createSSLEngine();
+-
+-		assertEquals(1, sslEngine.getEnabledProtocols().length);
+-		assertEquals("TLSv1", sslEngine.getEnabledProtocols()[0]);
+-
+-		assertEquals(2, sslEngine.getEnabledCipherSuites().length);
+-		assertThat(sslEngine.getEnabledCipherSuites(), arrayContainingInAnyOrder(
++		final SSLHandlerFactory serverSSLHandlerFactory = SSLUtils.createInternalServerSSLEngineFactory(serverConfig);
++		final SslHandler sslHandler = serverSSLHandlerFactory.createNettySSLHandler();
++
++		assertEquals(1, sslHandler.engine().getEnabledProtocols().length);
++		assertEquals("TLSv1", sslHandler.engine().getEnabledProtocols()[0]);
++
++		assertEquals(2, sslHandler.engine().getEnabledCipherSuites().length);
++		assertThat(sslHandler.engine().getEnabledCipherSuites(), arrayContainingInAnyOrder(
+ 				"TLS_DHE_RSA_WITH_AES_128_CBC_SHA", "TLS_DHE_RSA_WITH_AES_128_CBC_SHA256"));
+ 	}
+ 

@@ -1,0 +1,1405 @@
+================================================================================
+JAVA FILE COMMIT DIFFERENCE ANALYSIS REPORT
+================================================================================
+Old commit: cd2930af1f1a5942296ef790284c5ae84fe86bec
+New commit: fbed77880b0be1e4dd12353dc5ae82b0ed564d91
+Scanned file count: 15
+Files with AST changes: 12
+
+============================================================
+File: httpclient5-cache/src/main/java/org/apache/hc/client5/http/impl/cache/AsyncCachingExec.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 3 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cache
+Class: class AsyncCachingExec extends CachingExecBase implements AsyncExecChainHandler
+
+OVERVIEW:
+  Total Fields: 4
+  Total Constructors: 4
+  Total Methods: 8
+    - Public: 1
+    - Private: 3
+    - Protected: 0
+    - Package: 4
+
+FIELDS:
+  private static final Logger LOG
+  private final HttpAsyncCache responseCache
+  private final DefaultAsyncCacheRevalidator cacheRevalidator
+  private final ConditionalRequestBuilder conditionalRequestBuilder
+
+CONSTRUCTORS:
+  [package AsyncCachingExec(HttpAsyncCache cache, DefaultAsyncCacheRevalidator cacheRevalidator, CacheConfig config)]
+  [package AsyncCachingExec(HttpAsyncCache responseCache, CacheValidityPolicy validityPolicy, ResponseCachingPolicy responseCachingPolicy, CachedHttpResponseGenerator responseGenerator, CacheableRequestPolicy cacheableRequestPolicy, CachedResponseSuitabilityChecker suitabilityChecker, ResponseProtocolCompliance responseCompliance, RequestProtocolCompliance requestCompliance, DefaultAsyncCacheRevalidator cacheRevalidator, ConditionalRequestBuilder conditionalRequestBuilder, CacheConfig config)]
+  [package AsyncCachingExec(HttpAsyncCache cache, ScheduledExecutorService executorService, SchedulingStrategy schedulingStrategy, CacheConfig config)]
+  [package AsyncCachingExec(ResourceFactory resourceFactory, HttpAsyncCacheStorage storage, ScheduledExecutorService executorService, SchedulingStrategy schedulingStrategy, CacheConfig config)]
+
+PUBLIC METHODS:
+  [public void execute(HttpRequest request, AsyncEntityProducer entityProducer, AsyncExecChain scope, AsyncExecChain chain, AsyncExecCallback asyncExecCallback)]
+
+PACKAGE METHODS:
+  [package void chainProceed(HttpRequest request, AsyncEntityProducer entityProducer, AsyncExecChain scope, AsyncExecChain chain, AsyncExecCallback asyncExecCallback)]
+  [package void callBackend(HttpHost target, HttpRequest request, AsyncEntityProducer entityProducer, AsyncExecChain scope, AsyncExecChain chain, AsyncExecCallback asyncExecCallback)]
+  [package void revalidateCacheEntry(HttpHost target, HttpRequest request, AsyncEntityProducer entityProducer, AsyncExecChain scope, AsyncExecChain chain, AsyncExecCallback asyncExecCallback, HttpCacheEntry cacheEntry)] [DELETE]
+  [package void negotiateResponseFromVariants(HttpHost target, HttpRequest request, AsyncEntityProducer entityProducer, AsyncExecChain scope, AsyncExecChain chain, AsyncExecCallback asyncExecCallback, Map variants)]
+
+PRIVATE METHODS:
+  [private void triggerResponse(SimpleHttpResponse cacheResponse, AsyncExecChain scope, AsyncExecCallback asyncExecCallback)]
+  [private void handleCacheHit(HttpHost target, HttpRequest request, AsyncEntityProducer entityProducer, AsyncExecChain scope, AsyncExecChain chain, AsyncExecCallback asyncExecCallback, HttpCacheEntry entry)] [DELETE]
+  [private void handleCacheMiss(HttpHost target, HttpRequest request, AsyncEntityProducer entityProducer, AsyncExecChain scope, AsyncExecChain chain, AsyncExecCallback asyncExecCallback)] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cache
+Class: class AsyncCachingExec extends CachingExecBase implements AsyncExecChainHandler
+
+OVERVIEW:
+  Total Fields: 4
+  Total Constructors: 4
+  Total Methods: 8
+    - Public: 1
+    - Private: 3
+    - Protected: 0
+    - Package: 4
+
+FIELDS:
+  private static final Logger LOG
+  private final HttpAsyncCache responseCache
+  private final DefaultAsyncCacheRevalidator cacheRevalidator
+  private final ConditionalRequestBuilder conditionalRequestBuilder
+
+CONSTRUCTORS:
+  [package AsyncCachingExec(HttpAsyncCache cache, DefaultAsyncCacheRevalidator cacheRevalidator, CacheConfig config)]
+  [package AsyncCachingExec(HttpAsyncCache responseCache, CacheValidityPolicy validityPolicy, ResponseCachingPolicy responseCachingPolicy, CachedHttpResponseGenerator responseGenerator, CacheableRequestPolicy cacheableRequestPolicy, CachedResponseSuitabilityChecker suitabilityChecker, ResponseProtocolCompliance responseCompliance, RequestProtocolCompliance requestCompliance, DefaultAsyncCacheRevalidator cacheRevalidator, ConditionalRequestBuilder conditionalRequestBuilder, CacheConfig config)]
+  [package AsyncCachingExec(HttpAsyncCache cache, ScheduledExecutorService executorService, SchedulingStrategy schedulingStrategy, CacheConfig config)]
+  [package AsyncCachingExec(ResourceFactory resourceFactory, HttpAsyncCacheStorage storage, ScheduledExecutorService executorService, SchedulingStrategy schedulingStrategy, CacheConfig config)]
+
+PUBLIC METHODS:
+  [public void execute(HttpRequest request, AsyncEntityProducer entityProducer, AsyncExecChain scope, AsyncExecChain chain, AsyncExecCallback asyncExecCallback)]
+
+PACKAGE METHODS:
+  [package void chainProceed(HttpRequest request, AsyncEntityProducer entityProducer, AsyncExecChain scope, AsyncExecChain chain, AsyncExecCallback asyncExecCallback)]
+  [package void callBackend(HttpHost target, HttpRequest request, AsyncEntityProducer entityProducer, AsyncExecChain scope, AsyncExecChain chain, AsyncExecCallback asyncExecCallback)]
+  [package void revalidateCacheEntry(RequestCacheControl requestCacheControl, ResponseCacheControl responseCacheControl, HttpHost target, HttpRequest request, AsyncEntityProducer entityProducer, AsyncExecChain scope, AsyncExecChain chain, AsyncExecCallback asyncExecCallback, HttpCacheEntry cacheEntry)] [ADD]
+  [package void negotiateResponseFromVariants(HttpHost target, HttpRequest request, AsyncEntityProducer entityProducer, AsyncExecChain scope, AsyncExecChain chain, AsyncExecCallback asyncExecCallback, Map variants)]
+
+PRIVATE METHODS:
+  [private void triggerResponse(SimpleHttpResponse cacheResponse, AsyncExecChain scope, AsyncExecCallback asyncExecCallback)]
+  [private void handleCacheHit(RequestCacheControl requestCacheControl, ResponseCacheControl responseCacheControl, HttpHost target, HttpRequest request, AsyncEntityProducer entityProducer, AsyncExecChain scope, AsyncExecChain chain, AsyncExecCallback asyncExecCallback, HttpCacheEntry entry)] [ADD]
+  [private void handleCacheMiss(RequestCacheControl requestCacheControl, HttpHost target, HttpRequest request, AsyncEntityProducer entityProducer, AsyncExecChain scope, AsyncExecChain chain, AsyncExecCallback asyncExecCallback)] [ADD]
+
+
+============================================================
+File: httpclient5-cache/src/main/java/org/apache/hc/client5/http/impl/cache/CacheValidityPolicy.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 7 members
+  Deleted[DELETE]: 9 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cache
+Class: class CacheValidityPolicy
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 1
+  Total Methods: 20
+    - Public: 11
+    - Private: 1
+    - Protected: 8
+    - Package: 0
+
+FIELDS:
+  public static final TimeValue MAX_AGE
+
+CONSTRUCTORS:
+  [package CacheValidityPolicy()]
+
+PUBLIC METHODS:
+  [public TimeValue getCurrentAge(HttpCacheEntry entry, Instant now)]
+  [public TimeValue getFreshnessLifetime(HttpCacheEntry entry)] [DELETE]
+  [public boolean isResponseFresh(HttpCacheEntry entry, Instant now)] [DELETE]
+  [public boolean isResponseHeuristicallyFresh(HttpCacheEntry entry, Instant now, float coefficient, TimeValue defaultLifetime)]
+  [public TimeValue getHeuristicFreshnessLifetime(HttpCacheEntry entry, float coefficient, TimeValue defaultLifetime)]
+  [public boolean isRevalidatable(HttpCacheEntry entry)]
+  [public boolean mustRevalidate(HttpCacheEntry entry)] [DELETE]
+  [public boolean proxyRevalidate(HttpCacheEntry entry)] [DELETE]
+  [public boolean mayReturnStaleWhileRevalidating(HttpCacheEntry entry, Instant now)] [DELETE]
+  [public boolean mayReturnStaleIfError(HttpRequest request, HttpCacheEntry entry, Instant now)] [DELETE]
+  [public TimeValue getStaleness(HttpCacheEntry entry, Instant now)] [DELETE]
+
+PROTECTED METHODS:
+  [protected boolean contentLengthHeaderMatchesActualLength(HttpCacheEntry entry)]
+  [protected TimeValue getApparentAge(HttpCacheEntry entry)]
+  [protected long getAgeValue(HttpCacheEntry entry)]
+  [protected TimeValue getCorrectedReceivedAge(HttpCacheEntry entry)]
+  [protected TimeValue getResponseDelay(HttpCacheEntry entry)]
+  [protected TimeValue getCorrectedInitialAge(HttpCacheEntry entry)]
+  [protected TimeValue getResidentTime(HttpCacheEntry entry, Instant now)]
+  [protected long getMaxAge(HttpCacheEntry entry)] [DELETE]
+
+PRIVATE METHODS:
+  [private boolean mayReturnStaleIfError(CacheControl cacheControl, TimeValue staleness)] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cache
+Class: class CacheValidityPolicy
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 1
+  Total Methods: 18
+    - Public: 9
+    - Private: 1
+    - Protected: 8
+    - Package: 0
+
+FIELDS:
+  public static final TimeValue MAX_AGE
+
+CONSTRUCTORS:
+  [package CacheValidityPolicy()]
+
+PUBLIC METHODS:
+  [public TimeValue getCurrentAge(HttpCacheEntry entry, Instant now)]
+  [public TimeValue getFreshnessLifetime(ResponseCacheControl responseCacheControl, HttpCacheEntry entry)] [ADD]
+  [public boolean isResponseFresh(ResponseCacheControl responseCacheControl, HttpCacheEntry entry, Instant now)] [ADD]
+  [public boolean isResponseHeuristicallyFresh(HttpCacheEntry entry, Instant now, float coefficient, TimeValue defaultLifetime)]
+  [public TimeValue getHeuristicFreshnessLifetime(HttpCacheEntry entry, float coefficient, TimeValue defaultLifetime)]
+  [public boolean isRevalidatable(HttpCacheEntry entry)]
+  [public boolean mayReturnStaleWhileRevalidating(ResponseCacheControl responseCacheControl, HttpCacheEntry entry, Instant now)] [ADD]
+  [public boolean mayReturnStaleIfError(RequestCacheControl requestCacheControl, ResponseCacheControl responseCacheControl, HttpCacheEntry entry, Instant now)] [ADD]
+  [public TimeValue getStaleness(ResponseCacheControl responseCacheControl, HttpCacheEntry entry, Instant now)] [ADD]
+
+PROTECTED METHODS:
+  [protected boolean contentLengthHeaderMatchesActualLength(HttpCacheEntry entry)]
+  [protected TimeValue getApparentAge(HttpCacheEntry entry)]
+  [protected long getAgeValue(HttpCacheEntry entry)]
+  [protected TimeValue getCorrectedReceivedAge(HttpCacheEntry entry)]
+  [protected TimeValue getResponseDelay(HttpCacheEntry entry)]
+  [protected TimeValue getCorrectedInitialAge(HttpCacheEntry entry)]
+  [protected TimeValue getResidentTime(HttpCacheEntry entry, Instant now)]
+  [protected long getMaxAge(ResponseCacheControl responseCacheControl)] [ADD]
+
+PRIVATE METHODS:
+  [private boolean mayReturnStaleIfError(CacheControl responseCacheControl, TimeValue staleness)] [ADD]
+
+
+============================================================
+File: httpclient5-cache/src/main/java/org/apache/hc/client5/http/impl/cache/CacheableRequestPolicy.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cache
+Class: class CacheableRequestPolicy
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 0
+  Total Methods: 1
+    - Public: 1
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private static final Logger LOG
+
+PUBLIC METHODS:
+  [public boolean isServableFromCache(HttpRequest request)] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cache
+Class: class CacheableRequestPolicy
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 0
+  Total Methods: 1
+    - Public: 1
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private static final Logger LOG
+
+PUBLIC METHODS:
+  [public boolean isServableFromCache(RequestCacheControl cacheControl, HttpRequest request)] [ADD]
+
+
+============================================================
+File: httpclient5-cache/src/main/java/org/apache/hc/client5/http/impl/cache/CachedResponseSuitabilityChecker.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 3 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cache
+Class: class CachedResponseSuitabilityChecker
+
+OVERVIEW:
+  Total Fields: 6
+  Total Constructors: 2
+  Total Methods: 16
+    - Public: 4
+    - Private: 12
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private static final Logger LOG
+  private final boolean sharedCache
+  private final boolean useHeuristicCaching
+  private final float heuristicCoefficient
+  private final TimeValue heuristicDefaultLifetime
+  private final CacheValidityPolicy validityStrategy
+
+CONSTRUCTORS:
+  [package CachedResponseSuitabilityChecker(CacheValidityPolicy validityStrategy, CacheConfig config)]
+  [package CachedResponseSuitabilityChecker(CacheConfig config)]
+
+PUBLIC METHODS:
+  [public boolean canCachedResponseBeUsed(HttpRequest request, HttpCacheEntry entry, Instant now)] [DELETE]
+  [public boolean isConditional(HttpRequest request)]
+  [public boolean isGetRequestWithHeadCacheEntry(HttpRequest request, HttpCacheEntry entry)]
+  [public boolean allConditionalsMatch(HttpRequest request, HttpCacheEntry entry, Instant now)]
+
+PRIVATE METHODS:
+  [private boolean isFreshEnough(HttpCacheEntry entry, HttpRequest request, Instant now)] [DELETE]
+  [private boolean originInsistsOnFreshness(HttpCacheEntry entry)] [DELETE]
+  [private boolean isGet(HttpRequest request)]
+  [private boolean entryIsNotA204Response(HttpCacheEntry entry)]
+  [private boolean cacheEntryDoesNotContainMethodAndEntity(HttpCacheEntry entry)]
+  [private boolean hasUnsupportedCacheEntryForGet(HttpRequest request, HttpCacheEntry entry)]
+  [private boolean hasUnsupportedConditionalHeaders(HttpRequest request)]
+  [private boolean hasSupportedEtagValidator(HttpRequest request)]
+  [private boolean hasSupportedLastModifiedValidator(HttpRequest request)]
+  [private boolean etagValidatorMatches(HttpRequest request, HttpCacheEntry entry)]
+  [private boolean lastModifiedValidatorMatches(HttpRequest request, HttpCacheEntry entry, Instant now)]
+  [private boolean hasValidDateField(HttpRequest request, String headerName)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cache
+Class: class CachedResponseSuitabilityChecker
+
+OVERVIEW:
+  Total Fields: 6
+  Total Constructors: 2
+  Total Methods: 16
+    - Public: 4
+    - Private: 12
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private static final Logger LOG
+  private final boolean sharedCache
+  private final boolean useHeuristicCaching
+  private final float heuristicCoefficient
+  private final TimeValue heuristicDefaultLifetime
+  private final CacheValidityPolicy validityStrategy
+
+CONSTRUCTORS:
+  [package CachedResponseSuitabilityChecker(CacheValidityPolicy validityStrategy, CacheConfig config)]
+  [package CachedResponseSuitabilityChecker(CacheConfig config)]
+
+PUBLIC METHODS:
+  [public boolean canCachedResponseBeUsed(RequestCacheControl requestCacheControl, ResponseCacheControl responseCacheControl, HttpRequest request, HttpCacheEntry entry, Instant now)] [ADD]
+  [public boolean isConditional(HttpRequest request)]
+  [public boolean isGetRequestWithHeadCacheEntry(HttpRequest request, HttpCacheEntry entry)]
+  [public boolean allConditionalsMatch(HttpRequest request, HttpCacheEntry entry, Instant now)]
+
+PRIVATE METHODS:
+  [private boolean isFreshEnough(RequestCacheControl requestCacheControl, ResponseCacheControl responseCacheControl, HttpCacheEntry entry, Instant now)] [ADD]
+  [private boolean originInsistsOnFreshness(ResponseCacheControl responseCacheControl)] [ADD]
+  [private boolean isGet(HttpRequest request)]
+  [private boolean entryIsNotA204Response(HttpCacheEntry entry)]
+  [private boolean cacheEntryDoesNotContainMethodAndEntity(HttpCacheEntry entry)]
+  [private boolean hasUnsupportedCacheEntryForGet(HttpRequest request, HttpCacheEntry entry)]
+  [private boolean hasUnsupportedConditionalHeaders(HttpRequest request)]
+  [private boolean hasSupportedEtagValidator(HttpRequest request)]
+  [private boolean hasSupportedLastModifiedValidator(HttpRequest request)]
+  [private boolean etagValidatorMatches(HttpRequest request, HttpCacheEntry entry)]
+  [private boolean lastModifiedValidatorMatches(HttpRequest request, HttpCacheEntry entry, Instant now)]
+  [private boolean hasValidDateField(HttpRequest request, String headerName)]
+
+
+============================================================
+File: httpclient5-cache/src/main/java/org/apache/hc/client5/http/impl/cache/CachingExec.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 3 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cache
+Class: class CachingExec extends CachingExecBase implements ExecChainHandler
+
+OVERVIEW:
+  Total Fields: 5
+  Total Constructors: 6
+  Total Methods: 9
+    - Public: 1
+    - Private: 3
+    - Protected: 0
+    - Package: 5
+
+FIELDS:
+  private final HttpCache responseCache
+  private final DefaultCacheRevalidator cacheRevalidator
+  private final ConditionalRequestBuilder conditionalRequestBuilder
+  private final CacheUpdateHandler cacheUpdateHandler
+  private static final Logger LOG
+
+CONSTRUCTORS:
+  [package CachingExec(HttpCache cache, DefaultCacheRevalidator cacheRevalidator, CacheConfig config, CacheUpdateHandler cacheUpdateHandler)]
+  [package CachingExec(HttpCache cache, DefaultCacheRevalidator cacheRevalidator, CacheConfig config)]
+  [package CachingExec(HttpCache responseCache, CacheValidityPolicy validityPolicy, ResponseCachingPolicy responseCachingPolicy, CachedHttpResponseGenerator responseGenerator, CacheableRequestPolicy cacheableRequestPolicy, CachedResponseSuitabilityChecker suitabilityChecker, ResponseProtocolCompliance responseCompliance, RequestProtocolCompliance requestCompliance, DefaultCacheRevalidator cacheRevalidator, ConditionalRequestBuilder conditionalRequestBuilder, CacheConfig config, CacheUpdateHandler cacheUpdateHandler)]
+  [package CachingExec(HttpCache responseCache, CacheValidityPolicy validityPolicy, ResponseCachingPolicy responseCachingPolicy, CachedHttpResponseGenerator responseGenerator, CacheableRequestPolicy cacheableRequestPolicy, CachedResponseSuitabilityChecker suitabilityChecker, ResponseProtocolCompliance responseCompliance, RequestProtocolCompliance requestCompliance, DefaultCacheRevalidator cacheRevalidator, ConditionalRequestBuilder conditionalRequestBuilder, CacheConfig config)]
+  [package CachingExec(HttpCache cache, ScheduledExecutorService executorService, SchedulingStrategy schedulingStrategy, CacheConfig config)]
+  [package CachingExec(ResourceFactory resourceFactory, HttpCacheStorage storage, ScheduledExecutorService executorService, SchedulingStrategy schedulingStrategy, CacheConfig config)]
+
+PUBLIC METHODS:
+  [public ClassicHttpResponse execute(ClassicHttpRequest request, ExecChain scope, ExecChain chain)]
+
+PACKAGE METHODS:
+  [package ClassicHttpResponse callBackend(HttpHost target, ClassicHttpRequest request, ExecChain scope, ExecChain chain)]
+  [package ClassicHttpResponse revalidateCacheEntry(HttpHost target, ClassicHttpRequest request, ExecChain scope, ExecChain chain, HttpCacheEntry cacheEntry)] [DELETE]
+  [package ClassicHttpResponse handleBackendResponse(HttpHost target, ClassicHttpRequest request, ExecChain scope, Instant requestDate, Instant responseDate, ClassicHttpResponse backendResponse)]
+  [package ClassicHttpResponse cacheAndReturnResponse(HttpHost target, HttpRequest request, ClassicHttpResponse backendResponse, ExecChain scope, Instant requestSent, Instant responseReceived)]
+  [package ClassicHttpResponse negotiateResponseFromVariants(HttpHost target, ClassicHttpRequest request, ExecChain scope, ExecChain chain, Map variants)]
+
+PRIVATE METHODS:
+  [private static ClassicHttpResponse convert(SimpleHttpResponse cacheResponse, ExecChain scope)]
+  [private ClassicHttpResponse handleCacheHit(HttpHost target, ClassicHttpRequest request, ExecChain scope, ExecChain chain, HttpCacheEntry entry)] [DELETE]
+  [private ClassicHttpResponse handleCacheMiss(HttpHost target, ClassicHttpRequest request, ExecChain scope, ExecChain chain)] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cache
+Class: class CachingExec extends CachingExecBase implements ExecChainHandler
+
+OVERVIEW:
+  Total Fields: 5
+  Total Constructors: 6
+  Total Methods: 9
+    - Public: 1
+    - Private: 3
+    - Protected: 0
+    - Package: 5
+
+FIELDS:
+  private final HttpCache responseCache
+  private final DefaultCacheRevalidator cacheRevalidator
+  private final ConditionalRequestBuilder conditionalRequestBuilder
+  private final CacheUpdateHandler cacheUpdateHandler
+  private static final Logger LOG
+
+CONSTRUCTORS:
+  [package CachingExec(HttpCache cache, DefaultCacheRevalidator cacheRevalidator, CacheConfig config, CacheUpdateHandler cacheUpdateHandler)]
+  [package CachingExec(HttpCache cache, DefaultCacheRevalidator cacheRevalidator, CacheConfig config)]
+  [package CachingExec(HttpCache responseCache, CacheValidityPolicy validityPolicy, ResponseCachingPolicy responseCachingPolicy, CachedHttpResponseGenerator responseGenerator, CacheableRequestPolicy cacheableRequestPolicy, CachedResponseSuitabilityChecker suitabilityChecker, ResponseProtocolCompliance responseCompliance, RequestProtocolCompliance requestCompliance, DefaultCacheRevalidator cacheRevalidator, ConditionalRequestBuilder conditionalRequestBuilder, CacheConfig config, CacheUpdateHandler cacheUpdateHandler)]
+  [package CachingExec(HttpCache responseCache, CacheValidityPolicy validityPolicy, ResponseCachingPolicy responseCachingPolicy, CachedHttpResponseGenerator responseGenerator, CacheableRequestPolicy cacheableRequestPolicy, CachedResponseSuitabilityChecker suitabilityChecker, ResponseProtocolCompliance responseCompliance, RequestProtocolCompliance requestCompliance, DefaultCacheRevalidator cacheRevalidator, ConditionalRequestBuilder conditionalRequestBuilder, CacheConfig config)]
+  [package CachingExec(HttpCache cache, ScheduledExecutorService executorService, SchedulingStrategy schedulingStrategy, CacheConfig config)]
+  [package CachingExec(ResourceFactory resourceFactory, HttpCacheStorage storage, ScheduledExecutorService executorService, SchedulingStrategy schedulingStrategy, CacheConfig config)]
+
+PUBLIC METHODS:
+  [public ClassicHttpResponse execute(ClassicHttpRequest request, ExecChain scope, ExecChain chain)]
+
+PACKAGE METHODS:
+  [package ClassicHttpResponse callBackend(HttpHost target, ClassicHttpRequest request, ExecChain scope, ExecChain chain)]
+  [package ClassicHttpResponse revalidateCacheEntry(RequestCacheControl requestCacheControl, ResponseCacheControl responseCacheControl, HttpHost target, ClassicHttpRequest request, ExecChain scope, ExecChain chain, HttpCacheEntry cacheEntry)] [ADD]
+  [package ClassicHttpResponse handleBackendResponse(HttpHost target, ClassicHttpRequest request, ExecChain scope, Instant requestDate, Instant responseDate, ClassicHttpResponse backendResponse)]
+  [package ClassicHttpResponse cacheAndReturnResponse(HttpHost target, HttpRequest request, ClassicHttpResponse backendResponse, ExecChain scope, Instant requestSent, Instant responseReceived)]
+  [package ClassicHttpResponse negotiateResponseFromVariants(HttpHost target, ClassicHttpRequest request, ExecChain scope, ExecChain chain, Map variants)]
+
+PRIVATE METHODS:
+  [private static ClassicHttpResponse convert(SimpleHttpResponse cacheResponse, ExecChain scope)]
+  [private ClassicHttpResponse handleCacheHit(RequestCacheControl requestCacheControl, ResponseCacheControl responseCacheControl, HttpHost target, ClassicHttpRequest request, ExecChain scope, ExecChain chain, HttpCacheEntry entry)] [ADD]
+  [private ClassicHttpResponse handleCacheMiss(HttpHost target, ClassicHttpRequest request, RequestCacheControl requestCacheControl, ExecChain scope, ExecChain chain)] [ADD]
+
+
+============================================================
+File: httpclient5-cache/src/main/java/org/apache/hc/client5/http/impl/cache/CachingExecBase.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 5 members
+  Deleted[DELETE]: 6 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cache
+Class: public class CachingExecBase
+
+OVERVIEW:
+  Total Fields: 15
+  Total Constructors: 2
+  Total Methods: 25
+    - Public: 3
+    - Private: 0
+    - Protected: 0
+    - Package: 22
+
+FIELDS:
+  package final static boolean SUPPORTS_RANGE_AND_CONTENT_RANGE_HEADERS
+  package final AtomicLong cacheHits
+  package final AtomicLong cacheMisses
+  package final AtomicLong cacheUpdates
+  package final Map viaHeaders
+  package final ResponseCachingPolicy responseCachingPolicy
+  package final CacheValidityPolicy validityPolicy
+  package final CachedHttpResponseGenerator responseGenerator
+  package final CacheableRequestPolicy cacheableRequestPolicy
+  package final CachedResponseSuitabilityChecker suitabilityChecker
+  package final ResponseProtocolCompliance responseCompliance
+  package final RequestProtocolCompliance requestCompliance
+  package final CacheConfig cacheConfig
+  private static final Logger LOG
+  private static final TimeValue ONE_DAY
+
+CONSTRUCTORS:
+  [package CachingExecBase(CacheValidityPolicy validityPolicy, ResponseCachingPolicy responseCachingPolicy, CachedHttpResponseGenerator responseGenerator, CacheableRequestPolicy cacheableRequestPolicy, CachedResponseSuitabilityChecker suitabilityChecker, ResponseProtocolCompliance responseCompliance, RequestProtocolCompliance requestCompliance, CacheConfig config)]
+  [package CachingExecBase(CacheConfig config)]
+
+PUBLIC METHODS:
+  [public long getCacheHits()]
+  [public long getCacheMisses()]
+  [public long getCacheUpdates()]
+
+PACKAGE METHODS:
+  [package SimpleHttpResponse getFatallyNonCompliantResponse(HttpRequest request, HttpContext context)]
+  [package void recordCacheMiss(HttpHost target, HttpRequest request)]
+  [package void recordCacheHit(HttpHost target, HttpRequest request)]
+  [package void recordCacheFailure(HttpHost target, HttpRequest request)]
+  [package void recordCacheUpdate(HttpContext context)]
+  [package SimpleHttpResponse generateCachedResponse(HttpRequest request, HttpContext context, HttpCacheEntry entry, Instant now)] [DELETE]
+  [package SimpleHttpResponse handleRevalidationFailure(HttpRequest request, HttpContext context, HttpCacheEntry entry, Instant now)] [DELETE]
+  [package SimpleHttpResponse generateGatewayTimeout(HttpContext context)]
+  [package SimpleHttpResponse unvalidatedCacheHit(HttpRequest request, HttpContext context, HttpCacheEntry entry)]
+  [package boolean staleResponseNotAllowed(HttpRequest request, HttpCacheEntry entry, Instant now)] [DELETE]
+  [package boolean mayCallBackend(HttpRequest request)] [DELETE]
+  [package boolean explicitFreshnessRequest(HttpRequest request, HttpCacheEntry entry, Instant now)] [DELETE]
+  [package String generateViaHeader(HttpMessage msg)]
+  [package void setResponseStatus(HttpContext context, CacheResponseStatus value)]
+  [package boolean supportsRangeAndContentRangeHeaders()]
+  [package Instant getCurrentDate()]
+  [package boolean clientRequestsOurOptions(HttpRequest request)]
+  [package boolean revalidationResponseIsTooOld(HttpResponse backendResponse, HttpCacheEntry cacheEntry)]
+  [package boolean shouldSendNotModifiedResponse(HttpRequest request, HttpCacheEntry responseEntry)]
+  [package boolean staleIfErrorAppliesTo(int statusCode)]
+  [package void storeRequestIfModifiedSinceFor304Response(HttpRequest request, HttpResponse backendResponse)]
+  [package boolean requestContainsNoCacheDirective(HttpRequest request)] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cache
+Class: public class CachingExecBase
+
+OVERVIEW:
+  Total Fields: 15
+  Total Constructors: 2
+  Total Methods: 24
+    - Public: 3
+    - Private: 0
+    - Protected: 0
+    - Package: 21
+
+FIELDS:
+  package final static boolean SUPPORTS_RANGE_AND_CONTENT_RANGE_HEADERS
+  package final AtomicLong cacheHits
+  package final AtomicLong cacheMisses
+  package final AtomicLong cacheUpdates
+  package final Map viaHeaders
+  package final ResponseCachingPolicy responseCachingPolicy
+  package final CacheValidityPolicy validityPolicy
+  package final CachedHttpResponseGenerator responseGenerator
+  package final CacheableRequestPolicy cacheableRequestPolicy
+  package final CachedResponseSuitabilityChecker suitabilityChecker
+  package final ResponseProtocolCompliance responseCompliance
+  package final RequestProtocolCompliance requestCompliance
+  package final CacheConfig cacheConfig
+  private static final Logger LOG
+  private static final TimeValue ONE_DAY
+
+CONSTRUCTORS:
+  [package CachingExecBase(CacheValidityPolicy validityPolicy, ResponseCachingPolicy responseCachingPolicy, CachedHttpResponseGenerator responseGenerator, CacheableRequestPolicy cacheableRequestPolicy, CachedResponseSuitabilityChecker suitabilityChecker, ResponseProtocolCompliance responseCompliance, RequestProtocolCompliance requestCompliance, CacheConfig config)]
+  [package CachingExecBase(CacheConfig config)]
+
+PUBLIC METHODS:
+  [public long getCacheHits()]
+  [public long getCacheMisses()]
+  [public long getCacheUpdates()]
+
+PACKAGE METHODS:
+  [package SimpleHttpResponse getFatallyNonCompliantResponse(HttpRequest request, HttpContext context)]
+  [package void recordCacheMiss(HttpHost target, HttpRequest request)]
+  [package void recordCacheHit(HttpHost target, HttpRequest request)]
+  [package void recordCacheFailure(HttpHost target, HttpRequest request)]
+  [package void recordCacheUpdate(HttpContext context)]
+  [package SimpleHttpResponse generateCachedResponse(ResponseCacheControl responseCacheControl, HttpRequest request, HttpContext context, HttpCacheEntry entry, Instant now)] [ADD]
+  [package SimpleHttpResponse handleRevalidationFailure(RequestCacheControl requestCacheControl, ResponseCacheControl responseCacheControl, HttpRequest request, HttpContext context, HttpCacheEntry entry, Instant now)] [ADD]
+  [package SimpleHttpResponse generateGatewayTimeout(HttpContext context)]
+  [package SimpleHttpResponse unvalidatedCacheHit(HttpRequest request, HttpContext context, HttpCacheEntry entry)]
+  [package boolean staleResponseNotAllowed(RequestCacheControl requestCacheControl, ResponseCacheControl responseCacheControl, HttpCacheEntry entry, Instant now)] [ADD]
+  [package boolean mayCallBackend(RequestCacheControl cacheControl)] [ADD]
+  [package boolean explicitFreshnessRequest(RequestCacheControl requestCacheControl, ResponseCacheControl responseCacheControl, HttpCacheEntry entry, Instant now)] [ADD]
+  [package String generateViaHeader(HttpMessage msg)]
+  [package void setResponseStatus(HttpContext context, CacheResponseStatus value)]
+  [package boolean supportsRangeAndContentRangeHeaders()]
+  [package Instant getCurrentDate()]
+  [package boolean clientRequestsOurOptions(HttpRequest request)]
+  [package boolean revalidationResponseIsTooOld(HttpResponse backendResponse, HttpCacheEntry cacheEntry)]
+  [package boolean shouldSendNotModifiedResponse(HttpRequest request, HttpCacheEntry responseEntry)]
+  [package boolean staleIfErrorAppliesTo(int statusCode)]
+  [package void storeRequestIfModifiedSinceFor304Response(HttpRequest request, HttpResponse backendResponse)]
+
+
+============================================================
+File: httpclient5-cache/src/main/java/org/apache/hc/client5/http/impl/cache/ConditionalRequestBuilder.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cache
+Class: class ConditionalRequestBuilder
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 1
+  Total Methods: 3
+    - Public: 3
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final Factory messageCopier
+
+CONSTRUCTORS:
+  [package ConditionalRequestBuilder(Factory messageCopier)]
+
+PUBLIC METHODS:
+  [public T buildConditionalRequest(T request, HttpCacheEntry cacheEntry)] [DELETE]
+  [public T buildConditionalRequestFromVariants(T request, Map variants)]
+  [public T buildUnconditionalRequest(T request)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cache
+Class: class ConditionalRequestBuilder
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 1
+  Total Methods: 3
+    - Public: 3
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final Factory messageCopier
+
+CONSTRUCTORS:
+  [package ConditionalRequestBuilder(Factory messageCopier)]
+
+PUBLIC METHODS:
+  [public T buildConditionalRequest(ResponseCacheControl cacheControl, T request, HttpCacheEntry cacheEntry)] [ADD]
+  [public T buildConditionalRequestFromVariants(T request, Map variants)]
+  [public T buildUnconditionalRequest(T request)]
+
+
+============================================================
+File: httpclient5-cache/src/main/java/org/apache/hc/client5/http/impl/cache/ResponseCacheControl.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cache
+Class: final class ResponseCacheControl implements CacheControl
+
+OVERVIEW:
+  Total Fields: 11
+  Total Constructors: 1
+  Total Methods: 13
+    - Public: 12
+    - Private: 0
+    - Protected: 0
+    - Package: 1
+
+FIELDS:
+  private final long maxAge
+  private final long sharedMaxAge
+  private final boolean noCache
+  private final boolean noStore
+  private final boolean cachePrivate
+  private final boolean mustRevalidate
+  private final boolean proxyRevalidate
+  private final boolean cachePublic
+  private final long staleWhileRevalidate
+  private final long staleIfError
+  private final Set noCacheFields
+
+CONSTRUCTORS:
+  [package ResponseCacheControl(long maxAge, long sharedMaxAge, boolean mustRevalidate, boolean noCache, boolean noStore, boolean cachePrivate, boolean proxyRevalidate, boolean cachePublic, long staleWhileRevalidate, long staleIfError, Set noCacheFields)]
+
+PUBLIC METHODS:
+  [public long getMaxAge()]
+  [public long getSharedMaxAge()]
+  [public boolean isNoCache()]
+  [public boolean isNoStore()]
+  [public boolean isCachePrivate()]
+  [public boolean isMustRevalidate()]
+  [public boolean isProxyRevalidate()]
+  [public boolean isPublic()]
+  [public long getStaleWhileRevalidate()]
+  [public long getStaleIfError()]
+  [public Set getNoCacheFields()]
+  [public String toString()]
+
+PACKAGE METHODS:
+  [package static Builder create()] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cache
+Class: final class ResponseCacheControl implements CacheControl
+
+OVERVIEW:
+  Total Fields: 12
+  Total Constructors: 1
+  Total Methods: 14
+    - Public: 13
+    - Private: 0
+    - Protected: 0
+    - Package: 1
+
+FIELDS:
+  private final long maxAge
+  private final long sharedMaxAge
+  private final boolean noCache
+  private final boolean noStore
+  private final boolean cachePrivate
+  private final boolean mustRevalidate
+  private final boolean proxyRevalidate
+  private final boolean cachePublic
+  private final long staleWhileRevalidate
+  private final long staleIfError
+  private final Set noCacheFields
+  private final boolean undefined [ADD]
+
+CONSTRUCTORS:
+  [package ResponseCacheControl(long maxAge, long sharedMaxAge, boolean mustRevalidate, boolean noCache, boolean noStore, boolean cachePrivate, boolean proxyRevalidate, boolean cachePublic, long staleWhileRevalidate, long staleIfError, Set noCacheFields)]
+
+PUBLIC METHODS:
+  [public long getMaxAge()]
+  [public long getSharedMaxAge()]
+  [public boolean isNoCache()]
+  [public boolean isNoStore()]
+  [public boolean isCachePrivate()]
+  [public boolean isMustRevalidate()]
+  [public boolean isProxyRevalidate()]
+  [public boolean isPublic()]
+  [public long getStaleWhileRevalidate()]
+  [public long getStaleIfError()]
+  [public Set getNoCacheFields()]
+  [public boolean isUndefined()] [ADD]
+  [public String toString()]
+
+PACKAGE METHODS:
+  [package static Builder builder()] [ADD]
+
+
+============================================================
+File: httpclient5-cache/src/main/java/org/apache/hc/client5/http/impl/cache/ResponseCachingPolicy.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 7 members
+  Deleted[DELETE]: 10 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cache
+Class: class ResponseCachingPolicy
+
+OVERVIEW:
+  Total Fields: 10
+  Total Constructors: 2
+  Total Methods: 13
+    - Public: 4
+    - Private: 5
+    - Protected: 2
+    - Package: 2
+
+FIELDS:
+  private static final Duration DEFAULT_FRESHNESS_DURATION
+  private static final DateTimeFormatter FORMATTER
+  private final static Set CACHEABLE_STATUS_CODES
+  private static final Logger LOG
+  private final long maxObjectSizeBytes
+  private final boolean sharedCache
+  private final boolean neverCache1_0ResponsesWithQueryString
+  private final boolean neverCache1_1ResponsesWithQueryString
+  private final Set uncacheableStatusCodes
+  private final boolean staleIfErrorEnabled
+
+CONSTRUCTORS:
+  [public ResponseCachingPolicy(long maxObjectSizeBytes, boolean sharedCache, boolean neverCache1_0ResponsesWithQueryString, boolean allow303Caching, boolean neverCache1_1ResponsesWithQueryString)]
+  [public ResponseCachingPolicy(long maxObjectSizeBytes, boolean sharedCache, boolean neverCache1_0ResponsesWithQueryString, boolean allow303Caching, boolean neverCache1_1ResponsesWithQueryString, boolean staleIfErrorEnabled)]
+
+PUBLIC METHODS:
+  [public boolean isResponseCacheable(String httpMethod, HttpResponse response, ResponseCacheControl cacheControl)] [DELETE]
+  [public boolean isResponseCacheable(HttpRequest request, HttpResponse response)] [DELETE]
+  [public boolean isResponseCacheable(String httpMethod, HttpResponse response)] [DELETE]
+  [public boolean isResponseCacheable(HttpRequest request, HttpResponse response, ResponseCacheControl cacheControl)] [DELETE]
+
+PROTECTED METHODS:
+  [protected boolean isExplicitlyNonCacheable(ResponseCacheControl cacheControl)]
+  [protected boolean isExplicitlyCacheable(HttpResponse response, ResponseCacheControl cacheControl)] [DELETE]
+
+PACKAGE METHODS:
+  [package boolean isStaleIfErrorEnabled(HttpCacheEntry entry)] [DELETE]
+  [package boolean responseContainsNoCacheDirective(HttpCacheEntry entry)] [DELETE]
+
+PRIVATE METHODS:
+  [private boolean unknownStatusCode(int status)]
+  [private boolean expiresHeaderLessOrEqualToDateHeaderAndNoCacheControl(HttpResponse response, ResponseCacheControl cacheControl)] [DELETE]
+  [private boolean from1_0Origin(HttpResponse response)]
+  [private Duration calculateFreshnessLifetime(HttpResponse response, ResponseCacheControl cacheControl)] [DELETE]
+  [private ResponseCacheControl parseCacheControlHeader(MessageHeaders messageHeaders)] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cache
+Class: class ResponseCachingPolicy
+
+OVERVIEW:
+  Total Fields: 10
+  Total Constructors: 2
+  Total Methods: 10
+    - Public: 2
+    - Private: 4
+    - Protected: 2
+    - Package: 2
+
+FIELDS:
+  private static final Duration DEFAULT_FRESHNESS_DURATION
+  private static final DateTimeFormatter FORMATTER
+  private final static Set CACHEABLE_STATUS_CODES
+  private static final Logger LOG
+  private final long maxObjectSizeBytes
+  private final boolean sharedCache
+  private final boolean neverCache1_0ResponsesWithQueryString
+  private final boolean neverCache1_1ResponsesWithQueryString
+  private final Set uncacheableStatusCodes
+  private final boolean staleIfErrorEnabled
+
+CONSTRUCTORS:
+  [public ResponseCachingPolicy(long maxObjectSizeBytes, boolean sharedCache, boolean neverCache1_0ResponsesWithQueryString, boolean allow303Caching, boolean neverCache1_1ResponsesWithQueryString)]
+  [public ResponseCachingPolicy(long maxObjectSizeBytes, boolean sharedCache, boolean neverCache1_0ResponsesWithQueryString, boolean allow303Caching, boolean neverCache1_1ResponsesWithQueryString, boolean staleIfErrorEnabled)]
+
+PUBLIC METHODS:
+  [public boolean isResponseCacheable(ResponseCacheControl cacheControl, String httpMethod, HttpResponse response)] [ADD]
+  [public boolean isResponseCacheable(ResponseCacheControl cacheControl, HttpRequest request, HttpResponse response)] [ADD]
+
+PROTECTED METHODS:
+  [protected boolean isExplicitlyNonCacheable(ResponseCacheControl cacheControl)]
+  [protected boolean isExplicitlyCacheable(ResponseCacheControl cacheControl, HttpResponse response)] [ADD]
+
+PACKAGE METHODS:
+  [package boolean isStaleIfErrorEnabled(ResponseCacheControl cacheControl, HttpCacheEntry entry)] [ADD]
+  [package boolean responseContainsNoCacheDirective(ResponseCacheControl responseCacheControl, HttpCacheEntry entry)] [ADD]
+
+PRIVATE METHODS:
+  [private boolean unknownStatusCode(int status)]
+  [private boolean expiresHeaderLessOrEqualToDateHeaderAndNoCacheControl(ResponseCacheControl cacheControl, HttpResponse response)] [ADD]
+  [private boolean from1_0Origin(HttpResponse response)]
+  [private Duration calculateFreshnessLifetime(ResponseCacheControl cacheControl, HttpResponse response)] [ADD]
+
+
+============================================================
+File: httpclient5-cache/src/test/java/org/apache/hc/client5/http/impl/cache/TestCacheValidityPolicy.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 0 members
+  Deleted[DELETE]: 5 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cache
+Class: public class TestCacheValidityPolicy
+
+OVERVIEW:
+  Total Fields: 6
+  Total Constructors: 0
+  Total Methods: 44
+    - Public: 44
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private CacheValidityPolicy impl
+  private Instant now
+  private Instant oneSecondAgo
+  private Instant sixSecondsAgo
+  private Instant tenSecondsAgo
+  private Instant elevenSecondsAgo
+
+PUBLIC METHODS:
+  [public void setUp()]
+  [public void testApparentAgeIsMaxIntIfDateHeaderNotPresent()]
+  [public void testApparentAgeIsResponseReceivedTimeLessDateHeader()]
+  [public void testNegativeApparentAgeIsBroughtUpToZero()]
+  [public void testCorrectedReceivedAgeIsAgeHeaderIfLarger()]
+  [public void testCorrectedReceivedAgeIsApparentAgeIfLarger()]
+  [public void testResponseDelayIsDifferenceBetweenResponseAndRequestTimes()]
+  [public void testCorrectedInitialAgeIsCorrectedReceivedAgePlusResponseDelay()]
+  [public void testResidentTimeSecondsIsTimeSinceResponseTime()]
+  [public void testCurrentAgeIsCorrectedInitialAgePlusResidentTime()]
+  [public void testFreshnessLifetimeIsSMaxAgeIfPresent()]
+  [public void testFreshnessLifetimeIsMaxAgeIfPresent()]
+  [public void testFreshnessLifetimeIsMostRestrictiveOfMaxAgeAndSMaxAge()]
+  [public void testFreshnessLifetimeIsMaxAgeEvenIfExpiresIsPresent()]
+  [public void testFreshnessLifetimeIsSMaxAgeEvenIfExpiresIsPresent()]
+  [public void testFreshnessLifetimeIsFromExpiresHeaderIfNoMaxAge()]
+  [public void testHeuristicFreshnessLifetime()]
+  [public void testHeuristicFreshnessLifetimeDefaultsProperly()]
+  [public void testHeuristicFreshnessLifetimeIsNonNegative()]
+  [public void testResponseIsFreshIfFreshnessLifetimeExceedsCurrentAge()]
+  [public void testResponseIsNotFreshIfFreshnessLifetimeEqualsCurrentAge()]
+  [public void testResponseIsNotFreshIfCurrentAgeExceedsFreshnessLifetime()]
+  [public void testCacheEntryIsRevalidatableIfHeadersIncludeETag()]
+  [public void testCacheEntryIsRevalidatableIfHeadersIncludeLastModifiedDate()]
+  [public void testCacheEntryIsNotRevalidatableIfNoAppropriateHeaders()]
+  [public void testMissingContentLengthDoesntInvalidateEntry()]
+  [public void testCorrectContentLengthDoesntInvalidateEntry()]
+  [public void testWrongContentLengthInvalidatesEntry()]
+  [public void testNullResourceInvalidatesEntry()]
+  [public void testNegativeAgeHeaderValueReturnsMaxAge()]
+  [public void testMalformedAgeHeaderValueReturnsMaxAge()]
+  [public void testMalformedCacheControlMaxAgeHeaderReturnsZero()] [DELETE]
+  [public void testMustRevalidateIsFalseIfDirectiveNotPresent()] [DELETE]
+  [public void testMustRevalidateIsTrueWhenDirectiveIsPresent()] [DELETE]
+  [public void testProxyRevalidateIsFalseIfDirectiveNotPresent()] [DELETE]
+  [public void testProxyRevalidateIsTrueWhenDirectiveIsPresent()] [DELETE]
+  [public void testMayReturnStaleIfErrorInResponseIsTrueWithinStaleness()]
+  [public void testMayReturnStaleIfErrorInRequestIsTrueWithinStaleness()]
+  [public void testMayNotReturnStaleIfErrorInResponseAndAfterResponseWindow()]
+  [public void testMayNotReturnStaleIfErrorInResponseAndAfterRequestWindow()]
+  [public void testMayReturnStaleWhileRevalidatingIsFalseWhenDirectiveIsAbsent()]
+  [public void testMayReturnStaleWhileRevalidatingIsTrueWhenWithinStaleness()]
+  [public void testMayReturnStaleWhileRevalidatingIsFalseWhenPastStaleness()]
+  [public void testMayReturnStaleWhileRevalidatingIsFalseWhenDirectiveEmpty()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cache
+Class: public class TestCacheValidityPolicy
+
+OVERVIEW:
+  Total Fields: 6
+  Total Constructors: 0
+  Total Methods: 39
+    - Public: 39
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private CacheValidityPolicy impl
+  private Instant now
+  private Instant oneSecondAgo
+  private Instant sixSecondsAgo
+  private Instant tenSecondsAgo
+  private Instant elevenSecondsAgo
+
+PUBLIC METHODS:
+  [public void setUp()]
+  [public void testApparentAgeIsMaxIntIfDateHeaderNotPresent()]
+  [public void testApparentAgeIsResponseReceivedTimeLessDateHeader()]
+  [public void testNegativeApparentAgeIsBroughtUpToZero()]
+  [public void testCorrectedReceivedAgeIsAgeHeaderIfLarger()]
+  [public void testCorrectedReceivedAgeIsApparentAgeIfLarger()]
+  [public void testResponseDelayIsDifferenceBetweenResponseAndRequestTimes()]
+  [public void testCorrectedInitialAgeIsCorrectedReceivedAgePlusResponseDelay()]
+  [public void testResidentTimeSecondsIsTimeSinceResponseTime()]
+  [public void testCurrentAgeIsCorrectedInitialAgePlusResidentTime()]
+  [public void testFreshnessLifetimeIsSMaxAgeIfPresent()]
+  [public void testFreshnessLifetimeIsMaxAgeIfPresent()]
+  [public void testFreshnessLifetimeIsMostRestrictiveOfMaxAgeAndSMaxAge()]
+  [public void testFreshnessLifetimeIsMaxAgeEvenIfExpiresIsPresent()]
+  [public void testFreshnessLifetimeIsSMaxAgeEvenIfExpiresIsPresent()]
+  [public void testFreshnessLifetimeIsFromExpiresHeaderIfNoMaxAge()]
+  [public void testHeuristicFreshnessLifetime()]
+  [public void testHeuristicFreshnessLifetimeDefaultsProperly()]
+  [public void testHeuristicFreshnessLifetimeIsNonNegative()]
+  [public void testResponseIsFreshIfFreshnessLifetimeExceedsCurrentAge()]
+  [public void testResponseIsNotFreshIfFreshnessLifetimeEqualsCurrentAge()]
+  [public void testResponseIsNotFreshIfCurrentAgeExceedsFreshnessLifetime()]
+  [public void testCacheEntryIsRevalidatableIfHeadersIncludeETag()]
+  [public void testCacheEntryIsRevalidatableIfHeadersIncludeLastModifiedDate()]
+  [public void testCacheEntryIsNotRevalidatableIfNoAppropriateHeaders()]
+  [public void testMissingContentLengthDoesntInvalidateEntry()]
+  [public void testCorrectContentLengthDoesntInvalidateEntry()]
+  [public void testWrongContentLengthInvalidatesEntry()]
+  [public void testNullResourceInvalidatesEntry()]
+  [public void testNegativeAgeHeaderValueReturnsMaxAge()]
+  [public void testMalformedAgeHeaderValueReturnsMaxAge()]
+  [public void testMayReturnStaleIfErrorInResponseIsTrueWithinStaleness()]
+  [public void testMayReturnStaleIfErrorInRequestIsTrueWithinStaleness()]
+  [public void testMayNotReturnStaleIfErrorInResponseAndAfterResponseWindow()]
+  [public void testMayNotReturnStaleIfErrorInResponseAndAfterRequestWindow()]
+  [public void testMayReturnStaleWhileRevalidatingIsFalseWhenDirectiveIsAbsent()]
+  [public void testMayReturnStaleWhileRevalidatingIsTrueWhenWithinStaleness()]
+  [public void testMayReturnStaleWhileRevalidatingIsFalseWhenPastStaleness()]
+  [public void testMayReturnStaleWhileRevalidatingIsFalseWhenDirectiveEmpty()]
+
+
+============================================================
+File: httpclient5-cache/src/test/java/org/apache/hc/client5/http/impl/cache/TestCachedResponseSuitabilityChecker.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cache
+Class: public class TestCachedResponseSuitabilityChecker
+
+OVERVIEW:
+  Total Fields: 8
+  Total Constructors: 0
+  Total Methods: 21
+    - Public: 20
+    - Private: 1
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private Instant now
+  private Instant elevenSecondsAgo
+  private Instant tenSecondsAgo
+  private Instant nineSecondsAgo
+  private HttpHost host [DELETE]
+  private HttpRequest request
+  private HttpCacheEntry entry
+  private CachedResponseSuitabilityChecker impl
+
+PUBLIC METHODS:
+  [public void setUp()]
+  [public void testNotSuitableIfContentLengthHeaderIsWrong()]
+  [public void testSuitableIfCacheEntryIsFresh()]
+  [public void testNotSuitableIfCacheEntryIsNotFresh()]
+  [public void testNotSuitableIfRequestHasNoCache()]
+  [public void testNotSuitableIfAgeExceedsRequestMaxAge()]
+  [public void testSuitableIfFreshAndAgeIsUnderRequestMaxAge()]
+  [public void testSuitableIfFreshAndFreshnessLifetimeGreaterThanRequestMinFresh()]
+  [public void testNotSuitableIfFreshnessLifetimeLessThanRequestMinFresh()]
+  [public void testSuitableEvenIfStaleButPermittedByRequestMaxStale()]
+  [public void testNotSuitableIfStaleButTooStaleForRequestMaxStale()]
+  [public void testSuitableIfCacheEntryIsHeuristicallyFreshEnough()]
+  [public void testSuitableIfCacheEntryIsHeuristicallyFreshEnoughByDefault()]
+  [public void testSuitableIfRequestMethodisHEAD()]
+  [public void testNotSuitableIfRequestMethodIsGETAndEntryResourceIsNull()]
+  [public void testNotSuitableForGETIfEntryDoesNotSpecifyARequestMethodOrEntity()]
+  [public void testSuitableForGETIfEntryDoesNotSpecifyARequestMethodButContainsEntity()]
+  [public void testSuitableForGETIfHeadResponseCachingEnabledAndEntryDoesNotSpecifyARequestMethodButContains204Response()]
+  [public void testSuitableForHEADIfHeadResponseCachingEnabledAndEntryDoesNotSpecifyARequestMethod()]
+  [public void testNotSuitableIfGetRequestWithHeadCacheEntry()]
+
+PRIVATE METHODS:
+  [private HttpCacheEntry getEntry(Header headers)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cache
+Class: public class TestCachedResponseSuitabilityChecker
+
+OVERVIEW:
+  Total Fields: 9
+  Total Constructors: 0
+  Total Methods: 21
+    - Public: 20
+    - Private: 1
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private Instant now
+  private Instant elevenSecondsAgo
+  private Instant tenSecondsAgo
+  private Instant nineSecondsAgo
+  private HttpRequest request
+  private HttpCacheEntry entry
+  private RequestCacheControl requestCacheControl [ADD]
+  private ResponseCacheControl responseCacheControl [ADD]
+  private CachedResponseSuitabilityChecker impl
+
+PUBLIC METHODS:
+  [public void setUp()]
+  [public void testNotSuitableIfContentLengthHeaderIsWrong()]
+  [public void testSuitableIfCacheEntryIsFresh()]
+  [public void testNotSuitableIfCacheEntryIsNotFresh()]
+  [public void testNotSuitableIfRequestHasNoCache()]
+  [public void testNotSuitableIfAgeExceedsRequestMaxAge()]
+  [public void testSuitableIfFreshAndAgeIsUnderRequestMaxAge()]
+  [public void testSuitableIfFreshAndFreshnessLifetimeGreaterThanRequestMinFresh()]
+  [public void testNotSuitableIfFreshnessLifetimeLessThanRequestMinFresh()]
+  [public void testSuitableEvenIfStaleButPermittedByRequestMaxStale()]
+  [public void testNotSuitableIfStaleButTooStaleForRequestMaxStale()]
+  [public void testSuitableIfCacheEntryIsHeuristicallyFreshEnough()]
+  [public void testSuitableIfCacheEntryIsHeuristicallyFreshEnoughByDefault()]
+  [public void testSuitableIfRequestMethodisHEAD()]
+  [public void testNotSuitableIfRequestMethodIsGETAndEntryResourceIsNull()]
+  [public void testNotSuitableForGETIfEntryDoesNotSpecifyARequestMethodOrEntity()]
+  [public void testSuitableForGETIfEntryDoesNotSpecifyARequestMethodButContainsEntity()]
+  [public void testSuitableForGETIfHeadResponseCachingEnabledAndEntryDoesNotSpecifyARequestMethodButContains204Response()]
+  [public void testSuitableForHEADIfHeadResponseCachingEnabledAndEntryDoesNotSpecifyARequestMethod()]
+  [public void testNotSuitableIfGetRequestWithHeadCacheEntry()]
+
+PRIVATE METHODS:
+  [private HttpCacheEntry getEntry(Header headers)]
+
+
+============================================================
+File: httpclient5-cache/src/test/java/org/apache/hc/client5/http/impl/cache/TestResponseCachingPolicy.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 5 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cache
+Class: public class TestResponseCachingPolicy
+
+OVERVIEW:
+  Total Fields: 8
+  Total Constructors: 0
+  Total Methods: 109
+    - Public: 102
+    - Private: 1
+    - Protected: 0
+    - Package: 6
+
+FIELDS:
+  private static final ProtocolVersion HTTP_1_1 [DELETE]
+  private ResponseCachingPolicy policy
+  private HttpResponse response
+  private HttpRequest request
+  private final int acceptableCodes
+  private Instant now
+  private Instant tenSecondsFromNow
+  private Instant sixSecondsAgo
+
+PUBLIC METHODS:
+  [public void setUp()]
+  [public void testIsGetCacheable()]
+  [public void testIsHeadCacheable()]
+  [public void testResponsesToRequestsWithAuthorizationHeadersAreNotCacheableBySharedCache()]
+  [public void testResponsesToRequestsWithAuthorizationHeadersAreCacheableByNonSharedCache()]
+  [public void testAuthorizedResponsesWithSMaxAgeAreCacheable()]
+  [public void testAuthorizedResponsesWithMustRevalidateAreCacheable()]
+  [public void testAuthorizedResponsesWithCacheControlPublicAreCacheable()]
+  [public void testAuthorizedResponsesWithCacheControlMaxAgeAreNotCacheable()]
+  [public void test203ResponseCodeIsCacheable()]
+  [public void test206ResponseCodeIsNotCacheable()]
+  [public void test206ResponseCodeIsNotCacheableUsingSharedPublicCache()]
+  [public void test300ResponseCodeIsCacheable()]
+  [public void test301ResponseCodeIsCacheable()]
+  [public void test410ResponseCodeIsCacheable()]
+  [public void testPlain302ResponseCodeIsNotCacheable()]
+  [public void testPlain303ResponseCodeIsNotCacheableUnderDefaultBehavior()]
+  [public void testPlain303ResponseCodeIsNotCacheableEvenIf303CachingEnabled()]
+  [public void testPlain307ResponseCodeIsNotCacheable()]
+  [public void testNon206WithExplicitExpiresIsCacheable()]
+  [public void testNon206WithMaxAgeIsCacheable()]
+  [public void testMalformedHeaderValue()] [DELETE]
+  [public void testNullHeaderValue()] [DELETE]
+  [public void testMultipleHeaderValue()] [DELETE]
+  [public void testMissingCacheControlHeader()]
+  [public void testNon206WithSMaxAgeIsCacheable()]
+  [public void testNon206WithMustRevalidateIsCacheable()]
+  [public void testNon206WithProxyRevalidateIsCacheable()]
+  [public void testNon206WithPublicCacheControlIsCacheable()]
+  [public void testNon206WithPrivateCacheControlIsNotCacheableBySharedCache()]
+  [public void test200ResponseWithPrivateCacheControlIsCacheableByNonSharedCache()]
+  [public void testIsGetWithNoCacheCacheable()]
+  [public void testIsHeadWithNoCacheCacheable()]
+  [public void testIsGetWithNoStoreCacheable()]
+  [public void testIsHeadWithNoStoreCacheable()]
+  [public void testIsGetWithNoStoreEmbeddedInListCacheable()]
+  [public void testIsHeadWithNoStoreEmbeddedInListCacheable()]
+  [public void testIsGetWithNoCacheEmbeddedInListCacheable()]
+  [public void testIsHeadWithNoCacheEmbeddedInListCacheable()]
+  [public void testIsGetWithNoCacheEmbeddedInListAfterFirstHeaderCacheable()]
+  [public void testIsHeadWithNoCacheEmbeddedInListAfterFirstHeaderCacheable()]
+  [public void testIsGetWithNoStoreEmbeddedInListAfterFirstHeaderCacheable()]
+  [public void testIsHeadWithNoStoreEmbeddedInListAfterFirstHeaderCacheable()]
+  [public void testIsGetWithAnyCacheControlCacheable()]
+  [public void testIsHeadWithAnyCacheControlCacheable()]
+  [public void testIsGetWithout200Cacheable()]
+  [public void testIsHeadWithout200Cacheable()]
+  [public void testVaryStarIsNotCacheable()]
+  [public void testVaryStarIsNotCacheableUsingSharedPublicCache()]
+  [public void testIsGetWithVaryHeaderCacheable()]
+  [public void testIsHeadWithVaryHeaderCacheable()]
+  [public void testIsArbitraryMethodCacheable()]
+  [public void testIsArbitraryMethodCacheableUsingSharedPublicCache()]
+  [public void testResponsesToRequestsWithNoStoreAreNotCacheable()] [DELETE]
+  [public void testResponsesWithMultipleAgeHeadersAreNotCacheable()]
+  [public void testResponsesWithMultipleAgeHeadersAreNotCacheableUsingSharedPublicCache()]
+  [public void testResponsesWithMultipleDateHeadersAreNotCacheable()]
+  [public void testResponsesWithMultipleDateHeadersAreNotCacheableUsingSharedPublicCache()]
+  [public void testResponsesWithMalformedDateHeadersAreNotCacheable()]
+  [public void testResponsesWithMalformedDateHeadersAreNotCacheableUsingSharedPublicCache()]
+  [public void testResponsesWithMultipleExpiresHeadersAreNotCacheable()]
+  [public void testResponsesWithMultipleExpiresHeadersAreNotCacheableUsingSharedPublicCache()]
+  [public void testResponsesWithoutDateHeadersAreNotCacheable()]
+  [public void testResponseThatHasTooMuchContentIsNotCacheable()]
+  [public void testResponseThatHasTooMuchContentIsNotCacheableUsingSharedPublicCache()]
+  [public void testResponsesThatAreSmallEnoughAreCacheable()]
+  [public void testResponsesToGETWithQueryParamsButNoExplicitCachingAreNotCacheable()]
+  [public void testResponsesToHEADWithQueryParamsButNoExplicitCachingAreNotCacheable()]
+  [public void testResponsesToGETWithQueryParamsButNoExplicitCachingAreNotCacheableEvenWhen1_0QueryCachingDisabled()]
+  [public void testResponsesToHEADWithQueryParamsButNoExplicitCachingAreNotCacheableEvenWhen1_0QueryCachingDisabled()]
+  [public void testResponsesToGETWithQueryParamsAndExplicitCachingAreCacheable()]
+  [public void testResponsesToHEADWithQueryParamsAndExplicitCachingAreCacheable()]
+  [public void testResponsesToGETWithQueryParamsAndExplicitCachingAreCacheableEvenWhen1_0QueryCachingDisabled()]
+  [public void testResponsesToHEADWithQueryParamsAndExplicitCachingAreCacheableEvenWhen1_0QueryCachingDisabled()]
+  [public void getsWithQueryParametersDirectlyFrom1_0OriginsAreNotCacheable()]
+  [public void headsWithQueryParametersDirectlyFrom1_0OriginsAreNotCacheable()]
+  [public void getsWithQueryParametersDirectlyFrom1_0OriginsAreNotCacheableEvenWithSetting()]
+  [public void headsWithQueryParametersDirectlyFrom1_0OriginsAreNotCacheableEvenWithSetting()]
+  [public void getsWithQueryParametersDirectlyFrom1_0OriginsAreCacheableWithExpires()]
+  [public void headsWithQueryParametersDirectlyFrom1_0OriginsAreCacheableWithExpires()]
+  [public void getsWithQueryParametersDirectlyFrom1_0OriginsCanBeNotCacheableEvenWithExpires()]
+  [public void headsWithQueryParametersDirectlyFrom1_0OriginsCanBeNotCacheableEvenWithExpires()]
+  [public void getsWithQueryParametersFrom1_0OriginsViaProxiesAreNotCacheable()]
+  [public void headsWithQueryParametersFrom1_0OriginsViaProxiesAreNotCacheable()]
+  [public void getsWithQueryParametersFrom1_0OriginsViaProxiesAreCacheableWithExpires()]
+  [public void headsWithQueryParametersFrom1_0OriginsViaProxiesAreCacheableWithExpires()]
+  [public void getsWithQueryParametersFrom1_0OriginsViaProxiesCanNotBeCacheableEvenWithExpires()]
+  [public void headsWithQueryParametersFrom1_0OriginsViaProxiesCanNotBeCacheableEvenWithExpires()]
+  [public void getsWithQueryParametersFrom1_0OriginsViaExplicitProxiesAreCacheableWithExpires()]
+  [public void headsWithQueryParametersFrom1_0OriginsViaExplicitProxiesAreCacheableWithExpires()]
+  [public void getsWithQueryParametersFrom1_0OriginsViaExplicitProxiesCanNotBeCacheableEvenWithExpires()]
+  [public void headsWithQueryParametersFrom1_0OriginsViaExplicitProxiesCanNotBeCacheableEvenWithExpires()]
+  [public void getsWithQueryParametersFrom1_1OriginsVia1_0ProxiesAreCacheableWithExpires()]
+  [public void headsWithQueryParametersFrom1_1OriginsVia1_0ProxiesAreCacheableWithExpires()]
+  [public void notCacheableIfExpiresEqualsDateAndNoCacheControl()]
+  [public void notCacheableIfExpiresPrecedesDateAndNoCacheControl()]
+  [public void test302WithExplicitCachingHeaders()]
+  [public void test303WithExplicitCachingHeadersUnderDefaultBehavior()]
+  [public void test303WithExplicitCachingHeadersWhenPermittedByConfig()]
+  [public void test307WithExplicitCachingHeaders()]
+  [public void otherStatusCodesAreCacheableWithExplicitCachingHeaders()]
+  [public void testIsResponseCacheable()]
+
+PACKAGE METHODS:
+  [package void testIsResponseCacheableNullCacheControl()]
+  [package void testIsResponseCacheableNotNullCacheControlSmaxAge60()]
+  [package void testIsResponseCacheableNotNullCacheControlMaxAge60()]
+  [package void testIsResponseCacheableNotExsiresAndDate()]
+  [package void testIsResponseCacheableNoCache()]
+  [package void testIsResponseCacheableNoStore()]
+
+PRIVATE METHODS:
+  [private int getRandomStatus()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cache
+Class: public class TestResponseCachingPolicy
+
+OVERVIEW:
+  Total Fields: 8
+  Total Constructors: 0
+  Total Methods: 105
+    - Public: 98
+    - Private: 1
+    - Protected: 0
+    - Package: 6
+
+FIELDS:
+  private ResponseCachingPolicy policy
+  private HttpResponse response
+  private HttpRequest request
+  private final int acceptableCodes
+  private Instant now
+  private Instant tenSecondsFromNow
+  private Instant sixSecondsAgo
+  private ResponseCacheControl responseCacheControl [ADD]
+
+PUBLIC METHODS:
+  [public void setUp()]
+  [public void testIsGetCacheable()]
+  [public void testIsHeadCacheable()]
+  [public void testResponsesToRequestsWithAuthorizationHeadersAreNotCacheableBySharedCache()]
+  [public void testResponsesToRequestsWithAuthorizationHeadersAreCacheableByNonSharedCache()]
+  [public void testAuthorizedResponsesWithSMaxAgeAreCacheable()]
+  [public void testAuthorizedResponsesWithMustRevalidateAreCacheable()]
+  [public void testAuthorizedResponsesWithCacheControlPublicAreCacheable()]
+  [public void testAuthorizedResponsesWithCacheControlMaxAgeAreNotCacheable()]
+  [public void test203ResponseCodeIsCacheable()]
+  [public void test206ResponseCodeIsNotCacheable()]
+  [public void test206ResponseCodeIsNotCacheableUsingSharedPublicCache()]
+  [public void test300ResponseCodeIsCacheable()]
+  [public void test301ResponseCodeIsCacheable()]
+  [public void test410ResponseCodeIsCacheable()]
+  [public void testPlain302ResponseCodeIsNotCacheable()]
+  [public void testPlain303ResponseCodeIsNotCacheableUnderDefaultBehavior()]
+  [public void testPlain303ResponseCodeIsNotCacheableEvenIf303CachingEnabled()]
+  [public void testPlain307ResponseCodeIsNotCacheable()]
+  [public void testNon206WithExplicitExpiresIsCacheable()]
+  [public void testNon206WithMaxAgeIsCacheable()]
+  [public void testMissingCacheControlHeader()]
+  [public void testNon206WithSMaxAgeIsCacheable()]
+  [public void testNon206WithMustRevalidateIsCacheable()]
+  [public void testNon206WithProxyRevalidateIsCacheable()]
+  [public void testNon206WithPublicCacheControlIsCacheable()]
+  [public void testNon206WithPrivateCacheControlIsNotCacheableBySharedCache()]
+  [public void test200ResponseWithPrivateCacheControlIsCacheableByNonSharedCache()]
+  [public void testIsGetWithNoCacheCacheable()]
+  [public void testIsHeadWithNoCacheCacheable()]
+  [public void testIsGetWithNoStoreCacheable()]
+  [public void testIsHeadWithNoStoreCacheable()]
+  [public void testIsGetWithNoStoreEmbeddedInListCacheable()]
+  [public void testIsHeadWithNoStoreEmbeddedInListCacheable()]
+  [public void testIsGetWithNoCacheEmbeddedInListCacheable()]
+  [public void testIsHeadWithNoCacheEmbeddedInListCacheable()]
+  [public void testIsGetWithNoCacheEmbeddedInListAfterFirstHeaderCacheable()]
+  [public void testIsHeadWithNoCacheEmbeddedInListAfterFirstHeaderCacheable()]
+  [public void testIsGetWithNoStoreEmbeddedInListAfterFirstHeaderCacheable()]
+  [public void testIsHeadWithNoStoreEmbeddedInListAfterFirstHeaderCacheable()]
+  [public void testIsGetWithAnyCacheControlCacheable()]
+  [public void testIsHeadWithAnyCacheControlCacheable()]
+  [public void testIsGetWithout200Cacheable()]
+  [public void testIsHeadWithout200Cacheable()]
+  [public void testVaryStarIsNotCacheable()]
+  [public void testVaryStarIsNotCacheableUsingSharedPublicCache()]
+  [public void testIsGetWithVaryHeaderCacheable()]
+  [public void testIsHeadWithVaryHeaderCacheable()]
+  [public void testIsArbitraryMethodCacheable()]
+  [public void testIsArbitraryMethodCacheableUsingSharedPublicCache()]
+  [public void testResponsesWithMultipleAgeHeadersAreNotCacheable()]
+  [public void testResponsesWithMultipleAgeHeadersAreNotCacheableUsingSharedPublicCache()]
+  [public void testResponsesWithMultipleDateHeadersAreNotCacheable()]
+  [public void testResponsesWithMultipleDateHeadersAreNotCacheableUsingSharedPublicCache()]
+  [public void testResponsesWithMalformedDateHeadersAreNotCacheable()]
+  [public void testResponsesWithMalformedDateHeadersAreNotCacheableUsingSharedPublicCache()]
+  [public void testResponsesWithMultipleExpiresHeadersAreNotCacheable()]
+  [public void testResponsesWithMultipleExpiresHeadersAreNotCacheableUsingSharedPublicCache()]
+  [public void testResponsesWithoutDateHeadersAreNotCacheable()]
+  [public void testResponseThatHasTooMuchContentIsNotCacheable()]
+  [public void testResponseThatHasTooMuchContentIsNotCacheableUsingSharedPublicCache()]
+  [public void testResponsesThatAreSmallEnoughAreCacheable()]
+  [public void testResponsesToGETWithQueryParamsButNoExplicitCachingAreNotCacheable()]
+  [public void testResponsesToHEADWithQueryParamsButNoExplicitCachingAreNotCacheable()]
+  [public void testResponsesToGETWithQueryParamsButNoExplicitCachingAreNotCacheableEvenWhen1_0QueryCachingDisabled()]
+  [public void testResponsesToHEADWithQueryParamsButNoExplicitCachingAreNotCacheableEvenWhen1_0QueryCachingDisabled()]
+  [public void testResponsesToGETWithQueryParamsAndExplicitCachingAreCacheable()]
+  [public void testResponsesToHEADWithQueryParamsAndExplicitCachingAreCacheable()]
+  [public void testResponsesToGETWithQueryParamsAndExplicitCachingAreCacheableEvenWhen1_0QueryCachingDisabled()]
+  [public void testResponsesToHEADWithQueryParamsAndExplicitCachingAreCacheableEvenWhen1_0QueryCachingDisabled()]
+  [public void getsWithQueryParametersDirectlyFrom1_0OriginsAreNotCacheable()]
+  [public void headsWithQueryParametersDirectlyFrom1_0OriginsAreNotCacheable()]
+  [public void getsWithQueryParametersDirectlyFrom1_0OriginsAreNotCacheableEvenWithSetting()]
+  [public void headsWithQueryParametersDirectlyFrom1_0OriginsAreNotCacheableEvenWithSetting()]
+  [public void getsWithQueryParametersDirectlyFrom1_0OriginsAreCacheableWithExpires()]
+  [public void headsWithQueryParametersDirectlyFrom1_0OriginsAreCacheableWithExpires()]
+  [public void getsWithQueryParametersDirectlyFrom1_0OriginsCanBeNotCacheableEvenWithExpires()]
+  [public void headsWithQueryParametersDirectlyFrom1_0OriginsCanBeNotCacheableEvenWithExpires()]
+  [public void getsWithQueryParametersFrom1_0OriginsViaProxiesAreNotCacheable()]
+  [public void headsWithQueryParametersFrom1_0OriginsViaProxiesAreNotCacheable()]
+  [public void getsWithQueryParametersFrom1_0OriginsViaProxiesAreCacheableWithExpires()]
+  [public void headsWithQueryParametersFrom1_0OriginsViaProxiesAreCacheableWithExpires()]
+  [public void getsWithQueryParametersFrom1_0OriginsViaProxiesCanNotBeCacheableEvenWithExpires()]
+  [public void headsWithQueryParametersFrom1_0OriginsViaProxiesCanNotBeCacheableEvenWithExpires()]
+  [public void getsWithQueryParametersFrom1_0OriginsViaExplicitProxiesAreCacheableWithExpires()]
+  [public void headsWithQueryParametersFrom1_0OriginsViaExplicitProxiesAreCacheableWithExpires()]
+  [public void getsWithQueryParametersFrom1_0OriginsViaExplicitProxiesCanNotBeCacheableEvenWithExpires()]
+  [public void headsWithQueryParametersFrom1_0OriginsViaExplicitProxiesCanNotBeCacheableEvenWithExpires()]
+  [public void getsWithQueryParametersFrom1_1OriginsVia1_0ProxiesAreCacheableWithExpires()]
+  [public void headsWithQueryParametersFrom1_1OriginsVia1_0ProxiesAreCacheableWithExpires()]
+  [public void notCacheableIfExpiresEqualsDateAndNoCacheControl()]
+  [public void notCacheableIfExpiresPrecedesDateAndNoCacheControl()]
+  [public void test302WithExplicitCachingHeaders()]
+  [public void test303WithExplicitCachingHeadersUnderDefaultBehavior()]
+  [public void test303WithExplicitCachingHeadersWhenPermittedByConfig()]
+  [public void test307WithExplicitCachingHeaders()]
+  [public void otherStatusCodesAreCacheableWithExplicitCachingHeaders()]
+  [public void testIsResponseCacheable()]
+
+PACKAGE METHODS:
+  [package void testIsResponseCacheableNullCacheControl()]
+  [package void testIsResponseCacheableNotNullCacheControlSmaxAge60()]
+  [package void testIsResponseCacheableNotNullCacheControlMaxAge60()]
+  [package void testIsResponseCacheableNotExsiresAndDate()]
+  [package void testIsResponseCacheableNoCache()]
+  [package void testIsResponseCacheableNoStore()]
+
+PRIVATE METHODS:
+  [private int getRandomStatus()]
+

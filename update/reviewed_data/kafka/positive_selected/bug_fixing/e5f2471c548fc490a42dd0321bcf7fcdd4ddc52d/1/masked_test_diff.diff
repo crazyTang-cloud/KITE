@@ -1,0 +1,151 @@
+diff --git a/streams/src/test/java/org/apache/kafka/streams/processor/internals/GlobalStateManagerImplTest.java b/streams/src/test/java/org/apache/kafka/streams/processor/internals/GlobalStateManagerImplTest.java
+index 0000000..1111111 100644
+--- a/streams/src/test/java/org/apache/kafka/streams/processor/internals/GlobalStateManagerImplTest.java
++++ b/streams/src/test/java/org/apache/kafka/streams/processor/internals/GlobalStateManagerImplTest.java
+         stateManager.initialize(context);
+ 
+         try {
+-            stateManager.register(new NoOpReadOnlyStore<>("not-in-topology"), false, new TheStateRestoreCallback());
++            stateManager.register(new NoOpReadOnlyStore<>("not-in-topology"), new TheStateRestoreCallback());
+             fail("should have raised an illegal argument exception as store is not in the topology");
+         } catch (final IllegalArgumentException e) {
+             // pass
+@@ -180,7 +180,7 @@
+     public void shouldThrowStreamsExceptionIfNoPartitionsFoundForStore() {
+         stateManager.initialize(context);
+         try {
+-            stateManager.register(store1, false, new TheStateRestoreCallback());
++            stateManager.register(store1, new TheStateRestoreCallback());
+             fail("Should have raised a StreamsException as there are no partition for the store");
+         } catch (final StreamsException e) {
+             // pass
+@@ -194,7 +194,7 @@
+         stateManager.initialize(context);
+ 
+         final TheStateRestoreCallback stateRestoreCallback = new TheStateRestoreCallback();
+-        stateManager.register(store1, false, stateRestoreCallback);
++        stateManager.register(store1, stateRestoreCallback);
+         assertEquals(2, stateRestoreCallback.restored.size());
+     }
+ 
+@@ -226,7 +226,7 @@
+ 
+         stateManager.initialize(context);
+         final TheStateRestoreCallback stateRestoreCallback = new TheStateRestoreCallback();
+-        stateManager.register(store1, false, stateRestoreCallback);
++        stateManager.register(store1,  stateRestoreCallback);
+         assertEquals(5, stateRestoreCallback.restored.size());
+     }
+ 
+@@ -237,9 +237,9 @@
+         final TheStateRestoreCallback stateRestoreCallback = new TheStateRestoreCallback();
+         // register the stores
+         initializeConsumer(1, 1, t1);
+-        stateManager.register(store1, false, stateRestoreCallback);
++        stateManager.register(store1, stateRestoreCallback);
+         initializeConsumer(1, 1, t2);
+-        stateManager.register(store2, false, stateRestoreCallback);
++        stateManager.register(store2, stateRestoreCallback);
+ 
+         stateManager.flush();
+         assertTrue(store1.flushed);
+@@ -257,7 +257,7 @@
+             public void flush() {
+                 throw new RuntimeException("KABOOM!");
+             }
+-        }, false, stateRestoreCallback);
++        }, stateRestoreCallback);
+ 
+         stateManager.flush();
+     }
+@@ -268,9 +268,9 @@
+         final TheStateRestoreCallback stateRestoreCallback = new TheStateRestoreCallback();
+         // register the stores
+         initializeConsumer(1, 1, t1);
+-        stateManager.register(store1, false, stateRestoreCallback);
++        stateManager.register(store1, stateRestoreCallback);
+         initializeConsumer(1, 1, t2);
+-        stateManager.register(store2, false, stateRestoreCallback);
++        stateManager.register(store2, stateRestoreCallback);
+ 
+         stateManager.close(Collections.<TopicPartition, Long>emptyMap());
+         assertFalse(store1.isOpen());
+@@ -282,7 +282,7 @@
+         stateManager.initialize(context);
+         final TheStateRestoreCallback stateRestoreCallback = new TheStateRestoreCallback();
+         initializeConsumer(1, 1, t1);
+-        stateManager.register(store1, false, stateRestoreCallback);
++        stateManager.register(store1, stateRestoreCallback);
+         final Map<TopicPartition, Long> expected = Collections.singletonMap(t1, 25L);
+         stateManager.close(expected);
+         final Map<TopicPartition, Long> result = readOffsetsCheckpoint();
+@@ -298,7 +298,7 @@
+             public void close() {
+                 throw new RuntimeException("KABOOM!");
+             }
+-        }, false, stateRestoreCallback);
++        }, stateRestoreCallback);
+ 
+         stateManager.close(Collections.<TopicPartition, Long>emptyMap());
+     }
+@@ -307,7 +307,7 @@
+     public void shouldThrowIllegalArgumentExceptionIfCallbackIsNull() {
+         stateManager.initialize(context);
+         try {
+-            stateManager.register(store1, false, null);
++            stateManager.register(store1, null);
+             fail("should have thrown due to null callback");
+         } catch (IllegalArgumentException e) {
+             //pass
+@@ -339,7 +339,7 @@
+                 }
+                 super.close();
+             }
+-        }, false, stateRestoreCallback);
++        }, stateRestoreCallback);
+         stateManager.close(Collections.<TopicPartition, Long>emptyMap());
+ 
+ 
+@@ -358,9 +358,9 @@
+                 throw new RuntimeException("KABOOM!");
+             }
+         };
+-        stateManager.register(store, false, stateRestoreCallback);
+-
+-        stateManager.register(store2, false, stateRestoreCallback);
++        stateManager.register(store, stateRestoreCallback);
++
++        stateManager.register(store2, stateRestoreCallback);
+ 
+         try {
+             stateManager.close(Collections.<TopicPartition, Long>emptyMap());
+@@ -405,9 +405,9 @@
+         stateManager.initialize(context);
+         final TheStateRestoreCallback stateRestoreCallback = new TheStateRestoreCallback();
+         initializeConsumer(10, 1, t1);
+-        stateManager.register(store1, false, stateRestoreCallback);
++        stateManager.register(store1, stateRestoreCallback);
+         initializeConsumer(20, 1, t2);
+-        stateManager.register(store2, false, stateRestoreCallback);
++        stateManager.register(store2, stateRestoreCallback);
+ 
+         final Map<TopicPartition, Long> initialCheckpoint = stateManager.checkpointed();
+         stateManager.checkpoint(Collections.singletonMap(t1, 101L));
+@@ -434,7 +434,7 @@
+ 
+         stateManager.initialize(context);
+         final TheStateRestoreCallback stateRestoreCallback = new TheStateRestoreCallback();
+-        stateManager.register(store1, false, stateRestoreCallback);
++        stateManager.register(store1, stateRestoreCallback);
+         final KeyValue<byte[], byte[]> restoredKv = stateRestoreCallback.restored.get(0);
+         assertThat(stateRestoreCallback.restored, equalTo(Collections.singletonList(KeyValue.pair(restoredKv.key, restoredKv.value))));
+     }
+@@ -444,7 +444,7 @@
+         stateManager.initialize(context);
+         final TheStateRestoreCallback stateRestoreCallback = new TheStateRestoreCallback();
+         initializeConsumer(10, 1, t1);
+-        stateManager.register(store1, false, stateRestoreCallback);
++        stateManager.register(store1, stateRestoreCallback);
+         stateManager.close(Collections.<TopicPartition, Long>emptyMap());
+ 
+         final Map<TopicPartition, Long> checkpointMap = stateManager.checkpointed();

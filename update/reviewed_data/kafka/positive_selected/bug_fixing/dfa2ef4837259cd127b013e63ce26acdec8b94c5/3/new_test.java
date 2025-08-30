@@ -1,0 +1,9 @@
+    public void shouldAddActiveTasksToBothAssignedAndActive() throws Exception {
+        final TaskId tid = new TaskId(0, 1);
+
+        client.assign(tid, true);
+        assertThat(client.activeTasks(), equalTo(Collections.singleton(tid)));
+        assertThat(client.assignedTasks(), equalTo(Collections.singleton(tid)));
+        assertThat(client.assignedTaskCount(), equalTo(1));
+        assertThat(client.standbyTasks().size(), equalTo(0));
+    }

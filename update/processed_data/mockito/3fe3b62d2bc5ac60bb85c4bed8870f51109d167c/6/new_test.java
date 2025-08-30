@@ -1,0 +1,6 @@
+    public void should_redefine_MockName_if_default() {
+        List<?> mock = Mockito.mock(List.class);
+        MockUtil.maybeRedefineMockName(mock, "newName");
+
+        Assertions.assertThat(MockUtil.getMockName(mock).toString()).isEqualTo("newName");
+    }

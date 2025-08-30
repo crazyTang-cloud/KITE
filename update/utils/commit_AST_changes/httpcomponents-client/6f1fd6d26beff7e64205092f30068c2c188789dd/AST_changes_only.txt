@@ -1,0 +1,388 @@
+================================================================================
+JAVA FILE CHANGE AST NODE SIMPLIFIED REPORT
+================================================================================
+Old commit: 1d9d6d70c9ed35ae2e28267eebb906bf58111b58
+New commit: 6f1fd6d26beff7e64205092f30068c2c188789dd
+Files with AST changes: 15
+
+
+============================================================
+File: httpclient5-cache/src/main/java/org/apache/hc/client5/http/cache/CacheHeaderSupport.java
+============================================================
+Status: Deleted file
+Package: org.apache.hc.client5.http.cache
+Class: CacheHeaderSupport
+
+Change statistics:
+  Added[ADD]: 0 members
+  Deleted[DELETE]: 4 members
+
+Changed AST nodes:
+  FIELDS:
+    private final static Set HOP_BY_HOP [DELETE]
+  METHODS:
+    public static Set hopByHopConnectionSpecific(MessageHeaders headers) [DELETE]
+    public static boolean isHopByHop(Header header) [DELETE]
+    public static boolean isHopByHop(String headerName) [DELETE]
+
+============================================================
+File: httpclient5-cache/src/main/java/org/apache/hc/client5/http/cache/HttpCacheEntry.java
+============================================================
+Status: Modified file
+Package: org.apache.hc.client5.http.cache
+Class: HttpCacheEntry
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+Changed AST nodes:
+  METHODS:
+    public boolean isVariantRoot() [ADD]
+    public static HttpCacheEntry create(Instant requestDate, Instant responseDate, HttpRequest request, HttpResponse response, Resource resource, Map variantMap) [DELETE]
+
+============================================================
+File: httpclient5-cache/src/main/java/org/apache/hc/client5/http/cache/HttpCacheEntryFactory.java
+============================================================
+Status: New file
+Package: org.apache.hc.client5.http.cache
+Class: HttpCacheEntryFactory
+
+Change statistics:
+  Added[ADD]: 12 members
+  Deleted[DELETE]: 0 members
+
+Changed AST nodes:
+  FIELDS:
+    public final static HttpCacheEntryFactory INSTANCE [ADD]
+    private final static Set HOP_BY_HOP [ADD]
+  METHODS:
+    package HeaderGroup mergeHeaders(HttpCacheEntry entry, HttpResponse response) [ADD]
+    package static Set hopByHopConnectionSpecific(MessageHeaders headers) [ADD]
+    public HttpCacheEntry create(Instant requestInstant, Instant responseInstant, HttpRequest request, HttpResponse response, Resource resource) [ADD]
+    public static boolean isHopByHop(String headerName) [ADD]
+    public HttpCacheEntry copy(HttpCacheEntry entry) [ADD]
+    public static boolean isHopByHop(Header header) [ADD]
+    public HttpCacheEntry createRoot(Instant requestInstant, Instant responseInstant, HttpRequest request, HttpResponse response, Map variantMap) [ADD]
+    public HttpCacheEntry createUpdated(Instant requestInstant, Instant responseInstant, HttpResponse response, HttpCacheEntry entry) [ADD]
+    private static HeaderGroup headers(Iterator it) [ADD]
+    package static HeaderGroup filterHopByHopHeaders(HttpMessage message) [ADD]
+
+============================================================
+File: httpclient5-cache/src/main/java/org/apache/hc/client5/http/impl/cache/BasicHttpAsyncCache.java
+============================================================
+Status: Modified file
+Package: org.apache.hc.client5.http.impl.cache
+Class: BasicHttpAsyncCache
+
+Change statistics:
+  Added[ADD]: 9 members
+  Deleted[DELETE]: 8 members
+
+Changed AST nodes:
+  FIELDS:
+    private final ResourceFactory resourceFactory [ADD]
+    private final CacheUpdateHandler cacheUpdateHandler [DELETE]
+    private final HttpCacheEntryFactory cacheEntryFactory [ADD]
+  CONSTRUCTORS:
+    public BasicHttpAsyncCache(ResourceFactory resourceFactory, HttpCacheEntryFactory cacheEntryFactory, HttpAsyncCacheStorage storage, CacheKeyGenerator cacheKeyGenerator, HttpAsyncCacheInvalidator cacheInvalidator) [ADD]
+    public BasicHttpAsyncCache(ResourceFactory resourceFactory, HttpAsyncCacheStorage storage, CacheKeyGenerator cacheKeyGenerator, HttpAsyncCacheInvalidator cacheInvalidator) [DELETE]
+  METHODS:
+    public Cancellable updateVariantCacheEntry(HttpHost host, HttpRequest request, HttpResponse originResponse, Variant variant, Instant requestSent, Instant responseReceived, FutureCallback callback) [DELETE]
+    package Cancellable storeVariantEntry(String cacheKey, HttpHost host, HttpRequest req, HttpCacheEntry entry, FutureCallback callback) [DELETE]
+    public Cancellable reuseVariantEntryFor(HttpHost host, HttpRequest request, Variant variant, FutureCallback callback) [DELETE]
+    public Cancellable updateEntry(HttpHost host, HttpRequest request, HttpCacheEntry stale, HttpResponse originResponse, Instant requestSent, Instant responseReceived, FutureCallback callback) [ADD]
+    public Cancellable updateVariantEntry(HttpHost host, HttpRequest request, HttpResponse originResponse, HttpCacheEntry entry, Instant requestSent, Instant responseReceived, FutureCallback callback) [ADD]
+    public Cancellable reuseVariantEntryFor(HttpHost host, HttpRequest request, HttpResponse originResponse, HttpCacheEntry entry, Instant requestSent, Instant responseReceived, FutureCallback callback) [ADD]
+    public Cancellable createCacheEntry(HttpHost host, HttpRequest request, HttpResponse originResponse, ByteArrayBuffer content, Instant requestSent, Instant responseReceived, FutureCallback callback) [DELETE]
+    package Cancellable storeInCache(String cacheKey, HttpHost host, HttpRequest request, HttpCacheEntry entry, FutureCallback callback) [DELETE]
+    public Cancellable createEntry(HttpHost host, HttpRequest request, HttpResponse originResponse, ByteArrayBuffer content, Instant requestSent, Instant responseReceived, FutureCallback callback) [ADD]
+    package Cancellable storeInCache(HttpHost host, HttpRequest request, HttpResponse originResponse, Instant requestSent, Instant responseReceived, String cacheKey, HttpCacheEntry entry, FutureCallback callback) [ADD]
+    public Cancellable updateCacheEntry(HttpHost host, HttpRequest request, HttpCacheEntry stale, HttpResponse originResponse, Instant requestSent, Instant responseReceived, FutureCallback callback) [DELETE]
+    package Cancellable storeVariantEntry(HttpHost host, HttpRequest request, HttpResponse originResponse, Instant requestSent, Instant responseReceived, String cacheKey, HttpCacheEntry entry, FutureCallback callback) [ADD]
+
+============================================================
+File: httpclient5-cache/src/main/java/org/apache/hc/client5/http/impl/cache/BasicHttpCache.java
+============================================================
+Status: Modified file
+Package: org.apache.hc.client5.http.impl.cache
+Class: BasicHttpCache
+
+Change statistics:
+  Added[ADD]: 9 members
+  Deleted[DELETE]: 8 members
+
+Changed AST nodes:
+  FIELDS:
+    private final ResourceFactory resourceFactory [ADD]
+    private final CacheUpdateHandler cacheUpdateHandler [DELETE]
+    private final HttpCacheEntryFactory cacheEntryFactory [ADD]
+  CONSTRUCTORS:
+    public BasicHttpCache(ResourceFactory resourceFactory, HttpCacheEntryFactory cacheEntryFactory, HttpCacheStorage storage, CacheKeyGenerator cacheKeyGenerator, HttpCacheInvalidator cacheInvalidator) [ADD]
+    public BasicHttpCache(ResourceFactory resourceFactory, HttpCacheStorage storage, CacheKeyGenerator cacheKeyGenerator, HttpCacheInvalidator cacheInvalidator) [DELETE]
+  METHODS:
+    public void reuseVariantEntryFor(HttpHost host, HttpRequest request, HttpResponse originResponse, HttpCacheEntry entry, Instant requestSent, Instant responseReceived) [ADD]
+    public HttpCacheEntry updateCacheEntry(HttpHost host, HttpRequest request, HttpCacheEntry stale, HttpResponse originResponse, Instant requestSent, Instant responseReceived) [DELETE]
+    package void storeVariantEntry(HttpHost host, HttpRequest request, HttpResponse originResponse, Instant requestSent, Instant responseReceived, String cacheKey, HttpCacheEntry entry) [ADD]
+    package void storeInCache(String cacheKey, HttpHost host, HttpRequest request, HttpCacheEntry entry) [DELETE]
+    public HttpCacheEntry updateEntry(HttpHost host, HttpRequest request, HttpCacheEntry stale, HttpResponse originResponse, Instant requestSent, Instant responseReceived) [ADD]
+    public HttpCacheEntry updateVariantCacheEntry(HttpHost host, HttpRequest request, HttpResponse originResponse, Variant variant, Instant requestSent, Instant responseReceived) [DELETE]
+    public HttpCacheEntry createEntry(HttpHost host, HttpRequest request, HttpResponse originResponse, ByteArrayBuffer content, Instant requestSent, Instant responseReceived) [ADD]
+    public HttpCacheEntry createCacheEntry(HttpHost host, HttpRequest request, HttpResponse originResponse, ByteArrayBuffer content, Instant requestSent, Instant responseReceived) [DELETE]
+    package void storeVariantEntry(String cacheKey, HttpHost host, HttpRequest req, HttpCacheEntry entry) [DELETE]
+    package void storeInCache(HttpHost host, HttpRequest request, HttpResponse originResponse, Instant requestSent, Instant responseReceived, String cacheKey, HttpCacheEntry entry) [ADD]
+    public HttpCacheEntry updateVariantEntry(HttpHost host, HttpRequest request, HttpResponse originResponse, HttpCacheEntry entry, Instant requestSent, Instant responseReceived) [ADD]
+    public void reuseVariantEntryFor(HttpHost host, HttpRequest request, Variant variant) [DELETE]
+
+============================================================
+File: httpclient5-cache/src/main/java/org/apache/hc/client5/http/impl/cache/CacheUpdateHandler.java
+============================================================
+Status: Deleted file
+Package: org.apache.hc.client5.http.impl.cache
+Class: CacheUpdateHandler
+
+Change statistics:
+  Added[ADD]: 0 members
+  Deleted[DELETE]: 8 members
+
+Changed AST nodes:
+  FIELDS:
+    private final ResourceFactory resourceFactory [DELETE]
+  CONSTRUCTORS:
+    package CacheUpdateHandler() [DELETE]
+    package CacheUpdateHandler(ResourceFactory resourceFactory) [DELETE]
+  METHODS:
+    public HttpCacheEntry createCacheEntry(HttpRequest request, HttpResponse originResponse, ByteArrayBuffer content, Instant requestSent, Instant responseReceived) [DELETE]
+    private HeaderGroup mergeHeaders(HttpCacheEntry entry, HttpResponse response) [DELETE]
+    public HttpCacheEntry updateParentCacheEntry(String requestId, HttpCacheEntry existing, HttpCacheEntry entry, String variantKey, String variantCacheKey) [DELETE]
+    public HttpCacheEntry updateCacheEntry(String requestId, HttpCacheEntry entry, Instant requestDate, Instant responseDate, HttpResponse response) [DELETE]
+    private static HeaderGroup headers(Iterator it) [DELETE]
+
+============================================================
+File: httpclient5-cache/src/main/java/org/apache/hc/client5/http/impl/cache/CachedHttpResponseGenerator.java
+============================================================
+Status: Modified file
+Package: org.apache.hc.client5.http.impl.cache
+Class: CachedHttpResponseGenerator
+
+Change statistics:
+  Added[ADD]: 0 members
+  Deleted[DELETE]: 1 members
+
+Changed AST nodes:
+  METHODS:
+    private boolean transferEncodingIsPresent(HttpResponse response) [DELETE]
+
+============================================================
+File: httpclient5-cache/src/main/java/org/apache/hc/client5/http/impl/cache/CachingExec.java
+============================================================
+Status: Modified file
+Package: org.apache.hc.client5.http.impl.cache
+Class: CachingExec
+
+Change statistics:
+  Added[ADD]: 0 members
+  Deleted[DELETE]: 4 members
+
+Changed AST nodes:
+  FIELDS:
+    private final CacheUpdateHandler cacheUpdateHandler [DELETE]
+  CONSTRUCTORS:
+    package CachingExec(HttpCache responseCache, CacheValidityPolicy validityPolicy, ResponseCachingPolicy responseCachingPolicy, CachedHttpResponseGenerator responseGenerator, CacheableRequestPolicy cacheableRequestPolicy, CachedResponseSuitabilityChecker suitabilityChecker, ResponseProtocolCompliance responseCompliance, RequestProtocolCompliance requestCompliance, DefaultCacheRevalidator cacheRevalidator, ConditionalRequestBuilder conditionalRequestBuilder, CacheConfig config, CacheUpdateHandler cacheUpdateHandler) [DELETE]
+    package CachingExec(ResourceFactory resourceFactory, HttpCacheStorage storage, ScheduledExecutorService executorService, SchedulingStrategy schedulingStrategy, CacheConfig config) [DELETE]
+    package CachingExec(HttpCache cache, DefaultCacheRevalidator cacheRevalidator, CacheConfig config, CacheUpdateHandler cacheUpdateHandler) [DELETE]
+
+============================================================
+File: httpclient5-cache/src/main/java/org/apache/hc/client5/http/impl/cache/HttpAsyncCache.java
+============================================================
+Status: Modified file
+Package: org.apache.hc.client5.http.impl.cache
+Class: HttpAsyncCache
+
+Change statistics:
+  Added[ADD]: 4 members
+  Deleted[DELETE]: 4 members
+
+Changed AST nodes:
+  METHODS:
+    package Cancellable updateEntry(HttpHost host, HttpRequest request, HttpCacheEntry stale, HttpResponse originResponse, Instant requestSent, Instant responseReceived, FutureCallback callback) [ADD]
+    package Cancellable updateVariantEntry(HttpHost host, HttpRequest request, HttpResponse originResponse, HttpCacheEntry entry, Instant requestSent, Instant responseReceived, FutureCallback callback) [ADD]
+    package Cancellable reuseVariantEntryFor(HttpHost host, HttpRequest request, HttpResponse originResponse, HttpCacheEntry entry, Instant requestSent, Instant responseReceived, FutureCallback callback) [ADD]
+    package Cancellable createCacheEntry(HttpHost host, HttpRequest request, HttpResponse originResponse, ByteArrayBuffer content, Instant requestSent, Instant responseReceived, FutureCallback callback) [DELETE]
+    package Cancellable updateVariantCacheEntry(HttpHost host, HttpRequest request, HttpResponse originResponse, Variant variant, Instant requestSent, Instant responseReceived, FutureCallback callback) [DELETE]
+    package Cancellable createEntry(HttpHost host, HttpRequest request, HttpResponse originResponse, ByteArrayBuffer content, Instant requestSent, Instant responseReceived, FutureCallback callback) [ADD]
+    package Cancellable updateCacheEntry(HttpHost host, HttpRequest request, HttpCacheEntry stale, HttpResponse originResponse, Instant requestSent, Instant responseReceived, FutureCallback callback) [DELETE]
+    package Cancellable reuseVariantEntryFor(HttpHost host, HttpRequest req, Variant variant, FutureCallback callback) [DELETE]
+
+============================================================
+File: httpclient5-cache/src/main/java/org/apache/hc/client5/http/impl/cache/HttpCache.java
+============================================================
+Status: Modified file
+Package: org.apache.hc.client5.http.impl.cache
+Class: HttpCache
+
+Change statistics:
+  Added[ADD]: 4 members
+  Deleted[DELETE]: 4 members
+
+Changed AST nodes:
+  METHODS:
+    package HttpCacheEntry updateVariantCacheEntry(HttpHost host, HttpRequest request, HttpResponse originResponse, Variant variant, Instant requestSent, Instant responseReceived) [DELETE]
+    package HttpCacheEntry createCacheEntry(HttpHost host, HttpRequest request, HttpResponse originResponse, ByteArrayBuffer content, Instant requestSent, Instant responseReceived) [DELETE]
+    package void reuseVariantEntryFor(HttpHost host, HttpRequest request, Variant variant) [DELETE]
+    package HttpCacheEntry updateCacheEntry(HttpHost host, HttpRequest request, HttpCacheEntry stale, HttpResponse originResponse, Instant requestSent, Instant responseReceived) [DELETE]
+    package HttpCacheEntry createEntry(HttpHost host, HttpRequest request, HttpResponse originResponse, ByteArrayBuffer content, Instant requestSent, Instant responseReceived) [ADD]
+    package HttpCacheEntry updateVariantEntry(HttpHost host, HttpRequest request, HttpResponse originResponse, HttpCacheEntry entry, Instant requestSent, Instant responseReceived) [ADD]
+    package void reuseVariantEntryFor(HttpHost host, HttpRequest request, HttpResponse originResponse, HttpCacheEntry entry, Instant requestSent, Instant responseReceived) [ADD]
+    package HttpCacheEntry updateEntry(HttpHost host, HttpRequest request, HttpCacheEntry stale, HttpResponse originResponse, Instant requestSent, Instant responseReceived) [ADD]
+
+============================================================
+File: httpclient5-cache/src/test/java/org/apache/hc/client5/http/cache/TestCacheHeaderSupport.java
+============================================================
+Status: Deleted file
+Package: org.apache.hc.client5.http.cache
+Class: TestCacheHeaderSupport
+
+Change statistics:
+  Added[ADD]: 0 members
+  Deleted[DELETE]: 2 members
+
+Changed AST nodes:
+  METHODS:
+    public void testHopByHopHeadersConnectionSpecific() [DELETE]
+    public void testHopByHopHeaders() [DELETE]
+
+============================================================
+File: httpclient5-cache/src/test/java/org/apache/hc/client5/http/cache/TestHttpCacheEntryFactory.java
+============================================================
+Status: New file
+Package: org.apache.hc.client5.http.cache
+Class: TestHttpCacheEntryFactory
+
+Change statistics:
+  Added[ADD]: 29 members
+  Deleted[DELETE]: 0 members
+
+Changed AST nodes:
+  FIELDS:
+    private Instant eightSecondsAgo [ADD]
+    private HttpRequest request [ADD]
+    private Instant responseDate [ADD]
+    private Instant now [ADD]
+    private HttpCacheEntry entry [ADD]
+    private Instant requestDate [ADD]
+    private Instant oneSecondAgo [ADD]
+    private HttpCacheEntryFactory impl [ADD]
+    private HttpResponse response [ADD]
+    private Instant twoSecondsAgo [ADD]
+    private Instant tenSecondsAgo [ADD]
+  METHODS:
+    public void entry1xxWarningsAreRemovedOnMerge() [ADD]
+    public void testHeadersAreMergedCorrectly() [ADD]
+    public void testNewerHeadersReplaceExistingHeaders() [ADD]
+    public void testUpdateNotModifiedIfResponseOlder() [ADD]
+    public void testFilterHopByHopAndConnectionSpecificHeaders() [ADD]
+    public void testCreateUpdatedResourceEntry() [ADD]
+    public void testHopByHopHeaders() [ADD]
+    public void testUpdateHasLatestRequestAndResponseDates() [ADD]
+    public void entryIsStillUpdatedByResponseWithMalformedDate() [ADD]
+    public void testUpdateCacheEntryReturnsDifferentEntryInstance() [ADD]
+    public void entryWithMalformedDateIsStillUpdated() [ADD]
+    public void setUp() [ADD]
+    public void cannotUpdateFromANon304OriginResponse() [ADD]
+    public void testNewHeadersAreAddedByMerge() [ADD]
+    public void testContentEncodingHeaderIsNotUpdatedByMerge() [ADD]
+    public void testHopByHopHeadersConnectionSpecific() [ADD]
+    public void testCreateResourceEntry() [ADD]
+    public void testCreateRootVariantEntry() [ADD]
+
+============================================================
+File: httpclient5-cache/src/test/java/org/apache/hc/client5/http/impl/cache/HttpTestUtils.java
+============================================================
+Status: Modified file
+Package: org.apache.hc.client5.http.impl.cache
+Class: HttpTestUtils
+
+Change statistics:
+  Added[ADD]: 9 members
+  Deleted[DELETE]: 7 members
+
+Changed AST nodes:
+  METHODS:
+    public static HttpCacheEntry makeCacheEntry(Instant requestDate, Instant responseDate, int status, Header responseHeaders, Resource resource) [ADD]
+    public static ByteArrayBuffer getRandomBuffer(int nbytes) [DELETE]
+    public static Resource makeNullResource() [ADD]
+    public static HttpCacheEntry makeCacheEntry(Instant requestDate, Instant responseDate, int status, Header responseHeaders, Resource resource, Map variantMap) [DELETE]
+    public static HttpCacheEntry makeCacheEntry(Instant requestDate, Instant responseDate, Header headers, Map variantMap) [ADD]
+    public static byte makeRandomBytes(int nbytes) [ADD]
+    public static HttpCacheEntry makeCacheEntry(Instant requestDate, Instant responseDate, Method method, int status, Header responseHeaders, byte content, Map variantMap) [DELETE]
+    public static ByteArrayBuffer makeRandomBuffer(int nbytes) [ADD]
+    public static HttpCacheEntry makeCacheEntry(Instant requestDate, Instant responseDate, int status, Header responseHeaders, Map variantMap) [ADD]
+    public static HttpCacheEntry makeCacheEntry(Instant requestDate, Instant responseDate, Method method, String requestUri, Header requestHeaders, int status, Header responseHeaders, Map variantMap) [ADD]
+    public static HttpCacheEntry makeCacheEntry(Map variantMap) [DELETE]
+    public static byte getRandomBytes(int nbytes) [DELETE]
+    public static HttpCacheEntry makeCacheEntry(Instant requestDate, Instant responseDate, Header headers, byte bytes, Map variantMap) [DELETE]
+    public static HttpCacheEntry makeCacheEntry(Instant requestDate, Instant responseDate, Method method, String requestUri, Header requestHeaders, int status, Header responseHeaders, Resource resource, Map variantMap) [DELETE]
+    public static HttpCacheEntry makeCacheEntry(Instant requestDate, Instant responseDate, Method method, String requestUri, Header requestHeaders, int status, Header responseHeaders, Resource resource) [ADD]
+    public static Resource makeRandomResource(int nbytes) [ADD]
+
+============================================================
+File: httpclient5-cache/src/test/java/org/apache/hc/client5/http/impl/cache/TestCacheUpdateHandler.java
+============================================================
+Status: Deleted file
+Package: org.apache.hc.client5.http.impl.cache
+Class: TestCacheUpdateHandler
+
+Change statistics:
+  Added[ADD]: 0 members
+  Deleted[DELETE]: 23 members
+
+Changed AST nodes:
+  FIELDS:
+    private Instant eightSecondsAgo [DELETE]
+    private CacheUpdateHandler impl [DELETE]
+    private Instant responseDate [DELETE]
+    private Instant now [DELETE]
+    private HttpCacheEntry entry [DELETE]
+    private Instant requestDate [DELETE]
+    private Instant oneSecondAgo [DELETE]
+    private HttpResponse response [DELETE]
+    private Instant twoSecondsAgo [DELETE]
+    private Instant tenSecondsAgo [DELETE]
+  METHODS:
+    public void entry1xxWarningsAreRemovedOnUpdate() [DELETE]
+    public void testHeadersAreMergedCorrectly() [DELETE]
+    public void testCacheUpdateAddsVariantURIToParentEntry() [DELETE]
+    public void testNewerHeadersReplaceExistingHeaders() [DELETE]
+    public void oldHeadersRetainedIfResponseOlderThanEntry() [DELETE]
+    public void testUpdateCacheEntryReturnsDifferentEntryInstance() [DELETE]
+    public void entryIsStillUpdatedByResponseWithMalformedDate() [DELETE]
+    public void entryWithMalformedDateIsStillUpdated() [DELETE]
+    public void setUp() [DELETE]
+    public void cannotUpdateFromANon304OriginResponse() [DELETE]
+    public void testNewHeadersAreAddedByMerge() [DELETE]
+    public void testContentEncodingHeaderIsNotUpdatedByMerge() [DELETE]
+    public void testUpdatedEntryHasLatestRequestAndResponseDates() [DELETE]
+
+============================================================
+File: httpclient5-cache/src/test/java/org/apache/hc/client5/http/impl/cache/TestCachingExecChain.java
+============================================================
+Status: Modified file
+Package: org.apache.hc.client5.http.impl.cache
+Class: TestCachingExecChain
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 5 members
+
+Changed AST nodes:
+  FIELDS:
+    package CacheUpdateHandler cacheUpdateHandler [DELETE]
+    package CacheConfig config [DELETE]
+    private CachedHttpResponseGenerator responseGenerator [DELETE]
+    private DefaultCacheRevalidator cacheRevalidator [DELETE]
+    package DefaultCacheRevalidator cacheRevalidator [ADD]
+    package HttpCacheEntryFactory cacheEntryFactory [ADD]
+    package CachedHttpResponseGenerator responseGenerator [ADD]
+  METHODS:
+    public void testIsSharedCache() [DELETE]

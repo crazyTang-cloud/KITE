@@ -1,0 +1,204 @@
+
+============================================================
+Round 0 - outdated test method
+============================================================
+    public void testParaboloid2D() {
+        MultivariateRealFunction f = new MultivariateRealFunction() {
+                public double value(double[] x) {
+                    if (x.length != 2) {
+                        throw new IllegalArgumentException();
+                    }
+                    return 2 * x[0] * x[0] - 3 * x[1] * x[1] + 4 * x[0] * x[1] - 5;
+                }
+            };
+
+        MultivariateRealInterpolator interpolator = new MicrosphereInterpolator();
+
+        // Interpolating points in [-10, 10][-10, 10] by steps of 2.
+        final int n = 121;
+        final int dim = 2;
+        double[][] x = new double[n][dim];
+        double[] y = new double[n];
+        int index = 0;
+        for (int i = -10; i <= 10; i += 2) {
+            for (int j = -10; j <= 10; j += 2) {
+                x[index][0] = i;
+                x[index][1] = j;
+                y[index] = f.value(x[index]);
+                ++index;
+            }
+        }
+
+        MultivariateRealFunction p = interpolator.interpolate(x, y);
+
+        double[] c = new double[dim];
+        double expected, result;
+
+        c[0] = 0;
+        c[1] = 0;
+        expected = f.value(c);
+        result = p.value(c);
+        Assert.assertEquals("On sample point", expected, result, FastMath.ulp(1d));
+
+        c[0] = 2 + 1e-5;
+        c[1] = 2 - 1e-5;
+        expected = f.value(c);
+        result = p.value(c);
+        Assert.assertEquals("1e-5 away from sample point", expected, result, 1e-3);
+    }
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+public void testParaboloid2D() {
+    MultivariateFunction f = new MultivariateFunction() {
+        public double value(double[] x) {
+            if (x.length != 2) {
+                throw new IllegalArgumentException();
+            }
+            return 2 * x[0] * x[0] - 3 * x[1] * x[1] + 4 * x[0] * x[1] - 5;
+        }
+    };
+
+    MultivariateInterpolator interpolator = new MicrosphereInterpolator();
+
+    // Interpolating points in [-10, 10][-10, 10] by steps of 2.
+    final int n = 121;
+    final int dim = 2;
+    double[][] x = new double[n][dim];
+    double[] y = new double[n];
+    int index = 0;
+    for (int i = -10; i <= 10; i += 2) {
+        for (int j = -10; j <= 10; j += 2) {
+            x[index][0] = i;
+            x[index][1] = j;
+            y[index] = f.value(x[index]);
+            ++index;
+        }
+    }
+
+    MultivariateFunction p = interpolator.interpolate(x, y);
+
+    double[] c = new double[dim];
+    double expected, result;
+
+    c[0] = 0;
+    c[1] = 0;
+    expected = f.value(c);
+    result = p.value(c);
+    Assert.assertEquals("On sample point", expected, result, FastMath.ulp(1d));
+
+    c[0] = 2 + 1e-5;
+    c[1] = 2 - 1e-5;
+    expected = f.value(c);
+    result = p.value(c);
+    Assert.assertEquals("1e-5 away from sample point", expected, result, 1e-3);
+}
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+1. Identified main change points:
+   - The production function signature changed from `MultivariateRealFunction` to `MultivariateFunction`.
+   - The interpolator type changed from `MultivariateRealInterpolator` to `MultivariateInterpolator`.
+
+2. Corresponding test update strategy:
+   - Update the test function to use the new `MultivariateFunction` interface instead of the deprecated `MultivariateRealFunction`.
+   - Update the interpolator instantiation to use `MultivariateInterpolator` instead of `MultivariateRealInterpolator`.
+
+3. Specific content description of updates:
+   - Changed the type of the function `f` from `MultivariateRealFunction` to `MultivariateFunction`.
+   - Changed the type of the interpolator from `MultivariateRealInterpolator` to `MultivariateInterpolator`.
+   - Updated the type of the interpolated function `p` from `MultivariateRealFunction` to `MultivariateFunction`.
+   - These changes ensure compatibility with the updated production function signature and maintain the test's ability to verify the interpolation logic.
+============================================================
+
+
+============================================================
+Round 1 - error message
+============================================================
+D:\identification_update\update\repository\commons-math\src\test\java\org\apache\commons\math\analysis\interpolation\MicrosphereInterpolatorTest.java:98:5
+java: 找不到符号
+  符号:   类 MultivariateInterpolator
+  位置: 类 org.apache.commons.math.analysis.interpolation.MicrosphereInterpolatorTest
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 2 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 2 - updated test method
+============================================================
+public void testParaboloid2D() {
+    MultivariateFunction f = new MultivariateFunction() {
+        public double value(double[] x) {
+            if (x.length != 2) {
+                throw new IllegalArgumentException();
+            }
+            return 2 * x[0] * x[0] - 3 * x[1] * x[1] + 4 * x[0] * x[1] - 5;
+        }
+    };
+
+    MicrosphereInterpolator interpolator = new MicrosphereInterpolator();
+
+    // Interpolating points in [-10, 10][-10, 10] by steps of 2.
+    final int n = 121;
+    final int dim = 2;
+    double[][] x = new double[n][dim];
+    double[] y = new double[n];
+    int index = 0;
+    for (int i = -10; i <= 10; i += 2) {
+        for (int j = -10; j <= 10; j += 2) {
+            x[index][0] = i;
+            x[index][1] = j;
+            y[index] = f.value(x[index]);
+            ++index;
+        }
+    }
+
+    MultivariateFunction p = interpolator.interpolate(x, y);
+
+    double[] c = new double[dim];
+    double expected, result;
+
+    c[0] = 0;
+    c[1] = 0;
+    expected = f.value(c);
+    result = p.value(c);
+    Assert.assertEquals("On sample point", expected, result, FastMath.ulp(1d));
+
+    c[0] = 2 + 1e-5;
+    c[1] = 2 - 1e-5;
+    expected = f.value(c);
+    result = p.value(c);
+    Assert.assertEquals("1e-5 away from sample point", expected, result, 1e-3);
+}
+============================================================
+
+
+============================================================
+Round 2 - explanation of update
+============================================================
+1. Identified main change points:
+   - The error indicates that `MultivariateInterpolator` is not recognized, suggesting it might not be the correct class or interface to use.
+
+2. Corresponding test update strategy:
+   - Revert to using the specific interpolator class `MicrosphereInterpolator` directly, as it seems to be the intended class for instantiation.
+
+3. Specific content description of updates:
+   - Changed the instantiation of the interpolator back to `MicrosphereInterpolator` instead of a non-existent `MultivariateInterpolator`.
+   - This ensures that the test function uses the correct class available in the context, allowing the test to compile and run successfully.
+============================================================
+

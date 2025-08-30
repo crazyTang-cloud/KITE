@@ -1,0 +1,35 @@
+diff --git a/src/main/java/org/mockito/internal/verification/argumentmatching/ArgumentMatchingTool.java b/src/main/java/org/mockito/internal/verification/argumentmatching/ArgumentMatchingTool.java
+index d389c31440..cb841d2f2e 100644
+--- a/src/main/java/org/mockito/internal/verification/argumentmatching/ArgumentMatchingTool.java
++++ b/src/main/java/org/mockito/internal/verification/argumentmatching/ArgumentMatchingTool.java
+@@ -13,10 +13,11 @@
+ @SuppressWarnings("unchecked")
+ public class ArgumentMatchingTool {
+ 
++    private ArgumentMatchingTool(){}
+     /**
+      * Suspiciously not matching arguments are those that don't match, the toString() representation is the same but types are different.
+      */
+-    public Integer[] getSuspiciouslyNotMatchingArgsIndexes(List<ArgumentMatcher> matchers, Object[] arguments) {
++    public static Integer[] getSuspiciouslyNotMatchingArgsIndexes(List<ArgumentMatcher> matchers, Object[] arguments) {
+         if (matchers.size() != arguments.length) {
+             return new Integer[0];
+         }
+@@ -35,7 +36,7 @@ && toStringEquals(m, arguments[i])
+         return suspicious.toArray(new Integer[0]);
+     }
+ 
+-    private boolean safelyMatches(ArgumentMatcher m, Object arg) {
++    private static boolean safelyMatches(ArgumentMatcher m, Object arg) {
+         try {
+             return m.matches(arg);
+         } catch (Throwable t) {
+@@ -43,7 +44,7 @@ private boolean safelyMatches(ArgumentMatcher m, Object arg) {
+         }
+     }
+ 
+-    private boolean toStringEquals(ArgumentMatcher m, Object arg) {
++    private static boolean toStringEquals(ArgumentMatcher m, Object arg) {
+         return m.toString().equals(arg == null ? "null" : arg.toString());
+     }
+ }

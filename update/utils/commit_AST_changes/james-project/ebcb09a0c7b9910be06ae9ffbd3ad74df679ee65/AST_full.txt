@@ -1,0 +1,4285 @@
+================================================================================
+JAVA FILE COMMIT DIFFERENCE ANALYSIS REPORT
+================================================================================
+Old commit: 90fa81a0f93478d98a531d31f2789d70051f6e21
+New commit: ebcb09a0c7b9910be06ae9ffbd3ad74df679ee65
+Scanned file count: 89
+Files with AST changes: 64
+
+============================================================
+File: mailbox/api/src/main/java/org/apache/james/mailbox/exception/OverQuotaException.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 6 members
+  Deleted[DELETE]: 6 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.exception
+Class: public class OverQuotaException extends MailboxException
+
+OVERVIEW:
+  Total Fields: 3
+  Total Constructors: 2
+  Total Methods: 2
+    - Public: 2
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private static final long serialVersionUID
+  private long used [DELETE]
+  private long max [DELETE]
+
+CONSTRUCTORS:
+  [public OverQuotaException(String msg, long max, long used)] [DELETE]
+  [public OverQuotaException(long max, long used)] [DELETE]
+
+PUBLIC METHODS:
+  [public long getUsed()] [DELETE]
+  [public long getMax()] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.exception
+Class: public class OverQuotaException extends MailboxException
+
+OVERVIEW:
+  Total Fields: 3
+  Total Constructors: 2
+  Total Methods: 2
+    - Public: 2
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private static final long serialVersionUID
+  private QuotaValue used [ADD]
+  private QuotaValue max [ADD]
+
+CONSTRUCTORS:
+  [public OverQuotaException(String msg, QuotaValue max, QuotaValue used)] [ADD]
+  [public OverQuotaException(QuotaValue max, QuotaValue used)] [ADD]
+
+PUBLIC METHODS:
+  [public QuotaValue getUsed()] [ADD]
+  [public QuotaValue getMax()] [ADD]
+
+
+============================================================
+File: mailbox/api/src/main/java/org/apache/james/mailbox/model/Quota.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 8 members
+  Deleted[DELETE]: 11 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.model
+Class: public class Quota
+
+OVERVIEW:
+  Total Fields: 5
+  Total Constructors: 1
+  Total Methods: 10
+    - Public: 10
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  public static final long UNLIMITED [DELETE]
+  public static final long UNKNOWN [DELETE]
+  private static final Quota UNLIMITED_QUOTA [DELETE]
+  private final long max [DELETE]
+  private long used [DELETE]
+
+CONSTRUCTORS:
+  [private Quota(long used, long max)] [DELETE]
+
+PUBLIC METHODS:
+  [public static Quota unlimited()] [DELETE]
+  [public static Quota quota(long used, long max)] [DELETE]
+  [public long getMax()] [DELETE]
+  [public long getUsed()] [DELETE]
+  [public void addValueToQuota(long value)] [DELETE]
+  [public boolean isOverQuota()]
+  [public boolean isOverQuotaWithAdditionalValue(long additionalValue)]
+  [public String toString()]
+  [public boolean equals(Object o)]
+  [public int hashCode()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.model
+Class: public class Quota
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 1
+  Total Methods: 10
+    - Public: 10
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final T max [ADD]
+  private final Optional used [ADD]
+
+CONSTRUCTORS:
+  [private Quota(Optional used, T max)] [ADD]
+
+PUBLIC METHODS:
+  [public static Quota quota(T used, T max)] [ADD]
+  [public static Quota unknownUsedQuota(T max)] [ADD]
+  [public T getMax()] [ADD]
+  [public Optional getUsed()] [ADD]
+  [public Quota addValueToQuota(T value)] [ADD]
+  [public boolean isOverQuota()]
+  [public boolean isOverQuotaWithAdditionalValue(long additionalValue)]
+  [public String toString()]
+  [public boolean equals(Object o)]
+  [public int hashCode()]
+
+
+============================================================
+File: mailbox/api/src/main/java/org/apache/james/mailbox/quota/CurrentQuotaManager.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 2 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.quota
+Class: public interface CurrentQuotaManager
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 2
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 2
+
+PACKAGE METHODS:
+  [package long getCurrentMessageCount(QuotaRoot quotaRoot)] [DELETE]
+  [package long getCurrentStorage(QuotaRoot quotaRoot)] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.quota
+Class: public interface CurrentQuotaManager
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 2
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 2
+
+PACKAGE METHODS:
+  [package QuotaCount getCurrentMessageCount(QuotaRoot quotaRoot)] [ADD]
+  [package QuotaSize getCurrentStorage(QuotaRoot quotaRoot)] [ADD]
+
+
+============================================================
+File: mailbox/api/src/main/java/org/apache/james/mailbox/quota/MaxQuotaManager.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 12 members
+  Deleted[DELETE]: 8 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.quota
+Class: public interface MaxQuotaManager
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 8
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 8
+
+PACKAGE METHODS:
+  [package void setMaxStorage(QuotaRoot quotaRoot, long maxStorageQuota)] [DELETE]
+  [package void setMaxMessage(QuotaRoot quotaRoot, long maxMessageCount)] [DELETE]
+  [package void setDefaultMaxStorage(long defaultMaxStorage)] [DELETE]
+  [package void setDefaultMaxMessage(long defaultMaxMessageCount)] [DELETE]
+  [package long getDefaultMaxStorage()] [DELETE]
+  [package long getDefaultMaxMessage()] [DELETE]
+  [package long getMaxStorage(QuotaRoot quotaRoot)] [DELETE]
+  [package long getMaxMessage(QuotaRoot quotaRoot)] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.quota
+Class: public interface MaxQuotaManager
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 12
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 12
+
+PACKAGE METHODS:
+  [package void setMaxStorage(QuotaRoot quotaRoot, QuotaSize maxStorageQuota)] [ADD]
+  [package void setMaxMessage(QuotaRoot quotaRoot, QuotaCount maxMessageCount)] [ADD]
+  [package void removeMaxMessage(QuotaRoot quotaRoot)] [ADD]
+  [package void removeMaxStorage(QuotaRoot quotaRoot)] [ADD]
+  [package void setDefaultMaxStorage(QuotaSize defaultMaxStorage)] [ADD]
+  [package void removeDefaultMaxStorage()] [ADD]
+  [package void setDefaultMaxMessage(QuotaCount defaultMaxMessageCount)] [ADD]
+  [package void removeDefaultMaxMessage()] [ADD]
+  [package Optional getDefaultMaxStorage()] [ADD]
+  [package Optional getDefaultMaxMessage()] [ADD]
+  [package Optional getMaxStorage(QuotaRoot quotaRoot)] [ADD]
+  [package Optional getMaxMessage(QuotaRoot quotaRoot)] [ADD]
+
+
+============================================================
+File: mailbox/api/src/main/java/org/apache/james/mailbox/quota/QuotaCount.java
+============================================================
+Status: New file
+
+Change statistics:
+  Added[ADD]: 12 members
+  Deleted[DELETE]: 0 members
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.quota
+Class: public class QuotaCount implements QuotaValue
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 1
+  Total Methods: 10
+    - Public: 10
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final Optional value [ADD]
+
+CONSTRUCTORS:
+  [private QuotaCount(Optional value)] [ADD]
+
+PUBLIC METHODS:
+  [public static QuotaCount unlimited()] [ADD]
+  [public static QuotaCount count(long value)] [ADD]
+  [public long asLong()] [ADD]
+  [public boolean isLimited()] [ADD]
+  [public QuotaCount add(long additionalValue)] [ADD]
+  [public QuotaCount add(QuotaCount additionalValue)] [ADD]
+  [public String toString()] [ADD]
+  [public boolean isGreaterThan(QuotaCount other)] [ADD]
+  [public final boolean equals(Object o)] [ADD]
+  [public final int hashCode()] [ADD]
+
+
+============================================================
+File: mailbox/api/src/main/java/org/apache/james/mailbox/quota/QuotaSize.java
+============================================================
+Status: New file
+
+Change statistics:
+  Added[ADD]: 13 members
+  Deleted[DELETE]: 0 members
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.quota
+Class: public class QuotaSize implements QuotaValue
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 1
+  Total Methods: 10
+    - Public: 10
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  public static final QuotaSize QUOTA_SIZE [ADD]
+  private final Optional value [ADD]
+
+CONSTRUCTORS:
+  [private QuotaSize(Optional value)] [ADD]
+
+PUBLIC METHODS:
+  [public static QuotaSize unlimited()] [ADD]
+  [public static QuotaSize size(long value)] [ADD]
+  [public long asLong()] [ADD]
+  [public boolean isLimited()] [ADD]
+  [public QuotaSize add(long additionalValue)] [ADD]
+  [public QuotaSize add(QuotaSize additionalValue)] [ADD]
+  [public boolean isGreaterThan(QuotaSize other)] [ADD]
+  [public String toString()] [ADD]
+  [public final boolean equals(Object o)] [ADD]
+  [public final int hashCode()] [ADD]
+
+
+============================================================
+File: mailbox/api/src/main/java/org/apache/james/mailbox/quota/QuotaValue.java
+============================================================
+Status: New file
+
+Change statistics:
+  Added[ADD]: 6 members
+  Deleted[DELETE]: 0 members
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.quota
+Class: public interface QuotaValue
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 6
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 6
+
+PACKAGE METHODS:
+  [package long asLong()] [ADD]
+  [package boolean isLimited()] [ADD]
+  [package default boolean isUnlimited()] [ADD]
+  [package T add(long additionalValue)] [ADD]
+  [package T add(T additionalValue)] [ADD]
+  [package boolean isGreaterThan(T other)] [ADD]
+
+
+============================================================
+File: mailbox/api/src/test/java/org/apache/james/mailbox/quota/QuotaCountTest.java
+============================================================
+Status: New file
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 0 members
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.quota
+Class: public class QuotaCountTest implements QuotaValueTest
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 3
+    - Public: 3
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+PUBLIC METHODS:
+  [public QuotaCount instance(long value)] [ADD]
+  [public QuotaCount unlimited()] [ADD]
+  [public void shouldRespectBeanContract()] [ADD]
+
+
+============================================================
+File: mailbox/api/src/test/java/org/apache/james/mailbox/quota/QuotaSizeTest.java
+============================================================
+Status: New file
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 0 members
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.quota
+Class: public class QuotaSizeTest implements QuotaValueTest
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 3
+    - Public: 3
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+PUBLIC METHODS:
+  [public QuotaSize instance(long value)] [ADD]
+  [public QuotaSize unlimited()] [ADD]
+  [public void shouldRespectBeanContract()] [ADD]
+
+
+============================================================
+File: mailbox/api/src/test/java/org/apache/james/mailbox/quota/QuotaValueTest.java
+============================================================
+Status: New file
+
+Change statistics:
+  Added[ADD]: 11 members
+  Deleted[DELETE]: 0 members
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.quota
+Class: public interface QuotaValueTest
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 11
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 11
+
+PACKAGE METHODS:
+  [package T instance(long i)] [ADD]
+  [package T unlimited()] [ADD]
+  [package default void greaterThanShouldReturnFalseWhenFirstEqualToSecond()] [ADD]
+  [package default void greaterThanShouldReturnFalseWhenFirstSmallerThanSecond()] [ADD]
+  [package default void greaterThanShouldReturnTrueWhenFirstGreaterThanSecond()] [ADD]
+  [package default void greaterThanShouldReturnFalseWhenFirstIsLimitedAndSecondUnlimited()] [ADD]
+  [package default void greaterThanShouldReturnFalseWhenBothAreUnlimited()] [ADD]
+  [package default void greaterThanShouldReturnTrueWhenFirstIsUnlimitedAndSecondLimited()] [ADD]
+  [package default void addShouldReturnUnlimitedWhenThisIsUnlimited()] [ADD]
+  [package default void addShouldReturnUnlimitedWhenBothAre()] [ADD]
+  [package default void addShouldReturnSumResult()] [ADD]
+
+
+============================================================
+File: mailbox/cassandra/src/main/java/org/apache/james/mailbox/cassandra/quota/CassandraCurrentQuotaManager.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 2 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.cassandra.quota
+Class: public class CassandraCurrentQuotaManager implements StoreCurrentQuotaManager
+
+OVERVIEW:
+  Total Fields: 5
+  Total Constructors: 1
+  Total Methods: 6
+    - Public: 5
+    - Private: 1
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final Session session
+  private final PreparedStatement increaseStatement
+  private final PreparedStatement decreaseStatement
+  private final PreparedStatement getCurrentMessageCountStatement
+  private final PreparedStatement getCurrentStorageStatement
+
+CONSTRUCTORS:
+  [public CassandraCurrentQuotaManager(Session session)]
+
+PUBLIC METHODS:
+  [public MailboxListener getAssociatedListenerType()]
+  [public void increase(QuotaRoot quotaRoot, long count, long size)]
+  [public void decrease(QuotaRoot quotaRoot, long count, long size)]
+  [public long getCurrentMessageCount(QuotaRoot quotaRoot)] [DELETE]
+  [public long getCurrentStorage(QuotaRoot quotaRoot)] [DELETE]
+
+PRIVATE METHODS:
+  [private void checkArguments(long count, long size)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.cassandra.quota
+Class: public class CassandraCurrentQuotaManager implements StoreCurrentQuotaManager
+
+OVERVIEW:
+  Total Fields: 5
+  Total Constructors: 1
+  Total Methods: 6
+    - Public: 5
+    - Private: 1
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final Session session
+  private final PreparedStatement increaseStatement
+  private final PreparedStatement decreaseStatement
+  private final PreparedStatement getCurrentMessageCountStatement
+  private final PreparedStatement getCurrentStorageStatement
+
+CONSTRUCTORS:
+  [public CassandraCurrentQuotaManager(Session session)]
+
+PUBLIC METHODS:
+  [public MailboxListener getAssociatedListenerType()]
+  [public void increase(QuotaRoot quotaRoot, long count, long size)]
+  [public void decrease(QuotaRoot quotaRoot, long count, long size)]
+  [public QuotaCount getCurrentMessageCount(QuotaRoot quotaRoot)] [ADD]
+  [public QuotaSize getCurrentStorage(QuotaRoot quotaRoot)] [ADD]
+
+PRIVATE METHODS:
+  [private void checkArguments(long count, long size)]
+
+
+============================================================
+File: mailbox/cassandra/src/main/java/org/apache/james/mailbox/cassandra/quota/CassandraPerUserMaxQuotaDao.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 16 members
+  Deleted[DELETE]: 4 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.cassandra.quota
+Class: public class CassandraPerUserMaxQuotaDao
+
+OVERVIEW:
+  Total Fields: 8
+  Total Constructors: 1
+  Total Methods: 8
+    - Public: 8
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final Session session
+  private final PreparedStatement setMaxStorageStatement
+  private final PreparedStatement setMaxMessageStatement
+  private final PreparedStatement getMaxStorageStatement
+  private final PreparedStatement getMaxMessageStatement
+  private final PreparedStatement setDefaultMaxStorageStatement
+  private final PreparedStatement setDefaultMaxMessageStatement
+  private final PreparedStatement getDefaultMaxStatement
+
+CONSTRUCTORS:
+  [public CassandraPerUserMaxQuotaDao(Session session)]
+
+PUBLIC METHODS:
+  [public void setMaxStorage(QuotaRoot quotaRoot, long maxStorageQuota)] [DELETE]
+  [public void setMaxMessage(QuotaRoot quotaRoot, long maxMessageCount)] [DELETE]
+  [public void setDefaultMaxStorage(long defaultMaxStorage)] [DELETE]
+  [public void setDefaultMaxMessage(long defaultMaxMessageCount)] [DELETE]
+  [public Optional getDefaultMaxStorage()]
+  [public Optional getDefaultMaxMessage()]
+  [public Optional getMaxStorage(QuotaRoot quotaRoot)]
+  [public Optional getMaxMessage(QuotaRoot quotaRoot)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.cassandra.quota
+Class: public class CassandraPerUserMaxQuotaDao
+
+OVERVIEW:
+  Total Fields: 12
+  Total Constructors: 1
+  Total Methods: 16
+    - Public: 12
+    - Private: 4
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private static final long INFINITE [ADD]
+  private final Session session
+  private final PreparedStatement setMaxStorageStatement
+  private final PreparedStatement setMaxMessageStatement
+  private final PreparedStatement getMaxStorageStatement
+  private final PreparedStatement getMaxMessageStatement
+  private final PreparedStatement setDefaultMaxStorageStatement
+  private final PreparedStatement setDefaultMaxMessageStatement
+  private final PreparedStatement getDefaultMaxStatement
+  private final PreparedStatement removeMaxStorageStatement [ADD]
+  private final PreparedStatement removeMaxMessageStatement [ADD]
+  private final PreparedStatement removeDefaultMaxQuotaStatement [ADD]
+
+CONSTRUCTORS:
+  [public CassandraPerUserMaxQuotaDao(Session session)]
+
+PUBLIC METHODS:
+  [public void setMaxStorage(QuotaRoot quotaRoot, QuotaSize maxStorageQuota)] [ADD]
+  [public void setMaxMessage(QuotaRoot quotaRoot, QuotaCount maxMessageCount)] [ADD]
+  [public void setDefaultMaxStorage(QuotaSize defaultMaxStorage)] [ADD]
+  [public void setDefaultMaxMessage(QuotaCount defaultMaxMessageCount)] [ADD]
+  [public Optional getDefaultMaxStorage()]
+  [public Optional getDefaultMaxMessage()]
+  [public Optional getMaxStorage(QuotaRoot quotaRoot)]
+  [public Optional getMaxMessage(QuotaRoot quotaRoot)]
+  [public void removeMaxMessage(QuotaRoot quotaRoot)] [ADD]
+  [public void removeMaxStorage(QuotaRoot quotaRoot)] [ADD]
+  [public void removeDefaultMaxStorage()] [ADD]
+  [public void removeDefaultMaxMessage()] [ADD]
+
+PRIVATE METHODS:
+  [private Long quotaValueToLong(QuotaValue value)] [ADD]
+  [private Optional longToQuotaSize(Long value)] [ADD]
+  [private Optional longToQuotaCount(Long value)] [ADD]
+  [private Optional longToQuotaValue(Long value, T infiniteValue, Function quotaFactory)] [ADD]
+
+
+============================================================
+File: mailbox/cassandra/src/main/java/org/apache/james/mailbox/cassandra/quota/CassandraPerUserMaxQuotaManager.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 12 members
+  Deleted[DELETE]: 8 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.cassandra.quota
+Class: public class CassandraPerUserMaxQuotaManager implements MaxQuotaManager
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 1
+  Total Methods: 8
+    - Public: 8
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final CassandraPerUserMaxQuotaDao dao
+
+CONSTRUCTORS:
+  [public CassandraPerUserMaxQuotaManager(CassandraPerUserMaxQuotaDao dao)]
+
+PUBLIC METHODS:
+  [public void setMaxStorage(QuotaRoot quotaRoot, long maxStorageQuota)] [DELETE]
+  [public void setMaxMessage(QuotaRoot quotaRoot, long maxMessageCount)] [DELETE]
+  [public void setDefaultMaxStorage(long defaultMaxStorage)] [DELETE]
+  [public void setDefaultMaxMessage(long defaultMaxMessageCount)] [DELETE]
+  [public long getDefaultMaxStorage()] [DELETE]
+  [public long getDefaultMaxMessage()] [DELETE]
+  [public long getMaxStorage(QuotaRoot quotaRoot)] [DELETE]
+  [public long getMaxMessage(QuotaRoot quotaRoot)] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.cassandra.quota
+Class: public class CassandraPerUserMaxQuotaManager implements MaxQuotaManager
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 1
+  Total Methods: 12
+    - Public: 12
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final CassandraPerUserMaxQuotaDao dao
+
+CONSTRUCTORS:
+  [public CassandraPerUserMaxQuotaManager(CassandraPerUserMaxQuotaDao dao)]
+
+PUBLIC METHODS:
+  [public void setMaxStorage(QuotaRoot quotaRoot, QuotaSize maxStorageQuota)] [ADD]
+  [public void setMaxMessage(QuotaRoot quotaRoot, QuotaCount maxMessageCount)] [ADD]
+  [public void removeMaxMessage(QuotaRoot quotaRoot)] [ADD]
+  [public void removeMaxStorage(QuotaRoot quotaRoot)] [ADD]
+  [public void setDefaultMaxStorage(QuotaSize defaultMaxStorage)] [ADD]
+  [public void removeDefaultMaxStorage()] [ADD]
+  [public void setDefaultMaxMessage(QuotaCount defaultMaxMessageCount)] [ADD]
+  [public void removeDefaultMaxMessage()] [ADD]
+  [public Optional getDefaultMaxStorage()] [ADD]
+  [public Optional getDefaultMaxMessage()] [ADD]
+  [public Optional getMaxStorage(QuotaRoot quotaRoot)] [ADD]
+  [public Optional getMaxMessage(QuotaRoot quotaRoot)] [ADD]
+
+
+============================================================
+File: mailbox/jpa/src/main/java/org/apache/james/mailbox/jpa/quota/JPAPerUserMaxQuotaDAO.java
+============================================================
+Status: New file
+
+Change statistics:
+  Added[ADD]: 19 members
+  Deleted[DELETE]: 0 members
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.jpa.quota
+Class: public class JPAPerUserMaxQuotaDAO
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 1
+  Total Methods: 16
+    - Public: 8
+    - Private: 8
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private static final long INFINITE [ADD]
+  private final EntityManager entityManager [ADD]
+
+CONSTRUCTORS:
+  [public JPAPerUserMaxQuotaDAO(EntityManagerFactory entityManagerFactory)] [ADD]
+
+PUBLIC METHODS:
+  [public void setMaxStorage(QuotaRoot quotaRoot, Optional maxStorageQuota)] [ADD]
+  [public void setMaxMessage(QuotaRoot quotaRoot, Optional maxMessageCount)] [ADD]
+  [public void setDefaultMaxStorage(Optional defaultMaxStorage)] [ADD]
+  [public void setDefaultMaxMessage(Optional defaultMaxMessageCount)] [ADD]
+  [public Optional getDefaultMaxStorage()] [ADD]
+  [public Optional getDefaultMaxMessage()] [ADD]
+  [public Optional getMaxStorage(QuotaRoot quotaRoot)] [ADD]
+  [public Optional getMaxMessage(QuotaRoot quotaRoot)] [ADD]
+
+PRIVATE METHODS:
+  [private MaxUserStorage getMaxUserStorageEntity(QuotaRoot quotaRoot, Optional maxStorageQuota)] [ADD]
+  [private MaxUserMessageCount getMaxUserMessageEntity(QuotaRoot quotaRoot, Optional maxMessageQuota)] [ADD]
+  [private MaxDefaultStorage getDefaultMaxStorageEntity(Optional maxSizeQuota)] [ADD]
+  [private MaxDefaultMessageCount getDefaultMaxMessageEntity(Optional maxMessageQuota)] [ADD]
+  [private Long quotaValueToLong(Optional maxStorageQuota)] [ADD]
+  [private Optional longToQuotaSize(Long value)] [ADD]
+  [private Optional longToQuotaCount(Long value)] [ADD]
+  [private Optional longToQuotaValue(Long value, T infiniteValue, Function quotaFactory)] [ADD]
+
+
+============================================================
+File: mailbox/jpa/src/main/java/org/apache/james/mailbox/jpa/quota/JPAPerUserMaxQuotaManager.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 14 members
+  Deleted[DELETE]: 10 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.jpa.quota
+Class: public class JPAPerUserMaxQuotaManager implements MaxQuotaManager
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 1
+  Total Methods: 8
+    - Public: 8
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final EntityManager entityManager [DELETE]
+
+CONSTRUCTORS:
+  [public JPAPerUserMaxQuotaManager(EntityManagerFactory entityManagerFactory)] [DELETE]
+
+PUBLIC METHODS:
+  [public void setMaxStorage(QuotaRoot quotaRoot, long maxStorageQuota)] [DELETE]
+  [public void setMaxMessage(QuotaRoot quotaRoot, long maxMessageCount)] [DELETE]
+  [public void setDefaultMaxStorage(long defaultMaxStorage)] [DELETE]
+  [public void setDefaultMaxMessage(long defaultMaxMessageCount)] [DELETE]
+  [public long getDefaultMaxStorage()] [DELETE]
+  [public long getDefaultMaxMessage()] [DELETE]
+  [public long getMaxStorage(QuotaRoot quotaRoot)] [DELETE]
+  [public long getMaxMessage(QuotaRoot quotaRoot)] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.jpa.quota
+Class: public class JPAPerUserMaxQuotaManager implements MaxQuotaManager
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 1
+  Total Methods: 12
+    - Public: 12
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final JPAPerUserMaxQuotaDAO dao [ADD]
+
+CONSTRUCTORS:
+  [public JPAPerUserMaxQuotaManager(JPAPerUserMaxQuotaDAO dao)] [ADD]
+
+PUBLIC METHODS:
+  [public void setMaxStorage(QuotaRoot quotaRoot, QuotaSize maxStorageQuota)] [ADD]
+  [public void setMaxMessage(QuotaRoot quotaRoot, QuotaCount maxMessageCount)] [ADD]
+  [public void removeMaxMessage(QuotaRoot quotaRoot)] [ADD]
+  [public void setDefaultMaxStorage(QuotaSize defaultMaxStorage)] [ADD]
+  [public void removeDefaultMaxMessage()] [ADD]
+  [public void setDefaultMaxMessage(QuotaCount defaultMaxMessageCount)] [ADD]
+  [public Optional getDefaultMaxStorage()] [ADD]
+  [public Optional getDefaultMaxMessage()] [ADD]
+  [public Optional getMaxStorage(QuotaRoot quotaRoot)] [ADD]
+  [public Optional getMaxMessage(QuotaRoot quotaRoot)] [ADD]
+  [public void removeMaxStorage(QuotaRoot quotaRoot)] [ADD]
+  [public void removeDefaultMaxStorage()] [ADD]
+
+
+============================================================
+File: mailbox/jpa/src/main/java/org/apache/james/mailbox/jpa/quota/JpaCurrentQuotaManager.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 2 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.jpa.quota
+Class: public class JpaCurrentQuotaManager implements StoreCurrentQuotaManager
+
+OVERVIEW:
+  Total Fields: 3
+  Total Constructors: 1
+  Total Methods: 6
+    - Public: 5
+    - Private: 1
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  public static final long NO_MESSAGES
+  public static final long NO_STORED_BYTES
+  private final EntityManager entityManager
+
+CONSTRUCTORS:
+  [public JpaCurrentQuotaManager(EntityManagerFactory entityManagerFactory)]
+
+PUBLIC METHODS:
+  [public MailboxListener getAssociatedListenerType()]
+  [public long getCurrentMessageCount(QuotaRoot quotaRoot)] [DELETE]
+  [public long getCurrentStorage(QuotaRoot quotaRoot)] [DELETE]
+  [public void increase(QuotaRoot quotaRoot, long count, long size)]
+  [public void decrease(QuotaRoot quotaRoot, long count, long size)]
+
+PRIVATE METHODS:
+  [private JpaCurrentQuota retrieveUserQuota(QuotaRoot quotaRoot)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.jpa.quota
+Class: public class JpaCurrentQuotaManager implements StoreCurrentQuotaManager
+
+OVERVIEW:
+  Total Fields: 3
+  Total Constructors: 1
+  Total Methods: 6
+    - Public: 5
+    - Private: 1
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  public static final long NO_MESSAGES
+  public static final long NO_STORED_BYTES
+  private final EntityManager entityManager
+
+CONSTRUCTORS:
+  [public JpaCurrentQuotaManager(EntityManagerFactory entityManagerFactory)]
+
+PUBLIC METHODS:
+  [public MailboxListener getAssociatedListenerType()]
+  [public QuotaCount getCurrentMessageCount(QuotaRoot quotaRoot)] [ADD]
+  [public QuotaSize getCurrentStorage(QuotaRoot quotaRoot)] [ADD]
+  [public void increase(QuotaRoot quotaRoot, long count, long size)]
+  [public void decrease(QuotaRoot quotaRoot, long count, long size)]
+
+PRIVATE METHODS:
+  [private JpaCurrentQuota retrieveUserQuota(QuotaRoot quotaRoot)]
+
+
+============================================================
+File: mailbox/jpa/src/main/java/org/apache/james/mailbox/jpa/quota/model/MaxDefaultMessageCount.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 4 members
+  Deleted[DELETE]: 3 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.jpa.quota.model
+Class: public class MaxDefaultMessageCount
+
+OVERVIEW:
+  Total Fields: 3
+  Total Constructors: 2
+  Total Methods: 1
+    - Public: 1
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  public static final String DEFAULT_KEY
+  private String quotaRoot
+  private long value [DELETE]
+
+CONSTRUCTORS:
+  [public MaxDefaultMessageCount(long value)] [DELETE]
+  [public MaxDefaultMessageCount()]
+
+PUBLIC METHODS:
+  [public long getValue()] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.jpa.quota.model
+Class: public class MaxDefaultMessageCount
+
+OVERVIEW:
+  Total Fields: 3
+  Total Constructors: 2
+  Total Methods: 2
+    - Public: 2
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  public static final String DEFAULT_KEY
+  private String quotaRoot
+  private Long value [ADD]
+
+CONSTRUCTORS:
+  [public MaxDefaultMessageCount(Long value)] [ADD]
+  [public MaxDefaultMessageCount()]
+
+PUBLIC METHODS:
+  [public Long getValue()] [ADD]
+  [public void setValue(Long value)] [ADD]
+
+
+============================================================
+File: mailbox/jpa/src/main/java/org/apache/james/mailbox/jpa/quota/model/MaxDefaultStorage.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 4 members
+  Deleted[DELETE]: 3 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.jpa.quota.model
+Class: public class MaxDefaultStorage
+
+OVERVIEW:
+  Total Fields: 3
+  Total Constructors: 2
+  Total Methods: 1
+    - Public: 1
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  public static final String DEFAULT_KEY
+  private String quotaRoot
+  private long value [DELETE]
+
+CONSTRUCTORS:
+  [public MaxDefaultStorage(long value)] [DELETE]
+  [public MaxDefaultStorage()]
+
+PUBLIC METHODS:
+  [public long getValue()] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.jpa.quota.model
+Class: public class MaxDefaultStorage
+
+OVERVIEW:
+  Total Fields: 3
+  Total Constructors: 2
+  Total Methods: 2
+    - Public: 2
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  public static final String DEFAULT_KEY
+  private String quotaRoot
+  private Long value [ADD]
+
+CONSTRUCTORS:
+  [public MaxDefaultStorage(Long value)] [ADD]
+  [public MaxDefaultStorage()]
+
+PUBLIC METHODS:
+  [public Long getValue()] [ADD]
+  [public void setValue(Long value)] [ADD]
+
+
+============================================================
+File: mailbox/jpa/src/main/java/org/apache/james/mailbox/jpa/quota/model/MaxUserMessageCount.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 4 members
+  Deleted[DELETE]: 3 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.jpa.quota.model
+Class: public class MaxUserMessageCount
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 2
+  Total Methods: 1
+    - Public: 1
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private String quotaRoot
+  private long value [DELETE]
+
+CONSTRUCTORS:
+  [public MaxUserMessageCount(String quotaRoot, long value)] [DELETE]
+  [public MaxUserMessageCount()]
+
+PUBLIC METHODS:
+  [public long getValue()] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.jpa.quota.model
+Class: public class MaxUserMessageCount
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 2
+  Total Methods: 2
+    - Public: 2
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private String quotaRoot
+  private Long value [ADD]
+
+CONSTRUCTORS:
+  [public MaxUserMessageCount(String quotaRoot, Long value)] [ADD]
+  [public MaxUserMessageCount()]
+
+PUBLIC METHODS:
+  [public Long getValue()] [ADD]
+  [public void setValue(Long value)] [ADD]
+
+
+============================================================
+File: mailbox/jpa/src/main/java/org/apache/james/mailbox/jpa/quota/model/MaxUserStorage.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 4 members
+  Deleted[DELETE]: 3 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.jpa.quota.model
+Class: public class MaxUserStorage
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 2
+  Total Methods: 1
+    - Public: 1
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private String quotaRoot
+  private long value [DELETE]
+
+CONSTRUCTORS:
+  [public MaxUserStorage(String quotaRoot, long value)] [DELETE]
+  [public MaxUserStorage()]
+
+PUBLIC METHODS:
+  [public long getValue()] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.jpa.quota.model
+Class: public class MaxUserStorage
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 2
+  Total Methods: 2
+    - Public: 2
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private String quotaRoot
+  private Long value [ADD]
+
+CONSTRUCTORS:
+  [public MaxUserStorage(String quotaRoot, Long value)] [ADD]
+  [public MaxUserStorage()]
+
+PUBLIC METHODS:
+  [public Long getValue()] [ADD]
+  [public void setValue(Long value)] [ADD]
+
+
+============================================================
+File: mailbox/memory/src/main/java/org/apache/james/mailbox/inmemory/quota/InMemoryCurrentQuotaManager.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 2 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.inmemory.quota
+Class: public class InMemoryCurrentQuotaManager implements StoreCurrentQuotaManager
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 1
+  Total Methods: 7
+    - Public: 5
+    - Private: 2
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final LoadingCache quotaCache
+
+CONSTRUCTORS:
+  [public InMemoryCurrentQuotaManager(CurrentQuotaCalculator quotaCalculator, MailboxManager mailboxManager)]
+
+PUBLIC METHODS:
+  [public MailboxListener getAssociatedListenerType()]
+  [public void increase(QuotaRoot quotaRoot, long count, long size)]
+  [public void decrease(QuotaRoot quotaRoot, long count, long size)]
+  [public long getCurrentMessageCount(QuotaRoot quotaRoot)] [DELETE]
+  [public long getCurrentStorage(QuotaRoot quotaRoot)] [DELETE]
+
+PRIVATE METHODS:
+  [private void doIncrease(QuotaRoot quotaRoot, long count, long size)]
+  [private void checkArguments(long count, long size)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.inmemory.quota
+Class: public class InMemoryCurrentQuotaManager implements StoreCurrentQuotaManager
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 1
+  Total Methods: 7
+    - Public: 5
+    - Private: 2
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final LoadingCache quotaCache
+
+CONSTRUCTORS:
+  [public InMemoryCurrentQuotaManager(CurrentQuotaCalculator quotaCalculator, MailboxManager mailboxManager)]
+
+PUBLIC METHODS:
+  [public MailboxListener getAssociatedListenerType()]
+  [public void increase(QuotaRoot quotaRoot, long count, long size)]
+  [public void decrease(QuotaRoot quotaRoot, long count, long size)]
+  [public QuotaCount getCurrentMessageCount(QuotaRoot quotaRoot)] [ADD]
+  [public QuotaSize getCurrentStorage(QuotaRoot quotaRoot)] [ADD]
+
+PRIVATE METHODS:
+  [private void doIncrease(QuotaRoot quotaRoot, long count, long size)]
+  [private void checkArguments(long count, long size)]
+
+
+============================================================
+File: mailbox/memory/src/main/java/org/apache/james/mailbox/inmemory/quota/InMemoryPerUserMaxQuotaManager.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 14 members
+  Deleted[DELETE]: 10 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.inmemory.quota
+Class: public class InMemoryPerUserMaxQuotaManager implements MaxQuotaManager
+
+OVERVIEW:
+  Total Fields: 4
+  Total Constructors: 0
+  Total Methods: 8
+    - Public: 8
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private long maxMessage [DELETE]
+  private long maxStorage [DELETE]
+  private final Map userMaxStorage
+  private final Map userMaxMessage
+
+PUBLIC METHODS:
+  [public void setDefaultMaxStorage(long maxStorage)] [DELETE]
+  [public void setDefaultMaxMessage(long maxMessage)] [DELETE]
+  [public long getMaxStorage(QuotaRoot quotaRoot)] [DELETE]
+  [public long getMaxMessage(QuotaRoot quotaRoot)] [DELETE]
+  [public void setMaxStorage(QuotaRoot user, long maxStorageQuota)] [DELETE]
+  [public void setMaxMessage(QuotaRoot quotaRoot, long maxMessageCount)] [DELETE]
+  [public long getDefaultMaxStorage()] [DELETE]
+  [public long getDefaultMaxMessage()] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.inmemory.quota
+Class: public class InMemoryPerUserMaxQuotaManager implements MaxQuotaManager
+
+OVERVIEW:
+  Total Fields: 4
+  Total Constructors: 0
+  Total Methods: 12
+    - Public: 12
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private Optional maxMessage [ADD]
+  private Optional maxStorage [ADD]
+  private final Map userMaxStorage
+  private final Map userMaxMessage
+
+PUBLIC METHODS:
+  [public void setDefaultMaxStorage(QuotaSize maxStorage)] [ADD]
+  [public void setDefaultMaxMessage(QuotaCount maxMessage)] [ADD]
+  [public Optional getMaxStorage(QuotaRoot quotaRoot)] [ADD]
+  [public Optional getMaxMessage(QuotaRoot quotaRoot)] [ADD]
+  [public void setMaxStorage(QuotaRoot user, QuotaSize maxStorageQuota)] [ADD]
+  [public void setMaxMessage(QuotaRoot quotaRoot, QuotaCount maxMessageCount)] [ADD]
+  [public Optional getDefaultMaxStorage()] [ADD]
+  [public Optional getDefaultMaxMessage()] [ADD]
+  [public void removeMaxMessage(QuotaRoot quotaRoot)] [ADD]
+  [public void removeMaxStorage(QuotaRoot quotaRoot)] [ADD]
+  [public void removeDefaultMaxStorage()] [ADD]
+  [public void removeDefaultMaxMessage()] [ADD]
+
+
+============================================================
+File: mailbox/store/src/main/java/org/apache/james/mailbox/store/mail/model/SerializableQuota.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 8 members
+  Deleted[DELETE]: 5 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.store.mail.model
+Class: public class SerializableQuota implements Serializable
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 2
+  Total Methods: 2
+    - Public: 2
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final long max [DELETE]
+  private final long used [DELETE]
+
+CONSTRUCTORS:
+  [public SerializableQuota(long max, long used)] [DELETE]
+  [public SerializableQuota(Quota quota)]
+
+PUBLIC METHODS:
+  [public long getMax()] [DELETE]
+  [public long getUsed()] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.store.mail.model
+Class: public class SerializableQuota implements Serializable
+
+OVERVIEW:
+  Total Fields: 3
+  Total Constructors: 2
+  Total Methods: 4
+    - Public: 2
+    - Private: 2
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  public static final long UNLIMITED [ADD]
+  private final Long max [ADD]
+  private final Long used [ADD]
+
+CONSTRUCTORS:
+  [public SerializableQuota(Long max, Long used)] [ADD]
+  [public SerializableQuota(Quota quota)]
+
+PUBLIC METHODS:
+  [public Long encodeAsLong()] [ADD]
+  [public Long getUsed()] [ADD]
+
+PRIVATE METHODS:
+  [private Long getUsed(Optional quota)] [ADD]
+  [private Long encodeAsLong(T quota)] [ADD]
+
+
+============================================================
+File: mailbox/store/src/main/java/org/apache/james/mailbox/store/probe/QuotaProbe.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 8 members
+  Deleted[DELETE]: 8 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.store.probe
+Class: public interface QuotaProbe
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 11
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 11
+
+PACKAGE METHODS:
+  [package String getQuotaRoot(String namespace, String user, String name)]
+  [package SerializableQuota getMessageCountQuota(String quotaRoot)]
+  [package SerializableQuota getStorageQuota(String quotaRoot)]
+  [package long getMaxMessageCount(String quotaRoot)] [DELETE]
+  [package long getMaxStorage(String quotaRoot)] [DELETE]
+  [package long getDefaultMaxMessageCount()] [DELETE]
+  [package long getDefaultMaxStorage()] [DELETE]
+  [package void setMaxMessageCount(String quotaRoot, long maxMessageCount)] [DELETE]
+  [package void setMaxStorage(String quotaRoot, long maxSize)] [DELETE]
+  [package void setDefaultMaxMessageCount(long maxDefaultMessageCount)] [DELETE]
+  [package void setDefaultMaxStorage(long maxDefaultSize)] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.store.probe
+Class: public interface QuotaProbe
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 11
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 11
+
+PACKAGE METHODS:
+  [package String getQuotaRoot(String namespace, String user, String name)]
+  [package SerializableQuota getMessageCountQuota(String quotaRoot)]
+  [package SerializableQuota getStorageQuota(String quotaRoot)]
+  [package Optional getMaxMessageCount(String quotaRoot)] [ADD]
+  [package Optional getMaxStorage(String quotaRoot)] [ADD]
+  [package Optional getDefaultMaxMessageCount()] [ADD]
+  [package Optional getDefaultMaxStorage()] [ADD]
+  [package void setMaxMessageCount(String quotaRoot, QuotaCount maxMessageCount)] [ADD]
+  [package void setMaxStorage(String quotaRoot, QuotaSize maxSize)] [ADD]
+  [package void setDefaultMaxMessageCount(QuotaCount maxDefaultMessageCount)] [ADD]
+  [package void setDefaultMaxStorage(QuotaSize maxDefaultSize)] [ADD]
+
+
+============================================================
+File: mailbox/store/src/main/java/org/apache/james/mailbox/store/quota/FixedMaxQuotaManager.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 14 members
+  Deleted[DELETE]: 10 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.store.quota
+Class: public class FixedMaxQuotaManager implements MaxQuotaManager
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 0
+  Total Methods: 8
+    - Public: 8
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private long maxStorage [DELETE]
+  private long maxMessage [DELETE]
+
+PUBLIC METHODS:
+  [public void setMaxStorage(QuotaRoot quotaRoot, long maxStorageQuota)] [DELETE]
+  [public void setMaxMessage(QuotaRoot quotaRoot, long maxMessageCount)] [DELETE]
+  [public void setDefaultMaxStorage(long defaultMaxStorage)] [DELETE]
+  [public void setDefaultMaxMessage(long defaultMaxMessageCount)] [DELETE]
+  [public long getMaxStorage(QuotaRoot quotaRoot)] [DELETE]
+  [public long getMaxMessage(QuotaRoot quotaRoot)] [DELETE]
+  [public long getDefaultMaxStorage()] [DELETE]
+  [public long getDefaultMaxMessage()] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.store.quota
+Class: public class FixedMaxQuotaManager implements MaxQuotaManager
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 0
+  Total Methods: 12
+    - Public: 12
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private Optional maxStorage [ADD]
+  private Optional maxMessage [ADD]
+
+PUBLIC METHODS:
+  [public void setMaxStorage(QuotaRoot quotaRoot, QuotaSize maxStorageQuota)] [ADD]
+  [public void setMaxMessage(QuotaRoot quotaRoot, QuotaCount maxMessageCount)] [ADD]
+  [public void removeMaxMessage(QuotaRoot quotaRoot)] [ADD]
+  [public void removeMaxStorage(QuotaRoot quotaRoot)] [ADD]
+  [public void setDefaultMaxStorage(QuotaSize defaultMaxStorage)] [ADD]
+  [public void removeDefaultMaxStorage()] [ADD]
+  [public void removeDefaultMaxMessage()] [ADD]
+  [public void setDefaultMaxMessage(QuotaCount defaultMaxMessageCount)] [ADD]
+  [public Optional getMaxStorage(QuotaRoot quotaRoot)] [ADD]
+  [public Optional getMaxMessage(QuotaRoot quotaRoot)] [ADD]
+  [public Optional getDefaultMaxStorage()] [ADD]
+  [public Optional getDefaultMaxMessage()] [ADD]
+
+
+============================================================
+File: mailbox/store/src/main/java/org/apache/james/mailbox/store/quota/NoMaxQuotaManager.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 12 members
+  Deleted[DELETE]: 8 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.store.quota
+Class: public class NoMaxQuotaManager implements MaxQuotaManager
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 8
+    - Public: 8
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+PUBLIC METHODS:
+  [public void setMaxStorage(QuotaRoot quotaRoot, long maxStorageQuota)] [DELETE]
+  [public void setMaxMessage(QuotaRoot quotaRoot, long maxMessageCount)] [DELETE]
+  [public void setDefaultMaxStorage(long defaultMaxStorage)] [DELETE]
+  [public void setDefaultMaxMessage(long defaultMaxMessageCount)] [DELETE]
+  [public long getMaxStorage(QuotaRoot quotaRoot)] [DELETE]
+  [public long getMaxMessage(QuotaRoot quotaRoot)] [DELETE]
+  [public long getDefaultMaxStorage()] [DELETE]
+  [public long getDefaultMaxMessage()] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.store.quota
+Class: public class NoMaxQuotaManager implements MaxQuotaManager
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 12
+    - Public: 12
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+PUBLIC METHODS:
+  [public void setMaxStorage(QuotaRoot quotaRoot, QuotaSize maxStorageQuota)] [ADD]
+  [public void setMaxMessage(QuotaRoot quotaRoot, QuotaCount maxMessageCount)] [ADD]
+  [public void removeMaxMessage(QuotaRoot quotaRoot)] [ADD]
+  [public void removeMaxStorage(QuotaRoot quotaRoot)] [ADD]
+  [public void setDefaultMaxStorage(QuotaSize defaultMaxStorage)] [ADD]
+  [public void removeDefaultMaxStorage()] [ADD]
+  [public void removeDefaultMaxMessage()] [ADD]
+  [public void setDefaultMaxMessage(QuotaCount defaultMaxMessageCount)] [ADD]
+  [public Optional getMaxStorage(QuotaRoot quotaRoot)] [ADD]
+  [public Optional getMaxMessage(QuotaRoot quotaRoot)] [ADD]
+  [public Optional getDefaultMaxStorage()] [ADD]
+  [public Optional getDefaultMaxMessage()] [ADD]
+
+
+============================================================
+File: mailbox/store/src/main/java/org/apache/james/mailbox/store/quota/QuotaChecker.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 2 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.store.quota
+Class: public class QuotaChecker
+
+OVERVIEW:
+  Total Fields: 3
+  Total Constructors: 2
+  Total Methods: 2
+    - Public: 1
+    - Private: 1
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final Quota messageQuota
+  private final Quota sizeQuota
+  private final QuotaRoot quotaRoot
+
+CONSTRUCTORS:
+  [public QuotaChecker(QuotaManager quotaManager, QuotaRootResolver quotaRootResolver, Mailbox mailbox)]
+  [public QuotaChecker(Quota messageQuota, Quota sizeQuota, QuotaRoot quotaRoot)]
+
+PUBLIC METHODS:
+  [public boolean tryAddition(long count, long size)] [DELETE]
+
+PRIVATE METHODS:
+  [private boolean check()] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.store.quota
+Class: public class QuotaChecker
+
+OVERVIEW:
+  Total Fields: 3
+  Total Constructors: 2
+  Total Methods: 3
+    - Public: 1
+    - Private: 2
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final Quota messageQuota
+  private final Quota sizeQuota
+  private final QuotaRoot quotaRoot
+
+CONSTRUCTORS:
+  [public QuotaChecker(QuotaManager quotaManager, QuotaRootResolver quotaRootResolver, Mailbox mailbox)]
+  [public QuotaChecker(Quota messageQuota, Quota sizeQuota, QuotaRoot quotaRoot)]
+
+PUBLIC METHODS:
+  [public void tryAddition(long count, long size)] [ADD]
+
+PRIVATE METHODS:
+  [private void trySizeAddition(long size)] [ADD]
+  [private void tryCountAddition(long count)] [ADD]
+
+
+============================================================
+File: mailbox/store/src/test/java/org/apache/james/mailbox/store/quota/GenericMaxQuotaManagerTest.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 6 members
+  Deleted[DELETE]: 2 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.store.quota
+Class: public abstract class GenericMaxQuotaManagerTest
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 0
+  Total Methods: 8
+    - Public: 7
+    - Private: 0
+    - Protected: 1
+    - Package: 0
+
+FIELDS:
+  private QuotaRoot quotaRoot
+  private MaxQuotaManager maxQuotaManager
+
+PUBLIC METHODS:
+  [public void setUp()]
+  [public void getMaxMessageShouldReturnUnlimitedWhenNoDefaultValue()] [DELETE]
+  [public void getMaxStorageShouldReturnUnlimitedWhenNoDefaultValue()] [DELETE]
+  [public void getMaxMessageShouldReturnDefaultWhenNoValue()]
+  [public void getMaxStorageShouldReturnDefaultWhenNoValue()]
+  [public void getMaxMessageShouldReturnProvidedValue()]
+  [public void getMaxStorageShouldReturnProvidedValue()]
+
+PROTECTED METHODS:
+  [protected abstract MaxQuotaManager provideMaxQuotaManager()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.store.quota
+Class: public abstract class GenericMaxQuotaManagerTest
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 0
+  Total Methods: 12
+    - Public: 11
+    - Private: 0
+    - Protected: 1
+    - Package: 0
+
+FIELDS:
+  private QuotaRoot quotaRoot
+  private MaxQuotaManager maxQuotaManager
+
+PUBLIC METHODS:
+  [public void setUp()]
+  [public void getMaxMessageShouldReturnEmptyWhenNoDefaultValue()] [ADD]
+  [public void getMaxStorageShouldReturnEmptyWhenNoDefaultValue()] [ADD]
+  [public void getMaxMessageShouldReturnDefaultWhenNoValue()]
+  [public void getMaxStorageShouldReturnDefaultWhenNoValue()]
+  [public void getMaxMessageShouldReturnProvidedValue()]
+  [public void getMaxStorageShouldReturnProvidedValue()]
+  [public void deleteMaxStorageShouldRemoveCurrentValue()] [ADD]
+  [public void deleteMaxMessageShouldRemoveCurrentValue()] [ADD]
+  [public void deleteDefaultMaxStorageShouldRemoveCurrentValue()] [ADD]
+  [public void deleteDefaultMaxMessageShouldRemoveCurrentValue()] [ADD]
+
+PROTECTED METHODS:
+  [protected abstract MaxQuotaManager provideMaxQuotaManager()]
+
+
+============================================================
+File: mpt/core/src/main/java/org/apache/james/mpt/api/ImapHostSystem.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mpt.api
+Class: public interface ImapHostSystem extends HostSystem
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 4
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 4
+
+PACKAGE METHODS:
+  [package boolean supports(Feature features)]
+  [package void createMailbox(MailboxPath mailboxPath)]
+  [package void setQuotaLimits(long maxMessageQuota, long maxStorageQuota)] [DELETE]
+  [package void grantRights(MailboxPath mailboxPath, String userName, MailboxACL rights)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mpt.api
+Class: public interface ImapHostSystem extends HostSystem
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 4
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 4
+
+PACKAGE METHODS:
+  [package boolean supports(Feature features)]
+  [package void createMailbox(MailboxPath mailboxPath)]
+  [package void setQuotaLimits(QuotaCount maxMessageQuota, QuotaSize maxStorageQuota)] [ADD]
+  [package void grantRights(MailboxPath mailboxPath, String userName, MailboxACL rights)]
+
+
+============================================================
+File: mpt/core/src/main/java/org/apache/james/mpt/host/ExternalHostSystem.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mpt.host
+Class: public class ExternalHostSystem extends ExternalSessionFactory implements ImapHostSystem
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 2
+  Total Methods: 9
+    - Public: 9
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final UserAdder userAdder
+  private final ImapFeatures features
+
+CONSTRUCTORS:
+  [public ExternalHostSystem(ImapFeatures features, String host, int port, Monitor monitor, String shabang, UserAdder userAdder)]
+  [public ExternalHostSystem(ImapFeatures features, Monitor monitor, String shabang, UserAdder userAdder)]
+
+PUBLIC METHODS:
+  [public boolean addUser(String user, String password)]
+  [public void createMailbox(MailboxPath mailboxPath)]
+  [public void beforeTests()]
+  [public void afterTests()]
+  [public void beforeTest()]
+  [public void afterTest()]
+  [public boolean supports(Feature features)]
+  [public void setQuotaLimits(long maxMessageQuota, long maxStorageQuota)] [DELETE]
+  [public void grantRights(MailboxPath mailboxPath, String userName, MailboxACL rights)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mpt.host
+Class: public class ExternalHostSystem extends ExternalSessionFactory implements ImapHostSystem
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 2
+  Total Methods: 9
+    - Public: 9
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final UserAdder userAdder
+  private final ImapFeatures features
+
+CONSTRUCTORS:
+  [public ExternalHostSystem(ImapFeatures features, String host, int port, Monitor monitor, String shabang, UserAdder userAdder)]
+  [public ExternalHostSystem(ImapFeatures features, Monitor monitor, String shabang, UserAdder userAdder)]
+
+PUBLIC METHODS:
+  [public boolean addUser(String user, String password)]
+  [public void createMailbox(MailboxPath mailboxPath)]
+  [public void beforeTests()]
+  [public void afterTests()]
+  [public void beforeTest()]
+  [public void afterTest()]
+  [public boolean supports(Feature features)]
+  [public void setQuotaLimits(QuotaCount maxMessageQuota, QuotaSize maxStorageQuota)] [ADD]
+  [public void grantRights(MailboxPath mailboxPath, String userName, MailboxACL rights)]
+
+
+============================================================
+File: mpt/impl/imap-mailbox/cassandra/src/test/java/org/apache/james/mpt/imapmailbox/cassandra/host/CassandraHostSystem.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mpt.imapmailbox.cassandra.host
+Class: public class CassandraHostSystem extends JamesImapHostSystem
+
+OVERVIEW:
+  Total Fields: 7
+  Total Constructors: 1
+  Total Methods: 5
+    - Public: 5
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private static final ImapFeatures IMAP_FEATURES
+  private final CassandraModule mailboxModule
+  private final String cassandraHost
+  private final int cassandraPort
+  private CassandraMailboxManager mailboxManager
+  private CassandraCluster cassandra
+  private CassandraPerUserMaxQuotaManager perUserMaxQuotaManager
+
+CONSTRUCTORS:
+  [public CassandraHostSystem(String cassandraHost, int cassandraPort)]
+
+PUBLIC METHODS:
+  [public void beforeTest()]
+  [public void afterTest()]
+  [public boolean supports(Feature features)]
+  [public void setQuotaLimits(long maxMessageQuota, long maxStorageQuota)] [DELETE]
+  [public MailboxManager getMailboxManager()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mpt.imapmailbox.cassandra.host
+Class: public class CassandraHostSystem extends JamesImapHostSystem
+
+OVERVIEW:
+  Total Fields: 7
+  Total Constructors: 1
+  Total Methods: 5
+    - Public: 5
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private static final ImapFeatures IMAP_FEATURES
+  private final CassandraModule mailboxModule
+  private final String cassandraHost
+  private final int cassandraPort
+  private CassandraMailboxManager mailboxManager
+  private CassandraCluster cassandra
+  private CassandraPerUserMaxQuotaManager perUserMaxQuotaManager
+
+CONSTRUCTORS:
+  [public CassandraHostSystem(String cassandraHost, int cassandraPort)]
+
+PUBLIC METHODS:
+  [public void beforeTest()]
+  [public void afterTest()]
+  [public boolean supports(Feature features)]
+  [public void setQuotaLimits(QuotaCount maxMessageQuota, QuotaSize maxStorageQuota)] [ADD]
+  [public MailboxManager getMailboxManager()]
+
+
+============================================================
+File: mpt/impl/imap-mailbox/core/src/main/java/org/apache/james/mpt/imapmailbox/suite/QuotaTest.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 2 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mpt.imapmailbox.suite
+Class: public abstract class QuotaTest implements ImapTestConstants
+
+OVERVIEW:
+  Total Fields: 4
+  Total Constructors: 0
+  Total Methods: 4
+    - Public: 3
+    - Private: 0
+    - Protected: 1
+    - Package: 0
+
+FIELDS:
+  private static final int MAX_MESSAGE_QUOTA [DELETE]
+  private static final long MAX_STORAGE_QUOTA [DELETE]
+  private ImapHostSystem system
+  private SimpleScriptedTestProtocol simpleScriptedTestProtocol
+
+PUBLIC METHODS:
+  [public void setUp()]
+  [public void tearDown()]
+  [public void testQuotaScript()]
+
+PROTECTED METHODS:
+  [protected abstract ImapHostSystem createImapHostSystem()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mpt.imapmailbox.suite
+Class: public abstract class QuotaTest implements ImapTestConstants
+
+OVERVIEW:
+  Total Fields: 4
+  Total Constructors: 0
+  Total Methods: 4
+    - Public: 3
+    - Private: 0
+    - Protected: 1
+    - Package: 0
+
+FIELDS:
+  private static final QuotaCount MAX_MESSAGE_QUOTA [ADD]
+  private static final QuotaSize MAX_STORAGE_QUOTA [ADD]
+  private ImapHostSystem system
+  private SimpleScriptedTestProtocol simpleScriptedTestProtocol
+
+PUBLIC METHODS:
+  [public void setUp()]
+  [public void tearDown()]
+  [public void testQuotaScript()]
+
+PROTECTED METHODS:
+  [protected abstract ImapHostSystem createImapHostSystem()]
+
+
+============================================================
+File: mpt/impl/imap-mailbox/cyrus/src/test/java/org/apache/james/mpt/imapmailbox/cyrus/host/CyrusHostSystem.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mpt.imapmailbox.cyrus.host
+Class: public class CyrusHostSystem extends ExternalHostSystem implements Provider
+
+OVERVIEW:
+  Total Fields: 6
+  Total Constructors: 1
+  Total Methods: 12
+    - Public: 10
+    - Private: 1
+    - Protected: 1
+    - Package: 0
+
+FIELDS:
+  private static final String CREATE_MAILBOX_LOCATION
+  private static final String SHABANG
+  private static final ImapFeatures SUPPORTED_FEATURES
+  private final Docker docker
+  private Supplier addressSupplier
+  private ContainerCreation container
+
+CONSTRUCTORS:
+  [private CyrusHostSystem(Docker docker, UserAdder userAdder)]
+
+PUBLIC METHODS:
+  [public boolean addUser(String user, String password)]
+  [public void beforeTest()]
+  [public void afterTest()]
+  [public ContainerCreation get()]
+  [public void createMailbox(MailboxPath mailboxPath)]
+  [public ProtocolSession logoutAndGetProtocolSession(ProtocolSession protocolSession)]
+  [public ProtocolSession logAndGetAdminProtocolSession(ProtocolSession protocolSession)]
+  [public String createMailboxStringFromMailboxPath(MailboxPath mailboxPath)]
+  [public void executeProtocolSession(ProtocolSession protocolSession)]
+  [public void setQuotaLimits(long maxMessageQuota, long maxStorageQuota)] [DELETE]
+
+PROTECTED METHODS:
+  [protected InetSocketAddress getAddress()]
+
+PRIVATE METHODS:
+  [private boolean createUserInbox(String user)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mpt.imapmailbox.cyrus.host
+Class: public class CyrusHostSystem extends ExternalHostSystem implements Provider
+
+OVERVIEW:
+  Total Fields: 6
+  Total Constructors: 1
+  Total Methods: 12
+    - Public: 10
+    - Private: 1
+    - Protected: 1
+    - Package: 0
+
+FIELDS:
+  private static final String CREATE_MAILBOX_LOCATION
+  private static final String SHABANG
+  private static final ImapFeatures SUPPORTED_FEATURES
+  private final Docker docker
+  private Supplier addressSupplier
+  private ContainerCreation container
+
+CONSTRUCTORS:
+  [private CyrusHostSystem(Docker docker, UserAdder userAdder)]
+
+PUBLIC METHODS:
+  [public boolean addUser(String user, String password)]
+  [public void beforeTest()]
+  [public void afterTest()]
+  [public ContainerCreation get()]
+  [public void createMailbox(MailboxPath mailboxPath)]
+  [public ProtocolSession logoutAndGetProtocolSession(ProtocolSession protocolSession)]
+  [public ProtocolSession logAndGetAdminProtocolSession(ProtocolSession protocolSession)]
+  [public String createMailboxStringFromMailboxPath(MailboxPath mailboxPath)]
+  [public void executeProtocolSession(ProtocolSession protocolSession)]
+  [public void setQuotaLimits(QuotaCount maxMessageQuota, QuotaSize maxStorageQuota)] [ADD]
+
+PROTECTED METHODS:
+  [protected InetSocketAddress getAddress()]
+
+PRIVATE METHODS:
+  [private boolean createUserInbox(String user)]
+
+
+============================================================
+File: mpt/impl/imap-mailbox/elasticsearch/src/test/java/org/apache/james/mpt/imapmailbox/elasticsearch/host/ElasticSearchHostSystem.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mpt.imapmailbox.elasticsearch.host
+Class: public class ElasticSearchHostSystem extends JamesImapHostSystem
+
+OVERVIEW:
+  Total Fields: 4
+  Total Constructors: 0
+  Total Methods: 6
+    - Public: 4
+    - Private: 1
+    - Protected: 1
+    - Package: 0
+
+FIELDS:
+  private static final ImapFeatures SUPPORTED_FEATURES
+  private EmbeddedElasticSearch embeddedElasticSearch
+  private Path tempDirectory
+  private StoreMailboxManager mailboxManager
+
+PUBLIC METHODS:
+  [public void beforeTest()]
+  [public void afterTest()]
+  [public boolean supports(Feature features)]
+  [public void setQuotaLimits(long maxMessageQuota, long maxStorageQuota)] [DELETE]
+
+PROTECTED METHODS:
+  [protected MailboxManager getMailboxManager()]
+
+PRIVATE METHODS:
+  [private void initFields()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mpt.imapmailbox.elasticsearch.host
+Class: public class ElasticSearchHostSystem extends JamesImapHostSystem
+
+OVERVIEW:
+  Total Fields: 4
+  Total Constructors: 0
+  Total Methods: 6
+    - Public: 4
+    - Private: 1
+    - Protected: 1
+    - Package: 0
+
+FIELDS:
+  private static final ImapFeatures SUPPORTED_FEATURES
+  private EmbeddedElasticSearch embeddedElasticSearch
+  private Path tempDirectory
+  private StoreMailboxManager mailboxManager
+
+PUBLIC METHODS:
+  [public void beforeTest()]
+  [public void afterTest()]
+  [public boolean supports(Feature features)]
+  [public void setQuotaLimits(QuotaCount maxMessageQuota, QuotaSize maxStorageQuota)] [ADD]
+
+PROTECTED METHODS:
+  [protected MailboxManager getMailboxManager()]
+
+PRIVATE METHODS:
+  [private void initFields()]
+
+
+============================================================
+File: mpt/impl/imap-mailbox/external-james/src/test/java/org/apache/james/mpt/imapmailbox/external/james/host/ExternalJamesHostSystem.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mpt.imapmailbox.external.james.host
+Class: public class ExternalJamesHostSystem extends ExternalHostSystem
+
+OVERVIEW:
+  Total Fields: 5
+  Total Constructors: 1
+  Total Methods: 6
+    - Public: 5
+    - Private: 0
+    - Protected: 1
+    - Package: 0
+
+FIELDS:
+  private static final String ENV_JAMES_ADDRESS
+  private static final String ENV_JAMES_IMAP_PORT
+  private static final ImapFeatures SUPPORTED_FEATURES
+  private static final String SHABANG
+  private final Supplier addressSupplier
+
+CONSTRUCTORS:
+  [private ExternalJamesHostSystem(ExternalJamesUserAdder userAdder)]
+
+PUBLIC METHODS:
+  [public boolean addUser(String user, String password)]
+  [public void beforeTest()]
+  [public void afterTest()]
+  [public void createMailbox(MailboxPath mailboxPath)]
+  [public void setQuotaLimits(long maxMessageQuota, long maxStorageQuota)] [DELETE]
+
+PROTECTED METHODS:
+  [protected InetSocketAddress getAddress()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mpt.imapmailbox.external.james.host
+Class: public class ExternalJamesHostSystem extends ExternalHostSystem
+
+OVERVIEW:
+  Total Fields: 5
+  Total Constructors: 1
+  Total Methods: 6
+    - Public: 5
+    - Private: 0
+    - Protected: 1
+    - Package: 0
+
+FIELDS:
+  private static final String ENV_JAMES_ADDRESS
+  private static final String ENV_JAMES_IMAP_PORT
+  private static final ImapFeatures SUPPORTED_FEATURES
+  private static final String SHABANG
+  private final Supplier addressSupplier
+
+CONSTRUCTORS:
+  [private ExternalJamesHostSystem(ExternalJamesUserAdder userAdder)]
+
+PUBLIC METHODS:
+  [public boolean addUser(String user, String password)]
+  [public void beforeTest()]
+  [public void afterTest()]
+  [public void createMailbox(MailboxPath mailboxPath)]
+  [public void setQuotaLimits(QuotaCount maxMessageQuota, QuotaSize maxStorageQuota)] [ADD]
+
+PROTECTED METHODS:
+  [protected InetSocketAddress getAddress()]
+
+
+============================================================
+File: mpt/impl/imap-mailbox/hbase/src/test/java/org/apache/james/mpt/imapmailbox/hbase/host/HBaseHostSystem.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mpt.imapmailbox.hbase.host
+Class: public class HBaseHostSystem extends JamesImapHostSystem
+
+OVERVIEW:
+  Total Fields: 7
+  Total Constructors: 1
+  Total Methods: 8
+    - Public: 6
+    - Private: 0
+    - Protected: 2
+    - Package: 0
+
+FIELDS:
+  public static final String META_DATA_DIRECTORY
+  private static final ImapFeatures SUPPORTED_FEATURES
+  public static HBaseHostSystem host
+  public static Boolean useMiniCluster
+  private MiniHBaseCluster hbaseCluster
+  private final Configuration conf
+  private HBaseMailboxManager mailboxManager
+
+CONSTRUCTORS:
+  [public HBaseHostSystem(boolean useMiniCluster)]
+
+PUBLIC METHODS:
+  [public synchronized static JamesImapHostSystem build()]
+  [public void beforeTest()]
+  [public void afterTest()]
+  [public final void resetUserMetaData()]
+  [public boolean supports(Feature features)]
+  [public void setQuotaLimits(long maxMessageQuota, long maxStorageQuota)] [DELETE]
+
+PROTECTED METHODS:
+  [protected void finalize()]
+  [protected MailboxManager getMailboxManager()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mpt.imapmailbox.hbase.host
+Class: public class HBaseHostSystem extends JamesImapHostSystem
+
+OVERVIEW:
+  Total Fields: 7
+  Total Constructors: 1
+  Total Methods: 8
+    - Public: 6
+    - Private: 0
+    - Protected: 2
+    - Package: 0
+
+FIELDS:
+  public static final String META_DATA_DIRECTORY
+  private static final ImapFeatures SUPPORTED_FEATURES
+  public static HBaseHostSystem host
+  public static Boolean useMiniCluster
+  private MiniHBaseCluster hbaseCluster
+  private final Configuration conf
+  private HBaseMailboxManager mailboxManager
+
+CONSTRUCTORS:
+  [public HBaseHostSystem(boolean useMiniCluster)]
+
+PUBLIC METHODS:
+  [public synchronized static JamesImapHostSystem build()]
+  [public void beforeTest()]
+  [public void afterTest()]
+  [public final void resetUserMetaData()]
+  [public boolean supports(Feature features)]
+  [public void setQuotaLimits(QuotaCount maxMessageQuota, QuotaSize maxStorageQuota)] [ADD]
+
+PROTECTED METHODS:
+  [protected void finalize()]
+  [protected MailboxManager getMailboxManager()]
+
+
+============================================================
+File: mpt/impl/imap-mailbox/inmemory/src/test/java/org/apache/james/mpt/imapmailbox/inmemory/host/InMemoryHostSystem.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mpt.imapmailbox.inmemory.host
+Class: public class InMemoryHostSystem extends JamesImapHostSystem
+
+OVERVIEW:
+  Total Fields: 3
+  Total Constructors: 0
+  Total Methods: 5
+    - Public: 4
+    - Private: 0
+    - Protected: 1
+    - Package: 0
+
+FIELDS:
+  private static final ImapFeatures SUPPORTED_FEATURES
+  private StoreMailboxManager mailboxManager
+  private InMemoryPerUserMaxQuotaManager perUserMaxQuotaManager
+
+PUBLIC METHODS:
+  [public static JamesImapHostSystem build()]
+  [public void beforeTest()]
+  [public boolean supports(Feature features)]
+  [public void setQuotaLimits(long maxMessageQuota, long maxStorageQuota)] [DELETE]
+
+PROTECTED METHODS:
+  [protected MailboxManager getMailboxManager()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mpt.imapmailbox.inmemory.host
+Class: public class InMemoryHostSystem extends JamesImapHostSystem
+
+OVERVIEW:
+  Total Fields: 3
+  Total Constructors: 0
+  Total Methods: 5
+    - Public: 4
+    - Private: 0
+    - Protected: 1
+    - Package: 0
+
+FIELDS:
+  private static final ImapFeatures SUPPORTED_FEATURES
+  private StoreMailboxManager mailboxManager
+  private InMemoryPerUserMaxQuotaManager perUserMaxQuotaManager
+
+PUBLIC METHODS:
+  [public static JamesImapHostSystem build()]
+  [public void beforeTest()]
+  [public boolean supports(Feature features)]
+  [public void setQuotaLimits(QuotaCount maxMessageQuota, QuotaSize maxStorageQuota)] [ADD]
+
+PROTECTED METHODS:
+  [protected MailboxManager getMailboxManager()]
+
+
+============================================================
+File: mpt/impl/imap-mailbox/jcr/src/test/java/org/apache/james/mpt/imapmailbox/jcr/host/JCRHostSystem.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mpt.imapmailbox.jcr.host
+Class: public class JCRHostSystem extends JamesImapHostSystem
+
+OVERVIEW:
+  Total Fields: 5
+  Total Constructors: 1
+  Total Methods: 9
+    - Public: 6
+    - Private: 2
+    - Protected: 1
+    - Package: 0
+
+FIELDS:
+  private final JCRMailboxManager mailboxManager
+  private static final String JACKRABBIT_HOME
+  public static final String META_DATA_DIRECTORY
+  private static final ImapFeatures SUPPORTED_FEATURES
+  private RepositoryImpl repository
+
+CONSTRUCTORS:
+  [public JCRHostSystem()]
+
+PUBLIC METHODS:
+  [public static JamesImapHostSystem build()]
+  [public void afterTest()]
+  [public void resetUserMetaData()]
+  [public void afterTests()]
+  [public boolean supports(Feature features)]
+  [public void setQuotaLimits(long maxMessageQuota, long maxStorageQuota)] [DELETE]
+
+PROTECTED METHODS:
+  [protected MailboxManager getMailboxManager()]
+
+PRIVATE METHODS:
+  [private void shutdownRepository()]
+  [private void delete(File home)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mpt.imapmailbox.jcr.host
+Class: public class JCRHostSystem extends JamesImapHostSystem
+
+OVERVIEW:
+  Total Fields: 5
+  Total Constructors: 1
+  Total Methods: 9
+    - Public: 6
+    - Private: 2
+    - Protected: 1
+    - Package: 0
+
+FIELDS:
+  private final JCRMailboxManager mailboxManager
+  private static final String JACKRABBIT_HOME
+  public static final String META_DATA_DIRECTORY
+  private static final ImapFeatures SUPPORTED_FEATURES
+  private RepositoryImpl repository
+
+CONSTRUCTORS:
+  [public JCRHostSystem()]
+
+PUBLIC METHODS:
+  [public static JamesImapHostSystem build()]
+  [public void afterTest()]
+  [public void resetUserMetaData()]
+  [public void afterTests()]
+  [public boolean supports(Feature features)]
+  [public void setQuotaLimits(QuotaCount maxMessageQuota, QuotaSize maxStorageQuota)] [ADD]
+
+PROTECTED METHODS:
+  [protected MailboxManager getMailboxManager()]
+
+PRIVATE METHODS:
+  [private void shutdownRepository()]
+  [private void delete(File home)]
+
+
+============================================================
+File: mpt/impl/imap-mailbox/jpa/src/test/java/org/apache/james/mpt/imapmailbox/jpa/host/JPAHostSystem.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mpt.imapmailbox.jpa.host
+Class: public class JPAHostSystem extends JamesImapHostSystem
+
+OVERVIEW:
+  Total Fields: 5
+  Total Constructors: 0
+  Total Methods: 7
+    - Public: 6
+    - Private: 0
+    - Protected: 1
+    - Package: 0
+
+FIELDS:
+  private static final JpaTestCluster JPA_TEST_CLUSTER
+  public static final String META_DATA_DIRECTORY
+  private static final ImapFeatures SUPPORTED_FEATURES
+  private JPAPerUserMaxQuotaManager maxQuotaManager
+  private OpenJPAMailboxManager mailboxManager
+
+PUBLIC METHODS:
+  [public static JamesImapHostSystem build()]
+  [public void beforeTest()]
+  [public void afterTest()]
+  [public void resetUserMetaData()]
+  [public boolean supports(Feature features)]
+  [public void setQuotaLimits(long maxMessageQuota, long maxStorageQuota)] [DELETE]
+
+PROTECTED METHODS:
+  [protected MailboxManager getMailboxManager()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mpt.imapmailbox.jpa.host
+Class: public class JPAHostSystem extends JamesImapHostSystem
+
+OVERVIEW:
+  Total Fields: 5
+  Total Constructors: 0
+  Total Methods: 7
+    - Public: 6
+    - Private: 0
+    - Protected: 1
+    - Package: 0
+
+FIELDS:
+  private static final JpaTestCluster JPA_TEST_CLUSTER
+  public static final String META_DATA_DIRECTORY
+  private static final ImapFeatures SUPPORTED_FEATURES
+  private JPAPerUserMaxQuotaManager maxQuotaManager
+  private OpenJPAMailboxManager mailboxManager
+
+PUBLIC METHODS:
+  [public static JamesImapHostSystem build()]
+  [public void beforeTest()]
+  [public void afterTest()]
+  [public void resetUserMetaData()]
+  [public boolean supports(Feature features)]
+  [public void setQuotaLimits(QuotaCount maxMessageQuota, QuotaSize maxStorageQuota)] [ADD]
+
+PROTECTED METHODS:
+  [protected MailboxManager getMailboxManager()]
+
+
+============================================================
+File: mpt/impl/imap-mailbox/lucenesearch/src/test/java/org/apache/james/mpt/imapmailbox/lucenesearch/host/LuceneSearchHostSystem.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mpt.imapmailbox.lucenesearch.host
+Class: public class LuceneSearchHostSystem extends JamesImapHostSystem
+
+OVERVIEW:
+  Total Fields: 5
+  Total Constructors: 0
+  Total Methods: 7
+    - Public: 5
+    - Private: 1
+    - Protected: 1
+    - Package: 0
+
+FIELDS:
+  public static final String META_DATA_DIRECTORY
+  private static final ImapFeatures SUPPORTED_FEATURES
+  private static final JpaTestCluster JPA_TEST_CLUSTER
+  private File tempFile
+  private OpenJPAMailboxManager mailboxManager
+
+PUBLIC METHODS:
+  [public void beforeTest()]
+  [public void afterTest()]
+  [public void resetUserMetaData()]
+  [public boolean supports(Feature features)]
+  [public void setQuotaLimits(long maxMessageQuota, long maxStorageQuota)] [DELETE]
+
+PROTECTED METHODS:
+  [protected MailboxManager getMailboxManager()]
+
+PRIVATE METHODS:
+  [private void initFields()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mpt.imapmailbox.lucenesearch.host
+Class: public class LuceneSearchHostSystem extends JamesImapHostSystem
+
+OVERVIEW:
+  Total Fields: 5
+  Total Constructors: 0
+  Total Methods: 7
+    - Public: 5
+    - Private: 1
+    - Protected: 1
+    - Package: 0
+
+FIELDS:
+  public static final String META_DATA_DIRECTORY
+  private static final ImapFeatures SUPPORTED_FEATURES
+  private static final JpaTestCluster JPA_TEST_CLUSTER
+  private File tempFile
+  private OpenJPAMailboxManager mailboxManager
+
+PUBLIC METHODS:
+  [public void beforeTest()]
+  [public void afterTest()]
+  [public void resetUserMetaData()]
+  [public boolean supports(Feature features)]
+  [public void setQuotaLimits(QuotaCount maxMessageQuota, QuotaSize maxStorageQuota)] [ADD]
+
+PROTECTED METHODS:
+  [protected MailboxManager getMailboxManager()]
+
+PRIVATE METHODS:
+  [private void initFields()]
+
+
+============================================================
+File: mpt/impl/imap-mailbox/maildir/src/test/java/org/apache/james/mpt/imapmailbox/maildir/host/MaildirHostSystem.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mpt.imapmailbox.maildir.host
+Class: public class MaildirHostSystem extends JamesImapHostSystem
+
+OVERVIEW:
+  Total Fields: 4
+  Total Constructors: 0
+  Total Methods: 7
+    - Public: 6
+    - Private: 0
+    - Protected: 1
+    - Package: 0
+
+FIELDS:
+  public static final String META_DATA_DIRECTORY
+  private static final String MAILDIR_HOME
+  private static final ImapFeatures SUPPORTED_FEATURES
+  private StoreMailboxManager mailboxManager
+
+PUBLIC METHODS:
+  [public static JamesImapHostSystem build()]
+  [public void beforeTest()]
+  [public void afterTest()]
+  [public void resetUserMetaData()]
+  [public boolean supports(Feature features)]
+  [public void setQuotaLimits(long maxMessageQuota, long maxStorageQuota)] [DELETE]
+
+PROTECTED METHODS:
+  [protected MailboxManager getMailboxManager()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mpt.imapmailbox.maildir.host
+Class: public class MaildirHostSystem extends JamesImapHostSystem
+
+OVERVIEW:
+  Total Fields: 4
+  Total Constructors: 0
+  Total Methods: 7
+    - Public: 6
+    - Private: 0
+    - Protected: 1
+    - Package: 0
+
+FIELDS:
+  public static final String META_DATA_DIRECTORY
+  private static final String MAILDIR_HOME
+  private static final ImapFeatures SUPPORTED_FEATURES
+  private StoreMailboxManager mailboxManager
+
+PUBLIC METHODS:
+  [public static JamesImapHostSystem build()]
+  [public void beforeTest()]
+  [public void afterTest()]
+  [public void resetUserMetaData()]
+  [public boolean supports(Feature features)]
+  [public void setQuotaLimits(QuotaCount maxMessageQuota, QuotaSize maxStorageQuota)] [ADD]
+
+PROTECTED METHODS:
+  [protected MailboxManager getMailboxManager()]
+
+
+============================================================
+File: protocols/imap/src/main/java/org/apache/james/imap/encode/QuotaResponseEncoder.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 0 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.imap.encode
+Class: public class QuotaResponseEncoder extends AbstractChainedImapEncoder
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 1
+  Total Methods: 2
+    - Public: 1
+    - Private: 0
+    - Protected: 1
+    - Package: 0
+
+CONSTRUCTORS:
+  [public QuotaResponseEncoder(ImapEncoder next)]
+
+PUBLIC METHODS:
+  [public boolean isAcceptable(ImapMessage message)]
+
+PROTECTED METHODS:
+  [protected void doEncode(ImapMessage acceptableMessage, ImapResponseComposer composer, ImapSession session)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.imap.encode
+Class: public class QuotaResponseEncoder extends AbstractChainedImapEncoder
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 1
+  Total Methods: 4
+    - Public: 1
+    - Private: 2
+    - Protected: 1
+    - Package: 0
+
+CONSTRUCTORS:
+  [public QuotaResponseEncoder(ImapEncoder next)]
+
+PUBLIC METHODS:
+  [public boolean isAcceptable(ImapMessage message)]
+
+PROTECTED METHODS:
+  [protected void doEncode(ImapMessage acceptableMessage, ImapResponseComposer composer, ImapSession session)]
+
+PRIVATE METHODS:
+  [private void writeMessagesSize(ImapResponseComposer composer, Quota quota)] [ADD]
+  [private void writeMessagesCount(ImapResponseComposer composer, Quota quota)] [ADD]
+
+
+============================================================
+File: server/container/cli/src/main/java/org/apache/james/cli/ServerCmd.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 4 members
+  Deleted[DELETE]: 2 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.cli
+Class: public class ServerCmd
+
+OVERVIEW:
+  Total Fields: 11
+  Total Constructors: 1
+  Total Methods: 19
+    - Public: 3
+    - Private: 12
+    - Protected: 0
+    - Package: 4
+
+FIELDS:
+  public static final String HOST_OPT_LONG
+  public static final String HOST_OPT_SHORT
+  public static final String PORT_OPT_LONG
+  public static final String PORT_OPT_SHORT
+  private static final String DEFAULT_HOST
+  private static final int DEFAULT_PORT
+  private static final Logger LOG
+  private final DataProbe probe
+  private final MailboxProbe mailboxProbe
+  private final QuotaProbe quotaProbe
+  private final SieveProbe sieveProbe
+
+CONSTRUCTORS:
+  [public ServerCmd(DataProbe probe, MailboxProbe mailboxProbe, QuotaProbe quotaProbe, SieveProbe sieveProbe)]
+
+PUBLIC METHODS:
+  [public static void main(String args)]
+  [public static void doMain(String args)]
+  [public static void executeAndOutputToStream(String args, PrintStream printStream)]
+
+PACKAGE METHODS:
+  [package static CommandLine parseCommandLine(String args)]
+  [package static String getHost(CommandLine cmd)]
+  [package static int getPort(CommandLine cmd)]
+  [package CmdType executeCommandLine(CommandLine commandLine)]
+
+PRIVATE METHODS:
+  [private static Options createOptions()]
+  [private static void failWithMessage(String s)]
+  [private CmdType executeCommandLine(CommandLine commandLine, PrintStream printStream)]
+  [private void executeCommand(String arguments, CmdType cmdType, PrintStream printStream)]
+  [private static void print(String data, PrintStream out)]
+  [private static void print(Iterable data, PrintStream out)]
+  [private void printStorageQuota(String quotaRootString, SerializableQuota quota, PrintStream printStream)]
+  [private void printMessageQuota(String quotaRootString, SerializableQuota quota, PrintStream printStream)]
+  [private String formatStorageValue(long value)] [DELETE]
+  [private String formatMessageValue(long value)] [DELETE]
+  [private void print(Map map, PrintStream out)]
+  [private static void printUsage()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.cli
+Class: public class ServerCmd
+
+OVERVIEW:
+  Total Fields: 11
+  Total Constructors: 1
+  Total Methods: 21
+    - Public: 3
+    - Private: 14
+    - Protected: 0
+    - Package: 4
+
+FIELDS:
+  public static final String HOST_OPT_LONG
+  public static final String HOST_OPT_SHORT
+  public static final String PORT_OPT_LONG
+  public static final String PORT_OPT_SHORT
+  private static final String DEFAULT_HOST
+  private static final int DEFAULT_PORT
+  private static final Logger LOG
+  private final DataProbe probe
+  private final MailboxProbe mailboxProbe
+  private final QuotaProbe quotaProbe
+  private final SieveProbe sieveProbe
+
+CONSTRUCTORS:
+  [public ServerCmd(DataProbe probe, MailboxProbe mailboxProbe, QuotaProbe quotaProbe, SieveProbe sieveProbe)]
+
+PUBLIC METHODS:
+  [public static void main(String args)]
+  [public static void doMain(String args)]
+  [public static void executeAndOutputToStream(String args, PrintStream printStream)]
+
+PACKAGE METHODS:
+  [package static CommandLine parseCommandLine(String args)]
+  [package static String getHost(CommandLine cmd)]
+  [package static int getPort(CommandLine cmd)]
+  [package CmdType executeCommandLine(CommandLine commandLine)]
+
+PRIVATE METHODS:
+  [private static Options createOptions()]
+  [private static void failWithMessage(String s)]
+  [private CmdType executeCommandLine(CommandLine commandLine, PrintStream printStream)]
+  [private void executeCommand(String arguments, CmdType cmdType, PrintStream printStream)]
+  [private static void print(String data, PrintStream out)]
+  [private static void print(Iterable data, PrintStream out)]
+  [private void printStorageQuota(String quotaRootString, SerializableQuota quota, PrintStream printStream)]
+  [private void printMessageQuota(String quotaRootString, SerializableQuota quota, PrintStream printStream)]
+  [private String formatStorageValue(Long value)] [ADD]
+  [private String formatStorageValue(Optional value)] [ADD]
+  [private String formatMessageValue(Long value)] [ADD]
+  [private String formatMessageValue(Optional value)] [ADD]
+  [private void print(Map map, PrintStream out)]
+  [private static void printUsage()]
+
+
+============================================================
+File: server/container/cli/src/main/java/org/apache/james/cli/probe/impl/JmxQuotaProbe.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 8 members
+  Deleted[DELETE]: 8 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.cli.probe.impl
+Class: public class JmxQuotaProbe implements QuotaProbe, JmxProbe
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 0
+  Total Methods: 12
+    - Public: 12
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private static final String QUOTAMANAGER_OBJECT_NAME
+  private QuotaManagementMBean quotaManagement
+
+PUBLIC METHODS:
+  [public JmxQuotaProbe connect(JmxConnection jmxc)]
+  [public String getQuotaRoot(String namespace, String user, String name)]
+  [public SerializableQuota getMessageCountQuota(String quotaRoot)]
+  [public SerializableQuota getStorageQuota(String quotaRoot)]
+  [public long getMaxMessageCount(String quotaRoot)] [DELETE]
+  [public long getMaxStorage(String quotaRoot)] [DELETE]
+  [public long getDefaultMaxMessageCount()] [DELETE]
+  [public long getDefaultMaxStorage()] [DELETE]
+  [public void setMaxMessageCount(String quotaRoot, long maxMessageCount)] [DELETE]
+  [public void setMaxStorage(String quotaRoot, long maxSize)] [DELETE]
+  [public void setDefaultMaxMessageCount(long maxDefaultMessageCount)] [DELETE]
+  [public void setDefaultMaxStorage(long maxDefaultSize)] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.cli.probe.impl
+Class: public class JmxQuotaProbe implements QuotaProbe, JmxProbe
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 0
+  Total Methods: 12
+    - Public: 12
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private static final String QUOTAMANAGER_OBJECT_NAME
+  private QuotaManagementMBean quotaManagement
+
+PUBLIC METHODS:
+  [public JmxQuotaProbe connect(JmxConnection jmxc)]
+  [public String getQuotaRoot(String namespace, String user, String name)]
+  [public SerializableQuota getMessageCountQuota(String quotaRoot)]
+  [public SerializableQuota getStorageQuota(String quotaRoot)]
+  [public Optional getMaxMessageCount(String quotaRoot)] [ADD]
+  [public Optional getMaxStorage(String quotaRoot)] [ADD]
+  [public Optional getDefaultMaxMessageCount()] [ADD]
+  [public Optional getDefaultMaxStorage()] [ADD]
+  [public void setMaxMessageCount(String quotaRoot, QuotaCount maxMessageCount)] [ADD]
+  [public void setMaxStorage(String quotaRoot, QuotaSize maxSize)] [ADD]
+  [public void setDefaultMaxMessageCount(QuotaCount maxDefaultMessageCount)] [ADD]
+  [public void setDefaultMaxStorage(QuotaSize maxDefaultSize)] [ADD]
+
+
+============================================================
+File: server/container/cli/src/main/java/org/apache/james/cli/utils/ValueWithUnit.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 0 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.cli.utils
+Class: public class ValueWithUnit
+
+OVERVIEW:
+  Total Fields: 5
+  Total Constructors: 1
+  Total Methods: 6
+    - Public: 4
+    - Private: 2
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  public static final String UNKNOWN
+  public static final String UNLIMITED
+  private static final long base
+  package Unit unit
+  package Long value
+
+CONSTRUCTORS:
+  [private ValueWithUnit(Unit unit, Long value)]
+
+PUBLIC METHODS:
+  [public static ValueWithUnit parse(String providedLongWithUnitString)]
+  [public Unit getUnit()]
+  [public Long getValue()]
+  [public long getConvertedValue()]
+
+PRIVATE METHODS:
+  [private static String removeLastCharIfNeeded(String providedLongWithUnitString, Unit unit)]
+  [private static Unit getUnit(char lastChar)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.cli.utils
+Class: public class ValueWithUnit
+
+OVERVIEW:
+  Total Fields: 7
+  Total Constructors: 1
+  Total Methods: 6
+    - Public: 4
+    - Private: 2
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  public static final String UNKNOWN
+  public static final String UNLIMITED
+  public static final long UNKNOWN_VALUE [ADD]
+  public static final long UNLIMITED_VALUE [ADD]
+  private static final long base
+  package Unit unit
+  package Long value
+
+CONSTRUCTORS:
+  [private ValueWithUnit(Unit unit, Long value)]
+
+PUBLIC METHODS:
+  [public static ValueWithUnit parse(String providedLongWithUnitString)]
+  [public Unit getUnit()]
+  [public Long getValue()]
+  [public long getConvertedValue()]
+
+PRIVATE METHODS:
+  [private static String removeLastCharIfNeeded(String providedLongWithUnitString, Unit unit)]
+  [private static Unit getUnit(char lastChar)]
+
+
+============================================================
+File: server/container/guice/mailbox/src/main/java/org/apache/james/modules/QuotaProbesImpl.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 8 members
+  Deleted[DELETE]: 8 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.modules
+Class: public class QuotaProbesImpl implements QuotaProbe, GuiceProbe
+
+OVERVIEW:
+  Total Fields: 3
+  Total Constructors: 1
+  Total Methods: 11
+    - Public: 11
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final MaxQuotaManager maxQuotaManager
+  private final QuotaRootResolver quotaRootResolver
+  private final QuotaManager quotaManager
+
+CONSTRUCTORS:
+  [public QuotaProbesImpl(MaxQuotaManager maxQuotaManager, QuotaRootResolver quotaRootResolver, QuotaManager quotaManager)]
+
+PUBLIC METHODS:
+  [public String getQuotaRoot(String namespace, String user, String name)]
+  [public SerializableQuota getMessageCountQuota(String quotaRoot)]
+  [public SerializableQuota getStorageQuota(String quotaRoot)]
+  [public long getMaxMessageCount(String quotaRoot)] [DELETE]
+  [public long getMaxStorage(String quotaRoot)] [DELETE]
+  [public long getDefaultMaxMessageCount()] [DELETE]
+  [public long getDefaultMaxStorage()] [DELETE]
+  [public void setMaxMessageCount(String quotaRoot, long maxMessageCount)] [DELETE]
+  [public void setMaxStorage(String quotaRoot, long maxSize)] [DELETE]
+  [public void setDefaultMaxMessageCount(long maxDefaultMessageCount)] [DELETE]
+  [public void setDefaultMaxStorage(long maxDefaultSize)] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.modules
+Class: public class QuotaProbesImpl implements QuotaProbe, GuiceProbe
+
+OVERVIEW:
+  Total Fields: 3
+  Total Constructors: 1
+  Total Methods: 11
+    - Public: 11
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final MaxQuotaManager maxQuotaManager
+  private final QuotaRootResolver quotaRootResolver
+  private final QuotaManager quotaManager
+
+CONSTRUCTORS:
+  [public QuotaProbesImpl(MaxQuotaManager maxQuotaManager, QuotaRootResolver quotaRootResolver, QuotaManager quotaManager)]
+
+PUBLIC METHODS:
+  [public String getQuotaRoot(String namespace, String user, String name)]
+  [public SerializableQuota getMessageCountQuota(String quotaRoot)]
+  [public SerializableQuota getStorageQuota(String quotaRoot)]
+  [public Optional getMaxMessageCount(String quotaRoot)] [ADD]
+  [public Optional getMaxStorage(String quotaRoot)] [ADD]
+  [public Optional getDefaultMaxMessageCount()] [ADD]
+  [public Optional getDefaultMaxStorage()] [ADD]
+  [public void setMaxMessageCount(String quotaRoot, QuotaCount maxMessageCount)] [ADD]
+  [public void setMaxStorage(String quotaRoot, QuotaSize maxSize)] [ADD]
+  [public void setDefaultMaxMessageCount(QuotaCount maxDefaultMessageCount)] [ADD]
+  [public void setDefaultMaxStorage(QuotaSize maxDefaultSize)] [ADD]
+
+
+============================================================
+File: server/container/mailbox-adapter/src/main/java/org/apache/james/adapter/mailbox/QuotaManagement.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 8 members
+  Deleted[DELETE]: 8 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.adapter.mailbox
+Class: public class QuotaManagement implements QuotaManagementMBean
+
+OVERVIEW:
+  Total Fields: 3
+  Total Constructors: 1
+  Total Methods: 11
+    - Public: 11
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final QuotaManager quotaManager
+  private final MaxQuotaManager maxQuotaManager
+  private final QuotaRootResolver quotaRootResolver
+
+CONSTRUCTORS:
+  [public QuotaManagement(QuotaManager quotaManager, MaxQuotaManager maxQuotaManager, QuotaRootResolver quotaRootResolver)]
+
+PUBLIC METHODS:
+  [public String getQuotaRoot(String namespace, String user, String name)]
+  [public long getMaxMessageCount(String quotaRoot)] [DELETE]
+  [public long getMaxStorage(String quotaRoot)] [DELETE]
+  [public long getDefaultMaxMessageCount()] [DELETE]
+  [public long getDefaultMaxStorage()] [DELETE]
+  [public void setMaxMessageCount(String quotaRoot, long maxMessageCount)] [DELETE]
+  [public void setMaxStorage(String quotaRoot, long maxSize)] [DELETE]
+  [public void setDefaultMaxMessageCount(long maxDefaultMessageCount)] [DELETE]
+  [public void setDefaultMaxStorage(long maxDefaultSize)] [DELETE]
+  [public SerializableQuota getMessageCountQuota(String quotaRoot)]
+  [public SerializableQuota getStorageQuota(String quotaRoot)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.adapter.mailbox
+Class: public class QuotaManagement implements QuotaManagementMBean
+
+OVERVIEW:
+  Total Fields: 3
+  Total Constructors: 1
+  Total Methods: 11
+    - Public: 11
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final QuotaManager quotaManager
+  private final MaxQuotaManager maxQuotaManager
+  private final QuotaRootResolver quotaRootResolver
+
+CONSTRUCTORS:
+  [public QuotaManagement(QuotaManager quotaManager, MaxQuotaManager maxQuotaManager, QuotaRootResolver quotaRootResolver)]
+
+PUBLIC METHODS:
+  [public String getQuotaRoot(String namespace, String user, String name)]
+  [public Optional getMaxMessageCount(String quotaRoot)] [ADD]
+  [public Optional getMaxStorage(String quotaRoot)] [ADD]
+  [public Optional getDefaultMaxMessageCount()] [ADD]
+  [public Optional getDefaultMaxStorage()] [ADD]
+  [public void setMaxMessageCount(String quotaRoot, QuotaCount maxMessageCount)] [ADD]
+  [public void setMaxStorage(String quotaRoot, QuotaSize maxSize)] [ADD]
+  [public void setDefaultMaxMessageCount(QuotaCount maxDefaultMessageCount)] [ADD]
+  [public void setDefaultMaxStorage(QuotaSize maxDefaultSize)] [ADD]
+  [public SerializableQuota getMessageCountQuota(String quotaRoot)]
+  [public SerializableQuota getStorageQuota(String quotaRoot)]
+
+
+============================================================
+File: server/container/mailbox-adapter/src/main/java/org/apache/james/adapter/mailbox/QuotaManagementMBean.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 8 members
+  Deleted[DELETE]: 8 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.adapter.mailbox
+Class: public interface QuotaManagementMBean
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 11
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 11
+
+PACKAGE METHODS:
+  [package String getQuotaRoot(String namespace, String user, String name)]
+  [package SerializableQuota getMessageCountQuota(String quotaRoot)]
+  [package SerializableQuota getStorageQuota(String quotaRoot)]
+  [package long getMaxMessageCount(String quotaRoot)] [DELETE]
+  [package long getMaxStorage(String quotaRoot)] [DELETE]
+  [package long getDefaultMaxMessageCount()] [DELETE]
+  [package long getDefaultMaxStorage()] [DELETE]
+  [package void setMaxMessageCount(String quotaRoot, long maxMessageCount)] [DELETE]
+  [package void setMaxStorage(String quotaRoot, long maxSize)] [DELETE]
+  [package void setDefaultMaxMessageCount(long maxDefaultMessageCount)] [DELETE]
+  [package void setDefaultMaxStorage(long maxDefaultSize)] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.adapter.mailbox
+Class: public interface QuotaManagementMBean
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 11
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 11
+
+PACKAGE METHODS:
+  [package String getQuotaRoot(String namespace, String user, String name)]
+  [package SerializableQuota getMessageCountQuota(String quotaRoot)]
+  [package SerializableQuota getStorageQuota(String quotaRoot)]
+  [package Optional getMaxMessageCount(String quotaRoot)] [ADD]
+  [package Optional getMaxStorage(String quotaRoot)] [ADD]
+  [package Optional getDefaultMaxMessageCount()] [ADD]
+  [package Optional getDefaultMaxStorage()] [ADD]
+  [package void setMaxMessageCount(String quotaRoot, QuotaCount maxMessageCount)] [ADD]
+  [package void setMaxStorage(String quotaRoot, QuotaSize maxSize)] [ADD]
+  [package void setDefaultMaxMessageCount(QuotaCount maxDefaultMessageCount)] [ADD]
+  [package void setDefaultMaxStorage(QuotaSize maxDefaultSize)] [ADD]
+
+
+============================================================
+File: server/protocols/webadmin/webadmin-core/src/main/java/org/apache/james/webadmin/utils/JsonExtractor.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.webadmin.utils
+Class: public class JsonExtractor
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 1
+  Total Methods: 1
+    - Public: 1
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final ObjectMapper objectMapper
+  private final Class type
+
+CONSTRUCTORS:
+  [public JsonExtractor(Class type)] [DELETE]
+
+PUBLIC METHODS:
+  [public RequestT parse(String text)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.webadmin.utils
+Class: public class JsonExtractor
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 2
+  Total Methods: 1
+    - Public: 1
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final ObjectMapper objectMapper
+  private final Class type
+
+CONSTRUCTORS:
+  [public JsonExtractor(Class type, Module modules)] [ADD]
+  [public JsonExtractor(Class type, List modules)] [ADD]
+
+PUBLIC METHODS:
+  [public RequestT parse(String text)]
+
+
+============================================================
+File: server/protocols/webadmin/webadmin-core/src/main/java/org/apache/james/webadmin/utils/JsonTransformer.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.webadmin.utils
+Class: public class JsonTransformer implements ResponseTransformer
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 1
+  Total Methods: 1
+    - Public: 1
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final ObjectMapper objectMapper
+
+CONSTRUCTORS:
+  [public JsonTransformer()] [DELETE]
+
+PUBLIC METHODS:
+  [public String render(Object o)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.webadmin.utils
+Class: public class JsonTransformer implements ResponseTransformer
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 3
+  Total Methods: 1
+    - Public: 1
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final ObjectMapper objectMapper
+
+CONSTRUCTORS:
+  [public JsonTransformer(JsonTransformerModule modules)] [ADD]
+  [public JsonTransformer(Set jsonTransformerModules)] [ADD]
+  [private JsonTransformer(Collection modules)] [ADD]
+
+PUBLIC METHODS:
+  [public String render(Object o)]
+
+
+============================================================
+File: server/protocols/webadmin/webadmin-core/src/main/java/org/apache/james/webadmin/utils/JsonTransformerModule.java
+============================================================
+Status: New file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 0 members
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.webadmin.utils
+Class: public interface JsonTransformerModule
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 1
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 1
+
+PACKAGE METHODS:
+  [package Module asJacksonModule()] [ADD]
+
+
+============================================================
+File: server/protocols/webadmin/webadmin-mailbox/src/main/java/org/apache/james/webadmin/dto/QuotaDTO.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 8 members
+  Deleted[DELETE]: 5 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.webadmin.dto
+Class: public class QuotaDTO
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 1
+  Total Methods: 3
+    - Public: 3
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final long count [DELETE]
+  private final long size [DELETE]
+
+CONSTRUCTORS:
+  [private QuotaDTO(long count, long size)] [DELETE]
+
+PUBLIC METHODS:
+  [public static Builder builder()]
+  [public long getCount()] [DELETE]
+  [public long getSize()] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.webadmin.dto
+Class: public class QuotaDTO
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 1
+  Total Methods: 6
+    - Public: 6
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final Optional count [ADD]
+  private final Optional size [ADD]
+
+CONSTRUCTORS:
+  [private QuotaDTO(Optional count, Optional size)] [ADD]
+
+PUBLIC METHODS:
+  [public static Builder builder()]
+  [public Optional getCount()] [ADD]
+  [public Optional getSize()] [ADD]
+  [public boolean equals(Object o)] [ADD]
+  [public int hashCode()] [ADD]
+  [public String toString()] [ADD]
+
+
+============================================================
+File: server/protocols/webadmin/webadmin-mailbox/src/main/java/org/apache/james/webadmin/dto/QuotaValueDeserializer.java
+============================================================
+Status: New file
+
+Change statistics:
+  Added[ADD]: 5 members
+  Deleted[DELETE]: 0 members
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.webadmin.dto
+Class: public class QuotaValueDeserializer extends JsonDeserializer
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 1
+  Total Methods: 2
+    - Public: 1
+    - Private: 1
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final T unlimited [ADD]
+  private final Function quotaFactory [ADD]
+
+CONSTRUCTORS:
+  [public QuotaValueDeserializer(T unlimited, Function quotaFactory)] [ADD]
+
+PUBLIC METHODS:
+  [public T deserialize(JsonParser parser, DeserializationContext ctxt)] [ADD]
+
+PRIVATE METHODS:
+  [private T deserialize(Long value)] [ADD]
+
+
+============================================================
+File: server/protocols/webadmin/webadmin-mailbox/src/main/java/org/apache/james/webadmin/dto/QuotaValueSerializer.java
+============================================================
+Status: New file
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 0 members
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.webadmin.dto
+Class: public class QuotaValueSerializer extends JsonSerializer
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 2
+    - Public: 1
+    - Private: 1
+    - Protected: 0
+    - Package: 0
+
+PUBLIC METHODS:
+  [public void serialize(T value, JsonGenerator generator, SerializerProvider serializers)] [ADD]
+
+PRIVATE METHODS:
+  [private long serialize(T value)] [ADD]
+
+
+============================================================
+File: server/protocols/webadmin/webadmin-mailbox/src/main/java/org/apache/james/webadmin/jackson/QuotaModule.java
+============================================================
+Status: New file
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 0 members
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.webadmin.jackson
+Class: public class QuotaModule implements JsonTransformerModule
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 1
+  Total Methods: 1
+    - Public: 1
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final SimpleModule simpleModule [ADD]
+
+CONSTRUCTORS:
+  [public QuotaModule()] [ADD]
+
+PUBLIC METHODS:
+  [public Module asJacksonModule()] [ADD]
+
+
+============================================================
+File: server/protocols/webadmin/webadmin-mailbox/src/main/java/org/apache/james/webadmin/routes/GlobalQuotaRoutes.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 0 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.webadmin.routes
+Class: public class GlobalQuotaRoutes implements Routes
+
+OVERVIEW:
+  Total Fields: 7
+  Total Constructors: 1
+  Total Methods: 9
+    - Public: 9
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  package static final String QUOTA_ENDPOINT
+  private static final String COUNT_ENDPOINT
+  private static final String SIZE_ENDPOINT
+  private final JsonTransformer jsonTransformer
+  private final JsonExtractor jsonExtractor
+  private final GlobalQuotaService globalQuotaService
+  private Service service
+
+CONSTRUCTORS:
+  [public GlobalQuotaRoutes(GlobalQuotaService globalQuotaService, JsonTransformer jsonTransformer)]
+
+PUBLIC METHODS:
+  [public void define(Service service)]
+  [public void defineUpdateQuota()]
+  [public void defineGetQuota()]
+  [public void defineDeleteQuotaSize()]
+  [public void defineUpdateQuotaSize()]
+  [public void defineGetQuotaSize()]
+  [public void defineDeleteQuotaCount()]
+  [public void defineUpdateQuotaCount()]
+  [public void defineGetQuotaCount()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.webadmin.routes
+Class: public class GlobalQuotaRoutes implements Routes
+
+OVERVIEW:
+  Total Fields: 7
+  Total Constructors: 1
+  Total Methods: 11
+    - Public: 9
+    - Private: 2
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  package static final String QUOTA_ENDPOINT
+  private static final String COUNT_ENDPOINT
+  private static final String SIZE_ENDPOINT
+  private final JsonTransformer jsonTransformer
+  private final JsonExtractor jsonExtractor
+  private final GlobalQuotaService globalQuotaService
+  private Service service
+
+CONSTRUCTORS:
+  [public GlobalQuotaRoutes(GlobalQuotaService globalQuotaService, JsonTransformer jsonTransformer)]
+
+PUBLIC METHODS:
+  [public void define(Service service)]
+  [public void defineUpdateQuota()]
+  [public void defineGetQuota()]
+  [public void defineDeleteQuotaSize()]
+  [public void defineUpdateQuotaSize()]
+  [public void defineGetQuotaSize()]
+  [public void defineDeleteQuotaCount()]
+  [public void defineUpdateQuotaCount()]
+  [public void defineGetQuotaCount()]
+
+PRIVATE METHODS:
+  [private QuotaSize getQuotaSize(Request request, Response response)] [ADD]
+  [private QuotaCount getQuotaCount(Request request, Response response)] [ADD]
+
+
+============================================================
+File: server/protocols/webadmin/webadmin-mailbox/src/main/java/org/apache/james/webadmin/routes/UserQuotaRoutes.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.webadmin.routes
+Class: public class UserQuotaRoutes implements Routes
+
+OVERVIEW:
+  Total Fields: 9
+  Total Constructors: 1
+  Total Methods: 11
+    - Public: 9
+    - Private: 2
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private static final String USER
+  package static final String QUOTA_ENDPOINT
+  private static final String COUNT_ENDPOINT
+  private static final String SIZE_ENDPOINT
+  private final UsersRepository usersRepository
+  private final UserQuotaService userQuotaService
+  private final JsonTransformer jsonTransformer
+  private final JsonExtractor jsonExtractor
+  private Service service
+
+CONSTRUCTORS:
+  [public UserQuotaRoutes(UsersRepository usersRepository, UserQuotaService userQuotaService, JsonTransformer jsonTransformer)] [DELETE]
+
+PUBLIC METHODS:
+  [public void define(Service service)]
+  [public void defineUpdateQuota()]
+  [public void defineGetQuota()]
+  [public void defineDeleteQuotaSize()]
+  [public void defineUpdateQuotaSize()]
+  [public void defineGetQuotaSize()]
+  [public void defineDeleteQuotaCount()]
+  [public void defineUpdateQuotaCount()]
+  [public void defineGetQuotaCount()]
+
+PRIVATE METHODS:
+  [private String checkUserExist(Request request)]
+  [private QuotaDTO parseQuotaDTO(Request request)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.webadmin.routes
+Class: public class UserQuotaRoutes implements Routes
+
+OVERVIEW:
+  Total Fields: 9
+  Total Constructors: 1
+  Total Methods: 11
+    - Public: 9
+    - Private: 2
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private static final String USER
+  package static final String QUOTA_ENDPOINT
+  private static final String COUNT_ENDPOINT
+  private static final String SIZE_ENDPOINT
+  private final UsersRepository usersRepository
+  private final UserQuotaService userQuotaService
+  private final JsonTransformer jsonTransformer
+  private final JsonExtractor jsonExtractor
+  private Service service
+
+CONSTRUCTORS:
+  [public UserQuotaRoutes(UsersRepository usersRepository, UserQuotaService userQuotaService, JsonTransformer jsonTransformer, Set modules)] [ADD]
+
+PUBLIC METHODS:
+  [public void define(Service service)]
+  [public void defineUpdateQuota()]
+  [public void defineGetQuota()]
+  [public void defineDeleteQuotaSize()]
+  [public void defineUpdateQuotaSize()]
+  [public void defineGetQuotaSize()]
+  [public void defineDeleteQuotaCount()]
+  [public void defineUpdateQuotaCount()]
+  [public void defineGetQuotaCount()]
+
+PRIVATE METHODS:
+  [private String checkUserExist(Request request)]
+  [private QuotaDTO parseQuotaDTO(Request request)]
+
+
+============================================================
+File: server/protocols/webadmin/webadmin-mailbox/src/main/java/org/apache/james/webadmin/service/GlobalQuotaService.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 2 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.webadmin.service
+Class: public class GlobalQuotaService
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 1
+  Total Methods: 8
+    - Public: 8
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final MaxQuotaManager maxQuotaManager
+
+CONSTRUCTORS:
+  [public GlobalQuotaService(MaxQuotaManager maxQuotaManager)]
+
+PUBLIC METHODS:
+  [public void defineQuota(QuotaDTO quota)]
+  [public QuotaDTO getQuota()]
+  [public Long getMaxSizeQuota()] [DELETE]
+  [public void defineMaxSizeQuota(QuotaSize quotaRequest)]
+  [public void deleteMaxSizeQuota()]
+  [public Long getMaxCountQuota()] [DELETE]
+  [public void defineMaxCountQuota(QuotaCount value)]
+  [public void deleteMaxCountQuota()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.webadmin.service
+Class: public class GlobalQuotaService
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 1
+  Total Methods: 8
+    - Public: 8
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final MaxQuotaManager maxQuotaManager
+
+CONSTRUCTORS:
+  [public GlobalQuotaService(MaxQuotaManager maxQuotaManager)]
+
+PUBLIC METHODS:
+  [public void defineQuota(QuotaDTO quota)]
+  [public QuotaDTO getQuota()]
+  [public Optional getMaxSizeQuota()] [ADD]
+  [public void defineMaxSizeQuota(QuotaSize quotaRequest)]
+  [public void deleteMaxSizeQuota()]
+  [public Optional getMaxCountQuota()] [ADD]
+  [public void defineMaxCountQuota(QuotaCount value)]
+  [public void deleteMaxCountQuota()]
+
+
+============================================================
+File: server/protocols/webadmin/webadmin-mailbox/src/main/java/org/apache/james/webadmin/service/UserQuotaService.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 2 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.webadmin.service
+Class: public class UserQuotaService
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 1
+  Total Methods: 8
+    - Public: 8
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final MaxQuotaManager maxQuotaManager
+
+CONSTRUCTORS:
+  [public UserQuotaService(MaxQuotaManager maxQuotaManager)]
+
+PUBLIC METHODS:
+  [public void defineQuota(String user, QuotaDTO quota)]
+  [public QuotaDTO getQuota(String user)]
+  [public Long getMaxSizeQuota(String user)] [DELETE]
+  [public void defineMaxSizeQuota(String user, QuotaSize quotaSize)]
+  [public void deleteMaxSizeQuota(String user)]
+  [public Long getMaxCountQuota(String user)] [DELETE]
+  [public void defineMaxCountQuota(String user, QuotaCount quotaCount)]
+  [public void deleteMaxCountQuota(String user)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.webadmin.service
+Class: public class UserQuotaService
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 1
+  Total Methods: 8
+    - Public: 8
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final MaxQuotaManager maxQuotaManager
+
+CONSTRUCTORS:
+  [public UserQuotaService(MaxQuotaManager maxQuotaManager)]
+
+PUBLIC METHODS:
+  [public void defineQuota(String user, QuotaDTO quota)]
+  [public QuotaDTO getQuota(String user)]
+  [public Optional getMaxSizeQuota(String user)] [ADD]
+  [public void defineMaxSizeQuota(String user, QuotaSize quotaSize)]
+  [public void deleteMaxSizeQuota(String user)]
+  [public Optional getMaxCountQuota(String user)] [ADD]
+  [public void defineMaxCountQuota(String user, QuotaCount quotaCount)]
+  [public void deleteMaxCountQuota(String user)]
+
+
+============================================================
+File: server/protocols/webadmin/webadmin-mailbox/src/main/java/org/apache/james/webadmin/validation/Quotas.java
+============================================================
+Status: New file
+
+Change statistics:
+  Added[ADD]: 5 members
+  Deleted[DELETE]: 0 members
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.webadmin.validation
+Class: public abstract class Quotas
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 5
+    - Public: 2
+    - Private: 3
+    - Protected: 0
+    - Package: 0
+
+PUBLIC METHODS:
+  [public static QuotaCount quotaCount(String serialized)] [ADD]
+  [public static QuotaSize quotaSize(String serialized)] [ADD]
+
+PRIVATE METHODS:
+  [private static Optional minusOneToEmpty(long value)] [ADD]
+  [private static long parseToLong(String serialized)] [ADD]
+  [private static ErrorResponder generateInvalidInputError()] [ADD]
+
+
+============================================================
+File: server/protocols/webadmin/webadmin-mailbox/src/test/java/org/apache/james/webadmin/dto/QuotaValueDeserializerTest.java
+============================================================
+Status: New file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 0 members
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.webadmin.dto
+Class: public class QuotaValueDeserializerTest
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 1
+    - Public: 1
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+PUBLIC METHODS:
+  [public void objectDeserializeShouldContainGivenValues()] [ADD]
+
+
+============================================================
+File: server/protocols/webadmin/webadmin-mailbox/src/test/java/org/apache/james/webadmin/routes/GlobalQuotaRoutesTest.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 12 members
+  Deleted[DELETE]: 6 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.webadmin.routes
+Class: public class GlobalQuotaRoutesTest
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 0
+  Total Methods: 20
+    - Public: 20
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private WebAdminServer webAdminServer
+  private InMemoryPerUserMaxQuotaManager maxQuotaManager
+
+PUBLIC METHODS:
+  [public void setUp()]
+  [public void stop()]
+  [public void getCountQuotaCountShouldReturnUnlimitedByDefault()] [DELETE]
+  [public void getCountShouldReturnStoredValue()]
+  [public void putCountShouldRejectInvalid()]
+  [public void putCountShouldRejectNegative()]
+  [public void putCountShouldAcceptValidValue()]
+  [public void deleteCountShouldSetQuotaToUnlimited()]
+  [public void getSizeQuotaCountShouldReturnUnlimitedByDefault()] [DELETE]
+  [public void getSizeShouldReturnStoredValue()]
+  [public void putSizeShouldRejectInvalid()]
+  [public void putSizeShouldRejectNegative()]
+  [public void putSizeShouldAcceptValidValue()]
+  [public void deleteSizeShouldSetQuotaToUnlimited()]
+  [public void getQuotaShouldReturnBothWhenValueSpecified()]
+  [public void getQuotaShouldReturnBothDefaultValues()] [DELETE]
+  [public void getQuotaShouldReturnBothWhenNoCount()] [DELETE]
+  [public void getQuotaShouldReturnBothWhenNoSize()] [DELETE]
+  [public void putQuotaShouldUpdateBothQuota()]
+  [public void putQuotaShouldBeAbleToRemoveBothQuota()] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.webadmin.routes
+Class: public class GlobalQuotaRoutesTest
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 0
+  Total Methods: 26
+    - Public: 26
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private WebAdminServer webAdminServer
+  private InMemoryPerUserMaxQuotaManager maxQuotaManager
+
+PUBLIC METHODS:
+  [public void setUp()]
+  [public void stop()]
+  [public void getQuotaCountShouldReturnNoContentWhenUndefined()] [ADD]
+  [public void getCountShouldReturnStoredValue()]
+  [public void putCountShouldRejectInvalid()]
+  [public void putCountShouldRejectNegative()]
+  [public void putCountShouldHandleMinusOneAsInfinite()] [ADD]
+  [public void putCountShouldAcceptValidValue()]
+  [public void deleteCountShouldSetQuotaToUnlimited()]
+  [public void getQuotaSizeShouldReturnNothingByDefault()] [ADD]
+  [public void getSizeShouldReturnStoredValue()]
+  [public void putSizeShouldRejectInvalid()]
+  [public void putSizeShouldHandleMinusOneAsInfinite()] [ADD]
+  [public void putSizeShouldRejectNegative()]
+  [public void putSizeShouldAcceptValidValue()]
+  [public void deleteSizeShouldSetQuotaToUnlimited()]
+  [public void getQuotaShouldReturnBothWhenValueSpecified()]
+  [public void getQuotaShouldReturnNothingWhenNothingSet()] [ADD]
+  [public void getQuotaShouldReturnOnlySizeWhenNoCount()] [ADD]
+  [public void getQuotaShouldReturnOnlyCountWhenNoSize()] [ADD]
+  [public void putQuotaShouldUpdateBothQuota()]
+  [public void putQuotaShouldSetBothQuotaToInfinite()] [ADD]
+  [public void putQuotaShouldUnsetCountWhenNull()] [ADD]
+  [public void putQuotaShouldUnsetSizeWhenNull()] [ADD]
+  [public void putQuotaShouldUnsetCountWhenAbsent()] [ADD]
+  [public void putQuotaShouldUnsetSizeWhenAbsent()] [ADD]
+
+
+============================================================
+File: server/protocols/webadmin/webadmin-mailbox/src/test/java/org/apache/james/webadmin/routes/UserQuotaRoutesTest.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 10 members
+  Deleted[DELETE]: 8 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.webadmin.routes
+Class: public class UserQuotaRoutesTest
+
+OVERVIEW:
+  Total Fields: 10
+  Total Constructors: 0
+  Total Methods: 29
+    - Public: 29
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private static final String QUOTA_USERS
+  private static final String PERDU_COM
+  private static final String BOB
+  private static final String JOE
+  private static final String PASSWORD
+  private static final String COUNT
+  private static final String SIZE
+  private WebAdminServer webAdminServer
+  private InMemoryPerUserMaxQuotaManager maxQuotaManager
+  private MemoryUsersRepository usersRepository
+
+PUBLIC METHODS:
+  [public void setUp()]
+  [public void stop()]
+  [public void getCountShouldReturnNotFoundWhenUserDoesntExist()]
+  [public void getCountShouldReturnUnlimitedByDefault()] [DELETE]
+  [public void getCountShouldReturnStoredValue()]
+  [public void putCountShouldReturnNotFoundWhenUserDoesntExist()]
+  [public void putCountShouldRejectInvalid()]
+  [public void putCountShouldRejectNegative()] [DELETE]
+  [public void putCountShouldAcceptValidValue()]
+  [public void putCountShouldRejectTooSmallValue()]
+  [public void deleteCountShouldReturnNotFoundWhenUserDoesntExist()]
+  [public void deleteCountShouldSetQuotaToUnlimited()] [DELETE]
+  [public void getSizeShouldReturnNotFoundWhenUserDoesntExist()]
+  [public void getSizeShouldReturnUnlimitedByDefault()] [DELETE]
+  [public void getSizeShouldReturnStoredValue()]
+  [public void putSizeShouldRejectInvalid()]
+  [public void putSizeShouldReturnNotFoundWhenUserDoesntExist()]
+  [public void putSizeShouldRejectNegative()] [DELETE]
+  [public void putSizeShouldAcceptValidValue()]
+  [public void deleteSizeShouldReturnNotFoundWhenUserDoesntExist()]
+  [public void deleteSizeShouldSetQuotaToUnlimited()] [DELETE]
+  [public void getQuotaShouldReturnNotFoundWhenUserDoesntExist()]
+  [public void getQuotaShouldReturnBothWhenValueSpecified()]
+  [public void getQuotaShouldReturnBothDefaultValues()] [DELETE]
+  [public void getQuotaShouldReturnBothWhenNoCount()] [DELETE]
+  [public void getQuotaShouldReturnBothWhenNoSize()]
+  [public void putQuotaShouldReturnNotFoundWhenUserDoesntExist()]
+  [public void putQuotaShouldUpdateBothQuota()]
+  [public void putQuotaShouldBeAbleToRemoveBothQuota()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.webadmin.routes
+Class: public class UserQuotaRoutesTest
+
+OVERVIEW:
+  Total Fields: 10
+  Total Constructors: 0
+  Total Methods: 31
+    - Public: 31
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private static final String QUOTA_USERS
+  private static final String PERDU_COM
+  private static final String BOB
+  private static final String JOE
+  private static final String PASSWORD
+  private static final String COUNT
+  private static final String SIZE
+  private WebAdminServer webAdminServer
+  private InMemoryPerUserMaxQuotaManager maxQuotaManager
+  private MemoryUsersRepository usersRepository
+
+PUBLIC METHODS:
+  [public void setUp()]
+  [public void stop()]
+  [public void getCountShouldReturnNotFoundWhenUserDoesntExist()]
+  [public void getCountShouldReturnNoContentByDefault()] [ADD]
+  [public void getCountShouldReturnStoredValue()]
+  [public void putCountShouldReturnNotFoundWhenUserDoesntExist()]
+  [public void putCountShouldRejectInvalid()]
+  [public void putCountShouldSetToInfiniteWhenMinusOne()] [ADD]
+  [public void putCountShouldRejectNegativeOtherThanMinusOne()] [ADD]
+  [public void putCountShouldAcceptValidValue()]
+  [public void putCountShouldRejectTooSmallValue()]
+  [public void deleteCountShouldReturnNotFoundWhenUserDoesntExist()]
+  [public void deleteCountShouldSetQuotaToEmpty()] [ADD]
+  [public void getSizeShouldReturnNotFoundWhenUserDoesntExist()]
+  [public void getSizeShouldReturnNoContentByDefault()] [ADD]
+  [public void getSizeShouldReturnStoredValue()]
+  [public void putSizeShouldRejectInvalid()]
+  [public void putSizeShouldReturnNotFoundWhenUserDoesntExist()]
+  [public void putSizeShouldSetToInfiniteWhenMinusOne()] [ADD]
+  [public void putSizeShouldRejectNegativeOtherThanMinusOne()] [ADD]
+  [public void putSizeShouldAcceptValidValue()]
+  [public void deleteSizeShouldReturnNotFoundWhenUserDoesntExist()]
+  [public void deleteSizeShouldSetQuotaToEmpty()] [ADD]
+  [public void getQuotaShouldReturnNotFoundWhenUserDoesntExist()]
+  [public void getQuotaShouldReturnBothWhenValueSpecified()]
+  [public void getQuotaShouldReturnBothEmptyWhenDefaultValues()] [ADD]
+  [public void getQuotaShouldReturnSizeWhenNoCount()] [ADD]
+  [public void getQuotaShouldReturnBothWhenNoSize()]
+  [public void putQuotaShouldReturnNotFoundWhenUserDoesntExist()]
+  [public void putQuotaShouldUpdateBothQuota()]
+  [public void putQuotaShouldBeAbleToRemoveBothQuota()]
+
+
+============================================================
+File: server/protocols/webadmin/webadmin-mailbox/src/test/java/org/apache/james/webadmin/validation/QuotaValueTest.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 0 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.webadmin.validation
+Class: public class QuotaValueTest
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 8
+    - Public: 8
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+PUBLIC METHODS:
+  [public void quotaCountShouldThrowWhenNotANumber()]
+  [public void quotaCountShouldParseZero()]
+  [public void quotaCountShouldParsePositiveValue()]
+  [public void quotaCountShouldThrowOnNegativeNumber()]
+  [public void quotaSizeShouldThrowWhenNotANumber()]
+  [public void quotaSizeShouldParseZero()]
+  [public void quotaSizeShouldParsePositiveValue()]
+  [public void quotaSizeShouldThrowOnNegativeNumber()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.webadmin.validation
+Class: public class QuotaValueTest
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 10
+    - Public: 10
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+PUBLIC METHODS:
+  [public void quotaCountShouldThrowWhenNotANumber()]
+  [public void quotaCountShouldParseZero()]
+  [public void quotaCountShouldParsePositiveValue()]
+  [public void quotaCountShouldBeUnlimitedOnMinusOne()] [ADD]
+  [public void quotaCountShouldThrowOnNegativeNumber()]
+  [public void quotaSizeShouldThrowWhenNotANumber()]
+  [public void quotaSizeShouldParseZero()]
+  [public void quotaSizeShouldParsePositiveValue()]
+  [public void quotaSizeShouldBeUnlimitedOnMinusOne()] [ADD]
+  [public void quotaSizeShouldThrowOnNegativeNumber()]
+

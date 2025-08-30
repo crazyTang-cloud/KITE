@@ -1,0 +1,106 @@
+
+============================================================
+Round 0 - outdated test method
+============================================================
+    public void testPutAll_KeyIterable() {
+        if (!isAddSupported()) {
+            return;
+        }
+        final MultiValuedMap<K, V> map = makeObject();
+        Collection<V> coll = (Collection<V>) Arrays.asList("X", "Y", "Z");
+
+        assertEquals(true, map.putAll((K) "A", coll));
+        assertEquals(3, map.get("A").size());
+        assertEquals(true, map.containsMapping("A", (V) "X"));
+        assertEquals(true, map.containsMapping("A", (V) "Y"));
+        assertEquals(true, map.containsMapping("A", (V) "Z"));
+
+        assertEquals(false, map.putAll((K) "A", null));
+        assertEquals(3, map.get("A").size());
+        assertEquals(true, map.containsMapping("A", (V) "X"));
+        assertEquals(true, map.containsMapping("A", (V) "Y"));
+        assertEquals(true, map.containsMapping("A", (V) "Z"));
+
+        assertEquals(false, map.putAll((K) "A", new ArrayList<V>()));
+        assertEquals(3, map.get("A").size());
+        assertEquals(true, map.containsMapping("A", (V) "X"));
+        assertEquals(true, map.containsMapping("A", (V) "Y"));
+        assertEquals(true, map.containsMapping("A", (V) "Z"));
+
+        coll = (Collection<V>) Arrays.asList("M");
+        assertEquals(true, map.putAll((K) "A", coll));
+        assertEquals(4, map.get("A").size());
+        assertEquals(true, map.containsMapping("A", (V) "X"));
+        assertEquals(true, map.containsMapping("A", (V) "Y"));
+        assertEquals(true, map.containsMapping("A", (V) "Z"));
+        assertEquals(true, map.containsMapping("A", (V) "M"));
+    }
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+public void testPutAll_KeyIterable() {
+    if (!isAddSupported()) {
+        return;
+    }
+    final MultiValuedMap<K, V> map = makeObject();
+    Collection<V> coll = (Collection<V>) Arrays.asList("X", "Y", "Z");
+
+    assertEquals(true, map.putAll((K) "A", coll));
+    assertEquals(3, map.get("A").size());
+    assertEquals(true, map.containsMapping("A", (V) "X"));
+    assertEquals(true, map.containsMapping("A", (V) "Y"));
+    assertEquals(true, map.containsMapping("A", (V) "Z"));
+
+    try {
+        map.putAll((K) "A", null);
+        fail("Expected NullPointerException");
+    } catch (NullPointerException e) {
+        // Expected exception
+    }
+    assertEquals(3, map.get("A").size());
+    assertEquals(true, map.containsMapping("A", (V) "X"));
+    assertEquals(true, map.containsMapping("A", (V) "Y"));
+    assertEquals(true, map.containsMapping("A", (V) "Z"));
+
+    assertEquals(false, map.putAll((K) "A", new ArrayList<V>()));
+    assertEquals(3, map.get("A").size());
+    assertEquals(true, map.containsMapping("A", (V) "X"));
+    assertEquals(true, map.containsMapping("A", (V) "Y"));
+    assertEquals(true, map.containsMapping("A", (V) "Z"));
+
+    coll = (Collection<V>) Arrays.asList("M");
+    assertEquals(true, map.putAll((K) "A", coll));
+    assertEquals(4, map.get("A").size());
+    assertEquals(true, map.containsMapping("A", (V) "X"));
+    assertEquals(true, map.containsMapping("A", (V) "Y"));
+    assertEquals(true, map.containsMapping("A", (V) "Z"));
+    assertEquals(true, map.containsMapping("A", (V) "M"));
+}
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+1. Identified main change points:
+   - The production function now throws a NullPointerException if the `values` parameter is null.
+   - The check for an empty iterator was moved after the null check.
+
+2. Corresponding test update strategy:
+   - Update the test to expect a NullPointerException when `null` is passed as the `values` parameter.
+   - Ensure that the test still verifies the behavior when an empty collection is passed.
+
+3. Specific content description of updates:
+   - Replaced the assertion `assertEquals(false, map.putAll((K) "A", null));` with a try-catch block to check for a NullPointerException.
+   - Added a `fail` statement to ensure the test fails if the exception is not thrown.
+   - Retained the existing checks for an empty collection and valid collections to ensure comprehensive coverage.
+============================================================
+

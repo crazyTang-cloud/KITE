@@ -1,0 +1,31 @@
+	public void testConstructCommands() {
+		Map<String, Path> filePathMap = new HashMap<>();
+		Map<String, List<String>> parseArgs = new HashMap<>();
+		parseArgs.put("py", Collections.singletonList("xxx.py"));
+		List<String> pyFilesList = new ArrayList<>();
+		pyFilesList.add("a.py");
+		pyFilesList.add("b.py");
+		pyFilesList.add("c.py");
+		parseArgs.put("pyfs", pyFilesList);
+		List<String> otherArgs = new ArrayList<>();
+		otherArgs.add("--input");
+		otherArgs.add("in.txt");
+		parseArgs.put("args", otherArgs);
+		List<String> commands = PythonDriver.constructPythonCommands(filePathMap, parseArgs);
+		Path pythonPath = filePathMap.get("xxx.py");
+		Assert.assertNotNull(pythonPath);
+		Assert.assertEquals(pythonPath.getName(), "xxx.py");
+		Path aPyFilePath = filePathMap.get("a.py");
+		Assert.assertNotNull(aPyFilePath);
+		Assert.assertEquals(aPyFilePath.getName(), "a.py");
+		Path bPyFilePath = filePathMap.get("b.py");
+		Assert.assertNotNull(bPyFilePath);
+		Assert.assertEquals(bPyFilePath.getName(), "b.py");
+		Path cPyFilePath = filePathMap.get("c.py");
+		Assert.assertNotNull(cPyFilePath);
+		Assert.assertEquals(cPyFilePath.getName(), "c.py");
+		Assert.assertEquals(3, commands.size());
+		Assert.assertEquals(commands.get(0), "xxx.py");
+		Assert.assertEquals(commands.get(1), "--input");
+		Assert.assertEquals(commands.get(2), "in.txt");
+	}

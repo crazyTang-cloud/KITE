@@ -1,0 +1,119 @@
+diff --git a/server/container/util/src/test/java/org/apache/james/util/concurrency/ConcurrentTestRunnerTest.java b/server/container/util/src/test/java/org/apache/james/util/concurrency/ConcurrentTestRunnerTest.java
+index 0000000..1111111 100644
+--- a/server/container/util/src/test/java/org/apache/james/util/concurrency/ConcurrentTestRunnerTest.java
++++ b/server/container/util/src/test/java/org/apache/james/util/concurrency/ConcurrentTestRunnerTest.java
+ import static org.assertj.core.api.Assertions.assertThatCode;
+ import static org.assertj.core.api.Assertions.assertThatThrownBy;
+ 
++import java.time.Duration;
+ import java.util.concurrent.ConcurrentLinkedQueue;
+ import java.util.concurrent.ExecutionException;
+ import java.util.concurrent.TimeUnit;
+@@ -31,7 +32,7 @@
+ 
+ public class ConcurrentTestRunnerTest {
+     public static final ConcurrentTestRunner.ConcurrentOperation NOOP = (threadNumber, step) -> { };
+-    public static final int DEFAULT_AWAIT_TIME = 100;
++    public static final Duration DEFAULT_AWAIT_TIME = Duration.ofMillis(100);
+ 
+     @Test
+     public void constructorShouldThrowOnNegativeThreadCount() {
+@@ -39,7 +40,7 @@
+             ConcurrentTestRunner.builder()
+                 .operation(NOOP)
+                 .threadCount(-1)
+-                .runSuccessfullyWithin(1, TimeUnit.SECONDS))
++                .runSuccessfullyWithin(DEFAULT_AWAIT_TIME))
+             .isInstanceOf(IllegalArgumentException.class);
+     }
+ 
+@@ -59,7 +60,7 @@
+             ConcurrentTestRunner.builder()
+                 .operation(NOOP)
+                 .threadCount(0)
+-                .runSuccessfullyWithin(DEFAULT_AWAIT_TIME, TimeUnit.MILLISECONDS))
++                .runSuccessfullyWithin(DEFAULT_AWAIT_TIME))
+             .isInstanceOf(IllegalArgumentException.class);
+     }
+ 
+@@ -79,7 +80,7 @@
+             ConcurrentTestRunner.builder()
+                 .operation(null)
+                 .threadCount(1)
+-                .runSuccessfullyWithin(DEFAULT_AWAIT_TIME, TimeUnit.MILLISECONDS))
++                .runSuccessfullyWithin(DEFAULT_AWAIT_TIME))
+             .isInstanceOf(NullPointerException.class);
+     }
+ 
+@@ -88,7 +89,7 @@
+         assertThatCode(() ->  ConcurrentTestRunner.builder()
+                 .operation(NOOP)
+                 .threadCount(1)
+-                .runSuccessfullyWithin(DEFAULT_AWAIT_TIME, TimeUnit.MILLISECONDS))
++                .runSuccessfullyWithin(DEFAULT_AWAIT_TIME))
+             .doesNotThrowAnyException();
+     }
+ 
+@@ -97,7 +98,7 @@
+         assertThatThrownBy(() -> ConcurrentTestRunner.builder()
+                 .operation((threadNumber, step) -> Thread.sleep(50))
+                 .threadCount(1)
+-                .runSuccessfullyWithin(25, TimeUnit.MILLISECONDS))
++                .runSuccessfullyWithin(Duration.ofMillis(25)))
+             .isInstanceOf(ConcurrentTestRunner.NotTerminatedException.class);
+     }
+ 
+@@ -109,7 +110,7 @@
+                 .operation((threadNumber, step) -> queue.add(threadNumber + ":" + step))
+                 .threadCount(2)
+                 .operationCount(2)
+-                .runSuccessfullyWithin(DEFAULT_AWAIT_TIME, TimeUnit.MILLISECONDS))
++                .runSuccessfullyWithin(DEFAULT_AWAIT_TIME))
+             .doesNotThrowAnyException();
+ 
+         assertThat(queue).containsOnly("0:0", "0:1", "1:0", "1:1");
+@@ -122,7 +123,7 @@
+         assertThatCode(() -> ConcurrentTestRunner.builder()
+                 .operation((threadNumber, step) -> queue.add(threadNumber + ":" + step))
+                 .threadCount(2)
+-                .runSuccessfullyWithin(DEFAULT_AWAIT_TIME, TimeUnit.MILLISECONDS))
++                .runSuccessfullyWithin(DEFAULT_AWAIT_TIME))
+             .doesNotThrowAnyException();
+     }
+ 
+@@ -134,7 +135,7 @@
+                 })
+                 .threadCount(2)
+                 .operationCount(2)
+-                .runSuccessfullyWithin(DEFAULT_AWAIT_TIME, TimeUnit.MILLISECONDS))
++                .runSuccessfullyWithin(DEFAULT_AWAIT_TIME))
+             .doesNotThrowAnyException();
+     }
+ 
+@@ -150,7 +151,7 @@
+                     })
+                     .threadCount(2)
+                     .operationCount(2)
+-                    .runSuccessfullyWithin(DEFAULT_AWAIT_TIME, TimeUnit.MILLISECONDS)
++                    .runSuccessfullyWithin(DEFAULT_AWAIT_TIME)
+                     .assertNoException())
+             .isInstanceOf(ExecutionException.class);
+     }
+@@ -166,7 +167,7 @@
+                 })
+                 .threadCount(2)
+                 .operationCount(2)
+-                .runSuccessfullyWithin(DEFAULT_AWAIT_TIME, TimeUnit.MILLISECONDS))
++                .runSuccessfullyWithin(DEFAULT_AWAIT_TIME))
+             .doesNotThrowAnyException();
+ 
+         assertThat(queue).containsOnly("0:0", "0:1", "1:0", "1:1");
+@@ -185,7 +186,7 @@
+                 })
+                 .threadCount(2)
+                 .operationCount(2)
+-                .runSuccessfullyWithin(DEFAULT_AWAIT_TIME, TimeUnit.MILLISECONDS))
++                .runSuccessfullyWithin(DEFAULT_AWAIT_TIME))
+             .doesNotThrowAnyException();
+ 
+         assertThat(queue).containsOnly("0:0", "0:1", "1:0", "1:1");

@@ -1,0 +1,34 @@
+diff --git a/streams/src/main/java/org/apache/kafka/streams/processor/internals/StreamTask.java b/streams/src/main/java/org/apache/kafka/streams/processor/internals/StreamTask.java
+index f2fa448dbdbd4..7063e746ed727 100644
+--- a/streams/src/main/java/org/apache/kafka/streams/processor/internals/StreamTask.java
++++ b/streams/src/main/java/org/apache/kafka/streams/processor/internals/StreamTask.java
+@@ -30,6 +30,7 @@
+ import org.apache.kafka.streams.StreamsConfig;
+ import org.apache.kafka.streams.StreamsMetrics;
+ import org.apache.kafka.streams.errors.DeserializationExceptionHandler;
++import org.apache.kafka.streams.errors.ProductionExceptionHandler;
+ import org.apache.kafka.streams.errors.StreamsException;
+ import org.apache.kafka.streams.errors.TaskMigratedException;
+ import org.apache.kafka.streams.processor.Cancellable;
+@@ -118,7 +119,9 @@ public StreamTask(final TaskId id,
+         this.producer = producer;
+         this.metrics = new TaskMetrics(metrics);
+ 
+-        recordCollector = createRecordCollector(logContext);
++        final ProductionExceptionHandler productionExceptionHandler = config.defaultProductionExceptionHandler();
++
++        recordCollector = createRecordCollector(logContext, productionExceptionHandler);
+         streamTimePunctuationQueue = new PunctuationQueue();
+         systemTimePunctuationQueue = new PunctuationQueue();
+         maxBufferedSize = config.getInt(StreamsConfig.BUFFERED_RECORDS_PER_PARTITION_CONFIG);
+@@ -645,7 +648,8 @@ RecordCollector recordCollector() {
+     }
+ 
+     // visible for testing only
+-    RecordCollector createRecordCollector(final LogContext logContext) {
+-        return new RecordCollectorImpl(producer, id.toString(), logContext);
++    RecordCollector createRecordCollector(final LogContext logContext,
++                                          final ProductionExceptionHandler productionExceptionHandler) {
++        return new RecordCollectorImpl(producer, id.toString(), logContext, productionExceptionHandler);
+     }
+ }

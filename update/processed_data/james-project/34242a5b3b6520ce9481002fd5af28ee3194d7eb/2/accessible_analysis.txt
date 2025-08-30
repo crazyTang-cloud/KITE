@@ -1,0 +1,97 @@
+--------------------------------------------------
+Block 1:
+Path: File: mailbox/api/src/main/java/org/apache/james/mailbox/MessageUid.java
+Content: Status: New file
+Package: org.apache.james.mailbox
+Class: MessageUid
+
+Changed AST nodes:
+  FIELDS:
+    private final long uid [ADD]
+    public final static MessageUid MIN_VALUE [ADD]
+    public final static MessageUid MAX_VALUE [ADD]
+  CONSTRUCTORS:
+    private MessageUid(long uid) [ADD]
+  METHODS:
+    public long distance(MessageUid other) [ADD]
+    public MessageUid next() [ADD]
+    public MessageRange toRange() [ADD]
+    public int compareTo(MessageUid o) [ADD]
+    public long asLong() [ADD]
+    public static MessageUid of(long uid) [ADD]
+    public int hashCode() [ADD]
+    public String toString() [ADD]
+    public boolean isFirst() [ADD]
+    public boolean equals(Object obj) [ADD]
+    public MessageUid previous() [ADD]
+--------------------------------------------------
+Block 2:
+Path: File: mailbox/api/src/main/java/org/apache/james/mailbox/model/MessageMetaData.java
+Content: Status: Modified file
+Package: org.apache.james.mailbox.model
+Class: MessageMetaData
+
+Changed AST nodes:
+  METHODS:
+    package long getUid() [DELETE]
+    package MessageUid getUid() [ADD]
+--------------------------------------------------
+Block 3:
+Path: File: mailbox/api/src/main/java/org/apache/james/mailbox/model/MessageRange.java
+Content: Status: Modified file
+Package: org.apache.james.mailbox.model
+Class: MessageRange
+
+Changed AST nodes:
+  FIELDS:
+    private final MessageUid uidTo [ADD]
+    public final static long MAX_UID [DELETE]
+    private final long uidTo [DELETE]
+    private final MessageUid uidFrom [ADD]
+    private final long uidFrom [DELETE]
+    public final static long NOT_A_UID [DELETE]
+  CONSTRUCTORS:
+    protected MessageRange(Type type, long uidFrom, long uidTo) [DELETE]
+    protected MessageRange(Type type, MessageUid minValue, MessageUid maxValue) [ADD]
+  METHODS:
+    public static MessageRange from(MessageUid from) [ADD]
+    public long getUidTo() [DELETE]
+    public static MessageRange from(long from) [DELETE]
+    public static MessageRange one(long uid) [DELETE]
+    public MessageUid getUidTo() [ADD]
+    public long getUidFrom() [DELETE]
+    public static MessageRange one(MessageUid uid) [ADD]
+    public boolean includes(long uid) [DELETE]
+    public boolean includes(MessageUid uid) [ADD]
+    public MessageUid getUidFrom() [ADD]
+    public static MessageRange range(long from, long to) [DELETE]
+    public static MessageRange range(MessageUid from, MessageUid to) [ADD]
+--------------------------------------------------
+Block 4:
+Path: File: mailbox/api/src/main/java/org/apache/james/mailbox/model/SearchQuery.java
+Content: Status: Modified file
+Package: org.apache.james.mailbox.model
+Class: SearchQuery
+
+Changed AST nodes:
+  METHODS:
+    public final static Criterion uid(UidRange range) [ADD]
+    public final static Criterion uid(NumericRange range) [DELETE]
+--------------------------------------------------
+Block 5:
+Path: File: mailbox/api/src/main/java/org/apache/james/mailbox/model/UpdatedFlags.java
+Content: Status: Modified file
+Package: org.apache.james.mailbox.model
+Class: UpdatedFlags
+
+Changed AST nodes:
+  FIELDS:
+    private final long uid [DELETE]
+    private final MessageUid uid [ADD]
+  CONSTRUCTORS:
+    public UpdatedFlags(long uid, long modSeq, Flags oldFlags, Flags newFlags) [DELETE]
+    public UpdatedFlags(MessageUid uid, long modSeq, Flags oldFlags, Flags newFlags) [ADD]
+  METHODS:
+    public MessageUid getUid() [ADD]
+    public long getUid() [DELETE]
+--------------------------------------------------

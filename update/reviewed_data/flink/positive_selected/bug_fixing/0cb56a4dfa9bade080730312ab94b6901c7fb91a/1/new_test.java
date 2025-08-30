@@ -1,0 +1,60 @@
+	public void testManualConfiguration() throws Exception {
+		// Expected numbers
+		int numberOfArenas = 1;
+		int numberOfClientThreads = 3;
+		int numberOfServerThreads = 4;
+
+		// Expected number of threads
+		Configuration flinkConfig = new Configuration();
+		flinkConfig.setInteger(NettyConfig.NUM_ARENAS, numberOfArenas);
+		flinkConfig.setInteger(NettyConfig.NUM_THREADS_CLIENT, 3);
+		flinkConfig.setInteger(NettyConfig.NUM_THREADS_SERVER, 4);
+
+		NettyConfig config = new NettyConfig(
+				InetAddress.getLocalHost(),
+				NetUtils.getAvailablePort(),
+				1024,
+				1337,
+				flinkConfig);
+
+		NettyConnectionManager connectionManager = createNettyConnectionManager(config);
+		connectionManager.start();
+
+		assertEquals(numberOfArenas, connectionManager.getBufferPool().getNumberOfArenas());
+
+		{
+			// Client event loop group
+			Bootstrap boostrap = connectionManager.getClient().getBootstrap();
+			EventLoopGroup group = boostrap.group();
+
+			Field f = group.getClass().getSuperclass().getSuperclass().getDeclaredField("children");
+			f.setAccessible(true);
+			Object[] eventExecutors = (Object[]) f.get(group);
+
+			assertEquals(numberOfClientThreads, eventExecutors.length);
+		}
+
+		{
+			// Server event loop group
+			ServerBootstrap bootstrap = connectionManager.getServer().getBootstrap();
+			EventLoopGroup group = bootstrap.group();
+
+			Field f = group.getClass().getSuperclass().getSuperclass().getDeclaredField("children");
+			f.setAccessible(true);
+			Object[] eventExecutors = (Object[]) f.get(group);
+
+			assertEquals(numberOfServerThreads, eventExecutors.length);
+		}
+
+		{
+			// Server child event loop group
+			ServerBootstrap bootstrap = connectionManager.getServer().getBootstrap();
+			EventLoopGroup group = bootstrap.childGroup();
+
+			Field f = group.getClass().getSuperclass().getSuperclass().getDeclaredField("children");
+			f.setAccessible(true);
+			Object[] eventExecutors = (Object[]) f.get(group);
+
+			assertEquals(numberOfServerThreads, eventExecutors.length);
+		}
+	}

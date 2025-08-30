@@ -1,0 +1,13 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,7 +1,4 @@
+-    public QuotaCountUsage getCurrentMessageCount(QuotaRoot quotaRoot) throws MailboxException {
+-        try {
+-            return quotaCache.get(quotaRoot).get().count();
+-        } catch (ExecutionException e) {
+-            throw new MailboxException("Exception caught", e);
+-        }
++    public Mono<QuotaCountUsage> getCurrentMessageCount(QuotaRoot quotaRoot) {
++        return Mono.fromCallable(() -> quotaCache.get(quotaRoot).get().count())
++            .onErrorMap(this::wrapAsMailboxException);
+     }

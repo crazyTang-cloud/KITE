@@ -1,0 +1,28 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,19 +1,18 @@
+     public static WindowBytesStoreSupplier persistentWindowStore(final String name,
+                                                                  final long retentionPeriod,
+-                                                                 final int numSegments,
+                                                                  final long windowSize,
+-                                                                 final boolean retainDuplicates) {
++                                                                 final boolean retainDuplicates,
++                                                                 final long segmentInterval) {
+         Objects.requireNonNull(name, "name cannot be null");
+         if (retentionPeriod < 0) {
+             throw new IllegalArgumentException("retentionPeriod cannot be negative");
+         }
+-        if (numSegments < 2) {
+-            throw new IllegalArgumentException("numSegments cannot must smaller than 2");
+-        }
+         if (windowSize < 0) {
+             throw new IllegalArgumentException("windowSize cannot be negative");
+         }
+-        final long segmentIntervalMs = Math.max(retentionPeriod / (numSegments - 1), 60_000L);
++        if (segmentInterval < 60_000) {
++            throw new IllegalArgumentException("segmentInterval must be at least one minute");
++        }
+ 
+-        return new RocksDbWindowBytesStoreSupplier(name, retentionPeriod, segmentIntervalMs, windowSize, retainDuplicates);
++        return new RocksDbWindowBytesStoreSupplier(name, retentionPeriod, segmentInterval, windowSize, retainDuplicates);
+     }

@@ -1,0 +1,21 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,11 +1,11 @@
+-    public void update(MailboxSession session, Mailbox mailbox, List<UpdatedFlags> updatedFlagsList) {
+-        ImmutableList<UpdatedRepresentation> updates = updatedFlagsList.stream()
++    public Mono<Void> update(MailboxSession session, Mailbox mailbox, List<UpdatedFlags> updatedFlagsList) {
++        RoutingKey routingKey = routingKeyFactory.from(mailbox.getMailboxId());
++
++        return Flux.fromIterable(updatedFlagsList)
+             .map(Throwing.<UpdatedFlags, UpdatedRepresentation>function(
+                 updatedFlags -> createUpdatedDocumentPartFromUpdatedFlags(mailbox, updatedFlags))
+                 .sneakyThrow())
+-            .collect(Guavate.toImmutableList());
+-
+-        elasticSearchIndexer
+-            .update(updates, routingKeyFactory.from(mailbox.getMailboxId()))
+-            .block();
++            .collect(Guavate.toImmutableList())
++            .flatMap(updates -> elasticSearchIndexer.update(updates, routingKey))
++            .then();
+     }

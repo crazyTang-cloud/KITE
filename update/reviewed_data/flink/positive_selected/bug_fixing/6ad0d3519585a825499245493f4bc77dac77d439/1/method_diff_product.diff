@@ -1,0 +1,30 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,21 +1,18 @@
+-	public static String getRedirectAddress(
++	public static Optional<CompletableFuture<String>> getRedirectAddress(
+ 			String localJobManagerAddress,
+-			JobManagerGateway jobManagerGateway,
++			RestfulGateway restfulGateway,
+ 			Time timeout) throws Exception {
+ 
+-		final String leaderAddress = jobManagerGateway.getAddress();
++		final String leaderAddress = restfulGateway.getAddress();
+ 
+ 		final String jobManagerName = localJobManagerAddress.substring(localJobManagerAddress.lastIndexOf("/") + 1);
+ 
+ 		if (!localJobManagerAddress.equals(leaderAddress) &&
+ 			!leaderAddress.equals(AkkaUtils.getLocalAkkaURL(jobManagerName))) {
+-			// We are not the leader and need to redirect
+-			final String hostname = jobManagerGateway.getHostname();
+ 
+-			final CompletableFuture<Integer> webMonitorPortFuture = jobManagerGateway.requestWebPort(timeout);
+-			final int webMonitorPort = webMonitorPortFuture.get(timeout.toMilliseconds(), TimeUnit.MILLISECONDS);
+-			return String.format("%s:%d", hostname, webMonitorPort);
++			return Optional.of(restfulGateway.requestRestAddress(timeout));
++
+ 		} else {
+-			return null;
++			return Optional.empty();
+ 		}
+ 	}

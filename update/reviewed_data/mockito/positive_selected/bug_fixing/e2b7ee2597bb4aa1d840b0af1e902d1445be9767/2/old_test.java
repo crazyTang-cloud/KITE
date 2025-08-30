@@ -1,0 +1,4 @@
+    public void can_use_print_mock_name_even_when_mock_bogus_default_answer_and_when_reporting_injection_failure() throws Exception {
+        IMethods mock_with_bogus_default_answer = mock(IMethods.class, new Returns(false));
+        new Reporter().cannotInjectDependency(someField(), mock_with_bogus_default_answer, new Exception());
+    }

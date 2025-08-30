@@ -1,0 +1,89 @@
+
+============================================================
+Round 0 - outdated test method
+============================================================
+    public void calculateOnlyWithLossTrades() {
+        MockTimeSeries series = new MockTimeSeries(numFunction, 100, 95, 100, 80, 85, 70);
+        TradingRecord tradingRecord = new BaseTradingRecord(
+                Order.buyAt(0,series), Order.sellAt(1,series),
+                Order.buyAt(2,series), Order.sellAt(5,series));
+
+        AnalysisCriterion buyAndHold = new VersusBuyAndHoldCriterion(new TotalProfitCriterion());
+        assertEquals(0.95 * 0.7 / 0.7, buyAndHold.calculate(series, tradingRecord), TestUtils.GENERAL_OFFSET);
+    }
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+public void calculateOnlyWithLossTrades() {
+    MockTimeSeries series = new MockTimeSeries(numFunction, 100, 95, 100, 80, 85, 70);
+    TradingRecord tradingRecord = new BaseTradingRecord(
+            Order.buyAt(0,series), Order.sellAt(1,series),
+            Order.buyAt(2,series), Order.sellAt(5,series));
+
+    AnalysisCriterion buyAndHold = new VersusBuyAndHoldCriterion(new TotalProfitCriterion());
+    Num expectedValue = numFunction.apply(0.95).multipliedBy(numFunction.apply(0.7)).dividedBy(numFunction.apply(0.7));
+    assertEquals(expectedValue, buyAndHold.calculate(series, tradingRecord), TestUtils.GENERAL_OFFSET);
+}
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+1. Identified main change points:
+   - The return type of the `calculate` method in the production function changed from `double` to `Num`.
+   - The division operation in the production function changed from using the `/` operator to the `dividedBy` method of the `Num` class.
+
+2. Corresponding test update strategy:
+   - Update the expected value calculation in the test function to use the `Num` class operations instead of primitive double arithmetic.
+   - Ensure the expected value is calculated using the `numFunction` to create `Num` instances and perform operations using `multipliedBy` and `dividedBy` methods.
+
+3. Specific content description of updates:
+   - The expected value calculation was changed from `0.95 * 0.7 / 0.7` to `numFunction.apply(0.95).multipliedBy(numFunction.apply(0.7)).dividedBy(numFunction.apply(0.7))`.
+   - This ensures compatibility with the `Num` type and its methods, aligning with the changes in the production function.
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 2 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 2 - updated test method
+============================================================
+public void calculateOnlyWithLossTrades() {
+    MockTimeSeries series = new MockTimeSeries(numFunction, 100, 95, 100, 80, 85, 70);
+    TradingRecord tradingRecord = new BaseTradingRecord(
+            Order.buyAt(0,series), Order.sellAt(1,series),
+            Order.buyAt(2,series), Order.sellAt(5,series));
+
+    AnalysisCriterion buyAndHold = new VersusBuyAndHoldCriterion(new TotalProfitCriterion());
+    Num expectedValue = numFunction.apply(0.95).multipliedBy(numFunction.apply(0.7)).dividedBy(numFunction.apply(0.7));
+    assertTrue(expectedValue.isEqual(buyAndHold.calculate(series, tradingRecord)));
+}
+============================================================
+
+
+============================================================
+Round 2 - explanation of update
+============================================================
+1. Identified main change points:
+   - The error message indicates that the `assertEquals` method does not support the `Num` type directly, which requires a different approach for comparison.
+
+2. Corresponding test update strategy:
+   - Replace `assertEquals` with `assertTrue` and use the `isEqual` method of the `Num` class to compare the expected and actual values. This method is designed to handle `Num` type comparisons.
+
+3. Specific content description of updates:
+   - The assertion was changed from `assertEquals(expectedValue, buyAndHold.calculate(series, tradingRecord), TestUtils.GENERAL_OFFSET)` to `assertTrue(expectedValue.isEqual(buyAndHold.calculate(series, tradingRecord)))`.
+   - This ensures that the comparison is done using the `Num` class's `isEqual` method, which is appropriate for `Num` type objects.
+============================================================
+

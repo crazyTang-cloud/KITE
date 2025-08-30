@@ -1,0 +1,67 @@
+diff --git a/flink-runtime/src/test/java/org/apache/flink/runtime/blob/BlobClientTest.java b/flink-runtime/src/test/java/org/apache/flink/runtime/blob/BlobClientTest.java
+index 0000000..1111111 100644
+--- a/flink-runtime/src/test/java/org/apache/flink/runtime/blob/BlobClientTest.java
++++ b/flink-runtime/src/test/java/org/apache/flink/runtime/blob/BlobClientTest.java
+ 	/** The instance of the BLOB server used during the tests. */
+ 	private static BlobServer BLOB_SERVER;
+ 
++	/** The blob service client and server configuration */
++	private static Configuration blobServiceConfig;
++
+ 	/**
+ 	 * Starts the BLOB server.
+ 	 */
+ 	@BeforeClass
+ 	public static void startServer() {
+ 		try {
+-			BLOB_SERVER = new BlobServer(new Configuration());
++			blobServiceConfig = new Configuration();
++			BLOB_SERVER = new BlobServer(blobServiceConfig);
+ 		}
+ 		catch (IOException e) {
+ 			e.printStackTrace();
+@@ -207,7 +211,7 @@
+ 			BlobKey origKey = new BlobKey(md.digest());
+ 
+ 			InetSocketAddress serverAddress = new InetSocketAddress("localhost", BLOB_SERVER.getPort());
+-			client = new BlobClient(serverAddress);
++			client = new BlobClient(serverAddress, blobServiceConfig);
+ 
+ 			// Store the data
+ 			BlobKey receivedKey = client.put(testBuffer);
+@@ -255,7 +259,7 @@
+ 			BlobKey origKey = prepareTestFile(testFile);
+ 
+ 			InetSocketAddress serverAddress = new InetSocketAddress("localhost", BLOB_SERVER.getPort());
+-			client = new BlobClient(serverAddress);
++			client = new BlobClient(serverAddress, blobServiceConfig);
+ 
+ 			// Store the data
+ 			is = new FileInputStream(testFile);
+@@ -301,7 +305,7 @@
+ 			BlobClient client = null;
+ 			try {
+ 				final InetSocketAddress serverAddress = new InetSocketAddress("localhost", BLOB_SERVER.getPort());
+-				client = new BlobClient(serverAddress);
++				client = new BlobClient(serverAddress, blobServiceConfig);
+ 
+ 				// Store the data
+ 				client.put(jobID, key, testBuffer);
+@@ -353,7 +357,7 @@
+ 			try {
+ 
+ 				final InetSocketAddress serverAddress = new InetSocketAddress("localhost", BLOB_SERVER.getPort());
+-				client = new BlobClient(serverAddress);
++				client = new BlobClient(serverAddress, blobServiceConfig);
+ 
+ 				// Store the data
+ 				is = new FileInputStream(testFile);
+@@ -384,7 +388,7 @@
+ 	}
+ 
+ 	/**
+-	 * Tests the static {@link BlobClient#uploadJarFiles(InetSocketAddress, List)} helper.
++	 * Tests the static {@link BlobClient#uploadJarFiles(InetSocketAddress, Configuration, List)} helper.
+ 	 */
+ 	@Test
+ 	

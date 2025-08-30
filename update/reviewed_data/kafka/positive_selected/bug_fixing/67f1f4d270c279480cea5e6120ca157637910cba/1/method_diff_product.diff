@@ -1,0 +1,22 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,13 +1,14 @@
+-    public synchronized FutureTransactionalResult sendOffsetsToTransaction(Map<TopicPartition, OffsetAndMetadata> offsets,
++    public synchronized TransactionalRequestResult sendOffsetsToTransaction(Map<TopicPartition, OffsetAndMetadata> offsets,
+                                                                            String consumerGroupId) {
+         ensureTransactional();
+         maybeFailWithError();
+         if (currentState != State.IN_TRANSACTION)
+             throw new KafkaException("Cannot send offsets to transaction either because the producer is not in an " +
+                     "active transaction");
+ 
+-        TransactionalRequestResult result = new TransactionalRequestResult();
+-        FutureTransactionalResult resultFuture = new FutureTransactionalResult(result);
+-        pendingTransactionalRequests.add(addOffsetsToTxnRequest(offsets, consumerGroupId, false, result));
+-        return resultFuture;
++        AddOffsetsToTxnRequest.Builder builder = new AddOffsetsToTxnRequest.Builder(transactionalId,
++                pidAndEpoch.producerId, pidAndEpoch.epoch, consumerGroupId);
++        AddOffsetsToTxnHandler handler = new AddOffsetsToTxnHandler(builder, offsets);
++        pendingRequests.add(handler);
++        return handler.result;
+     }

@@ -1,0 +1,122 @@
+
+============================================================
+Round 0 - outdated test method
+============================================================
+    public void testIterationOrder() {
+        final FeatureInitializer[] initArray = {init};
+        final Network net = new NeuronSquareMesh2D(4, false,
+                                                   3, true,
+                                                   SquareNeighbourhood.VON_NEUMANN,
+                                                   initArray).getNetwork();
+
+        // Check that the comparator provides a specific order.
+        boolean isUnspecifiedOrder = false;
+        long previousId = Long.MIN_VALUE;
+        for (Neuron n : net.getNeurons(new Network.NeuronIdentifierComparator())) {
+            final long currentId = n.getIdentifier();
+            if (currentId < previousId) {
+                isUnspecifiedOrder = true;
+                break;
+            }
+            previousId = currentId;
+        }
+        Assert.assertFalse(isUnspecifiedOrder);
+    }
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+public void testIterationOrder() {
+    final FeatureInitializer[] initArray = {init};
+    final Network net = new NeuronSquareMesh2D(4, false,
+                                               3, true,
+                                               SquareNeighbourhood.VON_NEUMANN,
+                                               initArray).getNetwork();
+
+    // Check that the collection is unmodifiable.
+    boolean isUnmodifiable = false;
+    try {
+        net.getNeurons().add(new Neuron());
+    } catch (UnsupportedOperationException e) {
+        isUnmodifiable = true;
+    }
+    Assert.assertTrue(isUnmodifiable);
+}
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+1. Identified main change points:
+   - The production function `getNeurons` no longer accepts a comparator and returns an unmodifiable collection of neurons instead of a sorted list.
+
+2. Corresponding test update strategy:
+   - Since the function now returns an unmodifiable collection, the test should verify that the collection cannot be modified, rather than checking the order of elements.
+
+3. Specific content description of updates:
+   - Removed the comparator and order checking logic from the test.
+   - Added a new check to ensure that attempting to modify the returned collection results in an `UnsupportedOperationException`, confirming that the collection is indeed unmodifiable.
+============================================================
+
+
+============================================================
+Round 1 - error message
+============================================================
+D:\identification_update\update\repository\commons-math\commons-math-neuralnet\src\test\java\org\apache\commons\math4\neuralnet\NetworkTest.java:121:30
+java: 无法将类 org.apache.commons.math4.neuralnet.Neuron中的构造器 Neuron应用到给定类型;
+  需要: long,double[]
+  找到: 没有参数
+  原因: 实际参数列表和形式参数列表长度不同
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 2 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 2 - updated test method
+============================================================
+public void testIterationOrder() {
+    final FeatureInitializer[] initArray = {init};
+    final Network net = new NeuronSquareMesh2D(4, false,
+                                               3, true,
+                                               SquareNeighbourhood.VON_NEUMANN,
+                                               initArray).getNetwork();
+
+    // Check that the collection is unmodifiable.
+    boolean isUnmodifiable = false;
+    try {
+        Neuron dummyNeuron = new Neuron(0L, new double[]{0.0});
+        net.getNeurons().add(dummyNeuron);
+    } catch (UnsupportedOperationException e) {
+        isUnmodifiable = true;
+    }
+    Assert.assertTrue(isUnmodifiable);
+}
+============================================================
+
+
+============================================================
+Round 2 - explanation of update
+============================================================
+1. Identified main change points:
+   - The error indicates that the `Neuron` constructor requires specific parameters: a `long` identifier and a `double[]` array.
+
+2. Corresponding test update strategy:
+   - Correct the instantiation of the `Neuron` object by providing the required parameters to match the constructor signature.
+
+3. Specific content description of updates:
+   - Updated the creation of the `Neuron` object in the test to include a `long` identifier and a `double[]` array, ensuring compatibility with the constructor requirements.
+   - Retained the logic to check for `UnsupportedOperationException` to verify the unmodifiable nature of the collection.
+============================================================
+

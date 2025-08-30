@@ -1,0 +1,38 @@
+diff --git a/src/test/java/org/apache/commons/collections4/bloomfilter/hasher/DynamicHasherTest.java b/src/test/java/org/apache/commons/collections4/bloomfilter/hasher/DynamicHasherTest.java
+index 0000000..1111111 100644
+--- a/src/test/java/org/apache/commons/collections4/bloomfilter/hasher/DynamicHasherTest.java
++++ b/src/test/java/org/apache/commons/collections4/bloomfilter/hasher/DynamicHasherTest.java
+ 
+         final Hasher hasher = builder.with("Hello").build();
+ 
+-        final OfInt iter = hasher.getBits(shape);
++        final OfInt iter = hasher.iterator(shape);
+ 
+         for (final int element : expected) {
+             assertTrue(iter.hasNext());
+@@ -101,7 +101,7 @@
+ 
+         final Hasher hasher = builder.with("Hello").with("World").build();
+ 
+-        final OfInt iter = hasher.getBits(shape);
++        final OfInt iter = hasher.iterator(shape);
+ 
+         for (final int element : expected) {
+             assertTrue(iter.hasNext());
+@@ -120,5 +120,15 @@
+      * Tests that retrieving bits for the wrong shape throws an exception.
+      */
+     @Test
+-    
++    public void testGetBits_WrongShape() {
++
++        final Hasher hasher = builder.with("Hello").build();
++
++        try {
++            hasher.iterator(new Shape(testFunction, 3, 72, 17));
++            fail("Should have thown IllegalArgumentException");
++        } catch (final IllegalArgumentException expected) {
++            // do nothing
++        }
++    }
+ }

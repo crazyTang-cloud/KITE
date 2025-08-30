@@ -1,0 +1,21 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,15 +1,15 @@
+-		public CompletableFuture<SimpleSlot> allocateSlot(
++		public CompletableFuture<LogicalSlot> allocateSlot(
+ 				ScheduledUnit task,
+ 				boolean allowQueued,
+ 				Collection<TaskManagerLocation> preferredLocations) {
+ 
+ 			final SlotRequestID requestId = new SlotRequestID();
+-			CompletableFuture<SimpleSlot> slotFuture = gateway.allocateSlot(requestId, task, ResourceProfile.UNKNOWN, preferredLocations, timeout);
++			CompletableFuture<LogicalSlot> slotFuture = gateway.allocateSlot(requestId, task, ResourceProfile.UNKNOWN, preferredLocations, timeout);
+ 			slotFuture.whenComplete(
+-				(SimpleSlot slot, Throwable failure) -> {
++				(LogicalSlot slot, Throwable failure) -> {
+ 					if (failure != null) {
+ 						gateway.cancelSlotAllocation(requestId);
+ 					}
+ 			});
+ 			return slotFuture;
+ 		}

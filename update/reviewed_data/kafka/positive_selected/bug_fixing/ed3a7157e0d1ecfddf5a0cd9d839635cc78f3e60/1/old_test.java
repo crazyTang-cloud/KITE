@@ -1,0 +1,19 @@
+    public void shouldGetMovementsFromStateConstrainedToBalancedAssignment() {
+        final int maxWarmupReplicas = Integer.MAX_VALUE;
+        final Map<UUID, List<TaskId>> stateConstrainedAssignment = mkMap(
+            mkEntry(UUID_1, asList(TASK_0_0, TASK_1_2)),
+            mkEntry(UUID_2, asList(TASK_0_1, TASK_1_0)),
+            mkEntry(UUID_3, asList(TASK_0_2, TASK_1_1))
+        );
+        final Map<UUID, List<TaskId>> balancedAssignment = mkMap(
+            mkEntry(UUID_1, asList(TASK_0_0, TASK_1_0)),
+            mkEntry(UUID_2, asList(TASK_0_1, TASK_1_1)),
+            mkEntry(UUID_3, asList(TASK_0_2, TASK_1_2))
+        );
+        final Queue<TaskMovement> expectedMovements = new LinkedList<>();
+        expectedMovements.add(new TaskMovement(TASK_1_2, UUID_1, UUID_3));
+        expectedMovements.add(new TaskMovement(TASK_1_0, UUID_2, UUID_1));
+        expectedMovements.add(new TaskMovement(TASK_1_1, UUID_3, UUID_2));
+
+        assertThat(getMovements(stateConstrainedAssignment, balancedAssignment, maxWarmupReplicas), equalTo(expectedMovements));
+    }

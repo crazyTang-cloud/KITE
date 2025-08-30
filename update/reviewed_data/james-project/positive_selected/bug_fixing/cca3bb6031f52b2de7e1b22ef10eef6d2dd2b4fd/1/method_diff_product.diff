@@ -1,0 +1,18 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,9 +1,9 @@
+-    public Stream<MessageManager> getMailboxByRole(Role aRole, Username username) throws MailboxException {
++    public Flux<MessageManager> getMailboxByRole(Role aRole, Username username) {
+         MailboxSession session = mailboxManager.createSystemSession(username);
+         MailboxPath mailboxPath = MailboxPath.forUser(username, aRole.getDefaultMailbox());
+-        try {
+-            return Stream.of(mailboxManager.getMailbox(mailboxPath, session));
+-        } catch (MailboxNotFoundException e) {
+-            return searchMessageManagerByMailboxRole(aRole, username);
+-        }
++
++        return Mono.fromCallable(() -> mailboxManager.getMailbox(mailboxPath, session))
++            .flux()
++            .onErrorResume(MailboxNotFoundException.class, e -> searchMessageManagerByMailboxRole(aRole, username));
++
+     }

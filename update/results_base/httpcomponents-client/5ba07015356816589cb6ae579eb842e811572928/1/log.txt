@@ -1,0 +1,46 @@
+
+============================================================
+Round 0 - outdated test method
+============================================================
+    public void testHeuristicFreshnessLifetime() {
+        final HttpCacheEntry entry = HttpTestUtils.makeCacheEntry(
+                new BasicHeader("Date", DateUtils.formatStandardDate(oneSecondAgo)),
+                new BasicHeader("Last-Modified", DateUtils.formatStandardDate(elevenSecondsAgo)));
+        assertEquals(TimeValue.ofSeconds(1), impl.getHeuristicFreshnessLifetime(entry, 0.1f, TimeValue.ZERO_MILLISECONDS));
+    }
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+public void testHeuristicFreshnessLifetime() {
+    final HttpCacheEntry entry = HttpTestUtils.makeCacheEntry(
+            new BasicHeader("Date", DateUtils.formatStandardDate(oneSecondAgo)),
+            new BasicHeader("Last-Modified", DateUtils.formatStandardDate(elevenSecondsAgo)));
+    assertEquals(TimeValue.ofSeconds(1), impl.getHeuristicFreshnessLifetime(entry));
+}
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+1. Identified main change points:
+   - The production function `getHeuristicFreshnessLifetime` has removed the `coefficient` and `defaultLifetime` parameters. Instead, it uses `heuristicCoefficient` and `heuristicDefaultLifetime` internally.
+   - The logic for calculating the freshness lifetime now directly uses these internal values.
+
+2. Corresponding test update strategy:
+   - Remove the parameters `coefficient` and `defaultLifetime` from the test function call to match the updated production function signature.
+   - Ensure the test still verifies the calculation logic by maintaining the same expected result.
+
+3. Specific content description of updates:
+   - The test function call to `impl.getHeuristicFreshnessLifetime` was updated to remove the `0.1f` and `TimeValue.ZERO_MILLISECONDS` arguments, as they are no longer part of the function signature.
+   - The assertion remains unchanged because the expected result of `TimeValue.ofSeconds(1)` should still be valid given the internal logic of the production function.
+============================================================
+

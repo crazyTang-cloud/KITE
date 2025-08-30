@@ -1,0 +1,226 @@
+
+============================================================
+Round 0 - outdated test method
+============================================================
+    public void testBuildBigDecimal() {
+
+        final ZonedDateTime beginTime = ZonedDateTime.of(2014, 6, 25, 0, 0, 0, 0, ZoneId.systemDefault());
+        final ZonedDateTime endTime = ZonedDateTime.of(2014, 6, 25, 1, 0, 0, 0, ZoneId.systemDefault());
+        final Duration duration = Duration.between(beginTime, endTime);
+
+        final var series = new BaseBarSeriesBuilder().withNumFactory(numFactory).build();
+        final var bar = series.barBuilder()
+                .timePeriod(duration)
+                .endTime(endTime)
+                .openPrice(BigDecimal.valueOf(101.0))
+                .highPrice(BigDecimal.valueOf(103))
+                .lowPrice(BigDecimal.valueOf(100))
+                .closePrice(BigDecimal.valueOf(102))
+                .trades(4)
+                .volume(BigDecimal.valueOf(40))
+                .amount(BigDecimal.valueOf(4020))
+                .build();
+
+        assertEquals(duration, bar.getTimePeriod());
+        assertEquals(beginTime, bar.getBeginTime());
+        assertEquals(endTime, bar.getEndTime());
+        assertNumEquals(numOf(101.0), bar.getOpenPrice());
+        assertNumEquals(numOf(103), bar.getHighPrice());
+        assertNumEquals(numOf(100), bar.getLowPrice());
+        assertNumEquals(numOf(102), bar.getClosePrice());
+        assertEquals(4, bar.getTrades());
+        assertNumEquals(numOf(40), bar.getVolume());
+        assertNumEquals(numOf(4020), bar.getAmount());
+    }
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+public void testBuildBigDecimal() {
+
+    final ZonedDateTime beginTime = ZonedDateTime.of(2014, 6, 25, 0, 0, 0, 0, ZoneId.systemDefault());
+    final Instant endTime = beginTime.plusHours(1).toInstant();
+    final Duration duration = Duration.between(beginTime.toInstant(), endTime);
+
+    final var series = new BaseBarSeriesBuilder().withNumFactory(numFactory).build();
+    final var bar = series.barBuilder()
+            .timePeriod(duration)
+            .endTime(endTime)
+            .openPrice(BigDecimal.valueOf(101.0))
+            .highPrice(BigDecimal.valueOf(103))
+            .lowPrice(BigDecimal.valueOf(100))
+            .closePrice(BigDecimal.valueOf(102))
+            .trades(4)
+            .volume(BigDecimal.valueOf(40))
+            .amount(BigDecimal.valueOf(4020))
+            .build();
+
+    assertEquals(duration, bar.getTimePeriod());
+    assertEquals(beginTime, bar.getBeginTime());
+    assertEquals(endTime, bar.getEndTime().toInstant());
+    assertNumEquals(numOf(101.0), bar.getOpenPrice());
+    assertNumEquals(numOf(103), bar.getHighPrice());
+    assertNumEquals(numOf(100), bar.getLowPrice());
+    assertNumEquals(numOf(102), bar.getClosePrice());
+    assertEquals(4, bar.getTrades());
+    assertNumEquals(numOf(40), bar.getVolume());
+    assertNumEquals(numOf(4020), bar.getAmount());
+}
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+1. Identified main change points:
+   - The production function `endTime` parameter type changed from `ZonedDateTime` to `Instant`.
+   - This affects how the test function sets and verifies the `endTime`.
+
+2. Corresponding test update strategy:
+   - Update the test function to use `Instant` for the `endTime` parameter.
+   - Ensure the test verifies the `endTime` correctly by comparing it as an `Instant`.
+
+3. Specific content description of updates:
+   - Changed the `endTime` variable from `ZonedDateTime` to `Instant` by converting the original `ZonedDateTime` to `Instant`.
+   - Updated the `Duration` calculation to use `Instant` for both `beginTime` and `endTime`.
+   - Modified the assertion for `endTime` to compare it as an `Instant` using `bar.getEndTime().toInstant()`.
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 2 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 2 - updated test method
+============================================================
+import java.time.Instant;
+import java.time.Duration;
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
+
+public void testBuildBigDecimal() {
+
+    final ZonedDateTime beginTime = ZonedDateTime.of(2014, 6, 25, 0, 0, 0, 0, ZoneId.systemDefault());
+    final Instant endTime = beginTime.plusHours(1).toInstant();
+    final Duration duration = Duration.between(beginTime.toInstant(), endTime);
+
+    final var series = new BaseBarSeriesBuilder().withNumFactory(numFactory).build();
+    final var bar = series.barBuilder()
+            .timePeriod(duration)
+            .endTime(endTime)
+            .openPrice(BigDecimal.valueOf(101.0))
+            .highPrice(BigDecimal.valueOf(103))
+            .lowPrice(BigDecimal.valueOf(100))
+            .closePrice(BigDecimal.valueOf(102))
+            .trades(4)
+            .volume(BigDecimal.valueOf(40))
+            .amount(BigDecimal.valueOf(4020))
+            .build();
+
+    assertEquals(duration, bar.getTimePeriod());
+    assertEquals(beginTime, bar.getBeginTime());
+    assertEquals(endTime, bar.getEndTime());
+    assertNumEquals(numOf(101.0), bar.getOpenPrice());
+    assertNumEquals(numOf(103), bar.getHighPrice());
+    assertNumEquals(numOf(100), bar.getLowPrice());
+    assertNumEquals(numOf(102), bar.getClosePrice());
+    assertEquals(4, bar.getTrades());
+    assertNumEquals(numOf(40), bar.getVolume());
+    assertNumEquals(numOf(4020), bar.getAmount());
+}
+============================================================
+
+
+============================================================
+Round 2 - explanation of update
+============================================================
+1. Identified main change points:
+   - The error messages indicate missing imports for `ZonedDateTime`, `ZoneId`, and incorrect usage of `toInstant()` on an `Instant` object.
+
+2. Corresponding test update strategy:
+   - Add necessary imports for `ZonedDateTime`, `ZoneId`, and `Duration`.
+   - Correct the assertion for `endTime` to directly compare `Instant` objects without using `toInstant()`.
+
+3. Specific content description of updates:
+   - Added imports for `ZonedDateTime`, `ZoneId`, and `Duration` to resolve symbol not found errors.
+   - Corrected the assertion for `endTime` to directly compare `Instant` objects, removing the incorrect `toInstant()` call.
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 3 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 3 - updated test method
+============================================================
+import java.time.Instant;
+import java.time.Duration;
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
+
+public void testBuildBigDecimal() {
+
+    final ZonedDateTime beginTime = ZonedDateTime.of(2014, 6, 25, 0, 0, 0, 0, ZoneId.systemDefault());
+    final Instant endTime = beginTime.plusHours(1).toInstant();
+    final Duration duration = Duration.between(beginTime.toInstant(), endTime);
+
+    final var series = new BaseBarSeriesBuilder().withNumFactory(numFactory).build();
+    final var bar = series.barBuilder()
+            .timePeriod(duration)
+            .endTime(endTime)
+            .openPrice(BigDecimal.valueOf(101.0))
+            .highPrice(BigDecimal.valueOf(103))
+            .lowPrice(BigDecimal.valueOf(100))
+            .closePrice(BigDecimal.valueOf(102))
+            .trades(4)
+            .volume(BigDecimal.valueOf(40))
+            .amount(BigDecimal.valueOf(4020))
+            .build();
+
+    assertEquals(duration, bar.getTimePeriod());
+    assertEquals(beginTime, bar.getBeginTime());
+    assertEquals(endTime, bar.getEndTime().toInstant());
+    assertNumEquals(numOf(101.0), bar.getOpenPrice());
+    assertNumEquals(numOf(103), bar.getHighPrice());
+    assertNumEquals(numOf(100), bar.getLowPrice());
+    assertNumEquals(numOf(102), bar.getClosePrice());
+    assertEquals(4, bar.getTrades());
+    assertNumEquals(numOf(40), bar.getVolume());
+    assertNumEquals(numOf(4020), bar.getAmount());
+}
+============================================================
+
+
+============================================================
+Round 3 - explanation of update
+============================================================
+1. Identified main change points:
+   - The error indicates a mismatch between the expected `ZonedDateTime` and the actual `Instant` representation in the assertion for `endTime`.
+
+2. Corresponding test update strategy:
+   - Ensure the comparison for `endTime` is done using `Instant` to match the production function's change.
+   - Convert the `endTime` from the bar to `Instant` for accurate comparison.
+
+3. Specific content description of updates:
+   - Updated the assertion for `endTime` to use `bar.getEndTime().toInstant()` to ensure both expected and actual values are compared as `Instant`.
+   - This resolves the timezone difference issue by comparing the exact point in time rather than the zoned representation.
+============================================================
+
+
+============================================================
+Round 3 - update summary
+============================================================
+Fail to update in 3 turns，exit
+============================================================
+

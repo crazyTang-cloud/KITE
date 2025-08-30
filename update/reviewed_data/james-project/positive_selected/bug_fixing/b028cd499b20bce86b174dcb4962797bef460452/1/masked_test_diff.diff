@@ -1,0 +1,57 @@
+diff --git a/server/blob/blob-union/src/test/java/org/apache/james/blob/union/UnionBlobStoreTest.java b/server/blob/blob-union/src/test/java/org/apache/james/blob/union/UnionBlobStoreTest.java
+index 0000000..1111111 100644
+--- a/server/blob/blob-union/src/test/java/org/apache/james/blob/union/UnionBlobStoreTest.java
++++ b/server/blob/blob-union/src/test/java/org/apache/james/blob/union/UnionBlobStoreTest.java
+         }
+ 
+         @Override
+-        public Mono<BlobId> save(InputStream data) {
++        public Mono<BlobId> save(InputStream data, long contentLength) {
+             return Mono.error(new RuntimeException("broken everywhere"));
+         }
+ 
+@@ -89,7 +89,7 @@
+         }
+ 
+         @Override
+-        public Mono<BlobId> save(InputStream data) {
++        public Mono<BlobId> save(InputStream data, long contentLength) {
+             throw new RuntimeException("broken everywhere");
+         }
+ 
+@@ -164,7 +164,7 @@
+                 .current(new ThrowingBlobStore())
+                 .legacy(legacyBlobStore)
+                 .build();
+-            BlobId blobId = unionBlobStore.save(new ByteArrayInputStream(BLOB_CONTENT)).block();
++            BlobId blobId = unionBlobStore.save(new ByteArrayInputStream(BLOB_CONTENT), BLOB_CONTENT.length).block();
+ 
+             SoftAssertions.assertSoftly(softly -> {
+                 softly.assertThat(unionBlobStore.read(blobId))
+@@ -202,7 +202,7 @@
+                 .current(new FailingBlobStore())
+                 .legacy(legacyBlobStore)
+                 .build();
+-            BlobId blobId = unionBlobStore.save(new ByteArrayInputStream(BLOB_CONTENT)).block();
++            BlobId blobId = unionBlobStore.save(new ByteArrayInputStream(BLOB_CONTENT), BLOB_CONTENT.length).block();
+ 
+             SoftAssertions.assertSoftly(softly -> {
+                 softly.assertThat(unionBlobStore.read(blobId))
+@@ -284,7 +284,7 @@
+         Stream<Function<UnionBlobStore, Mono<?>>> blobStoreOperationsReturnFutures() {
+             return Stream.of(
+                 blobStore -> blobStore.save(BLOB_CONTENT),
+-                blobStore -> blobStore.save(new ByteArrayInputStream(BLOB_CONTENT)),
++                blobStore -> blobStore.save(new ByteArrayInputStream(BLOB_CONTENT), BLOB_CONTENT.length),
+                 blobStore -> blobStore.readBytes(BLOB_ID_FACTORY.randomId()));
+         }
+ 
+@@ -397,7 +397,7 @@
+ 
+     @Test
+     void saveInputStreamShouldNotWriteToLegacy() {
+-        BlobId blobId = unionBlobStore.save(new ByteArrayInputStream(BLOB_CONTENT)).block();
++        BlobId blobId = unionBlobStore.save(new ByteArrayInputStream(BLOB_CONTENT), BLOB_CONTENT.length).block();
+ 
+         assertThatThrownBy(() -> legacyBlobStore.readBytes(blobId).block())
+             .isInstanceOf(ObjectStoreException.class);

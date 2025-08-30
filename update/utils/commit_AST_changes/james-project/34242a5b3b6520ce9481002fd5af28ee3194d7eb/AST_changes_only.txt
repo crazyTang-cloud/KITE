@@ -1,0 +1,2028 @@
+================================================================================
+JAVA FILE CHANGE AST NODE SIMPLIFIED REPORT
+================================================================================
+Old commit: df506d9d1faa90c287005cc0dce9060357dd965b
+New commit: 34242a5b3b6520ce9481002fd5af28ee3194d7eb
+Files with AST changes: 99
+
+
+============================================================
+File: mailbox/api/src/main/java/org/apache/james/mailbox/MessageManager.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox
+Class: MessageManager
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+Changed AST nodes:
+  METHODS:
+    package long appendMessage(InputStream msgIn, Date internalDate, MailboxSession mailboxSession, boolean isRecent, Flags flags) [DELETE]
+    package MessageUid appendMessage(InputStream msgIn, Date internalDate, MailboxSession mailboxSession, boolean isRecent, Flags flags) [ADD]
+
+============================================================
+File: mailbox/api/src/main/java/org/apache/james/mailbox/MessageUid.java
+============================================================
+Status: New file
+Package: org.apache.james.mailbox
+Class: MessageUid
+
+Change statistics:
+  Added[ADD]: 15 members
+  Deleted[DELETE]: 0 members
+
+Changed AST nodes:
+  FIELDS:
+    private final long uid [ADD]
+    public final static MessageUid MIN_VALUE [ADD]
+    public final static MessageUid MAX_VALUE [ADD]
+  CONSTRUCTORS:
+    private MessageUid(long uid) [ADD]
+  METHODS:
+    public long distance(MessageUid other) [ADD]
+    public MessageUid next() [ADD]
+    public MessageRange toRange() [ADD]
+    public int compareTo(MessageUid o) [ADD]
+    public long asLong() [ADD]
+    public static MessageUid of(long uid) [ADD]
+    public int hashCode() [ADD]
+    public String toString() [ADD]
+    public boolean isFirst() [ADD]
+    public boolean equals(Object obj) [ADD]
+    public MessageUid previous() [ADD]
+
+============================================================
+File: mailbox/api/src/main/java/org/apache/james/mailbox/model/MessageMetaData.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.model
+Class: MessageMetaData
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+Changed AST nodes:
+  METHODS:
+    package long getUid() [DELETE]
+    package MessageUid getUid() [ADD]
+
+============================================================
+File: mailbox/api/src/main/java/org/apache/james/mailbox/model/MessageRange.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.model
+Class: MessageRange
+
+Change statistics:
+  Added[ADD]: 9 members
+  Deleted[DELETE]: 11 members
+
+Changed AST nodes:
+  FIELDS:
+    private final MessageUid uidTo [ADD]
+    public final static long MAX_UID [DELETE]
+    private final long uidTo [DELETE]
+    private final MessageUid uidFrom [ADD]
+    private final long uidFrom [DELETE]
+    public final static long NOT_A_UID [DELETE]
+  CONSTRUCTORS:
+    protected MessageRange(Type type, long uidFrom, long uidTo) [DELETE]
+    protected MessageRange(Type type, MessageUid minValue, MessageUid maxValue) [ADD]
+  METHODS:
+    public static MessageRange from(MessageUid from) [ADD]
+    public long getUidTo() [DELETE]
+    public static MessageRange from(long from) [DELETE]
+    public static MessageRange one(long uid) [DELETE]
+    public MessageUid getUidTo() [ADD]
+    public long getUidFrom() [DELETE]
+    public static MessageRange one(MessageUid uid) [ADD]
+    public boolean includes(long uid) [DELETE]
+    public boolean includes(MessageUid uid) [ADD]
+    public MessageUid getUidFrom() [ADD]
+    public static MessageRange range(long from, long to) [DELETE]
+    public static MessageRange range(MessageUid from, MessageUid to) [ADD]
+
+============================================================
+File: mailbox/api/src/main/java/org/apache/james/mailbox/model/SearchQuery.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.model
+Class: SearchQuery
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+Changed AST nodes:
+  METHODS:
+    public final static Criterion uid(UidRange range) [ADD]
+    public final static Criterion uid(NumericRange range) [DELETE]
+
+============================================================
+File: mailbox/api/src/main/java/org/apache/james/mailbox/model/UpdatedFlags.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.model
+Class: UpdatedFlags
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 3 members
+
+Changed AST nodes:
+  FIELDS:
+    private final long uid [DELETE]
+    private final MessageUid uid [ADD]
+  CONSTRUCTORS:
+    public UpdatedFlags(long uid, long modSeq, Flags oldFlags, Flags newFlags) [DELETE]
+    public UpdatedFlags(MessageUid uid, long modSeq, Flags oldFlags, Flags newFlags) [ADD]
+  METHODS:
+    public MessageUid getUid() [ADD]
+    public long getUid() [DELETE]
+
+============================================================
+File: mailbox/api/src/test/java/org/apache/james/mailbox/MessageUidTest.java
+============================================================
+Status: New file
+Package: org.apache.james.mailbox
+Class: MessageUidTest
+
+Change statistics:
+  Added[ADD]: 9 members
+  Deleted[DELETE]: 0 members
+
+Changed AST nodes:
+  FIELDS:
+    private static final MessageUid _1 [ADD]
+    public ExpectedException exception [ADD]
+    private static final MessageUid _2 [ADD]
+    private static final MessageUid _3 [ADD]
+    private static final MessageUid _4 [ADD]
+  METHODS:
+    public void distanceShouldReturnPositiveDistanceWhenGreaterArgument() [ADD]
+    public void distanceShouldReturnNegativeDistanceWhenSmallerArgument() [ADD]
+    public void distanceShouldReturnZeroWhenSameValue() [ADD]
+    public void distanceShouldThrowWhenNullArgument() [ADD]
+
+============================================================
+File: mailbox/api/src/test/java/org/apache/james/mailbox/manager/ManagerTestResources.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.manager
+Class: ManagerTestResources
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+Changed AST nodes:
+  METHODS:
+    public long appendMessage(MessageManager messageManager, MailboxSession session, Flags flags) [DELETE]
+    public MessageUid appendMessage(MessageManager messageManager, MailboxSession session, Flags flags) [ADD]
+
+============================================================
+File: mailbox/api/src/test/java/org/apache/james/mailbox/model/MessageRangeTest.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.model
+Class: MessageRangeTest
+
+Change statistics:
+  Added[ADD]: 10 members
+  Deleted[DELETE]: 0 members
+
+Changed AST nodes:
+  METHODS:
+    public void includeShouldBeFalseWhenDifferentOne() [ADD]
+    public void includeShouldBeTrueWhenAfterFrom() [ADD]
+    public void includeShouldBeFalseWhenBeforeFrom() [ADD]
+    public void includeShouldBeTrueWhenEqualsToRange() [ADD]
+    public void includeShouldBeTrueWhenEqualsOne() [ADD]
+    public void includeShouldBeTrueWhenEqualsFrom() [ADD]
+    public void includeShouldBeTrueWhenInRange() [ADD]
+    public void includeShouldBeFalseWhenAfterRange() [ADD]
+    public void includeShouldBeTrueWhenEqualsFromRange() [ADD]
+    public void includeShouldBeFalseWhenBeforeRange() [ADD]
+
+============================================================
+File: mailbox/caching/src/main/java/org/apache/james/mailbox/caching/CachingMessageMapper.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.caching
+Class: CachingMessageMapper
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 2 members
+
+Changed AST nodes:
+  METHODS:
+    public Long findFirstUnseenMessageUid(Mailbox mailbox) [DELETE]
+    public long getLastUid(Mailbox mailbox) [DELETE]
+    public Optional getLastUid(Mailbox mailbox) [ADD]
+    public MessageUid findFirstUnseenMessageUid(Mailbox mailbox) [ADD]
+
+============================================================
+File: mailbox/caching/src/main/java/org/apache/james/mailbox/caching/MailboxMetadataCache.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.caching
+Class: MailboxMetadataCache
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 2 members
+
+Changed AST nodes:
+  METHODS:
+    package Optional getLastUid(Mailbox mailbox, MessageMapper underlying) [ADD]
+    package long getLastUid(Mailbox mailbox, MessageMapper underlying) [DELETE]
+    package Long findFirstUnseenMessageUid(Mailbox mailbox, MessageMapper underlying) [DELETE]
+    package MessageUid findFirstUnseenMessageUid(Mailbox mailbox, MessageMapper underlying) [ADD]
+
+============================================================
+File: mailbox/caching/src/main/java/org/apache/james/mailbox/caching/guava/GuavaMailboxMetadataCache.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.caching.guava
+Class: GuavaMailboxMetadataCache
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 2 members
+
+Changed AST nodes:
+  METHODS:
+    public Optional getLastUid(Mailbox mailbox, MessageMapper underlying) [ADD]
+    public MessageUid findFirstUnseenMessageUid(Mailbox mailbox, MessageMapper underlying) [ADD]
+    public Long findFirstUnseenMessageUid(Mailbox mailbox, MessageMapper underlying) [DELETE]
+    public long getLastUid(Mailbox mailbox, MessageMapper underlying) [DELETE]
+
+============================================================
+File: mailbox/cassandra/src/main/java/org/apache/james/mailbox/cassandra/mail/CassandraMessageMapper.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.cassandra.mail
+Class: CassandraMessageMapper
+
+Change statistics:
+  Added[ADD]: 7 members
+  Deleted[DELETE]: 7 members
+
+Changed AST nodes:
+  METHODS:
+    public Long findFirstUnseenMessageUid(Mailbox mailbox) [DELETE]
+    public long getLastUid(Mailbox mailbox) [DELETE]
+    private Where selectFrom(CassandraId mailboxId, long uid, FetchType fetchType) [DELETE]
+    private Where selectRange(CassandraId mailboxId, long from, long to, FetchType fetchType) [DELETE]
+    private Where selectMessage(CassandraId mailboxId, MessageUid uid, FetchType fetchType) [ADD]
+    private Optional retryMessageFlagsUpdate(Mailbox mailbox, MessageUid uid, FlagsUpdateCalculator flagUpdateCalculator) [ADD]
+    private Where selectMessage(CassandraId mailboxId, long uid, FetchType fetchType) [DELETE]
+    public MessageUid findFirstUnseenMessageUid(Mailbox mailbox) [ADD]
+    public com getLastUid(Mailbox mailbox) [ADD]
+    private Where selectFrom(CassandraId mailboxId, MessageUid uid, FetchType fetchType) [ADD]
+    private Optional handleRetries(Mailbox mailbox, FlagsUpdateCalculator flagUpdateCalculator, MessageUid uid) [ADD]
+    private Where selectRange(CassandraId mailboxId, MessageUid from, MessageUid to, FetchType fetchType) [ADD]
+    private Optional retryMessageFlagsUpdate(Mailbox mailbox, long uid, FlagsUpdateCalculator flagUpdateCalculator) [DELETE]
+    private Optional handleRetries(Mailbox mailbox, FlagsUpdateCalculator flagUpdateCalculator, long uid) [DELETE]
+
+============================================================
+File: mailbox/cassandra/src/main/java/org/apache/james/mailbox/cassandra/mail/CassandraUidProvider.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.cassandra.mail
+Class: CassandraUidProvider
+
+Change statistics:
+  Added[ADD]: 6 members
+  Deleted[DELETE]: 7 members
+
+Changed AST nodes:
+  FIELDS:
+    private static final Uid FIRST_UID [DELETE]
+  METHODS:
+    public long lastUid(MailboxSession mailboxSession, Mailbox mailbox) [DELETE]
+    private Optional transactionalStatementToOptionalUid(MessageUid uid, BuiltStatement statement) [ADD]
+    private Optional tryInsertUid(CassandraId mailboxId, Uid uid) [DELETE]
+    public MessageUid nextUid(MailboxSession mailboxSession, Mailbox mailbox) [ADD]
+    public long nextUid(MailboxSession mailboxSession, Mailbox mailbox) [DELETE]
+    private Optional tryInsertUid(CassandraId mailboxId, Optional uid) [ADD]
+    private Optional tryUpdateUid(CassandraId mailboxId, com uid) [ADD]
+    private Optional transactionalStatementToOptionalUid(Uid uid, BuiltStatement statement) [DELETE]
+    private Optional tryUpdateUid(CassandraId mailboxId, Uid uid) [DELETE]
+    public com lastUid(MailboxSession mailboxSession, Mailbox mailbox) [ADD]
+    private com findHighestUid(CassandraId mailboxId) [ADD]
+    private Uid findHighestUid(CassandraId mailboxId) [DELETE]
+
+============================================================
+File: mailbox/cassandra/src/main/java/org/apache/james/mailbox/cassandra/mail/utils/MessageDeletedDuringFlagsUpdateException.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.cassandra.mail.utils
+Class: MessageDeletedDuringFlagsUpdateException
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+Changed AST nodes:
+  CONSTRUCTORS:
+    public MessageDeletedDuringFlagsUpdateException(CassandraId id, MessageUid uid) [ADD]
+    public MessageDeletedDuringFlagsUpdateException(CassandraId id, long uid) [DELETE]
+
+============================================================
+File: mailbox/elasticsearch/src/main/java/org/apache/james/mailbox/elasticsearch/events/ElasticSearchListeningMessageSearchIndex.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.elasticsearch.events
+Class: ElasticSearchListeningMessageSearchIndex
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+Changed AST nodes:
+  METHODS:
+    private String indexIdFor(Mailbox mailbox, MessageUid messageId) [ADD]
+    private String indexIdFor(Mailbox mailbox, long messageId) [DELETE]
+
+============================================================
+File: mailbox/elasticsearch/src/main/java/org/apache/james/mailbox/elasticsearch/json/IndexableMessage.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.elasticsearch.json
+Class: IndexableMessage
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+Changed AST nodes:
+  FIELDS:
+    private Long id [DELETE]
+    private MessageUid id [ADD]
+
+============================================================
+File: mailbox/elasticsearch/src/test/java/org/apache/james/mailbox/elasticsearch/events/ElasticSearchListeningMailboxMessageSearchIndexTest.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.elasticsearch.events
+Class: ElasticSearchListeningMailboxMessageSearchIndexTest
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+Changed AST nodes:
+  METHODS:
+    private MailboxMessage mockedMessage(MessageUid messageId) [ADD]
+    private MailboxMessage mockedMessage(long messageId) [DELETE]
+
+============================================================
+File: mailbox/elasticsearch/src/test/java/org/apache/james/mailbox/elasticsearch/json/MailboxMessageToElasticSearchJsonTest.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.elasticsearch.json
+Class: MailboxMessageToElasticSearchJsonTest
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+Changed AST nodes:
+  FIELDS:
+    public final static long UID [DELETE]
+    public final static MessageUid UID [ADD]
+
+============================================================
+File: mailbox/hbase/src/main/java/org/apache/james/mailbox/hbase/HBaseUtils.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.hbase
+Class: HBaseUtils
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 2 members
+
+Changed AST nodes:
+  METHODS:
+    public static byte customMessageRowKey(HBaseId mailboxUid, MessageUid value) [ADD]
+    public static byte messageRowKey(HBaseId mailboxUid, long uid) [DELETE]
+    public static byte minMessageRowKey(HBaseId mailboxUid) [ADD]
+    public static byte customMessageRowKey(HBaseId mailboxUid, long value) [DELETE]
+    public static byte messageRowKey(HBaseId mailboxUid, MessageUid uid) [ADD]
+
+============================================================
+File: mailbox/hbase/src/main/java/org/apache/james/mailbox/hbase/mail/HBaseMailboxMessage.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.hbase.mail
+Class: HBaseMailboxMessage
+
+Change statistics:
+  Added[ADD]: 5 members
+  Deleted[DELETE]: 5 members
+
+Changed AST nodes:
+  FIELDS:
+    private static final Comparator MESSAGE_UID_COMPARATOR [ADD]
+    private long uid [DELETE]
+    private static final MessageUidComparator MESSAGE_UID_COMPARATOR [DELETE]
+    private MessageUid uid [ADD]
+  CONSTRUCTORS:
+    public HBaseMailboxMessage(Configuration conf, HBaseId mailboxId, MessageUid uid, long modSeq, MailboxMessage original) [ADD]
+    public HBaseMailboxMessage(Configuration conf, HBaseId mailboxId, long uid, long modSeq, MailboxMessage original) [DELETE]
+  METHODS:
+    public MessageUid getUid() [ADD]
+    public void setUid(long uid) [DELETE]
+    public long getUid() [DELETE]
+    public void setUid(MessageUid uid) [ADD]
+
+============================================================
+File: mailbox/hbase/src/main/java/org/apache/james/mailbox/hbase/mail/HBaseMessageMapper.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.hbase.mail
+Class: HBaseMessageMapper
+
+Change statistics:
+  Added[ADD]: 9 members
+  Deleted[DELETE]: 8 members
+
+Changed AST nodes:
+  METHODS:
+    public Long findFirstUnseenMessageUid(Mailbox mailbox) [DELETE]
+    private void deleteDeletedMessagesInMailboxWithUID(HBaseId mailboxId, MessageUid from) [ADD]
+    private void deleteDeletedMessagesInMailboxBetweenUIDs(HBaseId mailboxId, MessageUid fromUid, MessageUid toUid) [ADD]
+    public long getLastUid(Mailbox mailbox) [DELETE]
+    public Optional getLastUid(Mailbox mailbox) [ADD]
+    private void deleteDeletedMessagesInMailboxAfterUID(HBaseId mailboxId, long fromUid) [DELETE]
+    private List findMessagesInMailboxAfterUID(HBaseId mailboxId, long from, int batchSize, boolean flaggedForDelete) [DELETE]
+    private void deleteDeletedMessagesInMailboxBetweenUIDs(HBaseId mailboxId, long fromUid, long toUid) [DELETE]
+    private List findMessagesInMailboxAfterUID(HBaseId mailboxId, MessageUid messageUid, int batchSize, boolean flaggedForDelete) [ADD]
+    private List findMessagesInMailboxWithUID(HBaseId mailboxId, long messageUid, boolean flaggedForDelete) [DELETE]
+    public MessageUid findFirstUnseenMessageUid(Mailbox mailbox) [ADD]
+    private void deleteDeletedMessagesInMailboxAfterUID(HBaseId mailboxId, MessageUid fromUid) [ADD]
+    private byte previousMessageRowKey(HBaseId mailboxId, MessageUid messageUid) [ADD]
+    private List findMessagesInMailboxBetweenUIDs(HBaseId mailboxId, MessageUid from, MessageUid to, int batchSize, boolean flaggedForDelete) [ADD]
+    private List findMessagesInMailboxWithUID(HBaseId mailboxId, MessageUid from, boolean flaggedForDelete) [ADD]
+    private List findMessagesInMailboxBetweenUIDs(HBaseId mailboxId, long from, long to, int batchSize, boolean flaggedForDelete) [DELETE]
+    private void deleteDeletedMessagesInMailboxWithUID(HBaseId mailboxId, long uid) [DELETE]
+
+============================================================
+File: mailbox/hbase/src/main/java/org/apache/james/mailbox/hbase/mail/HBaseUidProvider.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.hbase.mail
+Class: HBaseUidProvider
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 2 members
+
+Changed AST nodes:
+  METHODS:
+    public long lastUid(MailboxSession session, Mailbox mailbox) [DELETE]
+    public long nextUid(MailboxSession session, Mailbox mailbox) [DELETE]
+    public Optional lastUid(MailboxSession session, Mailbox mailbox) [ADD]
+    public MessageUid nextUid(MailboxSession session, Mailbox mailbox) [ADD]
+
+============================================================
+File: mailbox/jcr/src/main/java/org/apache/james/mailbox/jcr/mail/JCRMessageMapper.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.jcr.mail
+Class: JCRMessageMapper
+
+Change statistics:
+  Added[ADD]: 8 members
+  Deleted[DELETE]: 8 members
+
+Changed AST nodes:
+  METHODS:
+    public Long findFirstUnseenMessageUid(Mailbox mailbox) [DELETE]
+    private List findMessageInMailboxWithUID(Mailbox mailbox, MessageUid from) [ADD]
+    private List findMessageInMailboxWithUID(Mailbox mailbox, long uid) [DELETE]
+    protected MessageMetaData copy(Mailbox mailbox, MessageUid uid, long modSeq, MailboxMessage original) [ADD]
+    private List findMessagesInMailboxBetweenUIDs(Mailbox mailbox, long from, long to, int batchSize) [DELETE]
+    private List findMessagesInMailboxBetweenUIDs(Mailbox mailbox, MessageUid from, MessageUid to, int batchSize) [ADD]
+    private List findDeletedMessagesInMailboxAfterUID(Mailbox mailbox, MessageUid from) [ADD]
+    private List findDeletedMessagesInMailboxAfterUID(Mailbox mailbox, long uid) [DELETE]
+    private List findDeletedMessagesInMailboxBetweenUIDs(Mailbox mailbox, long from, long to) [DELETE]
+    private List findDeletedMessageInMailboxWithUID(Mailbox mailbox, MessageUid from) [ADD]
+    public MessageUid findFirstUnseenMessageUid(Mailbox mailbox) [ADD]
+    protected MessageMetaData copy(Mailbox mailbox, long uid, long modSeq, MailboxMessage original) [DELETE]
+    private List findDeletedMessagesInMailboxBetweenUIDs(Mailbox mailbox, MessageUid from, MessageUid to) [ADD]
+    private List findDeletedMessageInMailboxWithUID(Mailbox mailbox, long uid) [DELETE]
+    private List findMessagesInMailboxAfterUID(Mailbox mailbox, MessageUid from, int batchSize) [ADD]
+    private List findMessagesInMailboxAfterUID(Mailbox mailbox, long uid, int batchSize) [DELETE]
+
+============================================================
+File: mailbox/jcr/src/main/java/org/apache/james/mailbox/jcr/mail/JCRUidProvider.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.jcr.mail
+Class: JCRUidProvider
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 2 members
+
+Changed AST nodes:
+  METHODS:
+    public long lastUid(MailboxSession mailboxSession, Mailbox mailbox) [DELETE]
+    protected MessageUid lockedNextUid(MailboxSession session, Mailbox mailbox) [ADD]
+    public Optional lastUid(MailboxSession mailboxSession, Mailbox mailbox) [ADD]
+    protected long lockedNextUid(MailboxSession session, Mailbox mailbox) [DELETE]
+
+============================================================
+File: mailbox/jcr/src/main/java/org/apache/james/mailbox/jcr/mail/model/JCRMailboxMessage.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.jcr.mail.model
+Class: JCRMailboxMessage
+
+Change statistics:
+  Added[ADD]: 5 members
+  Deleted[DELETE]: 5 members
+
+Changed AST nodes:
+  FIELDS:
+    private static final Comparator MESSAGE_UID_COMPARATOR [ADD]
+    private long uid [DELETE]
+    private static final MessageUidComparator MESSAGE_UID_COMPARATOR [DELETE]
+    private MessageUid uid [ADD]
+  CONSTRUCTORS:
+    public JCRMailboxMessage(JCRId mailboxUUID, long uid, long modSeq, JCRMailboxMessage message, Logger logger) [DELETE]
+    public JCRMailboxMessage(JCRId mailboxUUID, MessageUid uid, long modSeq, JCRMailboxMessage message, Logger logger) [ADD]
+  METHODS:
+    public MessageUid getUid() [ADD]
+    public long getUid() [DELETE]
+    public void setUid(long uid) [DELETE]
+    public void setUid(MessageUid uid) [ADD]
+
+============================================================
+File: mailbox/jpa/src/main/java/org/apache/james/mailbox/jpa/mail/JPAMessageMapper.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.jpa.mail
+Class: JPAMessageMapper
+
+Change statistics:
+  Added[ADD]: 11 members
+  Deleted[DELETE]: 11 members
+
+Changed AST nodes:
+  METHODS:
+    private List findDeletedMessagesInMailboxBetweenUIDs(JPAId mailboxId, MessageUid from, MessageUid to) [ADD]
+    private int deleteDeletedMessagesInMailboxBetweenUIDs(JPAId mailboxId, long from, long to) [DELETE]
+    private List findMessagesInMailboxWithUID(JPAId mailboxId, long uid) [DELETE]
+    private int deleteDeletedMessagesInMailboxWithUID(JPAId mailboxId, MessageUid from) [ADD]
+    private int deleteDeletedMessagesInMailboxAfterUID(JPAId mailboxId, long uid) [DELETE]
+    private List findDeletedMessagesInMailboxWithUID(JPAId mailboxId, long uid) [DELETE]
+    private int deleteDeletedMessagesInMailboxWithUID(JPAId mailboxId, long uid) [DELETE]
+    private List findDeletedMessagesInMailboxAfterUID(JPAId mailboxId, long uid) [DELETE]
+    private List findDeletedMessagesInMailboxBetweenUIDs(JPAId mailboxId, long from, long to) [DELETE]
+    private List findMessagesInMailboxAfterUID(JPAId mailboxId, long uid, int batchSize) [DELETE]
+    public Long findFirstUnseenMessageUid(Mailbox mailbox) [DELETE]
+    private List findMessagesInMailboxBetweenUIDs(JPAId mailboxId, MessageUid from, MessageUid to, int batchSize) [ADD]
+    private List findDeletedMessagesInMailboxWithUID(JPAId mailboxId, MessageUid from) [ADD]
+    private int deleteDeletedMessagesInMailboxBetweenUIDs(JPAId mailboxId, MessageUid from, MessageUid to) [ADD]
+    protected MessageMetaData copy(Mailbox mailbox, MessageUid uid, long modSeq, MailboxMessage original) [ADD]
+    private int deleteDeletedMessagesInMailboxAfterUID(JPAId mailboxId, MessageUid from) [ADD]
+    private List findMessagesInMailboxWithUID(JPAId mailboxId, MessageUid from) [ADD]
+    public MessageUid findFirstUnseenMessageUid(Mailbox mailbox) [ADD]
+    protected MessageMetaData copy(Mailbox mailbox, long uid, long modSeq, MailboxMessage original) [DELETE]
+    private List findDeletedMessagesInMailboxAfterUID(JPAId mailboxId, MessageUid from) [ADD]
+    private List findMessagesInMailboxBetweenUIDs(JPAId mailboxId, long from, long to, int batchSize) [DELETE]
+    private List findMessagesInMailboxAfterUID(JPAId mailboxId, MessageUid from, int batchSize) [ADD]
+
+============================================================
+File: mailbox/jpa/src/main/java/org/apache/james/mailbox/jpa/mail/JPAUidProvider.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.jpa.mail
+Class: JPAUidProvider
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 2 members
+
+Changed AST nodes:
+  METHODS:
+    protected MessageUid lockedNextUid(MailboxSession session, Mailbox mailbox) [ADD]
+    public Optional lastUid(MailboxSession session, Mailbox mailbox) [ADD]
+    protected long lockedNextUid(MailboxSession session, Mailbox mailbox) [DELETE]
+    public long lastUid(MailboxSession session, Mailbox mailbox) [DELETE]
+
+============================================================
+File: mailbox/jpa/src/main/java/org/apache/james/mailbox/jpa/mail/model/openjpa/AbstractJPAMailboxMessage.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.jpa.mail.model.openjpa
+Class: AbstractJPAMailboxMessage
+
+Change statistics:
+  Added[ADD]: 4 members
+  Deleted[DELETE]: 4 members
+
+Changed AST nodes:
+  FIELDS:
+    private static final Comparator MESSAGE_UID_COMPARATOR [ADD]
+    private static final MessageUidComparator MESSAGE_UID_COMPARATOR [DELETE]
+  CONSTRUCTORS:
+    public AbstractJPAMailboxMessage(JPAMailbox mailbox, MessageUid uid, long modSeq, MailboxMessage original) [ADD]
+    public AbstractJPAMailboxMessage(JPAMailbox mailbox, long uid, long modSeq, MailboxMessage original) [DELETE]
+  METHODS:
+    public MessageUid getUid() [ADD]
+    public void setUid(long uid) [DELETE]
+    public long getUid() [DELETE]
+    public void setUid(MessageUid uid) [ADD]
+
+============================================================
+File: mailbox/jpa/src/main/java/org/apache/james/mailbox/jpa/mail/model/openjpa/JPAEncryptedMailboxMessage.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.jpa.mail.model.openjpa
+Class: JPAEncryptedMailboxMessage
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+Changed AST nodes:
+  CONSTRUCTORS:
+    public JPAEncryptedMailboxMessage(JPAMailbox mailbox, long uid, long modSeq, MailboxMessage message) [DELETE]
+    public JPAEncryptedMailboxMessage(JPAMailbox mailbox, MessageUid uid, long modSeq, MailboxMessage message) [ADD]
+
+============================================================
+File: mailbox/jpa/src/main/java/org/apache/james/mailbox/jpa/mail/model/openjpa/JPAMailboxMessage.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.jpa.mail.model.openjpa
+Class: JPAMailboxMessage
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+Changed AST nodes:
+  CONSTRUCTORS:
+    public JPAMailboxMessage(JPAMailbox mailbox, MessageUid uid, long modSeq, MailboxMessage message) [ADD]
+    public JPAMailboxMessage(JPAMailbox mailbox, long uid, long modSeq, MailboxMessage message) [DELETE]
+
+============================================================
+File: mailbox/jpa/src/main/java/org/apache/james/mailbox/jpa/mail/model/openjpa/JPAStreamingMailboxMessage.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.jpa.mail.model.openjpa
+Class: JPAStreamingMailboxMessage
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+Changed AST nodes:
+  CONSTRUCTORS:
+    public JPAStreamingMailboxMessage(JPAMailbox mailbox, long uid, long modSeq, MailboxMessage message) [DELETE]
+    public JPAStreamingMailboxMessage(JPAMailbox mailbox, MessageUid uid, long modSeq, MailboxMessage message) [ADD]
+
+============================================================
+File: mailbox/lucene/src/main/java/org/apache/james/mailbox/lucene/search/LuceneMessageSearchIndex.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.lucene.search
+Class: LuceneMessageSearchIndex
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+Changed AST nodes:
+  METHODS:
+    private void update(Mailbox mailbox, MessageUid uid, Flags f) [ADD]
+    private void update(Mailbox mailbox, long uid, Flags f) [DELETE]
+
+============================================================
+File: mailbox/lucene/src/test/java/org/apache/james/mailbox/lucene/search/LuceneMailboxMessageSearchIndexTest.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.lucene.search
+Class: LuceneMailboxMessageSearchIndexTest
+
+Change statistics:
+  Added[ADD]: 5 members
+  Deleted[DELETE]: 0 members
+
+Changed AST nodes:
+  FIELDS:
+    private MessageUid uid5 [ADD]
+    private MessageUid uid3 [ADD]
+    private MessageUid uid2 [ADD]
+    private MessageUid uid4 [ADD]
+    private MessageUid uid1 [ADD]
+
+============================================================
+File: mailbox/maildir/src/main/java/org/apache/james/mailbox/maildir/MaildirFolder.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.maildir
+Class: MaildirFolder
+
+Change statistics:
+  Added[ADD]: 11 members
+  Deleted[DELETE]: 11 members
+
+Changed AST nodes:
+  FIELDS:
+    private Optional lastUid [ADD]
+    private long lastUid [DELETE]
+  METHODS:
+    private Map readUidFile(MailboxSession session, long from, long to) [DELETE]
+    public MaildirMessageName getMessageNameByUid(MailboxSession session, Long uid) [DELETE]
+    public SortedMap getUidMap(MailboxSession session, MessageUid from, MessageUid to) [ADD]
+    public MaildirMessageName getMessageNameByUid(MailboxSession session, MessageUid uid) [ADD]
+    public void update(MailboxSession session, MessageUid uid, String messageName) [ADD]
+    public long getLastUid(MailboxSession session) [DELETE]
+    private MessageUid getNextUid() [ADD]
+    public SortedMap getUidMap(MailboxSession session, long from, long to) [DELETE]
+    public void update(MailboxSession session, long uid, String messageName) [DELETE]
+    public Optional getLastUid(MailboxSession session) [ADD]
+    private SortedMap truncateMap(Map map, MessageUid from, MessageUid to) [ADD]
+    public MessageUid appendMessage(MailboxSession session, String name) [ADD]
+    public SortedMap getUidMap(MailboxSession session, FilenameFilter filter, MessageUid from, MessageUid to) [ADD]
+    public SortedMap getUidMap(MailboxSession session, FilenameFilter filter, long from, long to) [DELETE]
+    private Map readUidFile(MailboxSession session, MessageUid from, MessageUid to) [ADD]
+    public MaildirMessageName delete(MailboxSession session, long uid) [DELETE]
+    public MaildirMessageName delete(MailboxSession session, MessageUid uid) [ADD]
+    public long appendMessage(MailboxSession session, String name) [DELETE]
+    private long getNextUid() [DELETE]
+    private SortedMap truncateMap(Map source, long from, long to) [DELETE]
+
+============================================================
+File: mailbox/maildir/src/main/java/org/apache/james/mailbox/maildir/MaildirStore.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.maildir
+Class: MaildirStore
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 2 members
+
+Changed AST nodes:
+  METHODS:
+    public long lastUid(MailboxSession session, Mailbox mailbox) [DELETE]
+    public long nextUid(MailboxSession session, Mailbox mailbox) [DELETE]
+    public Optional lastUid(MailboxSession session, Mailbox mailbox) [ADD]
+    public MessageUid nextUid(MailboxSession session, Mailbox mailbox) [ADD]
+
+============================================================
+File: mailbox/maildir/src/main/java/org/apache/james/mailbox/maildir/mail/MaildirMessageMapper.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.maildir.mail
+Class: MaildirMessageMapper
+
+Change statistics:
+  Added[ADD]: 5 members
+  Deleted[DELETE]: 5 members
+
+Changed AST nodes:
+  METHODS:
+    public Long findFirstUnseenMessageUid(Mailbox mailbox) [DELETE]
+    private List findMessageInMailboxWithUID(Mailbox mailbox, MessageUid from) [ADD]
+    private List findMessageInMailboxWithUID(Mailbox mailbox, long uid) [DELETE]
+    protected MessageMetaData copy(Mailbox mailbox, MessageUid uid, long modSeq, MailboxMessage original) [ADD]
+    private List findDeletedMessageInMailboxWithUID(Mailbox mailbox, MessageUid uid) [ADD]
+    protected MessageMetaData copy(Mailbox mailbox, long uid, long modSeq, MailboxMessage original) [DELETE]
+    private List findMessagesInMailboxBetweenUIDs(Mailbox mailbox, FilenameFilter filter, long from, long to, int max) [DELETE]
+    public MessageUid findFirstUnseenMessageUid(Mailbox mailbox) [ADD]
+    private List findMessagesInMailboxBetweenUIDs(Mailbox mailbox, FilenameFilter filter, MessageUid from, MessageUid to, int max) [ADD]
+    private List findDeletedMessageInMailboxWithUID(Mailbox mailbox, long uid) [DELETE]
+
+============================================================
+File: mailbox/maildir/src/main/java/org/apache/james/mailbox/maildir/mail/model/MaildirMailboxMessage.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.maildir.mail.model
+Class: MaildirMailboxMessage
+
+Change statistics:
+  Added[ADD]: 4 members
+  Deleted[DELETE]: 4 members
+
+Changed AST nodes:
+  FIELDS:
+    private long uid [DELETE]
+    private MessageUid uid [ADD]
+  CONSTRUCTORS:
+    public MaildirMailboxMessage(Mailbox mailbox, long uid, MaildirMessageName messageName) [DELETE]
+    public MaildirMailboxMessage(Mailbox mailbox, MessageUid messageUid, MaildirMessageName messageName) [ADD]
+  METHODS:
+    public MessageUid getUid() [ADD]
+    public void setUid(long uid) [DELETE]
+    public long getUid() [DELETE]
+    public void setUid(MessageUid uid) [ADD]
+
+============================================================
+File: mailbox/memory/src/main/java/org/apache/james/mailbox/inmemory/mail/InMemoryMessageMapper.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.inmemory.mail
+Class: InMemoryMessageMapper
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 2 members
+
+Changed AST nodes:
+  METHODS:
+    public Long findFirstUnseenMessageUid(Mailbox mailbox) [DELETE]
+    public MessageUid findFirstUnseenMessageUid(Mailbox mailbox) [ADD]
+    protected MessageMetaData copy(Mailbox mailbox, MessageUid uid, long modSeq, MailboxMessage original) [ADD]
+    protected MessageMetaData copy(Mailbox mailbox, long uid, long modSeq, MailboxMessage original) [DELETE]
+
+============================================================
+File: mailbox/memory/src/main/java/org/apache/james/mailbox/inmemory/mail/InMemoryUidProvider.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.inmemory.mail
+Class: InMemoryUidProvider
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 2 members
+
+Changed AST nodes:
+  METHODS:
+    public long lastUid(MailboxSession session, Mailbox mailbox) [DELETE]
+    public long nextUid(MailboxSession session, Mailbox mailbox) [DELETE]
+    public Optional lastUid(MailboxSession session, Mailbox mailbox) [ADD]
+    public MessageUid nextUid(MailboxSession session, Mailbox mailbox) [ADD]
+
+============================================================
+File: mailbox/store/src/main/java/org/apache/james/mailbox/store/MailboxMetaData.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.store
+Class: MailboxMetaData
+
+Change statistics:
+  Added[ADD]: 5 members
+  Deleted[DELETE]: 5 members
+
+Changed AST nodes:
+  FIELDS:
+    private final Long firstUnseen [DELETE]
+    private final long nextUid [DELETE]
+    private final MessageUid firstUnseen [ADD]
+    private final MessageUid nextUid [ADD]
+  CONSTRUCTORS:
+    public MailboxMetaData(List recent, Flags premanentFlags, long uidValidity, MessageUid uidNext, long highestModSeq, long messageCount, long unseenCount, MessageUid firstUnseen, boolean writeable, boolean modSeqPermanent, MailboxACL acl) [ADD]
+    public MailboxMetaData(List recent, Flags premanentFlags, long uidValidity, long nextUid, long highestModSeq, long messageCount, long unseenCount, Long firstUnseen, boolean writeable, boolean modSeqPermanent, MailboxACL acl) [DELETE]
+  METHODS:
+    public MessageUid getUidNext() [ADD]
+    public Long getFirstUnseen() [DELETE]
+    public long getUidNext() [DELETE]
+    public MessageUid getFirstUnseen() [ADD]
+
+============================================================
+File: mailbox/store/src/main/java/org/apache/james/mailbox/store/MessageResultImpl.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.store
+Class: MessageResultImpl
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+Changed AST nodes:
+  METHODS:
+    public MessageUid getUid() [ADD]
+    public long getUid() [DELETE]
+
+============================================================
+File: mailbox/store/src/main/java/org/apache/james/mailbox/store/SimpleMessageMetaData.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.store
+Class: SimpleMessageMetaData
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 3 members
+
+Changed AST nodes:
+  FIELDS:
+    private final long uid [DELETE]
+    private final MessageUid uid [ADD]
+  CONSTRUCTORS:
+    public SimpleMessageMetaData(MessageUid uid, long modSeq, Flags flags, long size, Date internalDate) [ADD]
+    public SimpleMessageMetaData(long uid, long modSeq, Flags flags, long size, Date internalDate) [DELETE]
+  METHODS:
+    public MessageUid getUid() [ADD]
+    public long getUid() [DELETE]
+
+============================================================
+File: mailbox/store/src/main/java/org/apache/james/mailbox/store/StoreMessageManager.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.store
+Class: StoreMessageManager
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 2 members
+
+Changed AST nodes:
+  METHODS:
+    public long appendMessage(InputStream msgIn, Date internalDate, MailboxSession mailboxSession, boolean isRecent, Flags flagsToBeSet) [DELETE]
+    public MessageUid appendMessage(InputStream msgIn, Date internalDate, MailboxSession mailboxSession, boolean isRecent, Flags flagsToBeSet) [ADD]
+    protected Long findFirstUnseenMessageUid(MailboxSession session) [DELETE]
+    protected MessageUid findFirstUnseenMessageUid(MailboxSession session) [ADD]
+
+============================================================
+File: mailbox/store/src/main/java/org/apache/james/mailbox/store/StoreMessageResultIterator.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.store
+Class: StoreMessageResultIterator
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 3 members
+
+Changed AST nodes:
+  FIELDS:
+    private final long from [DELETE]
+    private final MessageUid to [ADD]
+    private MessageUid cursor [ADD]
+    private final MessageUid from [ADD]
+    private long cursor [DELETE]
+    private final long to [DELETE]
+
+============================================================
+File: mailbox/store/src/main/java/org/apache/james/mailbox/store/json/JacksonEventSerializer.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.store.json
+Class: JacksonEventSerializer
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 0 members
+
+Changed AST nodes:
+  METHODS:
+    public static ObjectMapper configureObjectMapper(ObjectMapper objectMapper) [ADD]
+
+============================================================
+File: mailbox/store/src/main/java/org/apache/james/mailbox/store/mail/AbstractLockingUidProvider.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.store.mail
+Class: AbstractLockingUidProvider
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 2 members
+
+Changed AST nodes:
+  METHODS:
+    protected abstract MessageUid lockedNextUid(MailboxSession session, Mailbox mailbox) [ADD]
+    public long nextUid(MailboxSession session, Mailbox mailbox) [DELETE]
+    protected abstract long lockedNextUid(MailboxSession session, Mailbox mailbox) [DELETE]
+    public MessageUid nextUid(MailboxSession session, Mailbox mailbox) [ADD]
+
+============================================================
+File: mailbox/store/src/main/java/org/apache/james/mailbox/store/mail/AbstractMessageMapper.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.store.mail
+Class: AbstractMessageMapper
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 2 members
+
+Changed AST nodes:
+  METHODS:
+    protected abstract MessageMetaData copy(Mailbox mailbox, long uid, long modSeq, MailboxMessage original) [DELETE]
+    public long getLastUid(Mailbox mailbox) [DELETE]
+    protected abstract MessageMetaData copy(Mailbox mailbox, MessageUid uid, long modSeq, MailboxMessage original) [ADD]
+    public Optional getLastUid(Mailbox mailbox) [ADD]
+
+============================================================
+File: mailbox/store/src/main/java/org/apache/james/mailbox/store/mail/MessageMapper.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.store.mail
+Class: MessageMapper
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 2 members
+
+Changed AST nodes:
+  METHODS:
+    package Long findFirstUnseenMessageUid(Mailbox mailbox) [DELETE]
+    package Optional getLastUid(Mailbox mailbox) [ADD]
+    package MessageUid findFirstUnseenMessageUid(Mailbox mailbox) [ADD]
+    package long getLastUid(Mailbox mailbox) [DELETE]
+
+============================================================
+File: mailbox/store/src/main/java/org/apache/james/mailbox/store/mail/UidProvider.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.store.mail
+Class: UidProvider
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 2 members
+
+Changed AST nodes:
+  METHODS:
+    package MessageUid nextUid(MailboxSession session, Mailbox mailbox) [ADD]
+    package long lastUid(MailboxSession session, Mailbox mailbox) [DELETE]
+    package Optional lastUid(MailboxSession session, Mailbox mailbox) [ADD]
+    package long nextUid(MailboxSession session, Mailbox mailbox) [DELETE]
+
+============================================================
+File: mailbox/store/src/main/java/org/apache/james/mailbox/store/mail/model/DefaultMessageId.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.store.mail.model
+Class: DefaultMessageId
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 2 members
+
+Changed AST nodes:
+  FIELDS:
+    private final long messageUid [DELETE]
+    private final MessageUid messageUid [ADD]
+  CONSTRUCTORS:
+    public DefaultMessageId(MailboxId mailboxId, MessageUid messageUid) [ADD]
+    public DefaultMessageId(MailboxId mailboxId, long messageUid) [DELETE]
+
+============================================================
+File: mailbox/store/src/main/java/org/apache/james/mailbox/store/mail/model/DelegatingMailboxMessage.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.store.mail.model
+Class: DelegatingMailboxMessage
+
+Change statistics:
+  Added[ADD]: 0 members
+  Deleted[DELETE]: 1 members
+
+Changed AST nodes:
+  FIELDS:
+    private static final MessageUidComparator MESSAGE_UID_COMPARATOR [DELETE]
+
+============================================================
+File: mailbox/store/src/main/java/org/apache/james/mailbox/store/mail/model/MailboxMessage.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.store.mail.model
+Class: MailboxMessage
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 2 members
+
+Changed AST nodes:
+  METHODS:
+    package long getUid() [DELETE]
+    package void setUid(MessageUid uid) [ADD]
+    package MessageUid getUid() [ADD]
+    package void setUid(long uid) [DELETE]
+
+============================================================
+File: mailbox/store/src/main/java/org/apache/james/mailbox/store/mail/model/impl/SimpleMailboxMessage.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.store.mail.model.impl
+Class: SimpleMailboxMessage
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 3 members
+
+Changed AST nodes:
+  FIELDS:
+    private long uid [DELETE]
+    private MessageUid uid [ADD]
+  METHODS:
+    public MessageUid getUid() [ADD]
+    public void setUid(long uid) [DELETE]
+    public long getUid() [DELETE]
+    public void setUid(MessageUid uid) [ADD]
+
+============================================================
+File: mailbox/store/src/main/java/org/apache/james/mailbox/store/search/MessageSearches.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.store.search
+Class: MessageSearches
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+Changed AST nodes:
+  METHODS:
+    private Collection search() [DELETE]
+    private Set search() [ADD]
+
+============================================================
+File: mailbox/store/src/test/java/org/apache/james/mailbox/store/MailboxMessageResultImplTest.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.store
+Class: MailboxMessageResultImplTest
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+Changed AST nodes:
+  METHODS:
+    private MailboxMessage buildMessage(MessageUid uid, Date aDate) [ADD]
+    private MailboxMessage buildMessage(int uid, Date aDate) [DELETE]
+
+============================================================
+File: mailbox/store/src/test/java/org/apache/james/mailbox/store/MessageBuilder.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.store
+Class: MessageBuilder
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 2 members
+
+Changed AST nodes:
+  FIELDS:
+    public MessageUid uid [ADD]
+    public long uid [DELETE]
+  METHODS:
+    public void setKey(int mailboxId, int uid) [DELETE]
+    public void setKey(int mailboxId, MessageUid uid) [ADD]
+
+============================================================
+File: mailbox/store/src/test/java/org/apache/james/mailbox/store/SearchUtilsTest.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.store
+Class: SearchUtilsTest
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 2 members
+
+Changed AST nodes:
+  METHODS:
+    private SearchQuery range(long low, long high) [DELETE]
+    private SearchQuery range(MessageUid lowOne, MessageUid highOne, MessageUid lowTwo, MessageUid highTwo) [ADD]
+    private SearchQuery range(long lowOne, long highOne, long lowTwo, long highTwo) [DELETE]
+    private SearchQuery range(MessageUid low, MessageUid high) [ADD]
+
+============================================================
+File: mailbox/store/src/test/java/org/apache/james/mailbox/store/SimpleMailboxMembership.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.store
+Class: SimpleMailboxMembership
+
+Change statistics:
+  Added[ADD]: 4 members
+  Deleted[DELETE]: 4 members
+
+Changed AST nodes:
+  FIELDS:
+    public MessageUid uid [ADD]
+    public long uid [DELETE]
+  CONSTRUCTORS:
+    public SimpleMailboxMembership(TestId mailboxId, MessageUid uid, long modSeq, Date internalDate, int size, Flags flags, byte body, Map headers) [ADD]
+    public SimpleMailboxMembership(TestId mailboxId, long uid, long modSeq, Date internalDate, int size, Flags flags, byte body, Map headers) [DELETE]
+  METHODS:
+    public MessageUid getUid() [ADD]
+    public void setUid(long uid) [DELETE]
+    public long getUid() [DELETE]
+    public void setUid(MessageUid uid) [ADD]
+
+============================================================
+File: mailbox/store/src/test/java/org/apache/james/mailbox/store/json/EventSerializerTest.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.store.json
+Class: EventSerializerTest
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+Changed AST nodes:
+  FIELDS:
+    public final static long UID [DELETE]
+    public final static MessageUid UID [ADD]
+
+============================================================
+File: mailbox/store/src/test/java/org/apache/james/mailbox/store/json/MessagePackEventSerializerTest.java
+============================================================
+Status: New file
+Package: org.apache.james.mailbox.store.json
+Class: MessagePackEventSerializerTest
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 0 members
+
+Changed AST nodes:
+  METHODS:
+    package EventSerializer createSerializer() [ADD]
+
+============================================================
+File: mailbox/store/src/test/java/org/apache/james/mailbox/store/mail/model/MailboxMessageAssertTest.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.store.mail.model
+Class: MailboxMessageAssertTest
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+Changed AST nodes:
+  FIELDS:
+    public final static long UID [DELETE]
+    public final static MessageUid UID [ADD]
+
+============================================================
+File: mailbox/store/src/test/java/org/apache/james/mailbox/store/mail/model/MessageMapperTest.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.store.mail.model
+Class: MessageMapperTest
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+Changed AST nodes:
+  METHODS:
+    public void getLastUidShouldReturn0OnEmptyMailbox() [DELETE]
+    public void getLastUidShouldReturnEmptyOnEmptyMailbox() [ADD]
+
+============================================================
+File: mailbox/store/src/test/java/org/apache/james/mailbox/store/mail/model/MetadataMapAssertTest.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.store.mail.model
+Class: MetadataMapAssertTest
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+Changed AST nodes:
+  FIELDS:
+    private static final Long UID [DELETE]
+    private static final MessageUid UID [ADD]
+
+============================================================
+File: mailbox/store/src/test/java/org/apache/james/mailbox/store/search/AbstractMessageSearchIndexTest.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.store.search
+Class: AbstractMessageSearchIndexTest
+
+Change statistics:
+  Added[ADD]: 9 members
+  Deleted[DELETE]: 0 members
+
+Changed AST nodes:
+  FIELDS:
+    private MessageUid m6 [ADD]
+    private MessageUid m2 [ADD]
+    private MessageUid m3 [ADD]
+    private MessageUid m9 [ADD]
+    private MessageUid m8 [ADD]
+    private MessageUid m5 [ADD]
+    private MessageUid m1 [ADD]
+    private MessageUid m4 [ADD]
+    private MessageUid m7 [ADD]
+
+============================================================
+File: mailbox/tool/src/main/java/org/apache/james/mailbox/indexer/events/FlagsMessageEvent.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.indexer.events
+Class: FlagsMessageEvent
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 3 members
+
+Changed AST nodes:
+  FIELDS:
+    private final long uid [DELETE]
+    private final MessageUid uid [ADD]
+  CONSTRUCTORS:
+    public FlagsMessageEvent(MailboxPath mailboxPath, long uid, Flags flags) [DELETE]
+    public FlagsMessageEvent(MailboxPath mailboxPath, MessageUid uid, Flags flags) [ADD]
+  METHODS:
+    public MessageUid getUid() [ADD]
+    public long getUid() [DELETE]
+
+============================================================
+File: mailbox/tool/src/main/java/org/apache/james/mailbox/indexer/events/ImpactingMessageEvent.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.indexer.events
+Class: ImpactingMessageEvent
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+Changed AST nodes:
+  METHODS:
+    package long getUid() [DELETE]
+    package MessageUid getUid() [ADD]
+
+============================================================
+File: mailbox/tool/src/main/java/org/apache/james/mailbox/indexer/events/MessageDeletedEvent.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.indexer.events
+Class: MessageDeletedEvent
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 3 members
+
+Changed AST nodes:
+  FIELDS:
+    private final long uid [DELETE]
+    private final MessageUid uid [ADD]
+  CONSTRUCTORS:
+    public MessageDeletedEvent(MailboxPath mailboxPath, MessageUid uid) [ADD]
+    public MessageDeletedEvent(MailboxPath mailboxPath, long uid) [DELETE]
+  METHODS:
+    public MessageUid getUid() [ADD]
+    public long getUid() [DELETE]
+
+============================================================
+File: mailbox/tool/src/main/java/org/apache/james/mailbox/indexer/registrations/MailboxRegistration.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.indexer.registrations
+Class: MailboxRegistration
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+Changed AST nodes:
+  METHODS:
+    public List getImpactingEvents(MessageUid uid) [ADD]
+    public List getImpactingEvents(long uid) [DELETE]
+
+============================================================
+File: mailbox/tool/src/test/java/org/apache/james/mailbox/indexer/registrations/MailboxRegistrationTest.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.indexer.registrations
+Class: MailboxRegistrationTest
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+Changed AST nodes:
+  FIELDS:
+    public final static Long UID [DELETE]
+    public final static MessageUid UID [ADD]
+
+============================================================
+File: mailbox/zoo-seq-provider/src/main/java/org/apache/james/mailbox/store/mail/ZooUidProvider.java
+============================================================
+Status: Modified file
+Package: org.apache.james.mailbox.store.mail
+Class: ZooUidProvider
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 2 members
+
+Changed AST nodes:
+  METHODS:
+    public long lastUid(MailboxSession session, Mailbox mailbox) [DELETE]
+    public long nextUid(MailboxSession session, Mailbox mailbox) [DELETE]
+    public Optional lastUid(MailboxSession session, Mailbox mailbox) [ADD]
+    public MessageUid nextUid(MailboxSession session, Mailbox mailbox) [ADD]
+
+============================================================
+File: protocols/imap/src/main/java/org/apache/james/imap/api/message/UidRange.java
+============================================================
+Status: New file
+Package: org.apache.james.imap.api.message
+Class: UidRange
+
+Change statistics:
+  Added[ADD]: 19 members
+  Deleted[DELETE]: 0 members
+
+Changed AST nodes:
+  FIELDS:
+    private final MessageRange range [ADD]
+  CONSTRUCTORS:
+    public UidRange(MessageUid minValue, MessageUid messageUid) [ADD]
+    public UidRange(MessageUid singleVal) [ADD]
+  METHODS:
+    private static Range mergeRanges(Range range, Range previous) [ADD]
+    private static boolean rangesShouldBeMerged(Range range, Range previous) [ADD]
+    private static RangeSet createSortedRangeSet(List ranges) [ADD]
+    public MessageRange toMessageRange() [ADD]
+    public MessageUid getLowVal() [ADD]
+    public String toString() [ADD]
+    public boolean equals(Object obj) [ADD]
+    public String getFormattedString() [ADD]
+    public MessageUid getHighVal() [ADD]
+    public boolean includes(MessageUid value) [ADD]
+    private static void replaceLastRange(LinkedList mergedRanges, Range newRange) [ADD]
+    public Iterator iterator() [ADD]
+    public int hashCode() [ADD]
+    private static LinkedList toUidRanges(List mergedRanges) [ADD]
+    public static List mergeRanges(List ranges) [ADD]
+    private static LinkedList mergeContiguousRanges(RangeSet rangeSet) [ADD]
+
+============================================================
+File: protocols/imap/src/main/java/org/apache/james/imap/api/message/request/SearchKey.java
+============================================================
+Status: Modified file
+Package: org.apache.james.imap.api.message.request
+Class: SearchKey
+
+Change statistics:
+  Added[ADD]: 4 members
+  Deleted[DELETE]: 2 members
+
+Changed AST nodes:
+  FIELDS:
+    private final UidRange uids [ADD]
+  CONSTRUCTORS:
+    private SearchKey(int type, DayMonthYear date, List keys, long number, String name, String value, IdRange sequence, long seconds, long modSeq) [DELETE]
+    private SearchKey(int type, DayMonthYear date, List keys, long number, String name, String value, UidRange uids, IdRange sequence, long seconds, long modSeq) [ADD]
+  METHODS:
+    public UidRange getUidRanges() [ADD]
+    public static SearchKey buildUidSet(IdRange ids) [DELETE]
+    public static SearchKey buildUidSet(UidRange ids) [ADD]
+
+============================================================
+File: protocols/imap/src/main/java/org/apache/james/imap/api/process/SelectedMailbox.java
+============================================================
+Status: Modified file
+Package: org.apache.james.imap.api.process
+Class: SelectedMailbox
+
+Change statistics:
+  Added[ADD]: 8 members
+  Deleted[DELETE]: 8 members
+
+Changed AST nodes:
+  METHODS:
+    package boolean isRecent(MessageUid uid) [ADD]
+    package boolean isRecent(long uid) [DELETE]
+    package Optional getLastUid() [ADD]
+    package long uid(int index) [DELETE]
+    package int msn(long uid) [DELETE]
+    package Optional getFirstUid() [ADD]
+    package boolean addRecent(long uid) [DELETE]
+    package boolean addRecent(MessageUid uid) [ADD]
+    package boolean removeRecent(MessageUid uid) [ADD]
+    package long getFirstUid() [DELETE]
+    package boolean removeRecent(long uid) [DELETE]
+    package int remove(Long uid) [DELETE]
+    package int msn(MessageUid uid) [ADD]
+    package int remove(MessageUid uid) [ADD]
+    package long getLastUid() [DELETE]
+    package Optional uid(int index) [ADD]
+
+============================================================
+File: protocols/imap/src/main/java/org/apache/james/imap/decode/ImapRequestLineReader.java
+============================================================
+Status: Modified file
+Package: org.apache.james.imap.decode
+Class: ImapRequestLineReader
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 0 members
+
+Changed AST nodes:
+  METHODS:
+    private UidRange parseUidRange(String range) [ADD]
+    public UidRange parseUidRange() [ADD]
+
+============================================================
+File: protocols/imap/src/main/java/org/apache/james/imap/decode/parser/AbstractSelectionCommandParser.java
+============================================================
+Status: Modified file
+Package: org.apache.james.imap.decode.parser
+Class: AbstractSelectionCommandParser
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 1 members
+
+Changed AST nodes:
+  METHODS:
+    protected abstract AbstractMailboxSelectionRequest createRequest(ImapCommand command, String mailboxName, boolean condstore, Long lastKnownUidValidity, Long knownModSeq, IdRange uidSet, IdRange knownUidSet, IdRange knownSequenceSet, String tag) [DELETE]
+    private void checkUidRanges(UidRange ranges, boolean checkOrder) [ADD]
+    protected abstract AbstractMailboxSelectionRequest createRequest(ImapCommand command, String mailboxName, boolean condstore, Long lastKnownUidValidity, Long knownModSeq, UidRange uidSet, UidRange knownUidSet, IdRange knownSequenceSet, String tag) [ADD]
+
+============================================================
+File: protocols/imap/src/main/java/org/apache/james/imap/decode/parser/ExamineCommandParser.java
+============================================================
+Status: Modified file
+Package: org.apache.james.imap.decode.parser
+Class: ExamineCommandParser
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+Changed AST nodes:
+  METHODS:
+    protected AbstractMailboxSelectionRequest createRequest(ImapCommand command, String mailboxName, boolean condstore, Long lastKnownUidValidity, Long knownModSeq, UidRange uidSet, UidRange knownUidSet, IdRange knownSequenceSet, String tag) [ADD]
+    protected AbstractMailboxSelectionRequest createRequest(ImapCommand command, String mailboxName, boolean condstore, Long lastKnownUidValidity, Long knownModSeq, IdRange uidSet, IdRange knownUidSet, IdRange knownSequenceSet, String tag) [DELETE]
+
+============================================================
+File: protocols/imap/src/main/java/org/apache/james/imap/decode/parser/SelectCommandParser.java
+============================================================
+Status: Modified file
+Package: org.apache.james.imap.decode.parser
+Class: SelectCommandParser
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+Changed AST nodes:
+  METHODS:
+    protected AbstractMailboxSelectionRequest createRequest(ImapCommand command, String mailboxName, boolean condstore, Long lastKnownUidValidity, Long knownModSeq, UidRange uidSet, UidRange knownUidSet, IdRange knownSequenceSet, String tag) [ADD]
+    protected AbstractMailboxSelectionRequest createRequest(ImapCommand command, String mailboxName, boolean condstore, Long lastKnownUidValidity, Long knownModSeq, IdRange uidSet, IdRange knownUidSet, IdRange knownSequenceSet, String tag) [DELETE]
+
+============================================================
+File: protocols/imap/src/main/java/org/apache/james/imap/encode/ImapResponseComposer.java
+============================================================
+Status: Modified file
+Package: org.apache.james.imap.encode
+Class: ImapResponseComposer
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 0 members
+
+Changed AST nodes:
+  METHODS:
+    package ImapResponseComposer sequenceSet(UidRange ranges) [ADD]
+
+============================================================
+File: protocols/imap/src/main/java/org/apache/james/imap/encode/base/ImapResponseComposerImpl.java
+============================================================
+Status: Modified file
+Package: org.apache.james.imap.encode.base
+Class: ImapResponseComposerImpl
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 0 members
+
+Changed AST nodes:
+  METHODS:
+    public ImapResponseComposer sequenceSet(UidRange ranges) [ADD]
+
+============================================================
+File: protocols/imap/src/main/java/org/apache/james/imap/message/request/AbstractMailboxSelectionRequest.java
+============================================================
+Status: Modified file
+Package: org.apache.james.imap.message.request
+Class: AbstractMailboxSelectionRequest
+
+Change statistics:
+  Added[ADD]: 5 members
+  Deleted[DELETE]: 5 members
+
+Changed AST nodes:
+  FIELDS:
+    private final UidRange knownUidSet [ADD]
+    private final IdRange uidSet [DELETE]
+    private final IdRange knownUidSet [DELETE]
+    private final UidRange uidSet [ADD]
+  CONSTRUCTORS:
+    public AbstractMailboxSelectionRequest(ImapCommand command, String mailboxName, boolean condstore, Long lastKnownUidValidity, Long knownModSeq, UidRange uidSet, UidRange knownUidSet, IdRange knownSequenceSet, String tag) [ADD]
+    public AbstractMailboxSelectionRequest(ImapCommand command, String mailboxName, boolean condstore, Long lastKnownUidValidity, Long knownModSeq, IdRange uidSet, IdRange knownUidSet, IdRange knownSequenceSet, String tag) [DELETE]
+  METHODS:
+    public final UidRange getKnownUidSet() [ADD]
+    public final IdRange getKnownUidSet() [DELETE]
+    public final IdRange getUidSet() [DELETE]
+    public final UidRange getUidSet() [ADD]
+
+============================================================
+File: protocols/imap/src/main/java/org/apache/james/imap/message/request/ExamineRequest.java
+============================================================
+Status: Modified file
+Package: org.apache.james.imap.message.request
+Class: ExamineRequest
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+Changed AST nodes:
+  CONSTRUCTORS:
+    public ExamineRequest(ImapCommand command, String mailboxName, boolean condstore, Long lastKnownUidValidity, Long knownModSeq, IdRange uidSet, IdRange knownUidSet, IdRange knownSequenceSet, String tag) [DELETE]
+    public ExamineRequest(ImapCommand command, String mailboxName, boolean condstore, Long lastKnownUidValidity, Long knownModSeq, UidRange uidSet, UidRange knownUidSet, IdRange knownSequenceSet, String tag) [ADD]
+
+============================================================
+File: protocols/imap/src/main/java/org/apache/james/imap/message/request/SelectRequest.java
+============================================================
+Status: Modified file
+Package: org.apache.james.imap.message.request
+Class: SelectRequest
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+Changed AST nodes:
+  CONSTRUCTORS:
+    public SelectRequest(ImapCommand command, String mailboxName, boolean condstore, Long lastKnownUidValidity, Long knownModSeq, IdRange uidSet, IdRange knownUidSet, IdRange knownSequenceSet, String tag) [DELETE]
+    public SelectRequest(ImapCommand command, String mailboxName, boolean condstore, Long lastKnownUidValidity, Long knownModSeq, UidRange uidSet, UidRange knownUidSet, IdRange knownSequenceSet, String tag) [ADD]
+
+============================================================
+File: protocols/imap/src/main/java/org/apache/james/imap/message/response/ESearchResponse.java
+============================================================
+Status: Modified file
+Package: org.apache.james.imap.message.response
+Class: ESearchResponse
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 1 members
+
+Changed AST nodes:
+  FIELDS:
+    private UidRange allUids [ADD]
+  CONSTRUCTORS:
+    public ESearchResponse(long minUid, long maxUid, long count, IdRange all, Long highestModSeq, String tag, boolean useUid, List options) [DELETE]
+    public ESearchResponse(long minUid, long maxUid, long count, IdRange all, UidRange allUids, Long highestModSeq, String tag, boolean useUid, List options) [ADD]
+  METHODS:
+    public UidRange getAllUids() [ADD]
+
+============================================================
+File: protocols/imap/src/main/java/org/apache/james/imap/message/response/FetchResponse.java
+============================================================
+Status: Modified file
+Package: org.apache.james.imap.message.response
+Class: FetchResponse
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 3 members
+
+Changed AST nodes:
+  FIELDS:
+    private final MessageUid uid [ADD]
+    private final Long uid [DELETE]
+  CONSTRUCTORS:
+    public FetchResponse(int messageNumber, Flags flags, MessageUid uid, Long modSeq, Date internalDate, Long size, Envelope envelope, Structure body, Structure bodystructure, List elements) [ADD]
+    public FetchResponse(int messageNumber, Flags flags, Long uid, Long modSeq, Date internalDate, Long size, Envelope envelope, Structure body, Structure bodystructure, List elements) [DELETE]
+  METHODS:
+    public MessageUid getUid() [ADD]
+    public Long getUid() [DELETE]
+
+============================================================
+File: protocols/imap/src/main/java/org/apache/james/imap/message/response/MailboxStatusResponse.java
+============================================================
+Status: Modified file
+Package: org.apache.james.imap.message.response
+Class: MailboxStatusResponse
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 3 members
+
+Changed AST nodes:
+  FIELDS:
+    private final Long uidNext [DELETE]
+    private final MessageUid uidNext [ADD]
+  CONSTRUCTORS:
+    public MailboxStatusResponse(Long messages, Long recent, MessageUid uidNext, Long highestModSeq, Long uidValidity, Long unseen, String mailbox) [ADD]
+    public MailboxStatusResponse(Long messages, Long recent, Long uidNext, Long highestModSeq, Long uidValidity, Long unseen, String mailbox) [DELETE]
+  METHODS:
+    public final Long getUidNext() [DELETE]
+    public final MessageUid getUidNext() [ADD]
+
+============================================================
+File: protocols/imap/src/main/java/org/apache/james/imap/message/response/VanishedResponse.java
+============================================================
+Status: Modified file
+Package: org.apache.james.imap.message.response
+Class: VanishedResponse
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 3 members
+
+Changed AST nodes:
+  FIELDS:
+    private final UidRange uids [ADD]
+    private final IdRange uids [DELETE]
+  CONSTRUCTORS:
+    public VanishedResponse(UidRange vanishedIdRanges, boolean earlier) [ADD]
+    public VanishedResponse(IdRange uids, boolean earlier) [DELETE]
+  METHODS:
+    public final UidRange getUids() [ADD]
+    public final IdRange getUids() [DELETE]
+
+============================================================
+File: protocols/imap/src/main/java/org/apache/james/imap/processor/AbstractMailboxProcessor.java
+============================================================
+Status: Modified file
+Package: org.apache.james.imap.processor
+Class: AbstractMailboxProcessor
+
+Change statistics:
+  Added[ADD]: 4 members
+  Deleted[DELETE]: 1 members
+
+Changed AST nodes:
+  METHODS:
+    private MessageUid msnHighValToUid(SelectedMailbox selected, long highVal) [ADD]
+    protected UidRange uidRanges(Collection mRanges) [ADD]
+    private MessageUid msnlowValToUid(SelectedMailbox selected, long lowVal) [ADD]
+    protected IdRange idRanges(Collection mRanges) [DELETE]
+    private MessageRange msnRangeToMessageRange(SelectedMailbox selected, long lowVal, long highVal) [ADD]
+
+============================================================
+File: protocols/imap/src/main/java/org/apache/james/imap/processor/AbstractSelectionProcessor.java
+============================================================
+Status: Modified file
+Package: org.apache.james.imap.processor
+Class: AbstractSelectionProcessor
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+Changed AST nodes:
+  METHODS:
+    private boolean unseen(Responder responder, Long firstUnseen, SelectedMailbox selected, MailboxSession session) [DELETE]
+    private boolean unseen(Responder responder, MessageUid firstUnseen, SelectedMailbox selected, MailboxSession session) [ADD]
+
+============================================================
+File: protocols/imap/src/main/java/org/apache/james/imap/processor/SearchProcessor.java
+============================================================
+Status: Modified file
+Package: org.apache.james.imap.processor
+Class: SearchProcessor
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 1 members
+
+Changed AST nodes:
+  METHODS:
+    private Criterion sequence(IdRange sequenceNumbers, ImapSession session) [ADD]
+    private Criterion uids(UidRange uids, ImapSession session) [ADD]
+    private Criterion sequence(IdRange sequenceNumbers, ImapSession session, boolean msn) [DELETE]
+
+============================================================
+File: protocols/imap/src/main/java/org/apache/james/imap/processor/StatusProcessor.java
+============================================================
+Status: Modified file
+Package: org.apache.james.imap.processor
+Class: StatusProcessor
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+Changed AST nodes:
+  METHODS:
+    private MessageUid uidNext(StatusDataItems statusDataItems, MessageManager metaData) [ADD]
+    private Long uidNext(StatusDataItems statusDataItems, MessageManager metaData) [DELETE]
+
+============================================================
+File: protocols/imap/src/main/java/org/apache/james/imap/processor/base/SelectedMailboxImpl.java
+============================================================
+Status: Modified file
+Package: org.apache.james.imap.processor.base
+Class: SelectedMailboxImpl
+
+Change statistics:
+  Added[ADD]: 13 members
+  Deleted[DELETE]: 13 members
+
+Changed AST nodes:
+  FIELDS:
+    private MessageUid highestUid [ADD]
+    private long highestUid [DELETE]
+  METHODS:
+    public synchronized boolean addRecent(long uid) [DELETE]
+    private void add(int msn, MessageUid uid) [ADD]
+    public synchronized boolean addRecent(MessageUid uid) [ADD]
+    private void add(MessageUid uid) [ADD]
+    public synchronized int msn(MessageUid uid) [ADD]
+    public synchronized Optional getLastUid() [ADD]
+    public synchronized boolean isRecent(long uid) [DELETE]
+    public synchronized int remove(MessageUid uid) [ADD]
+    public synchronized boolean removeRecent(MessageUid uid) [ADD]
+    public synchronized int remove(Long uid) [DELETE]
+    public synchronized boolean removeRecent(long uid) [DELETE]
+    public synchronized long getFirstUid() [DELETE]
+    private void expunge(long uid) [DELETE]
+    public synchronized Optional uid(int msn) [ADD]
+    private void remove(int msn, long uid) [DELETE]
+    private void remove(int msn, MessageUid uid) [ADD]
+    public synchronized long uid(int msn) [DELETE]
+    private void add(long uid) [DELETE]
+    private void expunge(MessageUid uid) [ADD]
+    public synchronized boolean isRecent(MessageUid uid) [ADD]
+    public synchronized long getLastUid() [DELETE]
+    public synchronized Optional getFirstUid() [ADD]
+    private void add(int msn, long uid) [DELETE]
+    public synchronized int msn(long uid) [DELETE]
+
+============================================================
+File: protocols/imap/src/main/java/org/apache/james/imap/processor/fetch/FetchResponseBuilder.java
+============================================================
+Status: Modified file
+Package: org.apache.james.imap.processor.fetch
+Class: FetchResponseBuilder
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 2 members
+
+Changed AST nodes:
+  FIELDS:
+    private Long uid [DELETE]
+    private MessageUid uid [ADD]
+  METHODS:
+    public void setUid(MessageUid resultUid) [ADD]
+    public void setUid(long uid) [DELETE]
+
+============================================================
+File: protocols/imap/src/test/java/org/apache/james/imap/api/message/UidRangeTest.java
+============================================================
+Status: New file
+Package: org.apache.james.imap.api.message
+Class: UidRangeTest
+
+Change statistics:
+  Added[ADD]: 28 members
+  Deleted[DELETE]: 0 members
+
+Changed AST nodes:
+  FIELDS:
+    private static final MessageUid _10 [ADD]
+    private static final MessageUid _3 [ADD]
+    private static final MessageUid _4 [ADD]
+    private static final MessageUid _1 [ADD]
+    private static final MessageUid _5 [ADD]
+    public ExpectedException exception [ADD]
+    private static final MessageUid _2 [ADD]
+  METHODS:
+    public void regularRangeShouldBuild() [ADD]
+    public void formattedStringShouldUseImapRangeNotationForSingleton() [ADD]
+    public void singleArgConstructorShouldBuildSingletonRange() [ADD]
+    public void includesShouldReturnFalseWhenSmallerValue() [ADD]
+    public void includesShouldReturnFalseWhenGreaterValue() [ADD]
+    public void mergeSingleRangeShouldOutputSameRange() [ADD]
+    public void shouldRespectBeanContract() [ADD]
+    public void mergeShouldNotMergeRangeWithDistanceGreaterThen1() [ADD]
+    public void mergeContiguousRangeShouldOutputMergedRange() [ADD]
+    public void mergeShouldMergeRangeWhenOverlappingRangesAreNotSorted() [ADD]
+    public void includesShouldReturnTrueWhenHighBoundValue() [ADD]
+    public void mergeZeroRangeShouldOutputZeroRange() [ADD]
+    public void formattedStringShouldUseImapRangeNotationForRange() [ADD]
+    public void lowBoundArgShouldBeGreaterThanHighBound() [ADD]
+    public void includesShouldReturnTrueWhenInRange() [ADD]
+    public void identicalLowBoundAndHighBoundShouldBuildASingleton() [ADD]
+    public void mergeOverlappingRangeShouldOutputMergedRange() [ADD]
+    public void includesShouldReturnTrueWhenLowBoundValue() [ADD]
+    public void toMessageRangeShouldContainSameValues() [ADD]
+    public void shouldBeIterable() [ADD]
+    public void mergeContiguousRangesShouldOutputMergedRange() [ADD]
+
+============================================================
+File: protocols/imap/src/test/java/org/apache/james/imap/decode/parser/SearchCommandParserSearchKeySequenceSetTest.java
+============================================================
+Status: Modified file
+Package: org.apache.james.imap.decode.parser
+Class: SearchCommandParserSearchKeySequenceSetTest
+
+Change statistics:
+  Added[ADD]: 7 members
+  Deleted[DELETE]: 5 members
+
+Changed AST nodes:
+  METHODS:
+    public void testEndStar() [DELETE]
+    public void testAllNumbers() [DELETE]
+    private void checkUid(String sequence, IdRange range) [DELETE]
+    private void check(String sequence, IdRange range) [DELETE]
+    private void checkUid(String sequence, UidRange range) [ADD]
+    public void testStartStarUids() [ADD]
+    public void testAllNumbersSequence() [ADD]
+    public void testEndStarSequence() [ADD]
+    public void testStartStar() [DELETE]
+    public void testStartStarSequence() [ADD]
+    public void testAllNumbersUids() [ADD]
+    public void testEndStarUids() [ADD]
+
+============================================================
+File: protocols/imap/src/test/java/org/apache/james/imap/processor/SearchProcessorTest.java
+============================================================
+Status: Modified file
+Package: org.apache.james.imap.processor
+Class: SearchProcessorTest
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+Changed AST nodes:
+  FIELDS:
+    private static final IdRange IDS [DELETE]
+    private static final UidRange IDS [ADD]
+
+============================================================
+File: protocols/imap/src/test/java/org/apache/james/imap/processor/base/FakeMailboxListenerAdded.java
+============================================================
+Status: Modified file
+Package: org.apache.james.imap.processor.base
+Class: FakeMailboxListenerAdded
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+Changed AST nodes:
+  METHODS:
+    public MessageMetaData getMetaData(MessageUid uid) [ADD]
+    public MessageMetaData getMetaData(long uid) [DELETE]
+
+============================================================
+File: server/protocols/jmap/src/main/java/org/apache/james/jmap/model/MessageId.java
+============================================================
+Status: Modified file
+Package: org.apache.james.jmap.model
+Class: MessageId
+
+Change statistics:
+  Added[ADD]: 4 members
+  Deleted[DELETE]: 4 members
+
+Changed AST nodes:
+  FIELDS:
+    private final long uid [DELETE]
+    private final MessageUid uid [ADD]
+  CONSTRUCTORS:
+    package MessageId(String username, String mailboxPath, long uid) [DELETE]
+    public MessageId(User username, MailboxPath mailboxPath, long uid) [DELETE]
+    public MessageId(User username, MailboxPath mailboxPath, MessageUid uid) [ADD]
+    package MessageId(String username, String mailboxPath, MessageUid uid) [ADD]
+  METHODS:
+    public MessageUid getUid() [ADD]
+    public long getUid() [DELETE]
+
+============================================================
+File: server/protocols/jmap/src/test/java/org/apache/james/jmap/send/PostDequeueDecoratorTest.java
+============================================================
+Status: Modified file
+Package: org.apache.james.jmap.send
+Class: PostDequeueDecoratorTest
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+Changed AST nodes:
+  FIELDS:
+    private static final long UID [DELETE]
+    private static final MessageUid UID [ADD]

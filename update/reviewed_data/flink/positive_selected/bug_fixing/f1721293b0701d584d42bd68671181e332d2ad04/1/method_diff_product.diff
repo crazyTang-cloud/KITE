@@ -1,0 +1,17 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,12 +1,12 @@
+-	public TableSource<Row> createTableSource(CatalogTable table) {
++	public TableSource<Row> createTableSource(ObjectPath tablePath, CatalogTable table) {
+ 		Preconditions.checkNotNull(table);
+ 		Preconditions.checkArgument(table instanceof CatalogTableImpl);
+ 
+ 		boolean isGeneric = Boolean.valueOf(table.getProperties().get(CatalogConfig.IS_GENERIC));
+ 
+ 		if (!isGeneric) {
+-			return createInputFormatTableSource(table);
++			return createInputFormatTableSource(tablePath, table);
+ 		} else {
+ 			return TableFactoryUtil.findAndCreateTableSource(table);
+ 		}
+ 	}

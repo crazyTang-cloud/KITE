@@ -1,0 +1,21 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,12 +1,12 @@
+ 	public TableSource<Row> createTableSource(CatalogTable table) {
+ 		Preconditions.checkNotNull(table);
+-		Preconditions.checkArgument(table instanceof HiveCatalogTable || table instanceof GenericCatalogTable);
++		Preconditions.checkArgument(table instanceof CatalogTableImpl);
+ 
+-		if (table instanceof HiveCatalogTable) {
+-			return createInputFormatTableSource((HiveCatalogTable) table);
+-		} else if (table instanceof GenericCatalogTable) {
++		boolean isGeneric = Boolean.valueOf(table.getProperties().get(CatalogConfig.IS_GENERIC));
++
++		if (!isGeneric) {
++			return createInputFormatTableSource(table);
++		} else {
+ 			return TableFactoryUtil.findAndCreateTableSource(table);
+-		} else {
+-			throw new CatalogException(String.format("Unknown table type %s", table.getClass()));
+ 		}
+ 	}

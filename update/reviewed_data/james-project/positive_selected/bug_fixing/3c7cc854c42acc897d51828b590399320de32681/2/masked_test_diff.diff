@@ -1,0 +1,128 @@
+diff --git a/server/protocols/jmap/src/test/java/org/apache/james/jmap/JWTAuthenticationStrategyTest.java b/server/protocols/jmap/src/test/java/org/apache/james/jmap/JWTAuthenticationStrategyTest.java
+index 0000000..1111111 100644
+--- a/server/protocols/jmap/src/test/java/org/apache/james/jmap/JWTAuthenticationStrategyTest.java
++++ b/server/protocols/jmap/src/test/java/org/apache/james/jmap/JWTAuthenticationStrategyTest.java
+ 
+ import java.util.stream.Stream;
+ 
++import javax.servlet.http.HttpServletRequest;
++
+ import org.apache.james.jmap.crypto.JwtTokenVerifier;
+ import org.apache.james.jmap.exceptions.MailboxSessionCreationException;
+ import org.apache.james.jmap.exceptions.NoValidAuthHeaderException;
++import org.apache.james.jmap.utils.HeadersAuthenticationExtractor;
+ import org.apache.james.mailbox.MailboxManager;
+ import org.apache.james.mailbox.MailboxSession;
+ import org.apache.james.mailbox.exception.MailboxException;
+@@ -43,26 +46,35 @@
+     private JWTAuthenticationStrategy testee;
+     private MailboxManager mockedMailboxManager;
+     private JwtTokenVerifier stubTokenVerifier;
++    private HttpServletRequest request;
++    private HeadersAuthenticationExtractor mockAuthenticationExtractor;
+ 
+     @Before
+     public void setup() {
++        stubTokenVerifier = mock(JwtTokenVerifier.class);
+         mockedMailboxManager = mock(MailboxManager.class);
++        mockAuthenticationExtractor = mock(HeadersAuthenticationExtractor.class);
++        request = mock(HttpServletRequest.class);
+ 
+-        stubTokenVerifier = mock(JwtTokenVerifier.class);
+-
+-        testee = new JWTAuthenticationStrategy(stubTokenVerifier, mockedMailboxManager);
++        testee = new JWTAuthenticationStrategy(stubTokenVerifier, mockedMailboxManager, mockAuthenticationExtractor);
+     }
+ 
+ 
+     @Test
+     public void createMailboxSessionShouldThrowWhenAuthHeaderIsEmpty() throws Exception {
+-        assertThatThrownBy(() -> testee.createMailboxSession(Stream.empty()))
++        when(mockAuthenticationExtractor.authHeaders(request))
++            .thenReturn(Stream.empty());
++
++        assertThatThrownBy(() -> testee.createMailboxSession(request))
+             .isExactlyInstanceOf(NoValidAuthHeaderException.class);
+     }
+ 
+     @Test
+     public void createMailboxSessionShouldReturnEmptyWhenAuthHeaderIsInvalid() throws Exception {
+-        assertThatThrownBy(() -> testee.createMailboxSession(Stream.of("bad")))
++        when(mockAuthenticationExtractor.authHeaders(request))
++            .thenReturn(Stream.of("bad"));
++
++        assertThatThrownBy(() -> testee.createMailboxSession(request))
+             .isExactlyInstanceOf(NoValidAuthHeaderException.class);
+     }
+ 
+@@ -76,8 +88,10 @@
+         when(stubTokenVerifier.extractLogin(validAuthHeader)).thenReturn(username);
+         when(mockedMailboxManager.createSystemSession(eq(username), any(Logger.class)))
+                 .thenThrow(new MailboxException());
++        when(mockAuthenticationExtractor.authHeaders(request))
++            .thenReturn(Stream.of(fakeAuthHeaderWithPrefix));
+ 
+-        assertThatThrownBy(() -> testee.createMailboxSession(Stream.of(fakeAuthHeaderWithPrefix)))
++        assertThatThrownBy(() -> testee.createMailboxSession(request))
+                 .isExactlyInstanceOf(MailboxSessionCreationException.class);
+     }
+ 
+@@ -92,14 +106,20 @@
+         when(stubTokenVerifier.extractLogin(validAuthHeader)).thenReturn(username);
+         when(mockedMailboxManager.createSystemSession(eq(username), any(Logger.class)))
+                 .thenReturn(fakeMailboxSession);
++        when(mockAuthenticationExtractor.authHeaders(request))
++            .thenReturn(Stream.of(fakeAuthHeaderWithPrefix));
+ 
+-        MailboxSession result = testee.createMailboxSession(Stream.of(fakeAuthHeaderWithPrefix));
++
++        MailboxSession result = testee.createMailboxSession(request);
+         assertThat(result).isEqualTo(fakeMailboxSession);
+     }
+ 
+     @Test
+     public void checkAuthorizationHeaderShouldReturnFalsewWhenAuthHeaderIsEmpty() {
+-        assertThat(testee.checkAuthorizationHeader(Stream.empty())).isFalse();
++        when(mockAuthenticationExtractor.authHeaders(request))
++            .thenReturn(Stream.empty());
++
++        assertThat(testee.checkAuthorizationHeader(request)).isFalse();
+     }
+ 
+     @Test
+@@ -108,8 +128,10 @@
+         String fakeAuthHeaderWithPrefix = JWTAuthenticationStrategy.AUTHORIZATION_HEADER_PREFIX + wrongAuthHeader;
+ 
+         when(stubTokenVerifier.verify(wrongAuthHeader)).thenReturn(false);
++        when(mockAuthenticationExtractor.authHeaders(request))
++            .thenReturn(Stream.of(fakeAuthHeaderWithPrefix));
+ 
+-        assertThat(testee.checkAuthorizationHeader(Stream.of(fakeAuthHeaderWithPrefix))).isFalse();
++        assertThat(testee.checkAuthorizationHeader(request)).isFalse();
+     }
+ 
+     @Test
+@@ -121,8 +143,10 @@
+         String validAuthHeaderWithPrefix = JWTAuthenticationStrategy.AUTHORIZATION_HEADER_PREFIX + validAuthHeader;
+ 
+         when(stubTokenVerifier.verify(validAuthHeader)).thenReturn(true);
++        when(mockAuthenticationExtractor.authHeaders(request))
++            .thenReturn(Stream.of(validAuthHeaderWithPrefix));
+ 
+-        assertThat(testee.checkAuthorizationHeader(Stream.of(validAuthHeaderWithPrefix))).isTrue();
++        assertThat(testee.checkAuthorizationHeader(request)).isTrue();
+     }
+ 
+     @Test
+@@ -135,7 +159,10 @@
+ 
+         Stream<String> authHeadersStream = Stream.of(dummyAuthHeader, validAuthHeader)
+                 .map(h -> JWTAuthenticationStrategy.AUTHORIZATION_HEADER_PREFIX + h);
+-        assertThat(testee.checkAuthorizationHeader(authHeadersStream)).isTrue();
++        when(mockAuthenticationExtractor.authHeaders(request))
++            .thenReturn(authHeadersStream);
++
++        assertThat(testee.checkAuthorizationHeader(request)).isTrue();
+     }
+ 
+ }

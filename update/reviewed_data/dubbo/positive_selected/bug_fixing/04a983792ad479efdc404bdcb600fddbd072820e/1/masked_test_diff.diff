@@ -1,0 +1,73 @@
+diff --git a/dubbo-cluster/src/test/java/org/apache/dubbo/rpc/cluster/router/mesh/route/MeshRuleManagerTest.java b/dubbo-cluster/src/test/java/org/apache/dubbo/rpc/cluster/router/mesh/route/MeshRuleManagerTest.java
+index 0000000..1111111 100644
+--- a/dubbo-cluster/src/test/java/org/apache/dubbo/rpc/cluster/router/mesh/route/MeshRuleManagerTest.java
++++ b/dubbo-cluster/src/test/java/org/apache/dubbo/rpc/cluster/router/mesh/route/MeshRuleManagerTest.java
+ 
+ package org.apache.dubbo.rpc.cluster.router.mesh.route;
+ 
++import org.apache.dubbo.common.URL;
+ import org.apache.dubbo.common.config.configcenter.DynamicConfiguration;
+ import org.apache.dubbo.rpc.cluster.router.mesh.rule.VsDestinationGroup;
+ import org.apache.dubbo.rpc.model.ApplicationModel;
+@@ -42,11 +43,11 @@
+ 
+     @Test
+     public void register() {
+-        Optional<DynamicConfiguration> before = ApplicationModel.defaultModel().getApplicationEnvironment().getDynamicConfiguration();
++        Optional<DynamicConfiguration> before = ApplicationModel.defaultModel().getDefaultModule().getModelEnvironment().getDynamicConfiguration();
+         try {
+             DynamicConfiguration dynamicConfiguration = mock(DynamicConfiguration.class);
+ 
+-            ApplicationModel.defaultModel().getApplicationEnvironment().setDynamicConfiguration(dynamicConfiguration);
++            ApplicationModel.defaultModel().getDefaultModule().getModelEnvironment().setDynamicConfiguration(dynamicConfiguration);
+ 
+             when(dynamicConfiguration.getConfig(anyString(), anyString(), anyLong())).thenReturn("apiVersion: service.dubbo.apache.org/v1alpha1\n" +
+                     "kind: VirtualService\n" +
+@@ -71,7 +72,7 @@
+                     "        - {regex: ccc}\n" +
+                     "  hosts: [demo]\n");
+ 
+-            MeshRuleManager.subscribeAppRule("test");
++            MeshRuleManager.subscribeAppRule(URL.valueOf(""), "test");
+ 
+ 
+             MeshRuleRouter meshRuleRouter = mock(MeshRuleRouter.class);
+@@ -90,17 +91,17 @@
+             assertEquals(1, result.getVirtualServiceRuleList().size());
+             assertEquals(0, result.getDestinationRuleList().size());
+         } finally {
+-            ApplicationModel.defaultModel().getApplicationEnvironment().setDynamicConfiguration(before.orElse(null));
++            ApplicationModel.defaultModel().getDefaultModule().getModelEnvironment().setDynamicConfiguration(before.orElse(null));
+         }
+     }
+ 
+     @Test
+     public void unregister() {
+-        Optional<DynamicConfiguration> before = ApplicationModel.defaultModel().getApplicationEnvironment().getDynamicConfiguration();
++        Optional<DynamicConfiguration> before = ApplicationModel.defaultModel().getDefaultModule().getModelEnvironment().getDynamicConfiguration();
+         try {
+             DynamicConfiguration dynamicConfiguration = mock(DynamicConfiguration.class);
+ 
+-            ApplicationModel.defaultModel().getApplicationEnvironment().setDynamicConfiguration(dynamicConfiguration);
++            ApplicationModel.defaultModel().getDefaultModule().getModelEnvironment().setDynamicConfiguration(dynamicConfiguration);
+ 
+             when(dynamicConfiguration.getConfig(anyString(), anyString(), anyLong())).thenReturn("apiVersion: service.dubbo.apache.org/v1alpha1\n" +
+                     "kind: VirtualService\n" +
+@@ -125,7 +126,7 @@
+                     "        - {regex: ccc}\n" +
+                     "  hosts: [demo]\n");
+ 
+-            MeshRuleManager.subscribeAppRule("test");
++            MeshRuleManager.subscribeAppRule(URL.valueOf(""), "test");
+ 
+ 
+             MeshRuleRouter meshRuleRouter = mock(MeshRuleRouter.class);
+@@ -135,7 +136,7 @@
+             MeshRuleManager.unregister(meshRuleRouter);
+ 
+         } finally {
+-            ApplicationModel.defaultModel().getApplicationEnvironment().setDynamicConfiguration(before.orElse(null));
++            ApplicationModel.defaultModel().getDefaultModule().getModelEnvironment().setDynamicConfiguration(before.orElse(null));
+         }
+     }
+ }

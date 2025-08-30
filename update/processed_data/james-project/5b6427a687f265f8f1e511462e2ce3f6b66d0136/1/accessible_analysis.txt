@@ -1,0 +1,112 @@
+--------------------------------------------------
+Block 1:
+Path: File: backends-common/elasticsearch/src/main/java/org/apache/james/backends/es/DeleteByQueryPerformer.java
+Content: Status: Modified file
+Package: org.apache.james.backends.es
+Class: DeleteByQueryPerformer
+
+Changed AST nodes:
+  CONSTRUCTORS:
+    package DeleteByQueryPerformer(RestHighLevelClient client, int batchSize, WriteAliasName aliasName) [ADD]
+    public DeleteByQueryPerformer(RestHighLevelClient client, int batchSize, WriteAliasName aliasName) [DELETE]
+  METHODS:
+    private Mono deleteRetrievedIds(RestHighLevelClient client, SearchResponse searchResponse) [DELETE]
+    private Mono deleteRetrievedIds(RestHighLevelClient client, SearchResponse searchResponse, RoutingKey routingKey) [ADD]
+    private SearchRequest prepareSearch(QueryBuilder queryBuilder) [DELETE]
+    private SearchRequest prepareSearch(QueryBuilder queryBuilder, RoutingKey routingKey) [ADD]
+    public Mono perform(QueryBuilder queryBuilder) [DELETE]
+    public Mono perform(QueryBuilder queryBuilder, RoutingKey routingKey) [ADD]
+--------------------------------------------------
+Block 2:
+Path: File: backends-common/elasticsearch/src/main/java/org/apache/james/backends/es/DocumentId.java
+Content: Status: New file
+Package: org.apache.james.backends.es
+Class: DocumentId
+
+Changed AST nodes:
+  FIELDS:
+    private final String value [ADD]
+  CONSTRUCTORS:
+    private DocumentId(String value) [ADD]
+  METHODS:
+    public final boolean equals(Object o) [ADD]
+    public String asString() [ADD]
+    public static DocumentId fromString(String value) [ADD]
+    public final int hashCode() [ADD]
+--------------------------------------------------
+Block 3:
+Path: File: backends-common/elasticsearch/src/main/java/org/apache/james/backends/es/ElasticSearchIndexer.java
+Content: Status: Modified file
+Package: org.apache.james.backends.es
+Class: ElasticSearchIndexer
+
+Changed AST nodes:
+  METHODS:
+    public void deleteAllMatchingQuery(QueryBuilder queryBuilder) [DELETE]
+    public Optional update(List updatedDocumentParts, RoutingKey routingKey) [ADD]
+    public void deleteAllMatchingQuery(QueryBuilder queryBuilder, RoutingKey routingKey) [ADD]
+    public IndexResponse index(String id, String content) [DELETE]
+    public IndexResponse index(DocumentId id, String content, RoutingKey routingKey) [ADD]
+    public Optional update(List updatedDocumentParts) [DELETE]
+    public Optional delete(List ids) [DELETE]
+    public Optional delete(List ids, RoutingKey routingKey) [ADD]
+    private void logContent(DocumentId id, String content) [ADD]
+--------------------------------------------------
+Block 4:
+Path: File: backends-common/elasticsearch/src/main/java/org/apache/james/backends/es/RoutingKey.java
+Content: Status: New file
+Package: org.apache.james.backends.es
+Class: RoutingKey
+
+Changed AST nodes:
+  FIELDS:
+    private final String value [ADD]
+  CONSTRUCTORS:
+    private RoutingKey(String value) [ADD]
+  METHODS:
+    public final boolean equals(Object o) [ADD]
+    public String asString() [ADD]
+    public final int hashCode() [ADD]
+    public static RoutingKey fromString(String value) [ADD]
+--------------------------------------------------
+Block 5:
+Path: File: backends-common/elasticsearch/src/main/java/org/apache/james/backends/es/UpdatedRepresentation.java
+Content: Status: Modified file
+Package: org.apache.james.backends.es
+Class: UpdatedRepresentation
+
+Changed AST nodes:
+  FIELDS:
+    private final DocumentId id [ADD]
+    private final String id [DELETE]
+  CONSTRUCTORS:
+    public UpdatedRepresentation(DocumentId id, String updatedDocumentPart) [ADD]
+    public UpdatedRepresentation(String id, String updatedDocumentPart) [DELETE]
+  METHODS:
+    public String getId() [DELETE]
+    public DocumentId getId() [ADD]
+--------------------------------------------------
+Block 6:
+Path: File: backends-common/elasticsearch/src/test/java/org/apache/james/backends/es/DocumentIdTest.java
+Content: Status: New file
+Package: org.apache.james.backends.es
+Class: DocumentIdTest
+
+Changed AST nodes:
+  METHODS:
+    package void fromStringShouldThrowWhenEmpty() [ADD]
+    package void documentIdShouldRespectBeanContract() [ADD]
+    package void fromStringShouldThrowWhenNull() [ADD]
+--------------------------------------------------
+Block 7:
+Path: File: backends-common/elasticsearch/src/test/java/org/apache/james/backends/es/RoutingKeyTest.java
+Content: Status: New file
+Package: org.apache.james.backends.es
+Class: RoutingKeyTest
+
+Changed AST nodes:
+  METHODS:
+    package void fromStringShouldThrowWhenEmpty() [ADD]
+    package void routingKeyShouldRespectBeanContract() [ADD]
+    package void fromStringShouldThrowWhenNull() [ADD]
+--------------------------------------------------

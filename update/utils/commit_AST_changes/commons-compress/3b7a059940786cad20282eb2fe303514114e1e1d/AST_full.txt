@@ -1,0 +1,253 @@
+================================================================================
+JAVA FILE COMMIT DIFFERENCE ANALYSIS REPORT
+================================================================================
+Old commit: 8aa559f2da10a595d114bd4890197a5a81d3d8ed
+New commit: 3b7a059940786cad20282eb2fe303514114e1e1d
+Scanned file count: 4
+Files with AST changes: 4
+
+============================================================
+File: src/main/java/org/apache/commons/compress/archivers/zip/ParallelScatterZipCreator.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 2 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.compress.archivers.zip
+Class: public class ParallelScatterZipCreator
+
+OVERVIEW:
+  Total Fields: 8
+  Total Constructors: 3
+  Total Methods: 6
+    - Public: 5
+    - Private: 1
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final List streams
+  private final ExecutorService es
+  private final ScatterGatherBackingStoreSupplier backingStoreSupplier
+  private final List futures
+  private final long startedAt
+  private long compressionDoneAt
+  private long scatterDoneAt
+  private final ThreadLocal tlScatterStreams
+
+CONSTRUCTORS:
+  [public ParallelScatterZipCreator()]
+  [public ParallelScatterZipCreator(ExecutorService executorService)]
+  [public ParallelScatterZipCreator(ExecutorService executorService, ScatterGatherBackingStoreSupplier backingStoreSupplier)]
+
+PUBLIC METHODS:
+  [public void addArchiveEntry(ZipArchiveEntry zipArchiveEntry, InputStreamSupplier source)]
+  [public void submit(Callable callable)] [DELETE]
+  [public Callable createCallable(ZipArchiveEntry zipArchiveEntry, InputStreamSupplier source)] [DELETE]
+  [public void writeTo(ZipArchiveOutputStream targetStream)]
+  [public String getStatisticsMessage()]
+
+PRIVATE METHODS:
+  [private ScatterZipOutputStream createDeferred(ScatterGatherBackingStoreSupplier scatterGatherBackingStoreSupplier)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.compress.archivers.zip
+Class: public class ParallelScatterZipCreator
+
+OVERVIEW:
+  Total Fields: 8
+  Total Constructors: 3
+  Total Methods: 6
+    - Public: 5
+    - Private: 1
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final List streams
+  private final ExecutorService es
+  private final ScatterGatherBackingStoreSupplier backingStoreSupplier
+  private final List futures
+  private final long startedAt
+  private long compressionDoneAt
+  private long scatterDoneAt
+  private final ThreadLocal tlScatterStreams
+
+CONSTRUCTORS:
+  [public ParallelScatterZipCreator()]
+  [public ParallelScatterZipCreator(ExecutorService executorService)]
+  [public ParallelScatterZipCreator(ExecutorService executorService, ScatterGatherBackingStoreSupplier backingStoreSupplier)]
+
+PUBLIC METHODS:
+  [public void addArchiveEntry(ZipArchiveEntry zipArchiveEntry, InputStreamSupplier source)]
+  [public final void submit(Callable callable)] [ADD]
+  [public final Callable createCallable(ZipArchiveEntry zipArchiveEntry, InputStreamSupplier source)] [ADD]
+  [public void writeTo(ZipArchiveOutputStream targetStream)]
+  [public String getStatisticsMessage()]
+
+PRIVATE METHODS:
+  [private ScatterZipOutputStream createDeferred(ScatterGatherBackingStoreSupplier scatterGatherBackingStoreSupplier)]
+
+
+============================================================
+File: src/main/java/org/apache/commons/compress/archivers/zip/ScatterZipOutputStream.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.compress.archivers.zip
+Class: public class ScatterZipOutputStream implements Closeable
+
+OVERVIEW:
+  Total Fields: 3
+  Total Constructors: 1
+  Total Methods: 5
+    - Public: 5
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final Queue items
+  private final ScatterGatherBackingStore backingStore
+  private final StreamCompressor streamCompressor
+
+CONSTRUCTORS:
+  [public ScatterZipOutputStream(ScatterGatherBackingStore backingStore, StreamCompressor streamCompressor)]
+
+PUBLIC METHODS:
+  [public void addArchiveEntry(ZipArchiveEntry zipArchiveEntry, InputStream payload, int method)] [DELETE]
+  [public void writeTo(ZipArchiveOutputStream target)]
+  [public void close()]
+  [public static ScatterZipOutputStream fileBased(File file)]
+  [public static ScatterZipOutputStream fileBased(File file, int compressionLevel)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.compress.archivers.zip
+Class: public class ScatterZipOutputStream implements Closeable
+
+OVERVIEW:
+  Total Fields: 3
+  Total Constructors: 1
+  Total Methods: 5
+    - Public: 5
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final Queue items
+  private final ScatterGatherBackingStore backingStore
+  private final StreamCompressor streamCompressor
+
+CONSTRUCTORS:
+  [public ScatterZipOutputStream(ScatterGatherBackingStore backingStore, StreamCompressor streamCompressor)]
+
+PUBLIC METHODS:
+  [public void addArchiveEntry(ZipArchiveEntryRequest zipArchiveEntryRequest)] [ADD]
+  [public void writeTo(ZipArchiveOutputStream target)]
+  [public void close()]
+  [public static ScatterZipOutputStream fileBased(File file)]
+  [public static ScatterZipOutputStream fileBased(File file, int compressionLevel)]
+
+
+============================================================
+File: src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveEntryRequest.java
+============================================================
+Status: New file
+
+Change statistics:
+  Added[ADD]: 8 members
+  Deleted[DELETE]: 0 members
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.compress.archivers.zip
+Class: public class ZipArchiveEntryRequest
+
+OVERVIEW:
+  Total Fields: 3
+  Total Constructors: 1
+  Total Methods: 4
+    - Public: 3
+    - Private: 0
+    - Protected: 0
+    - Package: 1
+
+FIELDS:
+  private final ZipArchiveEntry zipArchiveEntry [ADD]
+  private final InputStreamSupplier payloadSupplier [ADD]
+  private final int method [ADD]
+
+CONSTRUCTORS:
+  [private ZipArchiveEntryRequest(ZipArchiveEntry zipArchiveEntry, InputStreamSupplier payloadSupplier)] [ADD]
+
+PUBLIC METHODS:
+  [public static ZipArchiveEntryRequest createZipArchiveEntryRequest(ZipArchiveEntry zipArchiveEntry, InputStreamSupplier payloadSupplier)] [ADD]
+  [public InputStream getPayloadStream()] [ADD]
+  [public int getMethod()] [ADD]
+
+PACKAGE METHODS:
+  [package ZipArchiveEntry getZipArchiveEntry()] [ADD]
+
+
+============================================================
+File: src/test/java/org/apache/commons/compress/archivers/zip/ScatterZipOutputStreamTest.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 0 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.compress.archivers.zip
+Class: public class ScatterZipOutputStreamTest
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 1
+    - Public: 1
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+PUBLIC METHODS:
+  [public void putArchiveEntry()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.compress.archivers.zip
+Class: public class ScatterZipOutputStreamTest
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 2
+    - Public: 1
+    - Private: 1
+    - Protected: 0
+    - Package: 0
+
+PUBLIC METHODS:
+  [public void putArchiveEntry()]
+
+PRIVATE METHODS:
+  [private InputStreamSupplier createPayloadSupplier(ByteArrayInputStream payload)] [ADD]
+

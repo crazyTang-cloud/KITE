@@ -1,0 +1,18 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,7 +1,10 @@
+-    public Publisher<BlobId> backupAccount(User user) throws IOException, MailboxException {
++    public void backupAccount(User user, OutputStream destination) throws IOException, MailboxException {
+         MailboxSession session = mailboxManager.createSystemSession(user.asString());
+-        List<MailAccountContent> mailboxesWithMessages = getAllMailboxesForUser(session);
+-        List<MailboxWithAnnotations> mailboxes = mailboxesWithMessages.stream().map(m -> m.mailboxWithAnnotations).collect(Collectors.toList());
+-        Stream<MessageResult> messages = allMessagesForUser(mailboxesWithMessages);
+-        return saveToStore(mailboxes, messages);
++        List<MailAccountContent> accountContents = getAccountContentForUser(session);
++        List<MailboxWithAnnotations> mailboxes = accountContents.stream()
++            .map(MailAccountContent::getMailboxWithAnnotations)
++            .collect(Guavate.toImmutableList());
++
++        Stream<MessageResult> messages = allMessagesForUser(accountContents);
++        archive(mailboxes, messages, destination);
+     }

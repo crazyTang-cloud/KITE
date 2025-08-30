@@ -1,0 +1,104 @@
+
+============================================================
+Round 0 - outdated test method
+============================================================
+    public void testToString() {
+        new Assertion<>(
+            "toString() must be equals to original",
+            new Immutable<>(
+                new ListOf<>("a", "b", "c")
+            ).toString(),
+            new IsEqual<>(
+                new ListOf<>("a", "b", "c").toString()
+            )
+        ).affirm();
+    }
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+public void testToString() {
+    new Assertion<>(
+        "toString() must be equal to the string representation of the UncheckedText",
+        new Immutable<>(new ListOf<>("a", "b", "c")).toString(),
+        new IsEqual<>(
+            new UncheckedText(new TextOf(new Immutable<>(new ListOf<>("a", "b", "c")))).asString()
+        )
+    ).affirm();
+}
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+1. Identified main change points:
+   - The production function's `toString` method was changed from returning `this.list.toString()` to returning `new UncheckedText(new TextOf(this)).asString()`.
+   
+2. Corresponding test update strategy:
+   - The test function needs to verify that the `toString` method now returns the string representation of `UncheckedText` wrapping `TextOf` of the object. Therefore, the expected value in the assertion should be updated to reflect this new behavior.
+
+3. Specific content description of updates:
+   - The expected value in the `IsEqual<>` assertion was updated to use `new UncheckedText(new TextOf(new Immutable<>(new ListOf<>("a", "b", "c")))).asString()`, which matches the new return value of the `toString` method in the production code.
+   - This ensures that the test checks the correct behavior of the updated `toString` method, verifying that it returns the string representation of the `UncheckedText` object.
+============================================================
+
+
+============================================================
+Round 1 - error message
+============================================================
+D:\identification_update\update\repository\cactoos\src\test\java\org\cactoos\list\ImmutableTest.java:475:17
+java: 找不到符号
+  符号:   类 UncheckedText
+  位置: 类 org.cactoos.list.ImmutableTest
+D:\identification_update\update\repository\cactoos\src\test\java\org\cactoos\list\ImmutableTest.java:475:35
+java: 找不到符号
+  符号:   类 TextOf
+  位置: 类 org.cactoos.list.ImmutableTest
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 2 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 2 - updated test method
+============================================================
+import org.cactoos.text.UncheckedText;
+import org.cactoos.text.TextOf;
+
+public void testToString() {
+    new Assertion<>(
+        "toString() must be equal to the string representation of the UncheckedText",
+        new Immutable<>(new ListOf<>("a", "b", "c")).toString(),
+        new IsEqual<>(
+            new UncheckedText(new TextOf(new Immutable<>(new ListOf<>("a", "b", "c")))).asString()
+        )
+    ).affirm();
+}
+============================================================
+
+
+============================================================
+Round 2 - explanation of update
+============================================================
+1. Identified main change points:
+   - The error indicates that the classes `UncheckedText` and `TextOf` were not recognized, suggesting missing imports in the test file.
+
+2. Corresponding test update strategy:
+   - To resolve the "cannot find symbol" errors, the necessary import statements for `UncheckedText` and `TextOf` from the `org.cactoos.text` package were added to the test file.
+
+3. Specific content description of updates:
+   - Added import statements for `UncheckedText` and `TextOf` at the beginning of the test file to ensure these classes are recognized and can be used in the test function.
+   - The rest of the test function remains unchanged as it correctly reflects the updated behavior of the production function.
+============================================================
+

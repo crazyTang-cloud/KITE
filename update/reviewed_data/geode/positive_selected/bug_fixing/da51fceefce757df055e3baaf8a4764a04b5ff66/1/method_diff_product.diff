@@ -1,0 +1,24 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,18 +1,14 @@
+-  <K> List<ColumnValue> getColumnToValueList(Connection connection, RegionMapping regionMapping,
+-      K key, PdxInstance value, Operation operation) {
+-    String tableName = regionMapping.getRegionToTableName();
+-    TableMetaDataView tableMetaData =
+-        this.tableMetaDataManager.getTableMetaDataView(connection, tableName);
++  <K> List<ColumnValue> getColumnToValueList(TableMetaDataView tableMetaData,
++      RegionMapping regionMapping, K key, PdxInstance value, Operation operation) {
+     String keyColumnName = tableMetaData.getKeyColumnName();
+     ColumnValue keyColumnValue =
+         new ColumnValue(true, keyColumnName, key, tableMetaData.getColumnDataType(keyColumnName));
+ 
+     if (operation.isDestroy() || operation.isGet()) {
+       return Collections.singletonList(keyColumnValue);
+     }
+ 
+-    List<ColumnValue> result =
+-        createColumnValueList(tableMetaData, regionMapping, value, keyColumnName);
++    List<ColumnValue> result = createColumnValueList(tableMetaData, regionMapping, value);
+     result.add(keyColumnValue);
+     return result;
+   }

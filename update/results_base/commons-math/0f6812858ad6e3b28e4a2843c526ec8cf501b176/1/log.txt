@@ -1,0 +1,69 @@
+
+============================================================
+Round 0 - outdated test method
+============================================================
+    public void testTransform() throws MathIllegalArgumentException {
+
+        Line l1 = new Line(new Vector2D(1.0 ,1.0), new Vector2D(4.0 ,1.0), 1.0e-10);
+        Transform<Euclidean2D, Euclidean1D> t1 =
+            Line.getTransform(new AffineTransform(0.0, 0.5, -1.0, 0.0, 1.0, 1.5));
+        Assert.assertEquals(0.5 * FastMath.PI,
+                            ((Line) t1.apply(l1)).getAngle(),
+                            1.0e-10);
+
+        Line l2 = new Line(new Vector2D(0.0, 0.0), new Vector2D(1.0, 1.0), 1.0e-10);
+        Transform<Euclidean2D, Euclidean1D> t2 =
+            Line.getTransform(new AffineTransform(0.0, 0.5, -1.0, 0.0, 1.0, 1.5));
+        Assert.assertEquals(FastMath.atan2(1.0, -2.0),
+                            ((Line) t2.apply(l2)).getAngle(),
+                            1.0e-10);
+
+    }
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+public void testTransform() throws MathIllegalArgumentException {
+
+        Line l1 = new Line(new Vector2D(1.0 ,1.0), new Vector2D(4.0 ,1.0), 1.0e-10);
+        Transform<Euclidean2D, Euclidean1D> t1 =
+            Line.getTransform(0.0, 0.5, -1.0, 0.0, 1.0, 1.5);
+        Assert.assertEquals(0.5 * FastMath.PI,
+                            ((Line) t1.apply(l1)).getAngle(),
+                            1.0e-10);
+
+        Line l2 = new Line(new Vector2D(0.0, 0.0), new Vector2D(1.0, 1.0), 1.0e-10);
+        Transform<Euclidean2D, Euclidean1D> t2 =
+            Line.getTransform(0.0, 0.5, -1.0, 0.0, 1.0, 1.5);
+        Assert.assertEquals(FastMath.atan2(1.0, -2.0),
+                            ((Line) t2.apply(l2)).getAngle(),
+                            1.0e-10);
+
+    }
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+1. Identified main change points:
+   - The production function `getTransform` has changed from accepting an `AffineTransform` object to accepting six double parameters: `cXX`, `cYX`, `cXY`, `cYY`, `cX1`, and `cY1`.
+   - The instantiation of `LineTransform` now uses these six parameters instead of an `AffineTransform`.
+
+2. Corresponding test update strategy:
+   - Update the test function to call `getTransform` with the new set of parameters instead of an `AffineTransform` object.
+   - Ensure that the test cases still verify the expected behavior of the transformation using the new parameters.
+
+3. Specific content description of updates:
+   - The calls to `Line.getTransform` in the test function have been updated to pass the six double parameters directly.
+   - The parameters used in the test cases are consistent with the values previously encapsulated in the `AffineTransform` object, ensuring the test logic remains valid.
+   - The rest of the test function remains unchanged, maintaining the original structure and assertions to verify the transformation results.
+============================================================
+

@@ -1,0 +1,31 @@
+    public void shouldHaveCorrectSourceTopicsForTableFromMergedStream() throws Exception {
+        final String topic1 = "topic-1";
+        final String topic2 = "topic-2";
+        final String topic3 = "topic-3";
+        final KStream<String, String> source1 = builder.stream(null, null, null, null, topic1);
+        final KStream<String, String> source2 = builder.stream(null, null, null, null, topic2);
+        final KStream<String, String> source3 = builder.stream(null, null, null, null, topic3);
+        final KStream<String, String> processedSource1 =
+                source1.mapValues(new ValueMapper<String, String>() {
+                    @Override
+                    public String apply(final String value) {
+                        return value;
+                    }
+                }).filter(new Predicate<String, String>() {
+                    @Override
+                    public boolean test(final String key, final String value) {
+                        return true;
+                    }
+                });
+        final KStream<String, String> processedSource2 = source2.filter(new Predicate<String, String>() {
+            @Override
+            public boolean test(final String key, final String value) {
+                return true;
+            }
+        });
+
+        final KStream<String, String> merged = builder.merge(processedSource1, processedSource2, source3);
+        merged.groupByKey().count("my-table");
+        final Map<String, List<String>> actual = builder.internalTopologyBuilder.stateStoreNameToSourceTopics();
+        assertEquals(Utils.mkList("topic-1", "topic-2", "topic-3"), actual.get("my-table"));
+    }

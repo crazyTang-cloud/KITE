@@ -1,0 +1,37 @@
+diff --git a/src/main/java/org/apache/commons/compress/archivers/sevenz/SevenZArchiveEntry.java b/src/main/java/org/apache/commons/compress/archivers/sevenz/SevenZArchiveEntry.java
+index 7c2b8142fa9..e3e72064203 100644
+--- a/src/main/java/org/apache/commons/compress/archivers/sevenz/SevenZArchiveEntry.java
++++ b/src/main/java/org/apache/commons/compress/archivers/sevenz/SevenZArchiveEntry.java
+@@ -17,6 +17,7 @@
+  */
+ package org.apache.commons.compress.archivers.sevenz;
+ 
++import java.util.Arrays;
+ import java.util.Calendar;
+ import java.util.Collections;
+ import java.util.Date;
+@@ -470,6 +471,24 @@ public void setContentMethods(final Iterable<? extends SevenZMethodConfiguration
+         }
+     }
+ 
++    /**
++     * Sets the (compression) methods to use for entry's content - the
++     * default is LZMA2.
++     *
++     * <p>Currently only {@link SevenZMethod#COPY}, {@link
++     * SevenZMethod#LZMA2}, {@link SevenZMethod#BZIP2} and {@link
++     * SevenZMethod#DEFLATE} are supported when writing archives.</p>
++     *
++     * <p>The methods will be consulted in iteration order to create
++     * the final output.</p>
++     *
++     * @param methods the methods to use for the content
++     * @since 1.22
++     */
++    public void setContentMethods(SevenZMethodConfiguration... methods) {
++        setContentMethods(Arrays.asList(methods));
++    }
++
+     /**
+      * Gets the (compression) methods to use for entry's content - the
+      * default is LZMA2.

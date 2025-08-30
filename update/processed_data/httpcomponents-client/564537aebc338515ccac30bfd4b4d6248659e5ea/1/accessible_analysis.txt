@@ -1,0 +1,235 @@
+--------------------------------------------------
+Block 1:
+Path: File: httpclient5/src/main/java/org/apache/hc/client5/http/impl/ConnectionShutdownException.java
+Content: Status: New file
+Package: org.apache.hc.client5.http.impl
+Class: ConnectionShutdownException
+
+Changed AST nodes:
+  FIELDS:
+    private final static long serialVersionUID [ADD]
+  CONSTRUCTORS:
+    public ConnectionShutdownException() [ADD]
+--------------------------------------------------
+Block 2:
+Path: File: httpclient5/src/main/java/org/apache/hc/client5/http/impl/sync/BasicResponseHandler.java
+Content: Status: New file
+Package: org.apache.hc.client5.http.impl.sync
+Class: BasicResponseHandler
+
+Changed AST nodes:
+  METHODS:
+    public String handleEntity(HttpEntity entity) [ADD]
+    public String handleResponse(ClassicHttpResponse response) [ADD]
+--------------------------------------------------
+Block 3:
+Path: File: httpclient5/src/main/java/org/apache/hc/client5/http/impl/sync/EndpointHolder.java
+Content: Status: New file
+Package: org.apache.hc.client5.http.impl.sync
+Class: EndpointHolder
+
+Changed AST nodes:
+  FIELDS:
+    private final HttpClientConnectionManager manager [ADD]
+    private volatile boolean reusable [ADD]
+    private final ConnectionEndpoint endpoint [ADD]
+    private final Logger log [ADD]
+    private volatile Object state [ADD]
+    private final AtomicBoolean released [ADD]
+    private volatile long validDuration [ADD]
+  CONSTRUCTORS:
+    public EndpointHolder(Logger log, HttpClientConnectionManager manager, ConnectionEndpoint endpoint) [ADD]
+  METHODS:
+    public boolean isReleased() [ADD]
+    public void abortConnection() [ADD]
+    public void releaseConnection() [ADD]
+    public boolean cancel() [ADD]
+    public void markReusable() [ADD]
+    public void setState(Object state) [ADD]
+    public void close() [ADD]
+    private void releaseConnection(boolean reusable) [ADD]
+    public boolean isReusable() [ADD]
+    public void markNonReusable() [ADD]
+    public void setValidFor(long duration, TimeUnit tunit) [ADD]
+--------------------------------------------------
+Block 4:
+Path: File: httpclient5/src/main/java/org/apache/hc/client5/http/impl/sync/HttpClientBuilder.java
+Content: Status: Modified file
+Package: org.apache.hc.client5.http.impl.sync
+Class: HttpClientBuilder
+
+Changed AST nodes:
+  METHODS:
+    private static String split(String s) [DELETE]
+--------------------------------------------------
+Block 5:
+Path: File: httpclient5/src/main/java/org/apache/hc/client5/http/impl/sync/IdleConnectionEvictor.java
+Content: Status: Modified file
+Package: org.apache.hc.client5.http.impl.sync
+Class: IdleConnectionEvictor
+
+Changed AST nodes:
+  FIELDS:
+    private final HttpClientConnectionManager connectionManager [DELETE]
+  CONSTRUCTORS:
+    public IdleConnectionEvictor(ConnPoolControl connectionManager, ThreadFactory threadFactory, long sleepTime, TimeUnit sleepTimeUnit, long maxIdleTime, TimeUnit maxIdleTimeUnit) [ADD]
+    public IdleConnectionEvictor(HttpClientConnectionManager connectionManager, long maxIdleTime, TimeUnit maxIdleTimeUnit) [DELETE]
+    public IdleConnectionEvictor(HttpClientConnectionManager connectionManager, ThreadFactory threadFactory, long sleepTime, TimeUnit sleepTimeUnit, long maxIdleTime, TimeUnit maxIdleTimeUnit) [DELETE]
+    public IdleConnectionEvictor(ConnPoolControl connectionManager, long sleepTime, TimeUnit sleepTimeUnit, long maxIdleTime, TimeUnit maxIdleTimeUnit) [ADD]
+    public IdleConnectionEvictor(ConnPoolControl connectionManager, long maxIdleTime, TimeUnit maxIdleTimeUnit) [ADD]
+    public IdleConnectionEvictor(HttpClientConnectionManager connectionManager, long sleepTime, TimeUnit sleepTimeUnit, long maxIdleTime, TimeUnit maxIdleTimeUnit) [DELETE]
+--------------------------------------------------
+Block 6:
+Path: File: httpclient5/src/main/java/org/apache/hc/client5/http/impl/sync/InternalHttpClient.java
+Content: Status: Modified file
+Package: org.apache.hc.client5.http.impl.sync
+Class: InternalHttpClient
+
+Changed AST nodes:
+  FIELDS:
+    private final HttpClientConnectionManager connManager [DELETE]
+  CONSTRUCTORS:
+    public InternalHttpClient(ClientExecChain execChain, HttpRoutePlanner routePlanner, Lookup cookieSpecRegistry, Lookup authSchemeRegistry, CookieStore cookieStore, CredentialsProvider credentialsProvider, RequestConfig defaultConfig, List closeables) [ADD]
+    public InternalHttpClient(ClientExecChain execChain, HttpClientConnectionManager connManager, HttpRoutePlanner routePlanner, Lookup cookieSpecRegistry, Lookup authSchemeRegistry, CookieStore cookieStore, CredentialsProvider credentialsProvider, RequestConfig defaultConfig, List closeables) [DELETE]
+  METHODS:
+    private HttpRoute determineRoute(HttpHost host, HttpRequest request, HttpContext context) [ADD]
+    private HttpRoute determineRoute(HttpHost target, HttpRequest request, HttpContext context) [DELETE]
+--------------------------------------------------
+Block 7:
+Path: File: httpclient5/src/main/java/org/apache/hc/client5/http/impl/sync/MainClientExec.java
+Content: Status: Modified file
+Package: org.apache.hc.client5.http.impl.sync
+Class: MainClientExec
+
+Changed AST nodes:
+  METHODS:
+    private boolean createTunnelToTarget(HttpClientConnection managedConn, HttpRoute route, HttpRequest request, HttpClientContext context) [DELETE]
+    package void establishRoute(ConnectionEndpoint endpoint, HttpRoute route, HttpRequest request, HttpClientContext context) [ADD]
+    package void establishRoute(HttpClientConnection managedConn, HttpRoute route, HttpRequest request, HttpClientContext context) [DELETE]
+    private boolean createTunnelToTarget(ConnectionEndpoint endpoint, HttpRoute route, HttpRequest request, HttpClientContext context) [ADD]
+--------------------------------------------------
+Block 8:
+Path: File: httpclient5/src/main/java/org/apache/hc/client5/http/impl/sync/ResponseEntityProxy.java
+Content: Status: Modified file
+Package: org.apache.hc.client5.http.impl.sync
+Class: ResponseEntityProxy
+
+Changed AST nodes:
+  FIELDS:
+    private final EndpointHolder endpointHolder [ADD]
+    private final ConnectionHolder connHolder [DELETE]
+  CONSTRUCTORS:
+    package ResponseEntityProxy(HttpEntity entity, ConnectionHolder connHolder) [DELETE]
+    package ResponseEntityProxy(HttpEntity entity, EndpointHolder endpointHolder) [ADD]
+  METHODS:
+    public static void enchance(ClassicHttpResponse response, ConnectionHolder connHolder) [DELETE]
+    public static void enchance(ClassicHttpResponse response, EndpointHolder connHolder) [ADD]
+--------------------------------------------------
+Block 9:
+Path: File: httpclient5/src/main/java/org/apache/hc/client5/http/io/ConnectionEndpoint.java
+Content: Status: New file
+Package: org.apache.hc.client5.http.io
+Class: ConnectionEndpoint
+
+Changed AST nodes:
+  METHODS:
+    public abstract void setSocketTimeout(int timeout) [ADD]
+    public abstract ClassicHttpResponse execute(ClassicHttpRequest request, HttpRequestExecutor executor, HttpContext context) [ADD]
+    public abstract boolean isConnected() [ADD]
+    public abstract void shutdown() [ADD]
+--------------------------------------------------
+Block 10:
+Path: File: httpclient5/src/main/java/org/apache/hc/client5/http/io/HttpClientConnectionManager.java
+Content: Status: Modified file
+Package: org.apache.hc.client5.http.io
+Class: HttpClientConnectionManager
+
+Changed AST nodes:
+  METHODS:
+    package void release(ConnectionEndpoint endpoint, Object newState, long validDuration, TimeUnit timeUnit) [ADD]
+    package void connect(HttpClientConnection conn, HttpRoute route, int connectTimeout, HttpContext context) [DELETE]
+    package ConnectionRequest requestConnection(HttpRoute route, Object state) [DELETE]
+    package void releaseConnection(HttpClientConnection conn, Object newState, long validDuration, TimeUnit timeUnit) [DELETE]
+    package void closeExpired() [DELETE]
+    package void routeComplete(HttpClientConnection conn, HttpRoute route, HttpContext context) [DELETE]
+    package void upgrade(ConnectionEndpoint endpoint, HttpContext context) [ADD]
+    package void shutdown() [DELETE]
+    package void connect(ConnectionEndpoint endpoint, long connectTimeout, TimeUnit timeUnit, HttpContext context) [ADD]
+    package void closeIdle(long idletime, TimeUnit tunit) [DELETE]
+    package LeaseRequest lease(HttpRoute route, Object state) [ADD]
+    package void upgrade(HttpClientConnection conn, HttpRoute route, HttpContext context) [DELETE]
+--------------------------------------------------
+Block 11:
+Path: File: httpclient5/src/main/java/org/apache/hc/client5/http/io/LeaseRequest.java
+Content: Status: New file
+Package: org.apache.hc.client5.http.io
+Class: LeaseRequest
+
+Changed AST nodes:
+  METHODS:
+    package ConnectionEndpoint get(long timeout, TimeUnit tunit) [ADD]
+--------------------------------------------------
+Block 12:
+Path: File: httpclient5/src/test/java/org/apache/hc/client5/http/impl/sync/TestDefaultBackoffStrategy.java
+Content: Status: Modified file
+Package: org.apache.hc.client5.http.impl.sync
+Class: TestDefaultBackoffStrategy
+
+Changed AST nodes:
+  METHODS:
+    public void isABackoffStrategy() [DELETE]
+--------------------------------------------------
+Block 13:
+Path: File: httpclient5/src/test/java/org/apache/hc/client5/http/impl/sync/TestEndpointHolder.java
+Content: Status: New file
+Package: org.apache.hc.client5.http.impl.sync
+Class: TestEndpointHolder
+
+Changed AST nodes:
+  FIELDS:
+    private EndpointHolder connHolder [ADD]
+    private HttpClientConnectionManager mgr [ADD]
+    private ConnectionEndpoint endpoint [ADD]
+    private Logger log [ADD]
+  METHODS:
+    public void testCancell() [ADD]
+    public void testAbortConnectionIOError() [ADD]
+    public void testReleaseConnectionReusable() [ADD]
+    public void testReleaseConnectionNonReusable() [ADD]
+    public void setup() [ADD]
+    public void testAbortConnection() [ADD]
+--------------------------------------------------
+Block 14:
+Path: File: httpclient5/src/test/java/org/apache/hc/client5/http/impl/sync/TestInternalHttpClient.java
+Content: Status: Modified file
+Package: org.apache.hc.client5.http.impl.sync
+Class: TestInternalHttpClient
+
+Changed AST nodes:
+  FIELDS:
+    private HttpClientConnectionManager connManager [DELETE]
+--------------------------------------------------
+Block 15:
+Path: File: httpclient5/src/test/java/org/apache/hc/client5/http/impl/sync/TestMinimalClientExec.java
+Content: Status: Modified file
+Package: org.apache.hc.client5.http.impl.sync
+Class: TestMinimalClientExec
+
+Changed AST nodes:
+  FIELDS:
+    private HttpClientConnection managedConn [DELETE]
+    private ConnectionEndpoint endpoint [ADD]
+    private LeaseRequest connRequest [ADD]
+    private ConnectionRequest connRequest [DELETE]
+--------------------------------------------------
+Block 16:
+Path: File: httpclient5/src/test/java/org/apache/hc/client5/http/impl/sync/TestResponseEntityWrapper.java
+Content: Status: Modified file
+Package: org.apache.hc.client5.http.impl.sync
+Class: TestResponseEntityWrapper
+
+Changed AST nodes:
+  FIELDS:
+    private EndpointHolder endpointHolder [ADD]
+    private ConnectionHolder connHolder [DELETE]
+--------------------------------------------------

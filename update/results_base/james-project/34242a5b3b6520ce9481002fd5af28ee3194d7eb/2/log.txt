@@ -1,0 +1,49 @@
+
+============================================================
+Round 0 - outdated test method
+============================================================
+    public void givenASingleNumberToRangeShouldReturnOneRange() {
+
+        List<MessageRange> ranges = MessageRange.toRanges(Arrays.asList(1L));
+
+        assertThat(ranges).containsExactly(MessageRange.one(1));
+
+    }
+
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+public void givenASingleNumberToRangeShouldReturnOneRange() {
+
+    List<MessageRange> ranges = MessageRange.toRanges(Arrays.asList(MessageUid.of(1L)));
+
+    assertThat(ranges).containsExactly(MessageUid.of(1L).toRange());
+
+}
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+1. Identified main change points:
+   - The production function now uses `MessageUid` instead of `Long` for the `uidsCol` parameter.
+   - The method `MessageRange.one` is replaced with `MessageUid.of(...).toRange()`.
+
+2. Corresponding test update strategy:
+   - Update the test input to use `MessageUid.of(...)` instead of a raw `Long`.
+   - Update the expected result in the assertion to match the new method of creating a `MessageRange` using `MessageUid.of(...).toRange()`.
+
+3. Specific content description of updates:
+   - Changed the input list from `Arrays.asList(1L)` to `Arrays.asList(MessageUid.of(1L))` to match the new parameter type.
+   - Updated the assertion from `MessageRange.one(1)` to `MessageUid.of(1L).toRange()` to reflect the new way of creating a `MessageRange` from a `MessageUid`.
+============================================================
+

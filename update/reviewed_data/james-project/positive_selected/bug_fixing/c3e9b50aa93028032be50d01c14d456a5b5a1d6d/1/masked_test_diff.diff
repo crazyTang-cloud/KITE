@@ -1,0 +1,47 @@
+diff --git a/mailbox/backup/src/test/java/org/apache/james/mailbox/backup/ZipperTest.java b/mailbox/backup/src/test/java/org/apache/james/mailbox/backup/ZipperTest.java
+index 0000000..1111111 100644
+--- a/mailbox/backup/src/test/java/org/apache/james/mailbox/backup/ZipperTest.java
++++ b/mailbox/backup/src/test/java/org/apache/james/mailbox/backup/ZipperTest.java
+ import java.util.List;
+ import java.util.stream.Stream;
+ 
++import org.apache.james.mailbox.model.MessageResult;
++import org.apache.james.mailbox.store.MessageResultImpl;
++import org.junit.jupiter.api.BeforeAll;
+ import org.junit.jupiter.api.BeforeEach;
+ import org.junit.jupiter.api.Test;
+ 
+@@ -60,6 +63,15 @@
+     private Zipper testee;
+     private ByteArrayOutputStream output;
+ 
++    private static MessageResult MESSAGE_RESULT_1;
++    private static MessageResult MESSAGE_RESULT_2;
++
++    @BeforeAll
++    static void beforeAll() throws Exception {
++        MESSAGE_RESULT_1 = new MessageResultImpl(MESSAGE_1);
++        MESSAGE_RESULT_2 = new MessageResultImpl(MESSAGE_2);
++    }
++
+     @BeforeEach
+     void beforeEach() {
+         testee = new Zipper();
+@@ -76,7 +88,7 @@
+ 
+     @Test
+     void archiveShouldWriteOneMessageWhenOne() throws Exception {
+-        testee.archive(NO_MAILBOXES, Stream.of(MESSAGE_1), output);
++        testee.archive(NO_MAILBOXES, Stream.of(new MessageResultImpl(MESSAGE_1)), output);
+ 
+         try (ZipAssert zipAssert = assertThatZip(output)) {
+             zipAssert.containsOnlyEntriesMatching(
+@@ -87,7 +99,7 @@
+ 
+     @Test
+     void archiveShouldWriteTwoMessagesWhenTwo() throws Exception {
+-        testee.archive(NO_MAILBOXES, Stream.of(MESSAGE_1, MESSAGE_2), output);
++        testee.archive(NO_MAILBOXES, Stream.of(MESSAGE_RESULT_1, MESSAGE_RESULT_2), output);
+ 
+         try (ZipAssert zipAssert = assertThatZip(output)) {
+             zipAssert.containsOnlyEntriesMatching(

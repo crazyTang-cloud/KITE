@@ -1,0 +1,17 @@
+    public void testWikipedia() {
+        // this test corresponds to the example from Wikipedia page:
+        // http://en.wikipedia.org/wiki/Hermite_interpolation
+        HermiteInterpolator interpolator = new HermiteInterpolator();
+        interpolator.addSamplePoint(-1, new double[] { 2 }, new double[] { -8 }, new double[] { 56 });
+        interpolator.addSamplePoint( 0, new double[] { 1 }, new double[] {  0 }, new double[] {  0 });
+        interpolator.addSamplePoint( 1, new double[] { 2 }, new double[] {  8 }, new double[] { 56 });
+        for (double x = -1.0; x <= 1.0; x += 0.125) {
+            double x2 = x * x;
+            double x4 = x2 * x2;
+            double x8 = x4 * x4;
+            Assert.assertEquals(x8 + 1, interpolator.value(x)[0], 1.0e-15);
+            Assert.assertEquals(8 * x4 * x2 * x, interpolator.derivative(x)[0], 1.0e-15);
+        }
+        checkPolynomial(new PolynomialFunction(new double[] { 1, 0, 0, 0, 0, 0, 0, 0, 1 }),
+                        interpolator.getPolynomials()[0]);
+    }

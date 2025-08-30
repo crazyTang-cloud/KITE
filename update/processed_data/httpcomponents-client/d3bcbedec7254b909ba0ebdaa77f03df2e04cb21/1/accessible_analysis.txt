@@ -1,0 +1,266 @@
+--------------------------------------------------
+Block 1:
+Path: File: httpclient/src/main/java/org/apache/http/auth/AuthOption.java
+Content: Status: Deleted file
+Package: org.apache.http.auth
+Class: AuthOption
+
+Changed AST nodes:
+  FIELDS:
+    private final Credentials creds [DELETE]
+    private final AuthScheme authScheme [DELETE]
+  CONSTRUCTORS:
+    public AuthOption(AuthScheme authScheme, Credentials creds) [DELETE]
+  METHODS:
+    public Credentials getCredentials() [DELETE]
+    public String toString() [DELETE]
+    public AuthScheme getAuthScheme() [DELETE]
+--------------------------------------------------
+Block 2:
+Path: File: httpclient/src/main/java/org/apache/http/auth/AuthScheme.java
+Content: Status: Modified file
+Package: org.apache.http.auth
+Class: AuthScheme
+
+Changed AST nodes:
+  METHODS:
+    package void processChallenge(ChallengeType challengeType, AuthChallenge authChallenge) [DELETE]
+    package void processChallenge(AuthChallenge authChallenge, HttpContext context) [ADD]
+    package Principal getPrinciple() [ADD]
+    package String getName() [ADD]
+    package boolean isComplete() [DELETE]
+    package String getSchemeName() [DELETE]
+    package String generateAuthResponse(HttpHost host, HttpRequest request, HttpContext context) [ADD]
+    package boolean isResponseReady(HttpHost host, CredentialsProvider credentialsProvider, HttpContext context) [ADD]
+    package boolean isChallengeComplete() [ADD]
+    package Header authenticate(Credentials credentials, HttpRequest request, HttpContext context) [DELETE]
+    package String getParameter(String name) [DELETE]
+--------------------------------------------------
+Block 3:
+Path: File: httpclient/src/main/java/org/apache/http/auth/AuthState.java
+Content: Status: Modified file
+Package: org.apache.http.auth
+Class: AuthState
+
+Changed AST nodes:
+  FIELDS:
+    private Credentials credentials [DELETE]
+  METHODS:
+    public boolean hasAuthOptions() [DELETE]
+    public void update(AuthScheme authScheme) [ADD]
+    public Credentials getCredentials() [DELETE]
+    public void update(AuthScheme authScheme, Credentials credentials) [DELETE]
+--------------------------------------------------
+Block 4:
+Path: File: httpclient/src/main/java/org/apache/http/impl/auth/BasicScheme.java
+Content: Status: Modified file
+Package: org.apache.http.impl.auth
+Class: BasicScheme
+
+Changed AST nodes:
+  FIELDS:
+    private final Map paramMap [ADD]
+    private String username [ADD]
+    private String password [ADD]
+  METHODS:
+    public void initPreemptive(Credentials credentials) [ADD]
+    public String generateAuthResponse(HttpHost host, HttpRequest request, HttpContext context) [ADD]
+    public boolean isChallengeComplete() [ADD]
+    public String toString() [ADD]
+    public Principal getPrinciple() [ADD]
+    public boolean isComplete() [DELETE]
+    public String getRealm() [ADD]
+    public String getSchemeName() [DELETE]
+    public String getName() [ADD]
+    public void processChallenge(AuthChallenge authChallenge, HttpContext context) [ADD]
+    public boolean isResponseReady(HttpHost host, CredentialsProvider credentialsProvider, HttpContext context) [ADD]
+    public void processChallenge(ChallengeType challengeType, AuthChallenge authChallenge) [DELETE]
+    public Header authenticate(Credentials credentials, HttpRequest request, HttpContext context) [DELETE]
+--------------------------------------------------
+Block 5:
+Path: File: httpclient/src/main/java/org/apache/http/impl/auth/DigestScheme.java
+Content: Status: Modified file
+Package: org.apache.http.impl.auth
+Class: DigestScheme
+
+Changed AST nodes:
+  FIELDS:
+    private final Map paramMap [ADD]
+    private String username [ADD]
+    private String password [ADD]
+  METHODS:
+    public void initPreemptive(Credentials credentials, String cnonce, String realm) [ADD]
+    public String generateAuthResponse(HttpHost host, HttpRequest request, HttpContext context) [ADD]
+    public boolean isChallengeComplete() [ADD]
+    public String toString() [ADD]
+    public boolean isComplete() [DELETE]
+    private Header createDigestHeader(Credentials credentials, HttpRequest request) [DELETE]
+    public String getRealm() [ADD]
+    private String createDigestResponse(HttpRequest request) [ADD]
+    public Principal getPrinciple() [ADD]
+    public void overrideParamter(String name, String value) [DELETE]
+    public String getSchemeName() [DELETE]
+    public String getName() [ADD]
+    public void processChallenge(AuthChallenge authChallenge, HttpContext context) [ADD]
+    public boolean isResponseReady(HttpHost host, CredentialsProvider credentialsProvider, HttpContext context) [ADD]
+    public void processChallenge(ChallengeType challengeType, AuthChallenge authChallenge) [DELETE]
+    public Header authenticate(Credentials credentials, HttpRequest request, HttpContext context) [DELETE]
+--------------------------------------------------
+Block 6:
+Path: File: httpclient/src/main/java/org/apache/http/impl/auth/GGSSchemeBase.java
+Content: Status: Modified file
+Package: org.apache.http.impl.auth
+Class: GGSSchemeBase
+
+Changed AST nodes:
+  FIELDS:
+    private String challenge [ADD]
+    private GSSCredential gssCredential [ADD]
+  METHODS:
+    protected abstract byte generateToken(byte input, String authServer) [ADD]
+    public String generateAuthResponse(HttpHost host, HttpRequest request, HttpContext context) [ADD]
+    public String toString() [ADD]
+    public boolean isChallengeComplete() [ADD]
+    public boolean isComplete() [DELETE]
+    public Principal getPrinciple() [ADD]
+    public String getRealm() [ADD]
+    public void processChallenge(AuthChallenge authChallenge, HttpContext context) [ADD]
+    protected abstract byte generateToken(byte input, String authServer, Credentials credentials) [DELETE]
+    public boolean isResponseReady(HttpHost host, CredentialsProvider credentialsProvider, HttpContext context) [ADD]
+    public void processChallenge(ChallengeType challengeType, AuthChallenge authChallenge) [DELETE]
+    public Header authenticate(Credentials credentials, HttpRequest request, HttpContext context) [DELETE]
+    protected byte generateGSSToken(byte input, Oid oid, String authServer, Credentials credentials) [DELETE]
+--------------------------------------------------
+Block 7:
+Path: File: httpclient/src/main/java/org/apache/http/impl/auth/HttpAuthenticator.java
+Content: Status: Modified file
+Package: org.apache.http.impl.auth
+Class: HttpAuthenticator
+
+Changed AST nodes:
+  METHODS:
+    public void addAuthResponse(HttpRequest request, AuthState authState, HttpContext context) [DELETE]
+    public void addAuthResponse(HttpHost host, ChallengeType challengeType, HttpRequest request, AuthState authState, HttpContext context) [ADD]
+    private Header doAuth(AuthScheme authScheme, Credentials creds, HttpRequest request, HttpContext context) [DELETE]
+--------------------------------------------------
+Block 8:
+Path: File: httpclient/src/main/java/org/apache/http/impl/auth/KerberosScheme.java
+Content: Status: Modified file
+Package: org.apache.http.impl.auth
+Class: KerberosScheme
+
+Changed AST nodes:
+  METHODS:
+    public String getSchemeName() [DELETE]
+    protected byte generateToken(byte input, String authServer, Credentials credentials) [DELETE]
+    public String getName() [ADD]
+    protected byte generateToken(byte input, String authServer) [ADD]
+--------------------------------------------------
+Block 9:
+Path: File: httpclient/src/main/java/org/apache/http/impl/auth/NTLMScheme.java
+Content: Status: Modified file
+Package: org.apache.http.impl.auth
+Class: NTLMScheme
+
+Changed AST nodes:
+  FIELDS:
+    private NTCredentials credentials [ADD]
+    private String challenge [ADD]
+  METHODS:
+    public String generateAuthResponse(HttpHost host, HttpRequest request, HttpContext context) [ADD]
+    public String toString() [ADD]
+    public boolean isChallengeComplete() [ADD]
+    public boolean isComplete() [DELETE]
+    public Principal getPrinciple() [ADD]
+    public String getRealm() [ADD]
+    public String getSchemeName() [DELETE]
+    public String getName() [ADD]
+    public void processChallenge(AuthChallenge authChallenge, HttpContext context) [ADD]
+    public boolean isResponseReady(HttpHost host, CredentialsProvider credentialsProvider, HttpContext context) [ADD]
+    public void processChallenge(ChallengeType challengeType, AuthChallenge authChallenge) [DELETE]
+    public Header authenticate(Credentials credentials, HttpRequest request, HttpContext context) [DELETE]
+--------------------------------------------------
+Block 10:
+Path: File: httpclient/src/main/java/org/apache/http/impl/auth/NonStandardAuthScheme.java
+Content: Status: Deleted file
+Package: org.apache.http.impl.auth
+Class: NonStandardAuthScheme
+
+Changed AST nodes:
+  FIELDS:
+    private ChallengeType challengeType [DELETE]
+    private String challenge [DELETE]
+  METHODS:
+    public String toString() [DELETE]
+    protected void update(ChallengeType challengeType, AuthChallenge authChallenge) [DELETE]
+    public String getRealm() [DELETE]
+    public String getParameter(String name) [DELETE]
+    protected String getChallenge() [DELETE]
+    public boolean isProxy() [DELETE]
+--------------------------------------------------
+Block 11:
+Path: File: httpclient/src/main/java/org/apache/http/impl/auth/SPNegoScheme.java
+Content: Status: Modified file
+Package: org.apache.http.impl.auth
+Class: SPNegoScheme
+
+Changed AST nodes:
+  METHODS:
+    public String getSchemeName() [DELETE]
+    protected byte generateToken(byte input, String authServer, Credentials credentials) [DELETE]
+    public String getName() [ADD]
+    protected byte generateToken(byte input, String authServer) [ADD]
+--------------------------------------------------
+Block 12:
+Path: File: httpclient/src/main/java/org/apache/http/impl/auth/StandardAuthScheme.java
+Content: Status: Deleted file
+Package: org.apache.http.impl.auth
+Class: StandardAuthScheme
+
+Changed AST nodes:
+  FIELDS:
+    private ChallengeType challengeType [DELETE]
+    private final Map paramMap [DELETE]
+    private final static long serialVersionUID [DELETE]
+  CONSTRUCTORS:
+    public StandardAuthScheme() [DELETE]
+  METHODS:
+    public String toString() [DELETE]
+    protected void update(ChallengeType challengeType, AuthChallenge authChallenge) [DELETE]
+    public String getRealm() [DELETE]
+    protected Map getParameters() [DELETE]
+    public String getParameter(String name) [DELETE]
+    public boolean isProxy() [DELETE]
+--------------------------------------------------
+Block 13:
+Path: File: httpclient/src/test/java/org/apache/http/impl/auth/TestDigestScheme.java
+Content: Status: Modified file
+Package: org.apache.http.impl.auth
+Class: TestDigestScheme
+
+Changed AST nodes:
+  METHODS:
+    public void testDigestAuthenticationWithMultipleRealms() [DELETE]
+    private static Map parseAuthResponse(Header authResponse) [DELETE]
+    private static Map parseAuthResponse(String authResponse) [ADD]
+--------------------------------------------------
+Block 14:
+Path: File: httpclient/src/test/java/org/apache/http/impl/auth/TestNonStandardHttpScheme.java
+Content: Status: Deleted file
+Package: org.apache.http.impl.auth
+Class: TestNonStandardHttpScheme
+
+Changed AST nodes:
+  METHODS:
+    public void testProcessChallenge() [DELETE]
+--------------------------------------------------
+Block 15:
+Path: File: httpclient/src/test/java/org/apache/http/impl/auth/TestStandardHttpScheme.java
+Content: Status: Deleted file
+Package: org.apache.http.impl.auth
+Class: TestStandardHttpScheme
+
+Changed AST nodes:
+  METHODS:
+    public void testProcessChallenge() [DELETE]
+--------------------------------------------------

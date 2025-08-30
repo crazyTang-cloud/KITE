@@ -1,0 +1,161 @@
+
+============================================================
+Round 0 - outdated test method
+============================================================
+    public void testReleaseEndpointReusable() throws Exception {
+        final HttpClientContext context = HttpClientContext.create();
+
+        Mockito.when(mgr.lease(Mockito.eq(route), Mockito.<Timeout>any(), Mockito.any())).thenReturn(leaseRequest);
+        Mockito.when(leaseRequest.get(
+                Mockito.anyLong(), Mockito.<TimeUnit>any())).thenReturn(connectionEndpoint);
+
+        execRuntime.acquireConnection(route, null, context);
+        Assert.assertTrue(execRuntime.isConnectionAcquired());
+
+        execRuntime.setConnectionState("some state");
+        execRuntime.setConnectionValidFor(TimeValue.ofMillis(100000));
+        execRuntime.markConnectionReusable();
+
+        execRuntime.releaseConnection();
+
+        Assert.assertFalse(execRuntime.isConnectionAcquired());
+
+        Mockito.verify(connectionEndpoint, Mockito.never()).close();
+        Mockito.verify(mgr).release(connectionEndpoint, "some state", TimeValue.ofMillis(100000));
+
+        execRuntime.releaseConnection();
+
+        Mockito.verify(mgr, Mockito.times(1)).release(
+                Mockito.<ConnectionEndpoint>any(),
+                Mockito.any(),
+                Mockito.<TimeValue>any());
+    }
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+public void testReleaseEndpointReusable() throws Exception {
+    final HttpClientContext context = HttpClientContext.create();
+
+    Mockito.when(mgr.lease(Mockito.eq(route), Mockito.<Timeout>any(), Mockito.any())).thenReturn(leaseRequest);
+    Mockito.when(leaseRequest.get(
+            Mockito.anyLong(), Mockito.<TimeUnit>any())).thenReturn(connectionEndpoint);
+
+    execRuntime.acquireConnection(route, null, context);
+    Assert.assertTrue(execRuntime.isConnectionAcquired());
+
+    Object state = "some state";
+    TimeValue validDuration = TimeValue.ofMillis(100000);
+    execRuntime.setConnectionState(state);
+    execRuntime.setConnectionValidFor(validDuration);
+    execRuntime.markConnectionReusable(state, validDuration);
+
+    execRuntime.releaseConnection();
+
+    Assert.assertFalse(execRuntime.isConnectionAcquired());
+
+    Mockito.verify(connectionEndpoint, Mockito.never()).close();
+    Mockito.verify(mgr).release(connectionEndpoint, state, validDuration);
+
+    execRuntime.releaseConnection();
+
+    Mockito.verify(mgr, Mockito.times(1)).release(
+            Mockito.<ConnectionEndpoint>any(),
+            Mockito.any(),
+            Mockito.<TimeValue>any());
+}
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+1. Identified main change points:
+   - The production function `markConnectionReusable` now requires two additional parameters: `state` and `validDuration`.
+   
+2. Corresponding test update strategy:
+   - Update the test function to pass the new required parameters when calling `markConnectionReusable`.
+   - Ensure that the parameters used in the test are consistent with the values expected in the production function.
+
+3. Specific content description of updates:
+   - Introduced two new variables `state` and `validDuration` in the test function to match the new parameters of the production function.
+   - Updated the call to `markConnectionReusable` to include these new parameters.
+   - Adjusted the verification step to check that the `release` method is called with the correct `state` and `validDuration` values.
+============================================================
+
+
+============================================================
+Round 1 - error message
+============================================================
+D:\identification_update\update\repository\httpcomponents-client\httpclient5\src\test\java\org\apache\hc\client5\http\impl\classic\TestInternalExecRuntime.java:211:16
+java: 找不到符号
+  符号:   方法 setConnectionState(java.lang.Object)
+  位置: 类型为org.apache.hc.client5.http.impl.classic.InternalExecRuntime的变量 execRuntime
+D:\identification_update\update\repository\httpcomponents-client\httpclient5\src\test\java\org\apache\hc\client5\http\impl\classic\TestInternalExecRuntime.java:212:16
+java: 找不到符号
+  符号:   方法 setConnectionValidFor(org.apache.hc.core5.util.TimeValue)
+  位置: 类型为org.apache.hc.client5.http.impl.classic.InternalExecRuntime的变量 execRuntime
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 2 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 2 - updated test method
+============================================================
+public void testReleaseEndpointReusable() throws Exception {
+    final HttpClientContext context = HttpClientContext.create();
+
+    Mockito.when(mgr.lease(Mockito.eq(route), Mockito.<Timeout>any(), Mockito.any())).thenReturn(leaseRequest);
+    Mockito.when(leaseRequest.get(
+            Mockito.anyLong(), Mockito.<TimeUnit>any())).thenReturn(connectionEndpoint);
+
+    execRuntime.acquireConnection(route, null, context);
+    Assert.assertTrue(execRuntime.isConnectionAcquired());
+
+    Object state = "some state";
+    TimeValue validDuration = TimeValue.ofMillis(100000);
+    execRuntime.markConnectionReusable(state, validDuration);
+
+    execRuntime.releaseConnection();
+
+    Assert.assertFalse(execRuntime.isConnectionAcquired());
+
+    Mockito.verify(connectionEndpoint, Mockito.never()).close();
+    Mockito.verify(mgr).release(connectionEndpoint, state, validDuration);
+
+    execRuntime.releaseConnection();
+
+    Mockito.verify(mgr, Mockito.times(1)).release(
+            Mockito.<ConnectionEndpoint>any(),
+            Mockito.any(),
+            Mockito.<TimeValue>any());
+}
+============================================================
+
+
+============================================================
+Round 2 - explanation of update
+============================================================
+1. Identified main change points:
+   - The error indicates that the methods `setConnectionState` and `setConnectionValidFor` do not exist for the `execRuntime` object. This suggests that these methods are not part of the `InternalExecRuntime` class.
+
+2. Corresponding test update strategy:
+   - Remove the calls to `setConnectionState` and `setConnectionValidFor` since they are not valid methods for the `execRuntime` object.
+   - Directly pass the `state` and `validDuration` parameters to the `markConnectionReusable` method, which now handles these values internally.
+
+3. Specific content description of updates:
+   - Removed the lines that attempted to call non-existent methods `setConnectionState` and `setConnectionValidFor`.
+   - Updated the call to `markConnectionReusable` to directly include the `state` and `validDuration` parameters, ensuring the test aligns with the updated production function signature.
+============================================================
+

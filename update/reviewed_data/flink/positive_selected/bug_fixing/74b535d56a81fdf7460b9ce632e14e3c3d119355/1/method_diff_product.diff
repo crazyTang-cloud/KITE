@@ -1,0 +1,48 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,20 +1,36 @@
+-	public static Set<Integer> getPortRangeFromString(String rangeDefinition) throws NumberFormatException {
+-		Set<Integer> finalSet = new HashSet<>();
++	public static Iterator<Integer> getPortRangeFromString(String rangeDefinition) throws NumberFormatException {
+ 		final String[] ranges = rangeDefinition.trim().split(",");
++		List<Iterator<Integer>> iterators = new ArrayList<>(ranges.length);
+ 		for(String rawRange: ranges) {
++			Iterator<Integer> rangeIterator = null;
+ 			String range = rawRange.trim();
+ 			int dashIdx = range.indexOf('-');
+ 			if (dashIdx == -1) {
+ 				// only one port in range:
+-				finalSet.add(Integer.valueOf(range));
++				rangeIterator = Iterators.singletonIterator(Integer.valueOf(range));
+ 			} else {
+ 				// evaluate range
+-				int start = Integer.valueOf(range.substring(0, dashIdx));
+-				int end = Integer.valueOf(range.substring(dashIdx+1, range.length()));
+-				for(int i = start; i <= end; i++) {
+-					finalSet.add(i);
+-				}
++				final int start = Integer.valueOf(range.substring(0, dashIdx));
++				final int end = Integer.valueOf(range.substring(dashIdx+1, range.length()));
++				rangeIterator = new Iterator<Integer>() {
++					int i = start;
++					@Override
++					public boolean hasNext() {
++						return i <= end;
++					}
++
++					@Override
++					public Integer next() {
++						return i++;
++					}
++
++					@Override
++					public void remove() {
++						throw new UnsupportedOperationException("Remove not supported");
++					}
++				};
+ 			}
++			iterators.add(rangeIterator);
+ 		}
+-		return finalSet;
++		return Iterators.concat(iterators.iterator());
+ 	}

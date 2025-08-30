@@ -1,0 +1,15 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,9 +1,10 @@
+-    public Flux<Mailbox> listUserMailboxes(String namespace, Username user) {
++    public Flux<Mailbox> listUserMailboxes(String namespace, Username user, ConsistencyChoice consistencyChoice) {
+         return cassandraAsyncExecutor.execute(
+             selectUser.bind()
+                 .setString(NAMESPACE, namespace)
+-                .setString(USER, sanitizeUser(user)))
++                .setString(USER, sanitizeUser(user))
++                .setConsistencyLevel(consistencyChoice.choose(consistenciesConfiguration)))
+             .flatMapMany(cassandraUtils::convertToFlux)
+             .map(this::fromRowToCassandraIdAndPath)
+             .map(FunctionalUtils.toFunction(this::logReadSuccess));
+     }

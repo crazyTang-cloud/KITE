@@ -1,0 +1,19 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,15 +1,15 @@
+-    public HookResult doRcpt(SMTPSession session, MailAddress sender, MailAddress rcpt) {
++    public HookResult doRcpt(SMTPSession session, MaybeSender sender, MailAddress rcpt) {
+         String address = session.getRemoteAddress().getAddress().getHostAddress();
+         if (isBlocked(address, session)) {
+             return HookResult.DENY;
+         } else {
+          
+             if (spamTrapRecips.contains(rcpt.toString().toLowerCase(Locale.US))) {
+         
+                 addIp(address, session);
+             
+                 return HookResult.DENY;
+             }
+         }
+         return HookResult.DECLINED;
+     }

@@ -1,0 +1,2158 @@
+================================================================================
+JAVA FILE COMMIT DIFFERENCE ANALYSIS REPORT
+================================================================================
+Old commit: 0a42d173ef7ae4497439cf52d75d43ef51e46541
+New commit: d323e0d68475e6b04df59bc268df832480e2dc4a
+Scanned file count: 52
+Files with AST changes: 21
+
+============================================================
+File: httpclient5-cache/src/main/java/org/apache/hc/client5/http/cache/HttpCacheEntry.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 9 members
+  Deleted[DELETE]: 4 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.cache
+Class: public class HttpCacheEntry implements MessageHeaders, Serializable
+
+OVERVIEW:
+  Total Fields: 9
+  Total Constructors: 2
+  Total Methods: 19
+    - Public: 18
+    - Private: 1
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final static long serialVersionUID
+  private final static String REQUEST_METHOD_HEADER_NAME
+  private final Date requestDate [DELETE]
+  private final Date responseDate [DELETE]
+  private final int status
+  private final HeaderGroup responseHeaders
+  private final Resource resource
+  private final Map variantMap
+  private final Date date [DELETE]
+
+CONSTRUCTORS:
+  [public HttpCacheEntry(Date requestDate, Date responseDate, int status, Header responseHeaders, Resource resource, Map variantMap)]
+  [public HttpCacheEntry(Date requestDate, Date responseDate, int status, Header responseHeaders, Resource resource)]
+
+PUBLIC METHODS:
+  [public int getStatus()]
+  [public Date getRequestDate()]
+  [public Date getResponseDate()]
+  [public Header getHeaders()]
+  [public Header getFirstHeader(String name)]
+  [public Header getLastHeader(String name)]
+  [public Header getHeaders(String name)]
+  [public boolean containsHeader(String name)]
+  [public int countHeaders(String name)]
+  [public Header getHeader(String name)]
+  [public Iterator headerIterator()]
+  [public Iterator headerIterator(String name)]
+  [public Date getDate()]
+  [public Resource getResource()]
+  [public boolean hasVariants()]
+  [public Map getVariantMap()]
+  [public String getRequestMethod()]
+  [public String toString()]
+
+PRIVATE METHODS:
+  [private Date parseDate()] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.cache
+Class: public class HttpCacheEntry implements MessageHeaders, Serializable
+
+OVERVIEW:
+  Total Fields: 9
+  Total Constructors: 4
+  Total Methods: 22
+    - Public: 21
+    - Private: 1
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final static long serialVersionUID
+  private final static String REQUEST_METHOD_HEADER_NAME
+  private final Instant requestDate [ADD]
+  private final Instant responseDate [ADD]
+  private final int status
+  private final HeaderGroup responseHeaders
+  private final Resource resource
+  private final Map variantMap
+  private final Instant date [ADD]
+
+CONSTRUCTORS:
+  [public HttpCacheEntry(Date requestDate, Date responseDate, int status, Header responseHeaders, Resource resource, Map variantMap)]
+  [public HttpCacheEntry(Instant requestDate, Instant responseDate, int status, Header responseHeaders, Resource resource, Map variantMap)] [ADD]
+  [public HttpCacheEntry(Date requestDate, Date responseDate, int status, Header responseHeaders, Resource resource)]
+  [public HttpCacheEntry(Instant requestDate, Instant responseDate, int status, Header responseHeaders, Resource resource)] [ADD]
+
+PUBLIC METHODS:
+  [public int getStatus()]
+  [public Date getRequestDate()]
+  [public Instant getRequestInstant()] [ADD]
+  [public Date getResponseDate()]
+  [public Instant getResponseInstant()] [ADD]
+  [public Header getHeaders()]
+  [public Header getFirstHeader(String name)]
+  [public Header getLastHeader(String name)]
+  [public Header getHeaders(String name)]
+  [public boolean containsHeader(String name)]
+  [public int countHeaders(String name)]
+  [public Header getHeader(String name)]
+  [public Iterator headerIterator()]
+  [public Iterator headerIterator(String name)]
+  [public Date getDate()]
+  [public Instant getInstant()] [ADD]
+  [public Resource getResource()]
+  [public boolean hasVariants()]
+  [public Map getVariantMap()]
+  [public String getRequestMethod()]
+  [public String toString()]
+
+PRIVATE METHODS:
+  [private Instant parseDate()] [ADD]
+
+
+============================================================
+File: httpclient5-cache/src/main/java/org/apache/hc/client5/http/impl/cache/BasicHttpAsyncCache.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 3 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cache
+Class: class BasicHttpAsyncCache implements HttpAsyncCache
+
+OVERVIEW:
+  Total Fields: 5
+  Total Constructors: 3
+  Total Methods: 13
+    - Public: 10
+    - Private: 0
+    - Protected: 0
+    - Package: 3
+
+FIELDS:
+  private final static Logger LOG
+  private final CacheUpdateHandler cacheUpdateHandler
+  private final CacheKeyGenerator cacheKeyGenerator
+  private final HttpAsyncCacheInvalidator cacheInvalidator
+  private final HttpAsyncCacheStorage storage
+
+CONSTRUCTORS:
+  [public BasicHttpAsyncCache(ResourceFactory resourceFactory, HttpAsyncCacheStorage storage, CacheKeyGenerator cacheKeyGenerator, HttpAsyncCacheInvalidator cacheInvalidator)]
+  [public BasicHttpAsyncCache(ResourceFactory resourceFactory, HttpAsyncCacheStorage storage, CacheKeyGenerator cacheKeyGenerator)]
+  [public BasicHttpAsyncCache(ResourceFactory resourceFactory, HttpAsyncCacheStorage storage)]
+
+PUBLIC METHODS:
+  [public String generateKey(HttpHost host, HttpRequest request, HttpCacheEntry cacheEntry)]
+  [public Cancellable flushCacheEntriesFor(HttpHost host, HttpRequest request, FutureCallback callback)]
+  [public Cancellable flushCacheEntriesInvalidatedByRequest(HttpHost host, HttpRequest request, FutureCallback callback)]
+  [public Cancellable flushCacheEntriesInvalidatedByExchange(HttpHost host, HttpRequest request, HttpResponse response, FutureCallback callback)]
+  [public Cancellable reuseVariantEntryFor(HttpHost host, HttpRequest request, Variant variant, FutureCallback callback)]
+  [public Cancellable updateCacheEntry(HttpHost host, HttpRequest request, HttpCacheEntry stale, HttpResponse originResponse, Date requestSent, Date responseReceived, FutureCallback callback)] [DELETE]
+  [public Cancellable updateVariantCacheEntry(HttpHost host, HttpRequest request, HttpResponse originResponse, Variant variant, Date requestSent, Date responseReceived, FutureCallback callback)] [DELETE]
+  [public Cancellable createCacheEntry(HttpHost host, HttpRequest request, HttpResponse originResponse, ByteArrayBuffer content, Date requestSent, Date responseReceived, FutureCallback callback)] [DELETE]
+  [public Cancellable getCacheEntry(HttpHost host, HttpRequest request, FutureCallback callback)]
+  [public Cancellable getVariantCacheEntriesWithEtags(HttpHost host, HttpRequest request, FutureCallback callback)]
+
+PACKAGE METHODS:
+  [package Cancellable storeInCache(String cacheKey, HttpHost host, HttpRequest request, HttpCacheEntry entry, FutureCallback callback)]
+  [package Cancellable storeEntry(String cacheKey, HttpCacheEntry entry, FutureCallback callback)]
+  [package Cancellable storeVariantEntry(String cacheKey, HttpHost host, HttpRequest req, HttpCacheEntry entry, FutureCallback callback)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cache
+Class: class BasicHttpAsyncCache implements HttpAsyncCache
+
+OVERVIEW:
+  Total Fields: 5
+  Total Constructors: 3
+  Total Methods: 13
+    - Public: 10
+    - Private: 0
+    - Protected: 0
+    - Package: 3
+
+FIELDS:
+  private final static Logger LOG
+  private final CacheUpdateHandler cacheUpdateHandler
+  private final CacheKeyGenerator cacheKeyGenerator
+  private final HttpAsyncCacheInvalidator cacheInvalidator
+  private final HttpAsyncCacheStorage storage
+
+CONSTRUCTORS:
+  [public BasicHttpAsyncCache(ResourceFactory resourceFactory, HttpAsyncCacheStorage storage, CacheKeyGenerator cacheKeyGenerator, HttpAsyncCacheInvalidator cacheInvalidator)]
+  [public BasicHttpAsyncCache(ResourceFactory resourceFactory, HttpAsyncCacheStorage storage, CacheKeyGenerator cacheKeyGenerator)]
+  [public BasicHttpAsyncCache(ResourceFactory resourceFactory, HttpAsyncCacheStorage storage)]
+
+PUBLIC METHODS:
+  [public String generateKey(HttpHost host, HttpRequest request, HttpCacheEntry cacheEntry)]
+  [public Cancellable flushCacheEntriesFor(HttpHost host, HttpRequest request, FutureCallback callback)]
+  [public Cancellable flushCacheEntriesInvalidatedByRequest(HttpHost host, HttpRequest request, FutureCallback callback)]
+  [public Cancellable flushCacheEntriesInvalidatedByExchange(HttpHost host, HttpRequest request, HttpResponse response, FutureCallback callback)]
+  [public Cancellable reuseVariantEntryFor(HttpHost host, HttpRequest request, Variant variant, FutureCallback callback)]
+  [public Cancellable updateCacheEntry(HttpHost host, HttpRequest request, HttpCacheEntry stale, HttpResponse originResponse, Instant requestSent, Instant responseReceived, FutureCallback callback)] [ADD]
+  [public Cancellable updateVariantCacheEntry(HttpHost host, HttpRequest request, HttpResponse originResponse, Variant variant, Instant requestSent, Instant responseReceived, FutureCallback callback)] [ADD]
+  [public Cancellable createCacheEntry(HttpHost host, HttpRequest request, HttpResponse originResponse, ByteArrayBuffer content, Instant requestSent, Instant responseReceived, FutureCallback callback)] [ADD]
+  [public Cancellable getCacheEntry(HttpHost host, HttpRequest request, FutureCallback callback)]
+  [public Cancellable getVariantCacheEntriesWithEtags(HttpHost host, HttpRequest request, FutureCallback callback)]
+
+PACKAGE METHODS:
+  [package Cancellable storeInCache(String cacheKey, HttpHost host, HttpRequest request, HttpCacheEntry entry, FutureCallback callback)]
+  [package Cancellable storeEntry(String cacheKey, HttpCacheEntry entry, FutureCallback callback)]
+  [package Cancellable storeVariantEntry(String cacheKey, HttpHost host, HttpRequest req, HttpCacheEntry entry, FutureCallback callback)]
+
+
+============================================================
+File: httpclient5-cache/src/main/java/org/apache/hc/client5/http/impl/cache/BasicHttpCache.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 3 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cache
+Class: class BasicHttpCache implements HttpCache
+
+OVERVIEW:
+  Total Fields: 5
+  Total Constructors: 5
+  Total Methods: 13
+    - Public: 10
+    - Private: 0
+    - Protected: 0
+    - Package: 3
+
+FIELDS:
+  private final static Logger LOG
+  private final CacheUpdateHandler cacheUpdateHandler
+  private final CacheKeyGenerator cacheKeyGenerator
+  private final HttpCacheInvalidator cacheInvalidator
+  private final HttpCacheStorage storage
+
+CONSTRUCTORS:
+  [public BasicHttpCache(ResourceFactory resourceFactory, HttpCacheStorage storage, CacheKeyGenerator cacheKeyGenerator, HttpCacheInvalidator cacheInvalidator)]
+  [public BasicHttpCache(ResourceFactory resourceFactory, HttpCacheStorage storage, CacheKeyGenerator cacheKeyGenerator)]
+  [public BasicHttpCache(ResourceFactory resourceFactory, HttpCacheStorage storage)]
+  [public BasicHttpCache(CacheConfig config)]
+  [public BasicHttpCache()]
+
+PUBLIC METHODS:
+  [public String generateKey(HttpHost host, HttpRequest request, HttpCacheEntry cacheEntry)]
+  [public void flushCacheEntriesFor(HttpHost host, HttpRequest request)]
+  [public void flushCacheEntriesInvalidatedByRequest(HttpHost host, HttpRequest request)]
+  [public void flushCacheEntriesInvalidatedByExchange(HttpHost host, HttpRequest request, HttpResponse response)]
+  [public void reuseVariantEntryFor(HttpHost host, HttpRequest request, Variant variant)]
+  [public HttpCacheEntry updateCacheEntry(HttpHost host, HttpRequest request, HttpCacheEntry stale, HttpResponse originResponse, Date requestSent, Date responseReceived)] [DELETE]
+  [public HttpCacheEntry updateVariantCacheEntry(HttpHost host, HttpRequest request, HttpResponse originResponse, Variant variant, Date requestSent, Date responseReceived)] [DELETE]
+  [public HttpCacheEntry createCacheEntry(HttpHost host, HttpRequest request, HttpResponse originResponse, ByteArrayBuffer content, Date requestSent, Date responseReceived)] [DELETE]
+  [public HttpCacheEntry getCacheEntry(HttpHost host, HttpRequest request)]
+  [public Map getVariantCacheEntriesWithEtags(HttpHost host, HttpRequest request)]
+
+PACKAGE METHODS:
+  [package void storeInCache(String cacheKey, HttpHost host, HttpRequest request, HttpCacheEntry entry)]
+  [package void storeEntry(String cacheKey, HttpCacheEntry entry)]
+  [package void storeVariantEntry(String cacheKey, HttpHost host, HttpRequest req, HttpCacheEntry entry)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cache
+Class: class BasicHttpCache implements HttpCache
+
+OVERVIEW:
+  Total Fields: 5
+  Total Constructors: 5
+  Total Methods: 13
+    - Public: 10
+    - Private: 0
+    - Protected: 0
+    - Package: 3
+
+FIELDS:
+  private final static Logger LOG
+  private final CacheUpdateHandler cacheUpdateHandler
+  private final CacheKeyGenerator cacheKeyGenerator
+  private final HttpCacheInvalidator cacheInvalidator
+  private final HttpCacheStorage storage
+
+CONSTRUCTORS:
+  [public BasicHttpCache(ResourceFactory resourceFactory, HttpCacheStorage storage, CacheKeyGenerator cacheKeyGenerator, HttpCacheInvalidator cacheInvalidator)]
+  [public BasicHttpCache(ResourceFactory resourceFactory, HttpCacheStorage storage, CacheKeyGenerator cacheKeyGenerator)]
+  [public BasicHttpCache(ResourceFactory resourceFactory, HttpCacheStorage storage)]
+  [public BasicHttpCache(CacheConfig config)]
+  [public BasicHttpCache()]
+
+PUBLIC METHODS:
+  [public String generateKey(HttpHost host, HttpRequest request, HttpCacheEntry cacheEntry)]
+  [public void flushCacheEntriesFor(HttpHost host, HttpRequest request)]
+  [public void flushCacheEntriesInvalidatedByRequest(HttpHost host, HttpRequest request)]
+  [public void flushCacheEntriesInvalidatedByExchange(HttpHost host, HttpRequest request, HttpResponse response)]
+  [public void reuseVariantEntryFor(HttpHost host, HttpRequest request, Variant variant)]
+  [public HttpCacheEntry updateCacheEntry(HttpHost host, HttpRequest request, HttpCacheEntry stale, HttpResponse originResponse, Instant requestSent, Instant responseReceived)] [ADD]
+  [public HttpCacheEntry updateVariantCacheEntry(HttpHost host, HttpRequest request, HttpResponse originResponse, Variant variant, Instant requestSent, Instant responseReceived)] [ADD]
+  [public HttpCacheEntry createCacheEntry(HttpHost host, HttpRequest request, HttpResponse originResponse, ByteArrayBuffer content, Instant requestSent, Instant responseReceived)] [ADD]
+  [public HttpCacheEntry getCacheEntry(HttpHost host, HttpRequest request)]
+  [public Map getVariantCacheEntriesWithEtags(HttpHost host, HttpRequest request)]
+
+PACKAGE METHODS:
+  [package void storeInCache(String cacheKey, HttpHost host, HttpRequest request, HttpCacheEntry entry)]
+  [package void storeEntry(String cacheKey, HttpCacheEntry entry)]
+  [package void storeVariantEntry(String cacheKey, HttpHost host, HttpRequest req, HttpCacheEntry entry)]
+
+
+============================================================
+File: httpclient5-cache/src/main/java/org/apache/hc/client5/http/impl/cache/CacheUpdateHandler.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 2 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cache
+Class: class CacheUpdateHandler
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 2
+  Total Methods: 4
+    - Public: 3
+    - Private: 1
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final ResourceFactory resourceFactory
+
+CONSTRUCTORS:
+  [package CacheUpdateHandler()]
+  [package CacheUpdateHandler(ResourceFactory resourceFactory)]
+
+PUBLIC METHODS:
+  [public HttpCacheEntry createCacheEntry(HttpRequest request, HttpResponse originResponse, ByteArrayBuffer content, Date requestSent, Date responseReceived)] [DELETE]
+  [public HttpCacheEntry updateCacheEntry(String requestId, HttpCacheEntry entry, Date requestDate, Date responseDate, HttpResponse response)] [DELETE]
+  [public HttpCacheEntry updateParentCacheEntry(String requestId, HttpCacheEntry existing, HttpCacheEntry entry, String variantKey, String variantCacheKey)]
+
+PRIVATE METHODS:
+  [private Header mergeHeaders(HttpCacheEntry entry, HttpResponse response)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cache
+Class: class CacheUpdateHandler
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 2
+  Total Methods: 4
+    - Public: 3
+    - Private: 1
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final ResourceFactory resourceFactory
+
+CONSTRUCTORS:
+  [package CacheUpdateHandler()]
+  [package CacheUpdateHandler(ResourceFactory resourceFactory)]
+
+PUBLIC METHODS:
+  [public HttpCacheEntry createCacheEntry(HttpRequest request, HttpResponse originResponse, ByteArrayBuffer content, Instant requestSent, Instant responseReceived)] [ADD]
+  [public HttpCacheEntry updateCacheEntry(String requestId, HttpCacheEntry entry, Instant requestDate, Instant responseDate, HttpResponse response)] [ADD]
+  [public HttpCacheEntry updateParentCacheEntry(String requestId, HttpCacheEntry existing, HttpCacheEntry entry, String variantKey, String variantCacheKey)]
+
+PRIVATE METHODS:
+  [private Header mergeHeaders(HttpCacheEntry entry, HttpResponse response)]
+
+
+============================================================
+File: httpclient5-cache/src/main/java/org/apache/hc/client5/http/impl/cache/CacheValidityPolicy.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 7 members
+  Deleted[DELETE]: 7 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cache
+Class: class CacheValidityPolicy
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 1
+  Total Methods: 21
+    - Public: 12
+    - Private: 1
+    - Protected: 8
+    - Package: 0
+
+FIELDS:
+  public final static TimeValue MAX_AGE
+
+CONSTRUCTORS:
+  [package CacheValidityPolicy()]
+
+PUBLIC METHODS:
+  [public TimeValue getCurrentAge(HttpCacheEntry entry, Date now)] [DELETE]
+  [public TimeValue getFreshnessLifetime(HttpCacheEntry entry)]
+  [public boolean isResponseFresh(HttpCacheEntry entry, Date now)] [DELETE]
+  [public boolean isResponseHeuristicallyFresh(HttpCacheEntry entry, Date now, float coefficient, TimeValue defaultLifetime)] [DELETE]
+  [public TimeValue getHeuristicFreshnessLifetime(HttpCacheEntry entry, float coefficient, TimeValue defaultLifetime)]
+  [public boolean isRevalidatable(HttpCacheEntry entry)]
+  [public boolean mustRevalidate(HttpCacheEntry entry)]
+  [public boolean proxyRevalidate(HttpCacheEntry entry)]
+  [public boolean mayReturnStaleWhileRevalidating(HttpCacheEntry entry, Date now)] [DELETE]
+  [public boolean mayReturnStaleIfError(HttpRequest request, HttpCacheEntry entry, Date now)] [DELETE]
+  [public boolean hasCacheControlDirective(HttpCacheEntry entry, String directive)]
+  [public TimeValue getStaleness(HttpCacheEntry entry, Date now)] [DELETE]
+
+PROTECTED METHODS:
+  [protected boolean contentLengthHeaderMatchesActualLength(HttpCacheEntry entry)]
+  [protected TimeValue getApparentAge(HttpCacheEntry entry)]
+  [protected long getAgeValue(HttpCacheEntry entry)]
+  [protected TimeValue getCorrectedReceivedAge(HttpCacheEntry entry)]
+  [protected TimeValue getResponseDelay(HttpCacheEntry entry)]
+  [protected TimeValue getCorrectedInitialAge(HttpCacheEntry entry)]
+  [protected TimeValue getResidentTime(HttpCacheEntry entry, Date now)] [DELETE]
+  [protected long getMaxAge(HttpCacheEntry entry)]
+
+PRIVATE METHODS:
+  [private boolean mayReturnStaleIfError(MessageHeaders headers, String name, TimeValue staleness)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cache
+Class: class CacheValidityPolicy
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 1
+  Total Methods: 21
+    - Public: 12
+    - Private: 1
+    - Protected: 8
+    - Package: 0
+
+FIELDS:
+  public final static TimeValue MAX_AGE
+
+CONSTRUCTORS:
+  [package CacheValidityPolicy()]
+
+PUBLIC METHODS:
+  [public TimeValue getCurrentAge(HttpCacheEntry entry, Instant now)] [ADD]
+  [public TimeValue getFreshnessLifetime(HttpCacheEntry entry)]
+  [public boolean isResponseFresh(HttpCacheEntry entry, Instant now)] [ADD]
+  [public boolean isResponseHeuristicallyFresh(HttpCacheEntry entry, Instant now, float coefficient, TimeValue defaultLifetime)] [ADD]
+  [public TimeValue getHeuristicFreshnessLifetime(HttpCacheEntry entry, float coefficient, TimeValue defaultLifetime)]
+  [public boolean isRevalidatable(HttpCacheEntry entry)]
+  [public boolean mustRevalidate(HttpCacheEntry entry)]
+  [public boolean proxyRevalidate(HttpCacheEntry entry)]
+  [public boolean mayReturnStaleWhileRevalidating(HttpCacheEntry entry, Instant now)] [ADD]
+  [public boolean mayReturnStaleIfError(HttpRequest request, HttpCacheEntry entry, Instant now)] [ADD]
+  [public boolean hasCacheControlDirective(HttpCacheEntry entry, String directive)]
+  [public TimeValue getStaleness(HttpCacheEntry entry, Instant now)] [ADD]
+
+PROTECTED METHODS:
+  [protected boolean contentLengthHeaderMatchesActualLength(HttpCacheEntry entry)]
+  [protected TimeValue getApparentAge(HttpCacheEntry entry)]
+  [protected long getAgeValue(HttpCacheEntry entry)]
+  [protected TimeValue getCorrectedReceivedAge(HttpCacheEntry entry)]
+  [protected TimeValue getResponseDelay(HttpCacheEntry entry)]
+  [protected TimeValue getCorrectedInitialAge(HttpCacheEntry entry)]
+  [protected TimeValue getResidentTime(HttpCacheEntry entry, Instant now)] [ADD]
+  [protected long getMaxAge(HttpCacheEntry entry)]
+
+PRIVATE METHODS:
+  [private boolean mayReturnStaleIfError(MessageHeaders headers, String name, TimeValue staleness)]
+
+
+============================================================
+File: httpclient5-cache/src/main/java/org/apache/hc/client5/http/impl/cache/CachedResponseSuitabilityChecker.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 3 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cache
+Class: class CachedResponseSuitabilityChecker
+
+OVERVIEW:
+  Total Fields: 6
+  Total Constructors: 2
+  Total Methods: 16
+    - Public: 3
+    - Private: 13
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final static Logger LOG
+  private final boolean sharedCache
+  private final boolean useHeuristicCaching
+  private final float heuristicCoefficient
+  private final TimeValue heuristicDefaultLifetime
+  private final CacheValidityPolicy validityStrategy
+
+CONSTRUCTORS:
+  [package CachedResponseSuitabilityChecker(CacheValidityPolicy validityStrategy, CacheConfig config)]
+  [package CachedResponseSuitabilityChecker(CacheConfig config)]
+
+PUBLIC METHODS:
+  [public boolean canCachedResponseBeUsed(HttpHost host, HttpRequest request, HttpCacheEntry entry, Date now)] [DELETE]
+  [public boolean isConditional(HttpRequest request)]
+  [public boolean allConditionalsMatch(HttpRequest request, HttpCacheEntry entry, Date now)] [DELETE]
+
+PRIVATE METHODS:
+  [private boolean isFreshEnough(HttpCacheEntry entry, HttpRequest request, Date now)] [DELETE]
+  [private boolean originInsistsOnFreshness(HttpCacheEntry entry)]
+  [private long getMaxStale(HttpRequest request)]
+  [private boolean isGet(HttpRequest request)]
+  [private boolean entryIsNotA204Response(HttpCacheEntry entry)]
+  [private boolean cacheEntryDoesNotContainMethodAndEntity(HttpCacheEntry entry)]
+  [private boolean hasUnsupportedCacheEntryForGet(HttpRequest request, HttpCacheEntry entry)]
+  [private boolean hasUnsupportedConditionalHeaders(HttpRequest request)]
+  [private boolean hasSupportedEtagValidator(HttpRequest request)]
+  [private boolean hasSupportedLastModifiedValidator(HttpRequest request)]
+  [private boolean etagValidatorMatches(HttpRequest request, HttpCacheEntry entry)]
+  [private boolean lastModifiedValidatorMatches(HttpRequest request, HttpCacheEntry entry, Instant now)]
+  [private boolean hasValidDateField(HttpRequest request, String headerName)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cache
+Class: class CachedResponseSuitabilityChecker
+
+OVERVIEW:
+  Total Fields: 6
+  Total Constructors: 2
+  Total Methods: 16
+    - Public: 3
+    - Private: 13
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final static Logger LOG
+  private final boolean sharedCache
+  private final boolean useHeuristicCaching
+  private final float heuristicCoefficient
+  private final TimeValue heuristicDefaultLifetime
+  private final CacheValidityPolicy validityStrategy
+
+CONSTRUCTORS:
+  [package CachedResponseSuitabilityChecker(CacheValidityPolicy validityStrategy, CacheConfig config)]
+  [package CachedResponseSuitabilityChecker(CacheConfig config)]
+
+PUBLIC METHODS:
+  [public boolean canCachedResponseBeUsed(HttpHost host, HttpRequest request, HttpCacheEntry entry, Instant now)] [ADD]
+  [public boolean isConditional(HttpRequest request)]
+  [public boolean allConditionalsMatch(HttpRequest request, HttpCacheEntry entry, Instant now)] [ADD]
+
+PRIVATE METHODS:
+  [private boolean isFreshEnough(HttpCacheEntry entry, HttpRequest request, Instant now)] [ADD]
+  [private boolean originInsistsOnFreshness(HttpCacheEntry entry)]
+  [private long getMaxStale(HttpRequest request)]
+  [private boolean isGet(HttpRequest request)]
+  [private boolean entryIsNotA204Response(HttpCacheEntry entry)]
+  [private boolean cacheEntryDoesNotContainMethodAndEntity(HttpCacheEntry entry)]
+  [private boolean hasUnsupportedCacheEntryForGet(HttpRequest request, HttpCacheEntry entry)]
+  [private boolean hasUnsupportedConditionalHeaders(HttpRequest request)]
+  [private boolean hasSupportedEtagValidator(HttpRequest request)]
+  [private boolean hasSupportedLastModifiedValidator(HttpRequest request)]
+  [private boolean etagValidatorMatches(HttpRequest request, HttpCacheEntry entry)]
+  [private boolean lastModifiedValidatorMatches(HttpRequest request, HttpCacheEntry entry, Instant now)]
+  [private boolean hasValidDateField(HttpRequest request, String headerName)]
+
+
+============================================================
+File: httpclient5-cache/src/main/java/org/apache/hc/client5/http/impl/cache/CachingExec.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 2 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cache
+Class: class CachingExec extends CachingExecBase implements ExecChainHandler
+
+OVERVIEW:
+  Total Fields: 4
+  Total Constructors: 4
+  Total Methods: 9
+    - Public: 1
+    - Private: 3
+    - Protected: 0
+    - Package: 5
+
+FIELDS:
+  private final HttpCache responseCache
+  private final DefaultCacheRevalidator cacheRevalidator
+  private final ConditionalRequestBuilder conditionalRequestBuilder
+  private final static Logger LOG
+
+CONSTRUCTORS:
+  [package CachingExec(HttpCache cache, DefaultCacheRevalidator cacheRevalidator, CacheConfig config)]
+  [package CachingExec(HttpCache responseCache, CacheValidityPolicy validityPolicy, ResponseCachingPolicy responseCachingPolicy, CachedHttpResponseGenerator responseGenerator, CacheableRequestPolicy cacheableRequestPolicy, CachedResponseSuitabilityChecker suitabilityChecker, ResponseProtocolCompliance responseCompliance, RequestProtocolCompliance requestCompliance, DefaultCacheRevalidator cacheRevalidator, ConditionalRequestBuilder conditionalRequestBuilder, CacheConfig config)]
+  [package CachingExec(HttpCache cache, ScheduledExecutorService executorService, SchedulingStrategy schedulingStrategy, CacheConfig config)]
+  [package CachingExec(ResourceFactory resourceFactory, HttpCacheStorage storage, ScheduledExecutorService executorService, SchedulingStrategy schedulingStrategy, CacheConfig config)]
+
+PUBLIC METHODS:
+  [public ClassicHttpResponse execute(ClassicHttpRequest request, ExecChain scope, ExecChain chain)]
+
+PACKAGE METHODS:
+  [package ClassicHttpResponse callBackend(HttpHost target, ClassicHttpRequest request, ExecChain scope, ExecChain chain)]
+  [package ClassicHttpResponse revalidateCacheEntry(HttpHost target, ClassicHttpRequest request, ExecChain scope, ExecChain chain, HttpCacheEntry cacheEntry)]
+  [package ClassicHttpResponse handleBackendResponse(HttpHost target, ClassicHttpRequest request, ExecChain scope, Date requestDate, Date responseDate, ClassicHttpResponse backendResponse)] [DELETE]
+  [package ClassicHttpResponse cacheAndReturnResponse(HttpHost target, HttpRequest request, ClassicHttpResponse backendResponse, ExecChain scope, Date requestSent, Date responseReceived)] [DELETE]
+  [package ClassicHttpResponse negotiateResponseFromVariants(HttpHost target, ClassicHttpRequest request, ExecChain scope, ExecChain chain, Map variants)]
+
+PRIVATE METHODS:
+  [private static ClassicHttpResponse convert(SimpleHttpResponse cacheResponse, ExecChain scope)]
+  [private ClassicHttpResponse handleCacheHit(HttpHost target, ClassicHttpRequest request, ExecChain scope, ExecChain chain, HttpCacheEntry entry)]
+  [private ClassicHttpResponse handleCacheMiss(HttpHost target, ClassicHttpRequest request, ExecChain scope, ExecChain chain)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cache
+Class: class CachingExec extends CachingExecBase implements ExecChainHandler
+
+OVERVIEW:
+  Total Fields: 4
+  Total Constructors: 4
+  Total Methods: 9
+    - Public: 1
+    - Private: 3
+    - Protected: 0
+    - Package: 5
+
+FIELDS:
+  private final HttpCache responseCache
+  private final DefaultCacheRevalidator cacheRevalidator
+  private final ConditionalRequestBuilder conditionalRequestBuilder
+  private final static Logger LOG
+
+CONSTRUCTORS:
+  [package CachingExec(HttpCache cache, DefaultCacheRevalidator cacheRevalidator, CacheConfig config)]
+  [package CachingExec(HttpCache responseCache, CacheValidityPolicy validityPolicy, ResponseCachingPolicy responseCachingPolicy, CachedHttpResponseGenerator responseGenerator, CacheableRequestPolicy cacheableRequestPolicy, CachedResponseSuitabilityChecker suitabilityChecker, ResponseProtocolCompliance responseCompliance, RequestProtocolCompliance requestCompliance, DefaultCacheRevalidator cacheRevalidator, ConditionalRequestBuilder conditionalRequestBuilder, CacheConfig config)]
+  [package CachingExec(HttpCache cache, ScheduledExecutorService executorService, SchedulingStrategy schedulingStrategy, CacheConfig config)]
+  [package CachingExec(ResourceFactory resourceFactory, HttpCacheStorage storage, ScheduledExecutorService executorService, SchedulingStrategy schedulingStrategy, CacheConfig config)]
+
+PUBLIC METHODS:
+  [public ClassicHttpResponse execute(ClassicHttpRequest request, ExecChain scope, ExecChain chain)]
+
+PACKAGE METHODS:
+  [package ClassicHttpResponse callBackend(HttpHost target, ClassicHttpRequest request, ExecChain scope, ExecChain chain)]
+  [package ClassicHttpResponse revalidateCacheEntry(HttpHost target, ClassicHttpRequest request, ExecChain scope, ExecChain chain, HttpCacheEntry cacheEntry)]
+  [package ClassicHttpResponse handleBackendResponse(HttpHost target, ClassicHttpRequest request, ExecChain scope, Instant requestDate, Instant responseDate, ClassicHttpResponse backendResponse)] [ADD]
+  [package ClassicHttpResponse cacheAndReturnResponse(HttpHost target, HttpRequest request, ClassicHttpResponse backendResponse, ExecChain scope, Instant requestSent, Instant responseReceived)] [ADD]
+  [package ClassicHttpResponse negotiateResponseFromVariants(HttpHost target, ClassicHttpRequest request, ExecChain scope, ExecChain chain, Map variants)]
+
+PRIVATE METHODS:
+  [private static ClassicHttpResponse convert(SimpleHttpResponse cacheResponse, ExecChain scope)]
+  [private ClassicHttpResponse handleCacheHit(HttpHost target, ClassicHttpRequest request, ExecChain scope, ExecChain chain, HttpCacheEntry entry)]
+  [private ClassicHttpResponse handleCacheMiss(HttpHost target, ClassicHttpRequest request, ExecChain scope, ExecChain chain)]
+
+
+============================================================
+File: httpclient5-cache/src/main/java/org/apache/hc/client5/http/impl/cache/CachingExecBase.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 5 members
+  Deleted[DELETE]: 5 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cache
+Class: public class CachingExecBase
+
+OVERVIEW:
+  Total Fields: 14
+  Total Constructors: 2
+  Total Methods: 24
+    - Public: 3
+    - Private: 0
+    - Protected: 0
+    - Package: 21
+
+FIELDS:
+  package final static boolean SUPPORTS_RANGE_AND_CONTENT_RANGE_HEADERS
+  package final AtomicLong cacheHits
+  package final AtomicLong cacheMisses
+  package final AtomicLong cacheUpdates
+  package final Map viaHeaders
+  package final ResponseCachingPolicy responseCachingPolicy
+  package final CacheValidityPolicy validityPolicy
+  package final CachedHttpResponseGenerator responseGenerator
+  package final CacheableRequestPolicy cacheableRequestPolicy
+  package final CachedResponseSuitabilityChecker suitabilityChecker
+  package final ResponseProtocolCompliance responseCompliance
+  package final RequestProtocolCompliance requestCompliance
+  package final CacheConfig cacheConfig
+  private final static Logger LOG
+
+CONSTRUCTORS:
+  [package CachingExecBase(CacheValidityPolicy validityPolicy, ResponseCachingPolicy responseCachingPolicy, CachedHttpResponseGenerator responseGenerator, CacheableRequestPolicy cacheableRequestPolicy, CachedResponseSuitabilityChecker suitabilityChecker, ResponseProtocolCompliance responseCompliance, RequestProtocolCompliance requestCompliance, CacheConfig config)]
+  [package CachingExecBase(CacheConfig config)]
+
+PUBLIC METHODS:
+  [public long getCacheHits()]
+  [public long getCacheMisses()]
+  [public long getCacheUpdates()]
+
+PACKAGE METHODS:
+  [package SimpleHttpResponse getFatallyNonCompliantResponse(HttpRequest request, HttpContext context)]
+  [package void recordCacheMiss(HttpHost target, HttpRequest request)]
+  [package void recordCacheHit(HttpHost target, HttpRequest request)]
+  [package void recordCacheFailure(HttpHost target, HttpRequest request)]
+  [package void recordCacheUpdate(HttpContext context)]
+  [package SimpleHttpResponse generateCachedResponse(HttpRequest request, HttpContext context, HttpCacheEntry entry, Date now)] [DELETE]
+  [package SimpleHttpResponse handleRevalidationFailure(HttpRequest request, HttpContext context, HttpCacheEntry entry, Date now)] [DELETE]
+  [package SimpleHttpResponse generateGatewayTimeout(HttpContext context)]
+  [package SimpleHttpResponse unvalidatedCacheHit(HttpRequest request, HttpContext context, HttpCacheEntry entry)]
+  [package boolean staleResponseNotAllowed(HttpRequest request, HttpCacheEntry entry, Date now)] [DELETE]
+  [package boolean mayCallBackend(HttpRequest request)]
+  [package boolean explicitFreshnessRequest(HttpRequest request, HttpCacheEntry entry, Date now)] [DELETE]
+  [package String generateViaHeader(HttpMessage msg)]
+  [package void setResponseStatus(HttpContext context, CacheResponseStatus value)]
+  [package boolean supportsRangeAndContentRangeHeaders()]
+  [package Date getCurrentDate()] [DELETE]
+  [package boolean clientRequestsOurOptions(HttpRequest request)]
+  [package boolean revalidationResponseIsTooOld(HttpResponse backendResponse, HttpCacheEntry cacheEntry)]
+  [package boolean shouldSendNotModifiedResponse(HttpRequest request, HttpCacheEntry responseEntry)]
+  [package boolean staleIfErrorAppliesTo(int statusCode)]
+  [package void storeRequestIfModifiedSinceFor304Response(HttpRequest request, HttpResponse backendResponse)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cache
+Class: public class CachingExecBase
+
+OVERVIEW:
+  Total Fields: 14
+  Total Constructors: 2
+  Total Methods: 24
+    - Public: 3
+    - Private: 0
+    - Protected: 0
+    - Package: 21
+
+FIELDS:
+  package final static boolean SUPPORTS_RANGE_AND_CONTENT_RANGE_HEADERS
+  package final AtomicLong cacheHits
+  package final AtomicLong cacheMisses
+  package final AtomicLong cacheUpdates
+  package final Map viaHeaders
+  package final ResponseCachingPolicy responseCachingPolicy
+  package final CacheValidityPolicy validityPolicy
+  package final CachedHttpResponseGenerator responseGenerator
+  package final CacheableRequestPolicy cacheableRequestPolicy
+  package final CachedResponseSuitabilityChecker suitabilityChecker
+  package final ResponseProtocolCompliance responseCompliance
+  package final RequestProtocolCompliance requestCompliance
+  package final CacheConfig cacheConfig
+  private final static Logger LOG
+
+CONSTRUCTORS:
+  [package CachingExecBase(CacheValidityPolicy validityPolicy, ResponseCachingPolicy responseCachingPolicy, CachedHttpResponseGenerator responseGenerator, CacheableRequestPolicy cacheableRequestPolicy, CachedResponseSuitabilityChecker suitabilityChecker, ResponseProtocolCompliance responseCompliance, RequestProtocolCompliance requestCompliance, CacheConfig config)]
+  [package CachingExecBase(CacheConfig config)]
+
+PUBLIC METHODS:
+  [public long getCacheHits()]
+  [public long getCacheMisses()]
+  [public long getCacheUpdates()]
+
+PACKAGE METHODS:
+  [package SimpleHttpResponse getFatallyNonCompliantResponse(HttpRequest request, HttpContext context)]
+  [package void recordCacheMiss(HttpHost target, HttpRequest request)]
+  [package void recordCacheHit(HttpHost target, HttpRequest request)]
+  [package void recordCacheFailure(HttpHost target, HttpRequest request)]
+  [package void recordCacheUpdate(HttpContext context)]
+  [package SimpleHttpResponse generateCachedResponse(HttpRequest request, HttpContext context, HttpCacheEntry entry, Instant now)] [ADD]
+  [package SimpleHttpResponse handleRevalidationFailure(HttpRequest request, HttpContext context, HttpCacheEntry entry, Instant now)] [ADD]
+  [package SimpleHttpResponse generateGatewayTimeout(HttpContext context)]
+  [package SimpleHttpResponse unvalidatedCacheHit(HttpRequest request, HttpContext context, HttpCacheEntry entry)]
+  [package boolean staleResponseNotAllowed(HttpRequest request, HttpCacheEntry entry, Instant now)] [ADD]
+  [package boolean mayCallBackend(HttpRequest request)]
+  [package boolean explicitFreshnessRequest(HttpRequest request, HttpCacheEntry entry, Instant now)] [ADD]
+  [package String generateViaHeader(HttpMessage msg)]
+  [package void setResponseStatus(HttpContext context, CacheResponseStatus value)]
+  [package boolean supportsRangeAndContentRangeHeaders()]
+  [package Instant getCurrentDate()] [ADD]
+  [package boolean clientRequestsOurOptions(HttpRequest request)]
+  [package boolean revalidationResponseIsTooOld(HttpResponse backendResponse, HttpCacheEntry cacheEntry)]
+  [package boolean shouldSendNotModifiedResponse(HttpRequest request, HttpCacheEntry responseEntry)]
+  [package boolean staleIfErrorAppliesTo(int statusCode)]
+  [package void storeRequestIfModifiedSinceFor304Response(HttpRequest request, HttpResponse backendResponse)]
+
+
+============================================================
+File: httpclient5-cache/src/main/java/org/apache/hc/client5/http/impl/cache/HttpAsyncCache.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 3 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cache
+Class: interface HttpAsyncCache
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 10
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 10
+
+PACKAGE METHODS:
+  [package String generateKey(HttpHost host, HttpRequest request, HttpCacheEntry cacheEntry)]
+  [package Cancellable flushCacheEntriesFor(HttpHost host, HttpRequest request, FutureCallback callback)]
+  [package Cancellable flushCacheEntriesInvalidatedByRequest(HttpHost host, HttpRequest request, FutureCallback callback)]
+  [package Cancellable flushCacheEntriesInvalidatedByExchange(HttpHost host, HttpRequest request, HttpResponse response, FutureCallback callback)]
+  [package Cancellable getCacheEntry(HttpHost host, HttpRequest request, FutureCallback callback)]
+  [package Cancellable getVariantCacheEntriesWithEtags(HttpHost host, HttpRequest request, FutureCallback callback)]
+  [package Cancellable createCacheEntry(HttpHost host, HttpRequest request, HttpResponse originResponse, ByteArrayBuffer content, Date requestSent, Date responseReceived, FutureCallback callback)] [DELETE]
+  [package Cancellable updateCacheEntry(HttpHost host, HttpRequest request, HttpCacheEntry stale, HttpResponse originResponse, Date requestSent, Date responseReceived, FutureCallback callback)] [DELETE]
+  [package Cancellable updateVariantCacheEntry(HttpHost host, HttpRequest request, HttpResponse originResponse, Variant variant, Date requestSent, Date responseReceived, FutureCallback callback)] [DELETE]
+  [package Cancellable reuseVariantEntryFor(HttpHost host, HttpRequest req, Variant variant, FutureCallback callback)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cache
+Class: interface HttpAsyncCache
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 10
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 10
+
+PACKAGE METHODS:
+  [package String generateKey(HttpHost host, HttpRequest request, HttpCacheEntry cacheEntry)]
+  [package Cancellable flushCacheEntriesFor(HttpHost host, HttpRequest request, FutureCallback callback)]
+  [package Cancellable flushCacheEntriesInvalidatedByRequest(HttpHost host, HttpRequest request, FutureCallback callback)]
+  [package Cancellable flushCacheEntriesInvalidatedByExchange(HttpHost host, HttpRequest request, HttpResponse response, FutureCallback callback)]
+  [package Cancellable getCacheEntry(HttpHost host, HttpRequest request, FutureCallback callback)]
+  [package Cancellable getVariantCacheEntriesWithEtags(HttpHost host, HttpRequest request, FutureCallback callback)]
+  [package Cancellable createCacheEntry(HttpHost host, HttpRequest request, HttpResponse originResponse, ByteArrayBuffer content, Instant requestSent, Instant responseReceived, FutureCallback callback)] [ADD]
+  [package Cancellable updateCacheEntry(HttpHost host, HttpRequest request, HttpCacheEntry stale, HttpResponse originResponse, Instant requestSent, Instant responseReceived, FutureCallback callback)] [ADD]
+  [package Cancellable updateVariantCacheEntry(HttpHost host, HttpRequest request, HttpResponse originResponse, Variant variant, Instant requestSent, Instant responseReceived, FutureCallback callback)] [ADD]
+  [package Cancellable reuseVariantEntryFor(HttpHost host, HttpRequest req, Variant variant, FutureCallback callback)]
+
+
+============================================================
+File: httpclient5-cache/src/main/java/org/apache/hc/client5/http/impl/cache/HttpByteArrayCacheEntrySerializer.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cache
+Class: public class HttpByteArrayCacheEntrySerializer implements HttpCacheEntrySerializer
+
+OVERVIEW:
+  Total Fields: 10
+  Total Constructors: 1
+  Total Methods: 14
+    - Public: 2
+    - Private: 9
+    - Protected: 3
+    - Package: 0
+
+FIELDS:
+  public final static HttpByteArrayCacheEntrySerializer INSTANCE
+  private final static String SC_CACHE_ENTRY_PREFIX
+  private final static String SC_HEADER_NAME_STORAGE_KEY
+  private final static String SC_HEADER_NAME_RESPONSE_DATE
+  private final static String SC_HEADER_NAME_REQUEST_DATE
+  private final static String SC_HEADER_NAME_NO_CONTENT
+  private final static String SC_HEADER_NAME_VARIANT_MAP_KEY
+  private final static String SC_HEADER_NAME_VARIANT_MAP_VALUE
+  private final static String SC_CACHE_ENTRY_PRESERVE_PREFIX
+  private final static int BUFFER_SIZE
+
+CONSTRUCTORS:
+  [public HttpByteArrayCacheEntrySerializer()]
+
+PUBLIC METHODS:
+  [public byte serialize(HttpCacheStorageEntry httpCacheEntry)]
+  [public HttpCacheStorageEntry deserialize(byte serializedObject)]
+
+PROTECTED METHODS:
+  [protected AbstractMessageWriter makeHttpResponseWriter(SessionOutputBuffer outputBuffer)]
+  [protected InputStream makeByteArrayInputStream(byte bytes)]
+  [protected AbstractMessageParser makeHttpResponseParser()]
+
+PRIVATE METHODS:
+  [private static void escapeHeaders(HttpResponse httpResponse)]
+  [private void unescapeHeaders(HttpResponse httpResponse)]
+  [private void addMetadataPseudoHeaders(HttpResponse httpResponse, HttpCacheStorageEntry httpCacheEntry)]
+  [private static String getCachePseudoHeaderAndRemove(HttpResponse response, String name)]
+  [private static String getOptionalCachePseudoHeaderAndRemove(HttpResponse response, String name)]
+  [private static Date getCachePseudoHeaderDateAndRemove(HttpResponse response, String name)] [DELETE]
+  [private static boolean getCachePseudoHeaderBooleanAndRemove(ClassicHttpResponse response, String name)]
+  [private static Map getVariantMapPseudoHeadersAndRemove(HttpResponse response)]
+  [private static void copyBytes(SessionInputBuffer srcBuf, InputStream src, OutputStream dest)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cache
+Class: public class HttpByteArrayCacheEntrySerializer implements HttpCacheEntrySerializer
+
+OVERVIEW:
+  Total Fields: 10
+  Total Constructors: 1
+  Total Methods: 14
+    - Public: 2
+    - Private: 9
+    - Protected: 3
+    - Package: 0
+
+FIELDS:
+  public final static HttpByteArrayCacheEntrySerializer INSTANCE
+  private final static String SC_CACHE_ENTRY_PREFIX
+  private final static String SC_HEADER_NAME_STORAGE_KEY
+  private final static String SC_HEADER_NAME_RESPONSE_DATE
+  private final static String SC_HEADER_NAME_REQUEST_DATE
+  private final static String SC_HEADER_NAME_NO_CONTENT
+  private final static String SC_HEADER_NAME_VARIANT_MAP_KEY
+  private final static String SC_HEADER_NAME_VARIANT_MAP_VALUE
+  private final static String SC_CACHE_ENTRY_PRESERVE_PREFIX
+  private final static int BUFFER_SIZE
+
+CONSTRUCTORS:
+  [public HttpByteArrayCacheEntrySerializer()]
+
+PUBLIC METHODS:
+  [public byte serialize(HttpCacheStorageEntry httpCacheEntry)]
+  [public HttpCacheStorageEntry deserialize(byte serializedObject)]
+
+PROTECTED METHODS:
+  [protected AbstractMessageWriter makeHttpResponseWriter(SessionOutputBuffer outputBuffer)]
+  [protected InputStream makeByteArrayInputStream(byte bytes)]
+  [protected AbstractMessageParser makeHttpResponseParser()]
+
+PRIVATE METHODS:
+  [private static void escapeHeaders(HttpResponse httpResponse)]
+  [private void unescapeHeaders(HttpResponse httpResponse)]
+  [private void addMetadataPseudoHeaders(HttpResponse httpResponse, HttpCacheStorageEntry httpCacheEntry)]
+  [private static String getCachePseudoHeaderAndRemove(HttpResponse response, String name)]
+  [private static String getOptionalCachePseudoHeaderAndRemove(HttpResponse response, String name)]
+  [private static Instant getCachePseudoHeaderDateAndRemove(HttpResponse response, String name)] [ADD]
+  [private static boolean getCachePseudoHeaderBooleanAndRemove(ClassicHttpResponse response, String name)]
+  [private static Map getVariantMapPseudoHeadersAndRemove(HttpResponse response)]
+  [private static void copyBytes(SessionInputBuffer srcBuf, InputStream src, OutputStream dest)]
+
+
+============================================================
+File: httpclient5-cache/src/main/java/org/apache/hc/client5/http/impl/cache/HttpCache.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 3 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cache
+Class: interface HttpCache
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 10
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 10
+
+PACKAGE METHODS:
+  [package String generateKey(HttpHost host, HttpRequest request, HttpCacheEntry cacheEntry)]
+  [package void flushCacheEntriesFor(HttpHost host, HttpRequest request)]
+  [package void flushCacheEntriesInvalidatedByRequest(HttpHost host, HttpRequest request)]
+  [package void flushCacheEntriesInvalidatedByExchange(HttpHost host, HttpRequest request, HttpResponse response)]
+  [package HttpCacheEntry getCacheEntry(HttpHost host, HttpRequest request)]
+  [package Map getVariantCacheEntriesWithEtags(HttpHost host, HttpRequest request)]
+  [package HttpCacheEntry createCacheEntry(HttpHost host, HttpRequest request, HttpResponse originResponse, ByteArrayBuffer content, Date requestSent, Date responseReceived)] [DELETE]
+  [package HttpCacheEntry updateCacheEntry(HttpHost host, HttpRequest request, HttpCacheEntry stale, HttpResponse originResponse, Date requestSent, Date responseReceived)] [DELETE]
+  [package HttpCacheEntry updateVariantCacheEntry(HttpHost host, HttpRequest request, HttpResponse originResponse, Variant variant, Date requestSent, Date responseReceived)] [DELETE]
+  [package void reuseVariantEntryFor(HttpHost host, HttpRequest request, Variant variant)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cache
+Class: interface HttpCache
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 10
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 10
+
+PACKAGE METHODS:
+  [package String generateKey(HttpHost host, HttpRequest request, HttpCacheEntry cacheEntry)]
+  [package void flushCacheEntriesFor(HttpHost host, HttpRequest request)]
+  [package void flushCacheEntriesInvalidatedByRequest(HttpHost host, HttpRequest request)]
+  [package void flushCacheEntriesInvalidatedByExchange(HttpHost host, HttpRequest request, HttpResponse response)]
+  [package HttpCacheEntry getCacheEntry(HttpHost host, HttpRequest request)]
+  [package Map getVariantCacheEntriesWithEtags(HttpHost host, HttpRequest request)]
+  [package HttpCacheEntry createCacheEntry(HttpHost host, HttpRequest request, HttpResponse originResponse, ByteArrayBuffer content, Instant requestSent, Instant responseReceived)] [ADD]
+  [package HttpCacheEntry updateCacheEntry(HttpHost host, HttpRequest request, HttpCacheEntry stale, HttpResponse originResponse, Instant requestSent, Instant responseReceived)] [ADD]
+  [package HttpCacheEntry updateVariantCacheEntry(HttpHost host, HttpRequest request, HttpResponse originResponse, Variant variant, Instant requestSent, Instant responseReceived)] [ADD]
+  [package void reuseVariantEntryFor(HttpHost host, HttpRequest request, Variant variant)]
+
+
+============================================================
+File: httpclient5-cache/src/main/java/org/apache/hc/client5/http/impl/cache/WarningValue.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 2 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cache
+Class: class WarningValue
+
+OVERVIEW:
+  Total Fields: 28
+  Total Constructors: 2
+  Total Methods: 21
+    - Public: 6
+    - Private: 5
+    - Protected: 10
+    - Package: 0
+
+FIELDS:
+  private int offs
+  private final int init_offs
+  private final String src
+  private int warnCode
+  private String warnAgent
+  private String warnText
+  private Date warnDate [DELETE]
+  private final static String TOPLABEL
+  private final static String DOMAINLABEL
+  private final static String HOSTNAME
+  private final static String IPV4ADDRESS
+  private final static String HOST
+  private final static String PORT
+  private final static String HOSTPORT
+  private final static Pattern HOSTPORT_PATTERN
+  private final static String MONTH
+  private final static String WEEKDAY
+  private final static String WKDAY
+  private final static String TIME
+  private final static String DATE3
+  private final static String DATE2
+  private final static String DATE1
+  private final static String ASCTIME_DATE
+  private final static String RFC850_DATE
+  private final static String RFC1123_DATE
+  private final static String HTTP_DATE
+  private final static String WARN_DATE
+  private final static Pattern WARN_DATE_PATTERN
+
+CONSTRUCTORS:
+  [package WarningValue(String s)]
+  [package WarningValue(String s, int offs)]
+
+PUBLIC METHODS:
+  [public static WarningValue getWarningValues(Header h)]
+  [public int getWarnCode()]
+  [public String getWarnAgent()]
+  [public String getWarnText()]
+  [public Date getWarnDate()] [DELETE]
+  [public String toString()]
+
+PROTECTED METHODS:
+  [protected void consumeLinearWhitespace()]
+  [protected void consumeToken()]
+  [protected void consumeHostPort()]
+  [protected void consumeWarnAgent()]
+  [protected void consumeQuotedString()]
+  [protected void consumeWarnText()]
+  [protected void consumeWarnDate()]
+  [protected void consumeWarnValue()]
+  [protected void consumeCharacter(char c)]
+  [protected void consumeWarnCode()]
+
+PRIVATE METHODS:
+  [private boolean isChar(char c)]
+  [private boolean isControl(char c)]
+  [private boolean isSeparator(char c)]
+  [private boolean isTokenChar(char c)]
+  [private void parseError()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cache
+Class: class WarningValue
+
+OVERVIEW:
+  Total Fields: 28
+  Total Constructors: 2
+  Total Methods: 21
+    - Public: 6
+    - Private: 5
+    - Protected: 10
+    - Package: 0
+
+FIELDS:
+  private int offs
+  private final int init_offs
+  private final String src
+  private int warnCode
+  private String warnAgent
+  private String warnText
+  private Instant warnDate [ADD]
+  private final static String TOPLABEL
+  private final static String DOMAINLABEL
+  private final static String HOSTNAME
+  private final static String IPV4ADDRESS
+  private final static String HOST
+  private final static String PORT
+  private final static String HOSTPORT
+  private final static Pattern HOSTPORT_PATTERN
+  private final static String MONTH
+  private final static String WEEKDAY
+  private final static String WKDAY
+  private final static String TIME
+  private final static String DATE3
+  private final static String DATE2
+  private final static String DATE1
+  private final static String ASCTIME_DATE
+  private final static String RFC850_DATE
+  private final static String RFC1123_DATE
+  private final static String HTTP_DATE
+  private final static String WARN_DATE
+  private final static Pattern WARN_DATE_PATTERN
+
+CONSTRUCTORS:
+  [package WarningValue(String s)]
+  [package WarningValue(String s, int offs)]
+
+PUBLIC METHODS:
+  [public static WarningValue getWarningValues(Header h)]
+  [public int getWarnCode()]
+  [public String getWarnAgent()]
+  [public String getWarnText()]
+  [public Instant getWarnDate()] [ADD]
+  [public String toString()]
+
+PROTECTED METHODS:
+  [protected void consumeLinearWhitespace()]
+  [protected void consumeToken()]
+  [protected void consumeHostPort()]
+  [protected void consumeWarnAgent()]
+  [protected void consumeQuotedString()]
+  [protected void consumeWarnText()]
+  [protected void consumeWarnDate()]
+  [protected void consumeWarnValue()]
+  [protected void consumeCharacter(char c)]
+  [protected void consumeWarnCode()]
+
+PRIVATE METHODS:
+  [private boolean isChar(char c)]
+  [private boolean isControl(char c)]
+  [private boolean isSeparator(char c)]
+  [private boolean isTokenChar(char c)]
+  [private void parseError()]
+
+
+============================================================
+File: httpclient5-cache/src/test/java/org/apache/hc/client5/http/cache/TestHttpCacheEntry.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 0 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.cache
+Class: public class TestHttpCacheEntry
+
+OVERVIEW:
+  Total Fields: 5
+  Total Constructors: 0
+  Total Methods: 27
+    - Public: 26
+    - Private: 1
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private Instant now
+  private Instant elevenSecondsAgo
+  private Instant nineSecondsAgo
+  private Resource mockResource
+  private HttpCacheEntry entry
+
+PUBLIC METHODS:
+  [public void setUp()]
+  [public void testGetHeadersReturnsCorrectHeaders()]
+  [public void testGetFirstHeaderReturnsCorrectHeader()]
+  [public void testGetHeadersReturnsEmptyArrayIfNoneMatch()]
+  [public void testGetFirstHeaderReturnsNullIfNoneMatch()]
+  [public void testCacheEntryWithNoVaryHeaderDoesNotHaveVariants()] [DELETE]
+  [public void testCacheEntryWithOneVaryHeaderHasVariants()]
+  [public void testCacheEntryWithMultipleVaryHeadersHasVariants()]
+  [public void testCacheEntryWithVaryStarHasVariants()]
+  [public void mustProvideRequestDate()]
+  [public void mustProvideResponseDate()]
+  [public void mustProvideResponseHeaders()]
+  [public void statusCodeComesFromOriginalStatusLine()]
+  [public void canGetOriginalRequestDate()]
+  [public void canGetOriginalResponseDate()]
+  [public void canGetOriginalResource()]
+  [public void canGetOriginalHeaders()]
+  [public void canConstructWithoutVariants()]
+  [public void canProvideVariantMap()]
+  [public void canRetrieveOriginalVariantMap()]
+  [public void retrievedVariantMapIsNotModifiable()]
+  [public void canConvertToString()]
+  [public void testMissingDateHeaderIsIgnored()]
+  [public void testMalformedDateHeaderIsIgnored()]
+  [public void testValidDateHeaderIsParsed()]
+  [public void testGetMethodReturnsCorrectRequestMethod()]
+
+PRIVATE METHODS:
+  [private HttpCacheEntry makeEntry(Header headers)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.cache
+Class: public class TestHttpCacheEntry
+
+OVERVIEW:
+  Total Fields: 5
+  Total Constructors: 0
+  Total Methods: 26
+    - Public: 25
+    - Private: 1
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private Instant now
+  private Instant elevenSecondsAgo
+  private Instant nineSecondsAgo
+  private Resource mockResource
+  private HttpCacheEntry entry
+
+PUBLIC METHODS:
+  [public void setUp()]
+  [public void testGetHeadersReturnsCorrectHeaders()]
+  [public void testGetFirstHeaderReturnsCorrectHeader()]
+  [public void testGetHeadersReturnsEmptyArrayIfNoneMatch()]
+  [public void testGetFirstHeaderReturnsNullIfNoneMatch()]
+  [public void testCacheEntryWithOneVaryHeaderHasVariants()]
+  [public void testCacheEntryWithMultipleVaryHeadersHasVariants()]
+  [public void testCacheEntryWithVaryStarHasVariants()]
+  [public void testGetMethodReturnsCorrectRequestMethod()]
+  [public void mustProvideRequestDate()]
+  [public void mustProvideResponseDate()]
+  [public void mustProvideResponseHeaders()]
+  [public void statusCodeComesFromOriginalStatusLine()]
+  [public void canGetOriginalRequestDate()]
+  [public void canGetOriginalResponseDate()]
+  [public void canGetOriginalResource()]
+  [public void canGetOriginalHeaders()]
+  [public void canConstructWithoutVariants()]
+  [public void canProvideVariantMap()]
+  [public void canRetrieveOriginalVariantMap()]
+  [public void retrievedVariantMapIsNotModifiable()]
+  [public void canConvertToString()]
+  [public void testMissingDateHeaderIsIgnored()]
+  [public void testMalformedDateHeaderIsIgnored()]
+  [public void testValidDateHeaderIsParsed()]
+
+PRIVATE METHODS:
+  [private HttpCacheEntry makeEntry(Header headers)]
+
+
+============================================================
+File: httpclient5-cache/src/test/java/org/apache/hc/client5/http/impl/cache/TestByteArrayCacheEntrySerializer.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 4 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cache
+Class: public class TestByteArrayCacheEntrySerializer
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 0
+  Total Methods: 40
+    - Public: 36
+    - Private: 4
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private ByteArrayCacheEntrySerializer impl
+
+PUBLIC METHODS:
+  [public void setUp()]
+  [public void canSerializeEntriesWithVariantMaps()] [DELETE]
+  [public void isAllowedClassNameStringTrue()]
+  [public void isAllowedClassNameStringArrayTrue()]
+  [public void isAllowedClassNameStringArrayArrayTrue()]
+  [public void isAllowedClassNameDataTrue()]
+  [public void isAllowedClassNameStatusLineTrue()]
+  [public void isAllowedClassNameResourceTrue()]
+  [public void isAllowedClassNameByteArrayTrue()]
+  [public void isAllowedClassNameByteArrayArrayTrue()]
+  [public void isAllowedClassNameCharArrayTrue()]
+  [public void isAllowedClassNameCharArrayArrayTrue()]
+  [public void isAllowedClassNameDoubleArrayTrue()]
+  [public void isAllowedClassNameDoubleArrayArrayTrue()]
+  [public void isAllowedClassNameFloatArrayTrue()]
+  [public void isAllowedClassNameFloatArrayArrayTrue()]
+  [public void isAllowedClassNameIntArrayTrue()]
+  [public void isAllowedClassNameIntArrayArrayTrue()]
+  [public void isAllowedClassNameLongArrayTrue()]
+  [public void isAllowedClassNameLongArrayArrayTrue()]
+  [public void isAllowedClassNameShortArrayTrue()]
+  [public void isAllowedClassNameShortArrayArrayTrue()]
+  [public void isAllowedClassNameCollectionsInvokerTransformerFalse()]
+  [public void isAllowedClassNameCollections4InvokerTransformerFalse()]
+  [public void isAllowedClassNameCollectionsInstantiateTransformerFalse()]
+  [public void isAllowedClassNameCollections4InstantiateTransformerFalse()]
+  [public void isAllowedClassNameGroovyConvertedClosureFalse()]
+  [public void isAllowedClassNameGroovyMethodClosureFalse()]
+  [public void isAllowedClassNameSpringObjectFactoryFalse()]
+  [public void isAllowedClassNameCalanTemplatesImplFalse()]
+  [public void isAllowedClassNameCalanTemplatesImplArrayFalse()]
+  [public void isAllowedClassNameJavaRmiRegistryFalse()]
+  [public void isAllowedClassNameJavaRmiServerRemoteObjectInvocationHandlerFalse()]
+  [public void isAllowedClassNameJavaxXmlTransformTemplatesFalse()]
+  [public void isAllowedClassNameJavaxManagementMBeanServerInvocationHandlerFalse()]
+  [public void readWriteVerify(HttpCacheStorageEntry writeEntry)]
+
+PRIVATE METHODS:
+  [private static void assertIsAllowedClassNameTrue(String className)]
+  [private static void assertIsAllowedClassNameFalse(String className)]
+  [private byte serializeProhibitedObject()]
+  [private HttpCacheStorageEntry makeCacheEntryWithVariantMap(String key)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cache
+Class: public class TestByteArrayCacheEntrySerializer
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 0
+  Total Methods: 43
+    - Public: 38
+    - Private: 5
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private ByteArrayCacheEntrySerializer impl
+
+PUBLIC METHODS:
+  [public void setUp()]
+  [public void canSerializeEntriesWithVariantMapsDeprecatedConstructor()] [ADD]
+  [public void canSerializeEntriesWithVariantMapsAndInstant()] [ADD]
+  [public void isAllowedClassNameStringTrue()]
+  [public void isAllowedClassNameStringArrayTrue()]
+  [public void isAllowedClassNameStringArrayArrayTrue()]
+  [public void isAllowedClassNameDataTrue()]
+  [public void isAllowedClassNameInstantTrue()] [ADD]
+  [public void isAllowedClassNameStatusLineTrue()]
+  [public void isAllowedClassNameResourceTrue()]
+  [public void isAllowedClassNameByteArrayTrue()]
+  [public void isAllowedClassNameByteArrayArrayTrue()]
+  [public void isAllowedClassNameCharArrayTrue()]
+  [public void isAllowedClassNameCharArrayArrayTrue()]
+  [public void isAllowedClassNameDoubleArrayTrue()]
+  [public void isAllowedClassNameDoubleArrayArrayTrue()]
+  [public void isAllowedClassNameFloatArrayTrue()]
+  [public void isAllowedClassNameFloatArrayArrayTrue()]
+  [public void isAllowedClassNameIntArrayTrue()]
+  [public void isAllowedClassNameIntArrayArrayTrue()]
+  [public void isAllowedClassNameLongArrayTrue()]
+  [public void isAllowedClassNameLongArrayArrayTrue()]
+  [public void isAllowedClassNameShortArrayTrue()]
+  [public void isAllowedClassNameShortArrayArrayTrue()]
+  [public void isAllowedClassNameCollectionsInvokerTransformerFalse()]
+  [public void isAllowedClassNameCollections4InvokerTransformerFalse()]
+  [public void isAllowedClassNameCollectionsInstantiateTransformerFalse()]
+  [public void isAllowedClassNameCollections4InstantiateTransformerFalse()]
+  [public void isAllowedClassNameGroovyConvertedClosureFalse()]
+  [public void isAllowedClassNameGroovyMethodClosureFalse()]
+  [public void isAllowedClassNameSpringObjectFactoryFalse()]
+  [public void isAllowedClassNameCalanTemplatesImplFalse()]
+  [public void isAllowedClassNameCalanTemplatesImplArrayFalse()]
+  [public void isAllowedClassNameJavaRmiRegistryFalse()]
+  [public void isAllowedClassNameJavaRmiServerRemoteObjectInvocationHandlerFalse()]
+  [public void isAllowedClassNameJavaxXmlTransformTemplatesFalse()]
+  [public void isAllowedClassNameJavaxManagementMBeanServerInvocationHandlerFalse()]
+  [public void readWriteVerify(HttpCacheStorageEntry writeEntry)]
+
+PRIVATE METHODS:
+  [private static void assertIsAllowedClassNameTrue(String className)]
+  [private static void assertIsAllowedClassNameFalse(String className)]
+  [private byte serializeProhibitedObject()]
+  [private HttpCacheStorageEntry makeCacheEntryDeprecatedConstructorWithVariantMap(String key)] [ADD]
+  [private HttpCacheStorageEntry makeCacheEntryWithVariantMap(String key)]
+
+
+============================================================
+File: httpclient5-fluent/src/main/java/org/apache/hc/client5/http/fluent/Request.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 0 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.fluent
+Class: public class Request
+
+OVERVIEW:
+  Total Fields: 8
+  Total Constructors: 1
+  Total Methods: 54
+    - Public: 52
+    - Private: 0
+    - Protected: 0
+    - Package: 2
+
+FIELDS:
+  public final static String DATE_FORMAT
+  public final static Locale DATE_LOCALE
+  public final static TimeZone TIME_ZONE
+  private final ClassicHttpRequest request
+  private Boolean useExpectContinue
+  private Timeout connectTimeout
+  private Timeout responseTimeout
+  private HttpHost proxy
+
+CONSTRUCTORS:
+  [package Request(ClassicHttpRequest request)]
+
+PUBLIC METHODS:
+  [public static Request create(Method method, URI uri)]
+  [public static Request create(String methodName, String uri)]
+  [public static Request create(String methodName, URI uri)]
+  [public static Request get(URI uri)]
+  [public static Request get(String uri)]
+  [public static Request head(URI uri)]
+  [public static Request head(String uri)]
+  [public static Request post(URI uri)]
+  [public static Request post(String uri)]
+  [public static Request patch(URI uri)]
+  [public static Request patch(String uri)]
+  [public static Request put(URI uri)]
+  [public static Request put(String uri)]
+  [public static Request trace(URI uri)]
+  [public static Request trace(String uri)]
+  [public static Request delete(URI uri)]
+  [public static Request delete(String uri)]
+  [public static Request options(URI uri)]
+  [public static Request options(String uri)]
+  [public Response execute()]
+  [public Response execute(CloseableHttpClient client)]
+  [public Request addHeader(Header header)]
+  [public Request setHeader(Header header)]
+  [public Request addHeader(String name, String value)]
+  [public Request setHeader(String name, String value)]
+  [public Request removeHeader(Header header)]
+  [public Request removeHeaders(String name)]
+  [public Request setHeaders(Header headers)]
+  [public Request setCacheControl(String cacheControl)]
+  [public Request setDate(Date date)]
+  [public Request setIfModifiedSince(Date date)]
+  [public Request setIfUnmodifiedSince(Date date)]
+  [public Request version(HttpVersion version)]
+  [public Request useExpectContinue()]
+  [public Request userAgent(String agent)]
+  [public Request connectTimeout(Timeout timeout)]
+  [public Request responseTimeout(Timeout timeout)]
+  [public Request viaProxy(HttpHost proxy)]
+  [public Request viaProxy(String proxy)]
+  [public Request body(HttpEntity entity)]
+  [public Request bodyForm(Iterable formParams, Charset charset)]
+  [public Request bodyForm(Iterable formParams)]
+  [public Request bodyForm(NameValuePair formParams)]
+  [public Request bodyString(String s, ContentType contentType)]
+  [public Request bodyFile(File file, ContentType contentType)]
+  [public Request bodyByteArray(byte b)]
+  [public Request bodyByteArray(byte b, ContentType contentType)]
+  [public Request bodyByteArray(byte b, int off, int len)]
+  [public Request bodyByteArray(byte b, int off, int len, ContentType contentType)]
+  [public Request bodyStream(InputStream inStream)]
+  [public Request bodyStream(InputStream inStream, ContentType contentType)]
+  [public String toString()]
+
+PACKAGE METHODS:
+  [package ClassicHttpResponse internalExecute(CloseableHttpClient client, HttpClientContext localContext)]
+  [package ClassicHttpRequest getRequest()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.fluent
+Class: public class Request
+
+OVERVIEW:
+  Total Fields: 8
+  Total Constructors: 1
+  Total Methods: 57
+    - Public: 55
+    - Private: 0
+    - Protected: 0
+    - Package: 2
+
+FIELDS:
+  public final static String DATE_FORMAT
+  public final static Locale DATE_LOCALE
+  public final static TimeZone TIME_ZONE
+  private final ClassicHttpRequest request
+  private Boolean useExpectContinue
+  private Timeout connectTimeout
+  private Timeout responseTimeout
+  private HttpHost proxy
+
+CONSTRUCTORS:
+  [package Request(ClassicHttpRequest request)]
+
+PUBLIC METHODS:
+  [public static Request create(Method method, URI uri)]
+  [public static Request create(String methodName, String uri)]
+  [public static Request create(String methodName, URI uri)]
+  [public static Request get(URI uri)]
+  [public static Request get(String uri)]
+  [public static Request head(URI uri)]
+  [public static Request head(String uri)]
+  [public static Request post(URI uri)]
+  [public static Request post(String uri)]
+  [public static Request patch(URI uri)]
+  [public static Request patch(String uri)]
+  [public static Request put(URI uri)]
+  [public static Request put(String uri)]
+  [public static Request trace(URI uri)]
+  [public static Request trace(String uri)]
+  [public static Request delete(URI uri)]
+  [public static Request delete(String uri)]
+  [public static Request options(URI uri)]
+  [public static Request options(String uri)]
+  [public Response execute()]
+  [public Response execute(CloseableHttpClient client)]
+  [public Request addHeader(Header header)]
+  [public Request setHeader(Header header)]
+  [public Request addHeader(String name, String value)]
+  [public Request setHeader(String name, String value)]
+  [public Request removeHeader(Header header)]
+  [public Request removeHeaders(String name)]
+  [public Request setHeaders(Header headers)]
+  [public Request setCacheControl(String cacheControl)]
+  [public Request setDate(Date date)]
+  [public Request setIfModifiedSince(Date date)]
+  [public Request setIfUnmodifiedSince(Date date)]
+  [public Request setDate(Instant instant)] [ADD]
+  [public Request setIfModifiedSince(Instant instant)] [ADD]
+  [public Request setIfUnmodifiedSince(Instant instant)] [ADD]
+  [public Request version(HttpVersion version)]
+  [public Request useExpectContinue()]
+  [public Request userAgent(String agent)]
+  [public Request connectTimeout(Timeout timeout)]
+  [public Request responseTimeout(Timeout timeout)]
+  [public Request viaProxy(HttpHost proxy)]
+  [public Request viaProxy(String proxy)]
+  [public Request body(HttpEntity entity)]
+  [public Request bodyForm(Iterable formParams, Charset charset)]
+  [public Request bodyForm(Iterable formParams)]
+  [public Request bodyForm(NameValuePair formParams)]
+  [public Request bodyString(String s, ContentType contentType)]
+  [public Request bodyFile(File file, ContentType contentType)]
+  [public Request bodyByteArray(byte b)]
+  [public Request bodyByteArray(byte b, ContentType contentType)]
+  [public Request bodyByteArray(byte b, int off, int len)]
+  [public Request bodyByteArray(byte b, int off, int len, ContentType contentType)]
+  [public Request bodyStream(InputStream inStream)]
+  [public Request bodyStream(InputStream inStream, ContentType contentType)]
+  [public String toString()]
+
+PACKAGE METHODS:
+  [package ClassicHttpResponse internalExecute(CloseableHttpClient client, HttpClientContext localContext)]
+  [package ClassicHttpRequest getRequest()]
+
+
+============================================================
+File: httpclient5/src/main/java/org/apache/hc/client5/http/cookie/BasicCookieStore.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 0 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.cookie
+Class: public class BasicCookieStore implements CookieStore, Serializable
+
+OVERVIEW:
+  Total Fields: 3
+  Total Constructors: 1
+  Total Methods: 7
+    - Public: 6
+    - Private: 1
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final static long serialVersionUID
+  private final TreeSet cookies
+  private transient ReadWriteLock lock
+
+CONSTRUCTORS:
+  [public BasicCookieStore()]
+
+PUBLIC METHODS:
+  [public void addCookie(Cookie cookie)]
+  [public void addCookies(Cookie cookies)]
+  [public List getCookies()]
+  [public boolean clearExpired(Date date)]
+  [public void clear()]
+  [public String toString()]
+
+PRIVATE METHODS:
+  [private void readObject(ObjectInputStream stream)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.cookie
+Class: public class BasicCookieStore implements CookieStore, Serializable
+
+OVERVIEW:
+  Total Fields: 3
+  Total Constructors: 1
+  Total Methods: 8
+    - Public: 7
+    - Private: 1
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final static long serialVersionUID
+  private final TreeSet cookies
+  private transient ReadWriteLock lock
+
+CONSTRUCTORS:
+  [public BasicCookieStore()]
+
+PUBLIC METHODS:
+  [public void addCookie(Cookie cookie)]
+  [public void addCookies(Cookie cookies)]
+  [public List getCookies()]
+  [public boolean clearExpired(Date date)]
+  [public boolean clearExpired(Instant instant)] [ADD]
+  [public void clear()]
+  [public String toString()]
+
+PRIVATE METHODS:
+  [private void readObject(ObjectInputStream stream)]
+
+
+============================================================
+File: httpclient5/src/main/java/org/apache/hc/client5/http/cookie/Cookie.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 0 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.cookie
+Class: public interface Cookie
+
+OVERVIEW:
+  Total Fields: 6
+  Total Constructors: 0
+  Total Methods: 12
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 12
+
+FIELDS:
+  package String PATH_ATTR
+  package String DOMAIN_ATTR
+  package String MAX_AGE_ATTR
+  package String SECURE_ATTR
+  package String EXPIRES_ATTR
+  package String HTTP_ONLY_ATTR
+
+PACKAGE METHODS:
+  [package String getAttribute(String name)]
+  [package boolean containsAttribute(String name)]
+  [package String getName()]
+  [package String getValue()]
+  [package Date getExpiryDate()]
+  [package boolean isPersistent()]
+  [package String getDomain()]
+  [package String getPath()]
+  [package boolean isSecure()]
+  [package boolean isExpired(Date date)]
+  [package Date getCreationDate()]
+  [package default boolean isHttpOnly()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.cookie
+Class: public interface Cookie
+
+OVERVIEW:
+  Total Fields: 6
+  Total Constructors: 0
+  Total Methods: 15
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 15
+
+FIELDS:
+  package String PATH_ATTR
+  package String DOMAIN_ATTR
+  package String MAX_AGE_ATTR
+  package String SECURE_ATTR
+  package String EXPIRES_ATTR
+  package String HTTP_ONLY_ATTR
+
+PACKAGE METHODS:
+  [package String getAttribute(String name)]
+  [package boolean containsAttribute(String name)]
+  [package String getName()]
+  [package String getValue()]
+  [package Date getExpiryDate()]
+  [package default Instant getExpiryInstant()] [ADD]
+  [package boolean isPersistent()]
+  [package String getDomain()]
+  [package String getPath()]
+  [package boolean isSecure()]
+  [package boolean isExpired(Date date)]
+  [package default boolean isExpired(Instant date)] [ADD]
+  [package Date getCreationDate()]
+  [package default Instant getCreationInstant()] [ADD]
+  [package default boolean isHttpOnly()]
+
+
+============================================================
+File: httpclient5/src/main/java/org/apache/hc/client5/http/cookie/CookieStore.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 0 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.cookie
+Class: public interface CookieStore
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 4
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 4
+
+PACKAGE METHODS:
+  [package void addCookie(Cookie cookie)]
+  [package List getCookies()]
+  [package boolean clearExpired(Date date)]
+  [package void clear()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.cookie
+Class: public interface CookieStore
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 5
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 5
+
+PACKAGE METHODS:
+  [package void addCookie(Cookie cookie)]
+  [package List getCookies()]
+  [package boolean clearExpired(Date date)]
+  [package default boolean clearExpired(Instant date)] [ADD]
+  [package void clear()]
+
+
+============================================================
+File: httpclient5/src/main/java/org/apache/hc/client5/http/cookie/SetCookie.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 0 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.cookie
+Class: public interface SetCookie extends Cookie
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 6
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 6
+
+PACKAGE METHODS:
+  [package void setValue(String value)]
+  [package void setExpiryDate(Date expiryDate)]
+  [package void setDomain(String domain)]
+  [package void setPath(String path)]
+  [package void setSecure(boolean secure)]
+  [package default void setHttpOnly(boolean httpOnly)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.cookie
+Class: public interface SetCookie extends Cookie
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 7
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 7
+
+PACKAGE METHODS:
+  [package void setValue(String value)]
+  [package void setExpiryDate(Date expiryDate)]
+  [package default void setExpiryDate(Instant expiryDate)] [ADD]
+  [package void setDomain(String domain)]
+  [package void setPath(String path)]
+  [package void setSecure(boolean secure)]
+  [package default void setHttpOnly(boolean httpOnly)]
+
+
+============================================================
+File: httpclient5/src/main/java/org/apache/hc/client5/http/impl/cookie/BasicClientCookie.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 7 members
+  Deleted[DELETE]: 2 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cookie
+Class: public final class BasicClientCookie implements SetCookie, Cloneable, Serializable
+
+OVERVIEW:
+  Total Fields: 10
+  Total Constructors: 1
+  Total Methods: 23
+    - Public: 23
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final static long serialVersionUID
+  private final String name
+  private Map attribs
+  private String value
+  private String cookieDomain
+  private Date cookieExpiryDate [DELETE]
+  private String cookiePath
+  private boolean isSecure
+  private Date creationDate [DELETE]
+  private boolean httpOnly
+
+CONSTRUCTORS:
+  [public BasicClientCookie(String name, String value)]
+
+PUBLIC METHODS:
+  [public String getName()]
+  [public String getValue()]
+  [public void setValue(String value)]
+  [public Date getExpiryDate()]
+  [public void setExpiryDate(Date expiryDate)]
+  [public boolean isPersistent()]
+  [public String getDomain()]
+  [public void setDomain(String domain)]
+  [public String getPath()]
+  [public void setPath(String path)]
+  [public boolean isSecure()]
+  [public void setSecure(boolean secure)]
+  [public void setHttpOnly(boolean httpOnly)]
+  [public boolean isExpired(Date date)]
+  [public Date getCreationDate()]
+  [public boolean isHttpOnly()]
+  [public void setCreationDate(Date creationDate)]
+  [public void setAttribute(String name, String value)]
+  [public String getAttribute(String name)]
+  [public boolean containsAttribute(String name)]
+  [public boolean removeAttribute(String name)]
+  [public Object clone()]
+  [public String toString()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cookie
+Class: public final class BasicClientCookie implements SetCookie, Cloneable, Serializable
+
+OVERVIEW:
+  Total Fields: 10
+  Total Constructors: 1
+  Total Methods: 28
+    - Public: 28
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final static long serialVersionUID
+  private final String name
+  private Map attribs
+  private String value
+  private String cookieDomain
+  private Instant cookieExpiryDate [ADD]
+  private String cookiePath
+  private boolean isSecure
+  private Instant creationDate [ADD]
+  private boolean httpOnly
+
+CONSTRUCTORS:
+  [public BasicClientCookie(String name, String value)]
+
+PUBLIC METHODS:
+  [public String getName()]
+  [public String getValue()]
+  [public void setValue(String value)]
+  [public Date getExpiryDate()]
+  [public Instant getExpiryInstant()] [ADD]
+  [public void setExpiryDate(Date expiryDate)]
+  [public void setExpiryDate(Instant expiryInstant)] [ADD]
+  [public boolean isPersistent()]
+  [public String getDomain()]
+  [public void setDomain(String domain)]
+  [public String getPath()]
+  [public void setPath(String path)]
+  [public boolean isSecure()]
+  [public void setSecure(boolean secure)]
+  [public void setHttpOnly(boolean httpOnly)]
+  [public boolean isExpired(Date date)]
+  [public boolean isExpired(Instant instant)] [ADD]
+  [public Date getCreationDate()]
+  [public Instant getCreationInstant()] [ADD]
+  [public boolean isHttpOnly()]
+  [public void setCreationDate(Date creationDate)]
+  [public void setCreationDate(Instant creationDate)] [ADD]
+  [public void setAttribute(String name, String value)]
+  [public String getAttribute(String name)]
+  [public boolean containsAttribute(String name)]
+  [public boolean removeAttribute(String name)]
+  [public Object clone()]
+  [public String toString()]
+
+
+============================================================
+File: httpclient5/src/test/java/org/apache/hc/client5/http/impl/cookie/TestLaxCookieAttribHandlers.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 5 members
+  Deleted[DELETE]: 0 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cookie
+Class: public class TestLaxCookieAttribHandlers
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 27
+    - Public: 27
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+PUBLIC METHODS:
+  [public void testParseMaxAge()]
+  [public void testParseMaxNegative()]
+  [public void testParseMaxZero()]
+  [public void testBasicMaxAgeParseEmpty()]
+  [public void testBasicMaxAgeParseInvalid()]
+  [public void testBasicMaxAgeInvalidInput()]
+  [public void testExpiryGarbage()]
+  [public void testParseExpiry()]
+  [public void testParseExpiryInvalidTime0()]
+  [public void testParseExpiryInvalidTime1()]
+  [public void testParseExpiryInvalidTime2()]
+  [public void testParseExpiryInvalidTime3()]
+  [public void testParseExpiryInvalidTime4()]
+  [public void testParseExpiryFunnyTime()]
+  [public void testParseExpiryInvalidDayOfMonth1()]
+  [public void testParseExpiryInvalidDayOfMonth2()]
+  [public void testParseExpiryInvalidDayOfMonth3()]
+  [public void testParseExpiryFunnyDayOfMonth()]
+  [public void testParseExpiryInvalidMonth()]
+  [public void testParseExpiryFunnyMonth()]
+  [public void testParseExpiryInvalidYearTooShort()]
+  [public void testParseExpiryInvalidYearTooLong()]
+  [public void testParseExpiryInvalidYearTooLongAgo()]
+  [public void testParseExpiryFunnyYear()]
+  [public void testParseExpiryYearTwoDigit1()]
+  [public void testParseExpiryYearTwoDigit2()]
+  [public void testParseExpiryYearTwoDigit3()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.hc.client5.http.impl.cookie
+Class: public class TestLaxCookieAttribHandlers
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 32
+    - Public: 32
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+PUBLIC METHODS:
+  [public void testParseMaxAge()]
+  [public void testParseMaxNegative()]
+  [public void testParseMaxZero()]
+  [public void testBasicMaxAgeParseEmpty()]
+  [public void testBasicMaxAgeParseInvalid()]
+  [public void testBasicMaxAgeInvalidInput()]
+  [public void testExpiryGarbage()]
+  [public void testParseExpiry()]
+  [public void testParseExpiryInstant()] [ADD]
+  [public void testParseExpiryInvalidTime0()]
+  [public void testParseExpiryInvalidTime1()]
+  [public void testParseExpiryInvalidTime2()]
+  [public void testParseExpiryInvalidTime3()]
+  [public void testParseExpiryInvalidTime4()]
+  [public void testParseExpiryFunnyTime()]
+  [public void testParseExpiryFunnyTimeInstant()] [ADD]
+  [public void testParseExpiryInvalidDayOfMonth1()]
+  [public void testParseExpiryInvalidDayOfMonth2()]
+  [public void testParseExpiryInvalidDayOfMonth3()]
+  [public void testParseExpiryFunnyDayOfMonth()]
+  [public void testParseExpiryFunnyDayOfMonthInstant()] [ADD]
+  [public void testParseExpiryInvalidMonth()]
+  [public void testParseExpiryFunnyMonth()]
+  [public void testParseExpiryFunnyMonthInstant()] [ADD]
+  [public void testParseExpiryInvalidYearTooShort()]
+  [public void testParseExpiryInvalidYearTooLong()]
+  [public void testParseExpiryInvalidYearTooLongAgo()]
+  [public void testParseExpiryFunnyYear()]
+  [public void testParseExpiryFunnyYearInstant()] [ADD]
+  [public void testParseExpiryYearTwoDigit1()]
+  [public void testParseExpiryYearTwoDigit2()]
+  [public void testParseExpiryYearTwoDigit3()]
+

@@ -1,0 +1,22 @@
+diff --git a/dubbo-remoting/dubbo-remoting-api/src/main/java/org/apache/dubbo/remoting/telnet/support/TelnetHandlerAdapter.java b/dubbo-remoting/dubbo-remoting-api/src/main/java/org/apache/dubbo/remoting/telnet/support/TelnetHandlerAdapter.java
+index cc1b952e581c..9168a87c0523 100644
+--- a/dubbo-remoting/dubbo-remoting-api/src/main/java/org/apache/dubbo/remoting/telnet/support/TelnetHandlerAdapter.java
++++ b/dubbo-remoting/dubbo-remoting-api/src/main/java/org/apache/dubbo/remoting/telnet/support/TelnetHandlerAdapter.java
+@@ -67,7 +67,7 @@ public String telnet(Channel channel, String message) throws RemotingException {
+                 } else {
+                     buf.append("Command: ");
+                     buf.append(command);
+-                    buf.append(" disabled");
++                    buf.append(" disabled for security reasons, please enable support by listing the commands through 'telnet'");
+                 }
+             } else {
+                 buf.append("Unsupported command: ");
+@@ -86,7 +86,7 @@ public String telnet(Channel channel, String message) throws RemotingException {
+     private boolean commandEnabled(URL url, String command) {
+         String supportCommands = url.getParameter(TELNET_KEY);
+         if (StringUtils.isEmpty(supportCommands)) {
+-            return true;
++            return false;
+         }
+         String[] commands = COMMA_SPLIT_PATTERN.split(supportCommands);
+         for (String c : commands) {

@@ -1,0 +1,33 @@
+diff --git a/server/protocols/jmap/src/test/java/org/apache/james/jmap/model/GetMessagesRequestTest.java b/server/protocols/jmap/src/test/java/org/apache/james/jmap/model/GetMessagesRequestTest.java
+index 0000000..1111111 100644
+--- a/server/protocols/jmap/src/test/java/org/apache/james/jmap/model/GetMessagesRequestTest.java
++++ b/server/protocols/jmap/src/test/java/org/apache/james/jmap/model/GetMessagesRequestTest.java
+ import static org.assertj.core.api.Assertions.assertThat;
+ import static org.assertj.core.api.Assertions.assertThatThrownBy;
+ 
++import org.apache.james.jmap.model.MessageProperties.HeaderProperty;
++import org.apache.james.jmap.model.MessageProperties.MessageProperty;
+ import org.junit.Test;
+ 
+ import com.google.common.collect.ImmutableList;
+@@ -60,8 +62,8 @@
+                 .ids()
+                 .build();
+         assertThat(result).isNotNull();
+-        assertThat(result.getProperties()).isEmpty();
+-        assertThat(result.getHeaderProperties()).isEmpty();
++        assertThat(result.getProperties().getOptionalMessageProperties()).isEmpty();
++        assertThat(result.getProperties().getOptionalHeadersProperties()).isEmpty();
+     }
+ 
+     @Test
+@@ -75,7 +77,7 @@
+                 .properties(ImmutableList.of("id", "headers.subject", "threadId", "headers.test"))
+                 .build();
+         assertThat(result).isNotNull();
+-        assertThat(result.getProperties()).contains(ImmutableSet.of(MessageProperty.id, MessageProperty.threadId));
+-        assertThat(result.getHeaderProperties()).contains(ImmutableSet.of(MessageHeaderProperty.valueOf("headers.subject"), MessageHeaderProperty.valueOf("headers.test")));
++        assertThat(result.getProperties().getOptionalMessageProperties()).hasValue(ImmutableSet.of(MessageProperty.id, MessageProperty.threadId));
++        assertThat(result.getProperties().getOptionalHeadersProperties()).hasValue(ImmutableSet.of(HeaderProperty.valueOf("headers.subject"), HeaderProperty.valueOf("headers.test")));
+     }
+ }

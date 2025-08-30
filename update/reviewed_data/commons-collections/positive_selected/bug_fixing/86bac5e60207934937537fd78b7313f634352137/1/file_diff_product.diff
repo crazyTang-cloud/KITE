@@ -1,0 +1,22 @@
+diff --git a/src/main/java/org/apache/commons/collections4/bloomfilter/ArrayCountingBloomFilter.java b/src/main/java/org/apache/commons/collections4/bloomfilter/ArrayCountingBloomFilter.java
+index 55e503f701..5c30917a2a 100644
+--- a/src/main/java/org/apache/commons/collections4/bloomfilter/ArrayCountingBloomFilter.java
++++ b/src/main/java/org/apache/commons/collections4/bloomfilter/ArrayCountingBloomFilter.java
+@@ -237,13 +237,15 @@ private PrimitiveIterator.OfInt iterator() {
+     }
+ 
+     @Override
+-    public void merge(final BloomFilter other) {
++    public boolean merge(final BloomFilter other) {
+         applyAsBloomFilter(other, this::increment);
++        return isValid();
+     }
+ 
+     @Override
+-    public void merge(final Hasher hasher) {
++    public boolean merge(final Hasher hasher) {
+         applyAsHasher(hasher, this::increment);
++        return isValid();
+     }
+ 
+     @Override

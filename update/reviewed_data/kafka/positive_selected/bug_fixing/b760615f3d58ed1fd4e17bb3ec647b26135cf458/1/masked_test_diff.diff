@@ -1,0 +1,207 @@
+diff --git a/connect/transforms/src/test/java/org/apache/kafka/connect/transforms/TimestampConverterTest.java b/connect/transforms/src/test/java/org/apache/kafka/connect/transforms/TimestampConverterTest.java
+index 0000000..1111111 100644
+--- a/connect/transforms/src/test/java/org/apache/kafka/connect/transforms/TimestampConverterTest.java
++++ b/connect/transforms/src/test/java/org/apache/kafka/connect/transforms/TimestampConverterTest.java
+     @Test(expected = ConfigException.class)
+     public void testConfigInvalidTargetType() {
+         TimestampConverter<SourceRecord> xform = new TimestampConverter.Value<>();
+-        xform.configure(Collections.singletonMap(TimestampConverter.TYPE_CONFIG, "invalid"));
++        xform.configure(Collections.singletonMap(TimestampConverter.TARGET_TYPE_CONFIG, "invalid"));
+     }
+ 
+     @Test(expected = ConfigException.class)
+     public void testConfigMissingFormat() {
+         TimestampConverter<SourceRecord> xform = new TimestampConverter.Value<>();
+-        xform.configure(Collections.singletonMap(TimestampConverter.TYPE_CONFIG, "string"));
++        xform.configure(Collections.singletonMap(TimestampConverter.TARGET_TYPE_CONFIG, "string"));
+     }
+ 
+     @Test(expected = ConfigException.class)
+     public void testConfigInvalidFormat() {
+         TimestampConverter<SourceRecord> xform = new TimestampConverter.Value<>();
+         Map<String, String> config = new HashMap<>();
+-        config.put(TimestampConverter.TYPE_CONFIG, "string");
++        config.put(TimestampConverter.TARGET_TYPE_CONFIG, "string");
+         config.put(TimestampConverter.FORMAT_CONFIG, "bad-format");
+         xform.configure(config);
+     }
+@@ -106,7 +106,7 @@
+     @Test
+     public void testSchemalessIdentity() {
+         TimestampConverter<SourceRecord> xform = new TimestampConverter.Value<>();
+-        xform.configure(Collections.singletonMap(TimestampConverter.TYPE_CONFIG, "Timestamp"));
++        xform.configure(Collections.singletonMap(TimestampConverter.TARGET_TYPE_CONFIG, "Timestamp"));
+         SourceRecord transformed = xform.apply(new SourceRecord(null, null, "topic", 0, null, DATE_PLUS_TIME.getTime()));
+ 
+         assertNull(transformed.valueSchema());
+@@ -116,7 +116,7 @@
+     @Test
+     public void testSchemalessTimestampToDate() {
+         TimestampConverter<SourceRecord> xform = new TimestampConverter.Value<>();
+-        xform.configure(Collections.singletonMap(TimestampConverter.TYPE_CONFIG, "Date"));
++        xform.configure(Collections.singletonMap(TimestampConverter.TARGET_TYPE_CONFIG, "Date"));
+         SourceRecord transformed = xform.apply(new SourceRecord(null, null, "topic", 0, null, DATE_PLUS_TIME.getTime()));
+ 
+         assertNull(transformed.valueSchema());
+@@ -129,7 +129,7 @@
+     @Test
+     public void testSchemalessTimestampToUnix() {
+         TimestampConverter<SourceRecord> xform = new TimestampConverter.Value<>();
+-        xform.configure(Collections.singletonMap(TimestampConverter.TYPE_CONFIG, "unix"));
++        xform.configure(Collections.singletonMap(TimestampConverter.TARGET_TYPE_CONFIG, "unix"));
+         SourceRecord transformed = xform.apply(new SourceRecord(null, null, "topic", 0, null, DATE_PLUS_TIME.getTime()));
+ 
+         assertNull(transformed.valueSchema());
+@@ -140,7 +140,7 @@
+     public void testSchemalessTimestampToString() {
+         TimestampConverter<SourceRecord> xform = new TimestampConverter.Value<>();
+         Map<String, String> config = new HashMap<>();
+-        config.put(TimestampConverter.TYPE_CONFIG, "string");
++        config.put(TimestampConverter.TARGET_TYPE_CONFIG, "string");
+         config.put(TimestampConverter.FORMAT_CONFIG, STRING_DATE_FMT);
+         xform.configure(config);
+         SourceRecord transformed = xform.apply(new SourceRecord(null, null, "topic", 0, null, DATE_PLUS_TIME.getTime()));
+@@ -155,7 +155,7 @@
+     @Test
+     public void testSchemalessDateToTimestamp() {
+         TimestampConverter<SourceRecord> xform = new TimestampConverter.Value<>();
+-        xform.configure(Collections.singletonMap(TimestampConverter.TYPE_CONFIG, "Timestamp"));
++        xform.configure(Collections.singletonMap(TimestampConverter.TARGET_TYPE_CONFIG, "Timestamp"));
+         SourceRecord transformed = xform.apply(new SourceRecord(null, null, "topic", 0, null, DATE.getTime()));
+ 
+         assertNull(transformed.valueSchema());
+@@ -166,7 +166,7 @@
+     @Test
+     public void testSchemalessTimeToTimestamp() {
+         TimestampConverter<SourceRecord> xform = new TimestampConverter.Value<>();
+-        xform.configure(Collections.singletonMap(TimestampConverter.TYPE_CONFIG, "Timestamp"));
++        xform.configure(Collections.singletonMap(TimestampConverter.TARGET_TYPE_CONFIG, "Timestamp"));
+         SourceRecord transformed = xform.apply(new SourceRecord(null, null, "topic", 0, null, TIME.getTime()));
+ 
+         assertNull(transformed.valueSchema());
+@@ -177,7 +177,7 @@
+     @Test
+     public void testSchemalessUnixToTimestamp() {
+         TimestampConverter<SourceRecord> xform = new TimestampConverter.Value<>();
+-        xform.configure(Collections.singletonMap(TimestampConverter.TYPE_CONFIG, "Timestamp"));
++        xform.configure(Collections.singletonMap(TimestampConverter.TARGET_TYPE_CONFIG, "Timestamp"));
+         SourceRecord transformed = xform.apply(new SourceRecord(null, null, "topic", 0, null, DATE_PLUS_TIME_UNIX));
+ 
+         assertNull(transformed.valueSchema());
+@@ -188,7 +188,7 @@
+     public void testSchemalessStringToTimestamp() {
+         TimestampConverter<SourceRecord> xform = new TimestampConverter.Value<>();
+         Map<String, String> config = new HashMap<>();
+-        config.put(TimestampConverter.TYPE_CONFIG, "Timestamp");
++        config.put(TimestampConverter.TARGET_TYPE_CONFIG, "Timestamp");
+         config.put(TimestampConverter.FORMAT_CONFIG, STRING_DATE_FMT);
+         xform.configure(config);
+         SourceRecord transformed = xform.apply(new SourceRecord(null, null, "topic", 0, null, DATE_PLUS_TIME_STRING));
+@@ -203,7 +203,7 @@
+     @Test
+     public void testWithSchemaIdentity() {
+         TimestampConverter<SourceRecord> xform = new TimestampConverter.Value<>();
+-        xform.configure(Collections.singletonMap(TimestampConverter.TYPE_CONFIG, "Timestamp"));
++        xform.configure(Collections.singletonMap(TimestampConverter.TARGET_TYPE_CONFIG, "Timestamp"));
+         SourceRecord transformed = xform.apply(new SourceRecord(null, null, "topic", 0, Timestamp.SCHEMA, DATE_PLUS_TIME.getTime()));
+ 
+         assertEquals(Timestamp.SCHEMA, transformed.valueSchema());
+@@ -213,7 +213,7 @@
+     @Test
+     public void testWithSchemaTimestampToDate() {
+         TimestampConverter<SourceRecord> xform = new TimestampConverter.Value<>();
+-        xform.configure(Collections.singletonMap(TimestampConverter.TYPE_CONFIG, "Date"));
++        xform.configure(Collections.singletonMap(TimestampConverter.TARGET_TYPE_CONFIG, "Date"));
+         SourceRecord transformed = xform.apply(new SourceRecord(null, null, "topic", 0, Timestamp.SCHEMA, DATE_PLUS_TIME.getTime()));
+ 
+         assertEquals(Date.SCHEMA, transformed.valueSchema());
+@@ -223,7 +223,7 @@
+     @Test
+     public void testWithSchemaTimestampToTime() {
+         TimestampConverter<SourceRecord> xform = new TimestampConverter.Value<>();
+-        xform.configure(Collections.singletonMap(TimestampConverter.TYPE_CONFIG, "Time"));
++        xform.configure(Collections.singletonMap(TimestampConverter.TARGET_TYPE_CONFIG, "Time"));
+         SourceRecord transformed = xform.apply(new SourceRecord(null, null, "topic", 0, Timestamp.SCHEMA, DATE_PLUS_TIME.getTime()));
+ 
+         assertEquals(Time.SCHEMA, transformed.valueSchema());
+@@ -233,7 +233,7 @@
+     @Test
+     public void testWithSchemaTimestampToUnix() {
+         TimestampConverter<SourceRecord> xform = new TimestampConverter.Value<>();
+-        xform.configure(Collections.singletonMap(TimestampConverter.TYPE_CONFIG, "unix"));
++        xform.configure(Collections.singletonMap(TimestampConverter.TARGET_TYPE_CONFIG, "unix"));
+         SourceRecord transformed = xform.apply(new SourceRecord(null, null, "topic", 0, Timestamp.SCHEMA, DATE_PLUS_TIME.getTime()));
+ 
+         assertEquals(Schema.INT64_SCHEMA, transformed.valueSchema());
+@@ -244,7 +244,7 @@
+     public void testWithSchemaTimestampToString() {
+         TimestampConverter<SourceRecord> xform = new TimestampConverter.Value<>();
+         Map<String, String> config = new HashMap<>();
+-        config.put(TimestampConverter.TYPE_CONFIG, "string");
++        config.put(TimestampConverter.TARGET_TYPE_CONFIG, "string");
+         config.put(TimestampConverter.FORMAT_CONFIG, STRING_DATE_FMT);
+         xform.configure(config);
+         SourceRecord transformed = xform.apply(new SourceRecord(null, null, "topic", 0, Timestamp.SCHEMA, DATE_PLUS_TIME.getTime()));
+@@ -259,7 +259,7 @@
+     @Test
+     public void testWithSchemaDateToTimestamp() {
+         TimestampConverter<SourceRecord> xform = new TimestampConverter.Value<>();
+-        xform.configure(Collections.singletonMap(TimestampConverter.TYPE_CONFIG, "Timestamp"));
++        xform.configure(Collections.singletonMap(TimestampConverter.TARGET_TYPE_CONFIG, "Timestamp"));
+         SourceRecord transformed = xform.apply(new SourceRecord(null, null, "topic", 0, Date.SCHEMA, DATE.getTime()));
+ 
+         assertEquals(Timestamp.SCHEMA, transformed.valueSchema());
+@@ -270,7 +270,7 @@
+     @Test
+     public void testWithSchemaTimeToTimestamp() {
+         TimestampConverter<SourceRecord> xform = new TimestampConverter.Value<>();
+-        xform.configure(Collections.singletonMap(TimestampConverter.TYPE_CONFIG, "Timestamp"));
++        xform.configure(Collections.singletonMap(TimestampConverter.TARGET_TYPE_CONFIG, "Timestamp"));
+         SourceRecord transformed = xform.apply(new SourceRecord(null, null, "topic", 0, Time.SCHEMA, TIME.getTime()));
+ 
+         assertEquals(Timestamp.SCHEMA, transformed.valueSchema());
+@@ -281,7 +281,7 @@
+     @Test
+     public void testWithSchemaUnixToTimestamp() {
+         TimestampConverter<SourceRecord> xform = new TimestampConverter.Value<>();
+-        xform.configure(Collections.singletonMap(TimestampConverter.TYPE_CONFIG, "Timestamp"));
++        xform.configure(Collections.singletonMap(TimestampConverter.TARGET_TYPE_CONFIG, "Timestamp"));
+         SourceRecord transformed = xform.apply(new SourceRecord(null, null, "topic", 0, Schema.INT64_SCHEMA, DATE_PLUS_TIME_UNIX));
+ 
+         assertEquals(Timestamp.SCHEMA, transformed.valueSchema());
+@@ -292,7 +292,7 @@
+     public void testWithSchemaStringToTimestamp() {
+         TimestampConverter<SourceRecord> xform = new TimestampConverter.Value<>();
+         Map<String, String> config = new HashMap<>();
+-        config.put(TimestampConverter.TYPE_CONFIG, "Timestamp");
++        config.put(TimestampConverter.TARGET_TYPE_CONFIG, "Timestamp");
+         config.put(TimestampConverter.FORMAT_CONFIG, STRING_DATE_FMT);
+         xform.configure(config);
+         SourceRecord transformed = xform.apply(new SourceRecord(null, null, "topic", 0, Schema.STRING_SCHEMA, DATE_PLUS_TIME_STRING));
+@@ -308,7 +308,7 @@
+     public void testSchemalessFieldConversion() {
+         TimestampConverter<SourceRecord> xform = new TimestampConverter.Value<>();
+         Map<String, String> config = new HashMap<>();
+-        config.put(TimestampConverter.TYPE_CONFIG, "Date");
++        config.put(TimestampConverter.TARGET_TYPE_CONFIG, "Date");
+         config.put(TimestampConverter.FIELD_CONFIG, "ts");
+         xform.configure(config);
+ 
+@@ -323,7 +323,7 @@
+     public void testWithSchemaFieldConversion() {
+         TimestampConverter<SourceRecord> xform = new TimestampConverter.Value<>();
+         Map<String, String> config = new HashMap<>();
+-        config.put(TimestampConverter.TYPE_CONFIG, "Timestamp");
++        config.put(TimestampConverter.TARGET_TYPE_CONFIG, "Timestamp");
+         config.put(TimestampConverter.FIELD_CONFIG, "ts");
+         xform.configure(config);
+ 
+@@ -353,7 +353,7 @@
+     @Test
+     public void testKey() {
+         TimestampConverter<SourceRecord> xform = new TimestampConverter.Key<>();
+-        xform.configure(Collections.singletonMap(TimestampConverter.TYPE_CONFIG, "Timestamp"));
++        xform.configure(Collections.singletonMap(TimestampConverter.TARGET_TYPE_CONFIG, "Timestamp"));
+         SourceRecord transformed = xform.apply(new SourceRecord(null, null, "topic", 0, null, DATE_PLUS_TIME.getTime(), null, null));
+ 
+         assertNull(transformed.keySchema());

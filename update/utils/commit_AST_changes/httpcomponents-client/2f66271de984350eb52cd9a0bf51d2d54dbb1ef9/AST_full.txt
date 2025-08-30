@@ -1,0 +1,1807 @@
+================================================================================
+JAVA FILE COMMIT DIFFERENCE ANALYSIS REPORT
+================================================================================
+Old commit: 11612ab974aeaf32b09a0691fb361f2a5cea81a0
+New commit: 2f66271de984350eb52cd9a0bf51d2d54dbb1ef9
+Scanned file count: 35
+Files with AST changes: 28
+
+============================================================
+File: httpclient-win/src/main/java/org/apache/http/impl/auth/win/WindowsNegotiateScheme.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 4 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.http.impl.auth.win
+Class: public class WindowsNegotiateScheme extends AuthSchemeBase
+
+OVERVIEW:
+  Total Fields: 7
+  Total Constructors: 1
+  Total Methods: 12
+    - Public: 8
+    - Private: 2
+    - Protected: 1
+    - Package: 1
+
+FIELDS:
+  private final Log log
+  private final String scheme
+  private final String servicePrincipalName
+  private CredHandle clientCred
+  private CtxtHandle sspiContext
+  private boolean continueNeeded
+  private String challenge [DELETE]
+
+CONSTRUCTORS:
+  [public WindowsNegotiateScheme(String scheme, String servicePrincipalName)]
+
+PUBLIC METHODS:
+  [public void dispose()]
+  [public void finalize()]
+  [public String getSchemeName()]
+  [public String getParameter(String name)] [DELETE]
+  [public String getRealm()] [DELETE]
+  [public boolean isConnectionBased()]
+  [public Header authenticate(Credentials credentials, HttpRequest request, HttpContext context)]
+  [public boolean isComplete()]
+
+PROTECTED METHODS:
+  [protected void parseChallenge(CharArrayBuffer buffer, int beginIndex, int endIndex)] [DELETE]
+
+PACKAGE METHODS:
+  [package String getToken(CtxtHandle continueCtx, SecBufferDesc continueToken, String targetName)]
+
+PRIVATE METHODS:
+  [private void failAuthCleanup()]
+  [private String getServicePrincipalName(HttpContext context)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.http.impl.auth.win
+Class: public class WindowsNegotiateScheme extends NonStandardAuthScheme
+
+OVERVIEW:
+  Total Fields: 6
+  Total Constructors: 1
+  Total Methods: 10
+    - Public: 7
+    - Private: 2
+    - Protected: 0
+    - Package: 1
+
+FIELDS:
+  private final Log log
+  private final String scheme
+  private final String servicePrincipalName
+  private CredHandle clientCred
+  private CtxtHandle sspiContext
+  private boolean continueNeeded
+
+CONSTRUCTORS:
+  [public WindowsNegotiateScheme(String scheme, String servicePrincipalName)]
+
+PUBLIC METHODS:
+  [public void dispose()]
+  [public void finalize()]
+  [public String getSchemeName()]
+  [public boolean isConnectionBased()]
+  [public void processChallenge(ChallengeType challengeType, AuthChallenge authChallenge)] [ADD]
+  [public Header authenticate(Credentials credentials, HttpRequest request, HttpContext context)]
+  [public boolean isComplete()]
+
+PACKAGE METHODS:
+  [package String getToken(CtxtHandle continueCtx, SecBufferDesc continueToken, String targetName)]
+
+PRIVATE METHODS:
+  [private void failAuthCleanup()]
+  [private String getServicePrincipalName(HttpContext context)]
+
+
+============================================================
+File: httpclient/src/main/java/org/apache/http/auth/AuthChallenge.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 0 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.http.auth
+Class: public final class AuthChallenge
+
+OVERVIEW:
+  Total Fields: 3
+  Total Constructors: 1
+  Total Methods: 4
+    - Public: 4
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final String scheme
+  private final String value
+  private final List params
+
+CONSTRUCTORS:
+  [public AuthChallenge(String scheme, String value, List params)]
+
+PUBLIC METHODS:
+  [public String getScheme()]
+  [public String getValue()]
+  [public List getParams()]
+  [public String toString()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.http.auth
+Class: public final class AuthChallenge
+
+OVERVIEW:
+  Total Fields: 3
+  Total Constructors: 2
+  Total Methods: 4
+    - Public: 4
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final String scheme
+  private final String value
+  private final List params
+
+CONSTRUCTORS:
+  [public AuthChallenge(String scheme, String value, List params)]
+  [public AuthChallenge(String scheme, NameValuePair params)] [ADD]
+
+PUBLIC METHODS:
+  [public String getScheme()]
+  [public String getValue()]
+  [public List getParams()]
+  [public String toString()]
+
+
+============================================================
+File: httpclient/src/main/java/org/apache/http/auth/AuthScheme.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.http.auth
+Class: public interface AuthScheme
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 7
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 7
+
+PACKAGE METHODS:
+  [package void processChallenge(Header header)] [DELETE]
+  [package String getSchemeName()]
+  [package String getParameter(String name)]
+  [package String getRealm()]
+  [package boolean isConnectionBased()]
+  [package boolean isComplete()]
+  [package Header authenticate(Credentials credentials, HttpRequest request, HttpContext context)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.http.auth
+Class: public interface AuthScheme
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 7
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 7
+
+PACKAGE METHODS:
+  [package void processChallenge(ChallengeType challengeType, AuthChallenge authChallenge)] [ADD]
+  [package Header authenticate(Credentials credentials, HttpRequest request, HttpContext context)]
+  [package String getSchemeName()]
+  [package String getParameter(String name)]
+  [package String getRealm()]
+  [package boolean isConnectionBased()]
+  [package boolean isComplete()]
+
+
+============================================================
+File: httpclient/src/main/java/org/apache/http/client/AuthenticationStrategy.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 5 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.http.client
+Class: public interface AuthenticationStrategy
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 5
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 5
+
+PACKAGE METHODS:
+  [package boolean isAuthenticationRequested(HttpHost authhost, HttpResponse response, HttpContext context)] [DELETE]
+  [package Map getChallenges(HttpHost authhost, HttpResponse response, HttpContext context)] [DELETE]
+  [package Queue select(Map challenges, HttpHost authhost, HttpResponse response, HttpContext context)] [DELETE]
+  [package void authSucceeded(HttpHost authhost, AuthScheme authScheme, HttpContext context)] [DELETE]
+  [package void authFailed(HttpHost authhost, AuthScheme authScheme, HttpContext context)] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.http.client
+Class: public interface AuthenticationStrategy
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 1
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 1
+
+PACKAGE METHODS:
+  [package Queue select(ChallengeType challengeType, HttpHost host, Map challenges, HttpContext context)] [ADD]
+
+
+============================================================
+File: httpclient/src/main/java/org/apache/http/impl/auth/AuthChallengeParser.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 0 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.http.impl.auth
+Class: public class AuthChallengeParser
+
+OVERVIEW:
+  Total Fields: 6
+  Total Constructors: 0
+  Total Methods: 3
+    - Public: 1
+    - Private: 1
+    - Protected: 0
+    - Package: 1
+
+FIELDS:
+  private final TokenParser tokenParser
+  private static final char BLANK
+  private static final char COMMA_CHAR
+  private static final char EQUAL_CHAR
+  private static final BitSet TERMINATORS
+  private static final BitSet DELIMITER
+
+PUBLIC METHODS:
+  [public List parse(CharArrayBuffer buffer, ParserCursor cursor)]
+
+PACKAGE METHODS:
+  [package NameValuePair parseTokenOrParameter(CharArrayBuffer buffer, ParserCursor cursor)]
+
+PRIVATE METHODS:
+  [private static AuthChallenge createAuthChallenge(String scheme, List params)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.http.impl.auth
+Class: public class AuthChallengeParser
+
+OVERVIEW:
+  Total Fields: 7
+  Total Constructors: 0
+  Total Methods: 3
+    - Public: 1
+    - Private: 1
+    - Protected: 0
+    - Package: 1
+
+FIELDS:
+  public static final AuthChallengeParser INSTANCE [ADD]
+  private final TokenParser tokenParser
+  private static final char BLANK
+  private static final char COMMA_CHAR
+  private static final char EQUAL_CHAR
+  private static final BitSet TERMINATORS
+  private static final BitSet DELIMITER
+
+PUBLIC METHODS:
+  [public List parse(CharArrayBuffer buffer, ParserCursor cursor)]
+
+PACKAGE METHODS:
+  [package NameValuePair parseTokenOrParameter(CharArrayBuffer buffer, ParserCursor cursor)]
+
+PRIVATE METHODS:
+  [private static AuthChallenge createAuthChallenge(String scheme, List params)]
+
+
+============================================================
+File: httpclient/src/main/java/org/apache/http/impl/auth/AuthSchemeBase.java
+============================================================
+Status: Deleted file
+
+Change statistics:
+  Added[ADD]: 0 members
+  Deleted[DELETE]: 7 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.http.impl.auth
+Class: public abstract class AuthSchemeBase implements AuthScheme
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 1
+  Total Methods: 5
+    - Public: 4
+    - Private: 0
+    - Protected: 1
+    - Package: 0
+
+FIELDS:
+  protected ChallengeState challengeState [DELETE]
+
+CONSTRUCTORS:
+  [public AuthSchemeBase()] [DELETE]
+
+PUBLIC METHODS:
+  [public void processChallenge(Header header)] [DELETE]
+  [public boolean isProxy()] [DELETE]
+  [public ChallengeState getChallengeState()] [DELETE]
+  [public String toString()] [DELETE]
+
+PROTECTED METHODS:
+  [protected abstract void parseChallenge(CharArrayBuffer buffer, int beginIndex, int endIndex)] [DELETE]
+
+
+
+============================================================
+File: httpclient/src/main/java/org/apache/http/impl/auth/BasicScheme.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 6 members
+  Deleted[DELETE]: 3 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.http.impl.auth
+Class: public class BasicScheme extends RFC2617Scheme
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 2
+  Total Methods: 6
+    - Public: 6
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private static final long serialVersionUID
+  private boolean complete
+
+CONSTRUCTORS:
+  [public BasicScheme(Charset credentialsCharset)] [DELETE]
+  [public BasicScheme()]
+
+PUBLIC METHODS:
+  [public String getSchemeName()]
+  [public void processChallenge(Header header)] [DELETE]
+  [public boolean isComplete()]
+  [public boolean isConnectionBased()]
+  [public Header authenticate(Credentials credentials, HttpRequest request, HttpContext context)]
+  [public String toString()] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.http.impl.auth
+Class: public class BasicScheme extends StandardAuthScheme
+
+OVERVIEW:
+  Total Fields: 3
+  Total Constructors: 2
+  Total Methods: 8
+    - Public: 5
+    - Private: 3
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private static final long serialVersionUID
+  private transient Charset charset [ADD]
+  private boolean complete
+
+CONSTRUCTORS:
+  [public BasicScheme(Charset charset)] [ADD]
+  [public BasicScheme()]
+
+PUBLIC METHODS:
+  [public String getSchemeName()]
+  [public void processChallenge(ChallengeType challengeType, AuthChallenge authChallenge)] [ADD]
+  [public boolean isComplete()]
+  [public boolean isConnectionBased()]
+  [public Header authenticate(Credentials credentials, HttpRequest request, HttpContext context)]
+
+PRIVATE METHODS:
+  [private void writeObject(ObjectOutputStream out)] [ADD]
+  [private void readObject(ObjectInputStream in)] [ADD]
+  [private void readObjectNoData()] [ADD]
+
+
+============================================================
+File: httpclient/src/main/java/org/apache/http/impl/auth/DigestScheme.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 3 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.http.impl.auth
+Class: public class DigestScheme extends RFC2617Scheme
+
+OVERVIEW:
+  Total Fields: 12
+  Total Constructors: 2
+  Total Methods: 14
+    - Public: 8
+    - Private: 2
+    - Protected: 0
+    - Package: 4
+
+FIELDS:
+  private static final long serialVersionUID
+  private static final char HEXADECIMAL
+  private boolean complete
+  private static final int QOP_UNKNOWN
+  private static final int QOP_MISSING
+  private static final int QOP_AUTH_INT
+  private static final int QOP_AUTH
+  private String lastNonce
+  private long nounceCount
+  private String cnonce
+  private String a1
+  private String a2
+
+CONSTRUCTORS:
+  [public DigestScheme(Charset credentialsCharset)] [DELETE]
+  [public DigestScheme()]
+
+PUBLIC METHODS:
+  [public void processChallenge(Header header)] [DELETE]
+  [public boolean isComplete()]
+  [public String getSchemeName()]
+  [public boolean isConnectionBased()]
+  [public void overrideParamter(String name, String value)]
+  [public Header authenticate(Credentials credentials, HttpRequest request, HttpContext context)]
+  [public static String createCnonce()]
+  [public String toString()] [DELETE]
+
+PACKAGE METHODS:
+  [package String getCnonce()]
+  [package String getA1()]
+  [package String getA2()]
+  [package static String encode(byte binaryData)]
+
+PRIVATE METHODS:
+  [private static MessageDigest createMessageDigest(String digAlg)]
+  [private Header createDigestHeader(Credentials credentials, HttpRequest request)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.http.impl.auth
+Class: public class DigestScheme extends StandardAuthScheme
+
+OVERVIEW:
+  Total Fields: 12
+  Total Constructors: 1
+  Total Methods: 13
+    - Public: 7
+    - Private: 2
+    - Protected: 0
+    - Package: 4
+
+FIELDS:
+  private static final long serialVersionUID
+  private static final char HEXADECIMAL
+  private boolean complete
+  private static final int QOP_UNKNOWN
+  private static final int QOP_MISSING
+  private static final int QOP_AUTH_INT
+  private static final int QOP_AUTH
+  private String lastNonce
+  private long nounceCount
+  private String cnonce
+  private String a1
+  private String a2
+
+CONSTRUCTORS:
+  [public DigestScheme()]
+
+PUBLIC METHODS:
+  [public void processChallenge(ChallengeType challengeType, AuthChallenge authChallenge)] [ADD]
+  [public boolean isComplete()]
+  [public String getSchemeName()]
+  [public boolean isConnectionBased()]
+  [public void overrideParamter(String name, String value)]
+  [public Header authenticate(Credentials credentials, HttpRequest request, HttpContext context)]
+  [public static String createCnonce()]
+
+PACKAGE METHODS:
+  [package String getCnonce()]
+  [package String getA1()]
+  [package String getA2()]
+  [package static String encode(byte binaryData)]
+
+PRIVATE METHODS:
+  [private static MessageDigest createMessageDigest(String digAlg)]
+  [private Header createDigestHeader(Credentials credentials, HttpRequest request)]
+
+
+============================================================
+File: httpclient/src/main/java/org/apache/http/impl/auth/DigestSchemeFactory.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 0 members
+  Deleted[DELETE]: 3 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.http.impl.auth
+Class: public class DigestSchemeFactory implements AuthSchemeProvider
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 2
+  Total Methods: 1
+    - Public: 1
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final Charset charset [DELETE]
+
+CONSTRUCTORS:
+  [public DigestSchemeFactory(Charset charset)] [DELETE]
+  [public DigestSchemeFactory()] [DELETE]
+
+PUBLIC METHODS:
+  [public AuthScheme create(HttpContext context)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.http.impl.auth
+Class: public class DigestSchemeFactory implements AuthSchemeProvider
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 1
+    - Public: 1
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+PUBLIC METHODS:
+  [public AuthScheme create(HttpContext context)]
+
+
+============================================================
+File: httpclient/src/main/java/org/apache/http/impl/auth/GGSSchemeBase.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 2 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.http.impl.auth
+Class: public abstract class GGSSchemeBase extends AuthSchemeBase
+
+OVERVIEW:
+  Total Fields: 6
+  Total Constructors: 3
+  Total Methods: 8
+    - Public: 2
+    - Private: 1
+    - Protected: 5
+    - Package: 0
+
+FIELDS:
+  private final Log log
+  private final Base64 base64codec [DELETE]
+  private final boolean stripPort
+  private final boolean useCanonicalHostname
+  private State state
+  private byte token
+
+CONSTRUCTORS:
+  [package GGSSchemeBase(boolean stripPort, boolean useCanonicalHostname)]
+  [package GGSSchemeBase(boolean stripPort)]
+  [package GGSSchemeBase()]
+
+PUBLIC METHODS:
+  [public boolean isComplete()]
+  [public Header authenticate(Credentials credentials, HttpRequest request, HttpContext context)]
+
+PROTECTED METHODS:
+  [protected GSSManager getManager()]
+  [protected byte generateGSSToken(byte input, Oid oid, String authServer)]
+  [protected byte generateGSSToken(byte input, Oid oid, String authServer, Credentials credentials)]
+  [protected abstract byte generateToken(byte input, String authServer, Credentials credentials)]
+  [protected void parseChallenge(CharArrayBuffer buffer, int beginIndex, int endIndex)] [DELETE]
+
+PRIVATE METHODS:
+  [private String resolveCanonicalHostname(String host)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.http.impl.auth
+Class: public abstract class GGSSchemeBase extends NonStandardAuthScheme
+
+OVERVIEW:
+  Total Fields: 5
+  Total Constructors: 3
+  Total Methods: 8
+    - Public: 3
+    - Private: 1
+    - Protected: 4
+    - Package: 0
+
+FIELDS:
+  private final Log log
+  private final boolean stripPort
+  private final boolean useCanonicalHostname
+  private State state
+  private byte token
+
+CONSTRUCTORS:
+  [package GGSSchemeBase(boolean stripPort, boolean useCanonicalHostname)]
+  [package GGSSchemeBase(boolean stripPort)]
+  [package GGSSchemeBase()]
+
+PUBLIC METHODS:
+  [public void processChallenge(ChallengeType challengeType, AuthChallenge authChallenge)] [ADD]
+  [public boolean isComplete()]
+  [public Header authenticate(Credentials credentials, HttpRequest request, HttpContext context)]
+
+PROTECTED METHODS:
+  [protected GSSManager getManager()]
+  [protected byte generateGSSToken(byte input, Oid oid, String authServer)]
+  [protected byte generateGSSToken(byte input, Oid oid, String authServer, Credentials credentials)]
+  [protected abstract byte generateToken(byte input, String authServer, Credentials credentials)]
+
+PRIVATE METHODS:
+  [private String resolveCanonicalHostname(String host)]
+
+
+============================================================
+File: httpclient/src/main/java/org/apache/http/impl/auth/HttpAuthenticator.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 6 members
+  Deleted[DELETE]: 3 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.http.impl.auth
+Class: public class HttpAuthenticator
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 2
+  Total Methods: 5
+    - Public: 3
+    - Private: 2
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final Log log
+
+CONSTRUCTORS:
+  [public HttpAuthenticator(Log log)]
+  [public HttpAuthenticator()]
+
+PUBLIC METHODS:
+  [public boolean isAuthenticationRequested(HttpHost host, HttpResponse response, AuthenticationStrategy authStrategy, AuthState authState, HttpContext context)] [DELETE]
+  [public boolean handleAuthChallenge(HttpHost host, HttpResponse response, AuthenticationStrategy authStrategy, AuthState authState, HttpContext context)] [DELETE]
+  [public void generateAuthResponse(HttpRequest request, AuthState authState, HttpContext context)]
+
+PRIVATE METHODS:
+  [private void ensureAuthScheme(AuthScheme authScheme)] [DELETE]
+  [private Header doAuth(AuthScheme authScheme, Credentials creds, HttpRequest request, HttpContext context)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.http.impl.auth
+Class: public class HttpAuthenticator
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 2
+  Total Methods: 7
+    - Public: 3
+    - Private: 4
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final Log log
+  private final AuthChallengeParser parser [ADD]
+
+CONSTRUCTORS:
+  [public HttpAuthenticator(Log log)]
+  [public HttpAuthenticator()]
+
+PUBLIC METHODS:
+  [public boolean updateAuthState(HttpHost host, ChallengeType challengeType, HttpResponse response, AuthState authState, HttpContext context)] [ADD]
+  [public boolean handleAuthChallenge(HttpHost host, ChallengeType challengeType, HttpResponse response, AuthenticationStrategy authStrategy, AuthState authState, HttpContext context)] [ADD]
+  [public void generateAuthResponse(HttpRequest request, AuthState authState, HttpContext context)]
+
+PRIVATE METHODS:
+  [private boolean isCachable(AuthScheme authScheme)] [ADD]
+  [private void updateCache(HttpHost host, AuthScheme authScheme, HttpContext context)] [ADD]
+  [private void clearCache(HttpHost host, HttpContext context)] [ADD]
+  [private Header doAuth(AuthScheme authScheme, Credentials creds, HttpRequest request, HttpContext context)]
+
+
+============================================================
+File: httpclient/src/main/java/org/apache/http/impl/auth/KerberosScheme.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 0 members
+  Deleted[DELETE]: 3 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.http.impl.auth
+Class: public class KerberosScheme extends GGSSchemeBase
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 3
+  Total Methods: 6
+    - Public: 5
+    - Private: 0
+    - Protected: 1
+    - Package: 0
+
+FIELDS:
+  private static final String KERBEROS_OID
+
+CONSTRUCTORS:
+  [public KerberosScheme(boolean stripPort, boolean useCanonicalHostname)]
+  [public KerberosScheme(boolean stripPort)]
+  [public KerberosScheme()]
+
+PUBLIC METHODS:
+  [public String getSchemeName()]
+  [public Header authenticate(Credentials credentials, HttpRequest request, HttpContext context)] [DELETE]
+  [public String getParameter(String name)] [DELETE]
+  [public String getRealm()] [DELETE]
+  [public boolean isConnectionBased()]
+
+PROTECTED METHODS:
+  [protected byte generateToken(byte input, String authServer, Credentials credentials)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.http.impl.auth
+Class: public class KerberosScheme extends GGSSchemeBase
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 3
+  Total Methods: 3
+    - Public: 2
+    - Private: 0
+    - Protected: 1
+    - Package: 0
+
+FIELDS:
+  private static final String KERBEROS_OID
+
+CONSTRUCTORS:
+  [public KerberosScheme(boolean stripPort, boolean useCanonicalHostname)]
+  [public KerberosScheme(boolean stripPort)]
+  [public KerberosScheme()]
+
+PUBLIC METHODS:
+  [public String getSchemeName()]
+  [public boolean isConnectionBased()]
+
+PROTECTED METHODS:
+  [protected byte generateToken(byte input, String authServer, Credentials credentials)]
+
+
+============================================================
+File: httpclient/src/main/java/org/apache/http/impl/auth/NTLMScheme.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 4 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.http.impl.auth
+Class: public class NTLMScheme extends AuthSchemeBase
+
+OVERVIEW:
+  Total Fields: 3
+  Total Constructors: 2
+  Total Methods: 7
+    - Public: 6
+    - Private: 0
+    - Protected: 1
+    - Package: 0
+
+FIELDS:
+  private final NTLMEngine engine
+  private State state
+  private String challenge [DELETE]
+
+CONSTRUCTORS:
+  [public NTLMScheme(NTLMEngine engine)]
+  [public NTLMScheme()]
+
+PUBLIC METHODS:
+  [public String getSchemeName()]
+  [public String getParameter(String name)] [DELETE]
+  [public String getRealm()] [DELETE]
+  [public boolean isConnectionBased()]
+  [public Header authenticate(Credentials credentials, HttpRequest request, HttpContext context)]
+  [public boolean isComplete()]
+
+PROTECTED METHODS:
+  [protected void parseChallenge(CharArrayBuffer buffer, int beginIndex, int endIndex)] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.http.impl.auth
+Class: public class NTLMScheme extends NonStandardAuthScheme
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 2
+  Total Methods: 5
+    - Public: 5
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final NTLMEngine engine
+  private State state
+
+CONSTRUCTORS:
+  [public NTLMScheme(NTLMEngine engine)]
+  [public NTLMScheme()]
+
+PUBLIC METHODS:
+  [public String getSchemeName()]
+  [public boolean isConnectionBased()]
+  [public void processChallenge(ChallengeType challengeType, AuthChallenge authChallenge)] [ADD]
+  [public Header authenticate(Credentials credentials, HttpRequest request, HttpContext context)]
+  [public boolean isComplete()]
+
+
+============================================================
+File: httpclient/src/main/java/org/apache/http/impl/auth/NonStandardAuthScheme.java
+============================================================
+Status: New file
+
+Change statistics:
+  Added[ADD]: 8 members
+  Deleted[DELETE]: 0 members
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.http.impl.auth
+Class: public abstract class NonStandardAuthScheme implements AuthScheme
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 0
+  Total Methods: 6
+    - Public: 4
+    - Private: 0
+    - Protected: 2
+    - Package: 0
+
+FIELDS:
+  private ChallengeType challengeType [ADD]
+  private String challenge [ADD]
+
+PUBLIC METHODS:
+  [public boolean isProxy()] [ADD]
+  [public String getParameter(String name)] [ADD]
+  [public String getRealm()] [ADD]
+  [public String toString()] [ADD]
+
+PROTECTED METHODS:
+  [protected void update(ChallengeType challengeType, AuthChallenge authChallenge)] [ADD]
+  [protected String getChallenge()] [ADD]
+
+
+============================================================
+File: httpclient/src/main/java/org/apache/http/impl/auth/RFC2617Scheme.java
+============================================================
+Status: Deleted file
+
+Change statistics:
+  Added[ADD]: 0 members
+  Deleted[DELETE]: 14 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.http.impl.auth
+Class: public abstract class RFC2617Scheme extends AuthSchemeBase implements Serializable
+
+OVERVIEW:
+  Total Fields: 3
+  Total Constructors: 2
+  Total Methods: 9
+    - Public: 3
+    - Private: 3
+    - Protected: 2
+    - Package: 1
+
+FIELDS:
+  private static final long serialVersionUID [DELETE]
+  private final Map params [DELETE]
+  private transient Charset credentialsCharset [DELETE]
+
+CONSTRUCTORS:
+  [public RFC2617Scheme(Charset credentialsCharset)] [DELETE]
+  [public RFC2617Scheme()] [DELETE]
+
+PUBLIC METHODS:
+  [public Charset getCredentialsCharset()] [DELETE]
+  [public String getParameter(String name)] [DELETE]
+  [public String getRealm()] [DELETE]
+
+PROTECTED METHODS:
+  [protected void parseChallenge(CharArrayBuffer buffer, int pos, int len)] [DELETE]
+  [protected Map getParameters()] [DELETE]
+
+PACKAGE METHODS:
+  [package String getCredentialsCharset(HttpRequest request)] [DELETE]
+
+PRIVATE METHODS:
+  [private void writeObject(ObjectOutputStream out)] [DELETE]
+  [private void readObject(ObjectInputStream in)] [DELETE]
+  [private void readObjectNoData()] [DELETE]
+
+
+
+============================================================
+File: httpclient/src/main/java/org/apache/http/impl/auth/SPNegoScheme.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 0 members
+  Deleted[DELETE]: 3 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.http.impl.auth
+Class: public class SPNegoScheme extends GGSSchemeBase
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 3
+  Total Methods: 6
+    - Public: 5
+    - Private: 0
+    - Protected: 1
+    - Package: 0
+
+FIELDS:
+  private static final String SPNEGO_OID
+
+CONSTRUCTORS:
+  [public SPNegoScheme(boolean stripPort, boolean useCanonicalHostname)]
+  [public SPNegoScheme(boolean stripPort)]
+  [public SPNegoScheme()]
+
+PUBLIC METHODS:
+  [public String getSchemeName()]
+  [public Header authenticate(Credentials credentials, HttpRequest request, HttpContext context)] [DELETE]
+  [public String getParameter(String name)] [DELETE]
+  [public String getRealm()] [DELETE]
+  [public boolean isConnectionBased()]
+
+PROTECTED METHODS:
+  [protected byte generateToken(byte input, String authServer, Credentials credentials)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.http.impl.auth
+Class: public class SPNegoScheme extends GGSSchemeBase
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 3
+  Total Methods: 3
+    - Public: 2
+    - Private: 0
+    - Protected: 1
+    - Package: 0
+
+FIELDS:
+  private static final String SPNEGO_OID
+
+CONSTRUCTORS:
+  [public SPNegoScheme(boolean stripPort, boolean useCanonicalHostname)]
+  [public SPNegoScheme(boolean stripPort)]
+  [public SPNegoScheme()]
+
+PUBLIC METHODS:
+  [public String getSchemeName()]
+  [public boolean isConnectionBased()]
+
+PROTECTED METHODS:
+  [protected byte generateToken(byte input, String authServer, Credentials credentials)]
+
+
+============================================================
+File: httpclient/src/main/java/org/apache/http/impl/auth/StandardAuthScheme.java
+============================================================
+Status: New file
+
+Change statistics:
+  Added[ADD]: 10 members
+  Deleted[DELETE]: 0 members
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.http.impl.auth
+Class: public abstract class StandardAuthScheme implements AuthScheme, Serializable
+
+OVERVIEW:
+  Total Fields: 3
+  Total Constructors: 1
+  Total Methods: 6
+    - Public: 4
+    - Private: 0
+    - Protected: 2
+    - Package: 0
+
+FIELDS:
+  private static final long serialVersionUID [ADD]
+  private final Map paramMap [ADD]
+  private ChallengeType challengeType [ADD]
+
+CONSTRUCTORS:
+  [public StandardAuthScheme()] [ADD]
+
+PUBLIC METHODS:
+  [public String getRealm()] [ADD]
+  [public String getParameter(String name)] [ADD]
+  [public boolean isProxy()] [ADD]
+  [public String toString()] [ADD]
+
+PROTECTED METHODS:
+  [protected void update(ChallengeType challengeType, AuthChallenge authChallenge)] [ADD]
+  [protected Map getParameters()] [ADD]
+
+
+============================================================
+File: httpclient/src/main/java/org/apache/http/impl/client/DefaultAuthenticationStrategy.java
+============================================================
+Status: New file
+
+Change statistics:
+  Added[ADD]: 4 members
+  Deleted[DELETE]: 0 members
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.http.impl.client
+Class: public class DefaultAuthenticationStrategy implements AuthenticationStrategy
+
+OVERVIEW:
+  Total Fields: 3
+  Total Constructors: 0
+  Total Methods: 1
+    - Public: 1
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final Log log [ADD]
+  public static final DefaultAuthenticationStrategy INSTANCE [ADD]
+  private static final List DEFAULT_SCHEME_PRIORITY [ADD]
+
+PUBLIC METHODS:
+  [public Queue select(ChallengeType challengeType, HttpHost authhost, Map challenges, HttpContext context)] [ADD]
+
+
+============================================================
+File: httpclient/src/main/java/org/apache/http/impl/client/ProxyClient.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.http.impl.client
+Class: public class ProxyClient
+
+OVERVIEW:
+  Total Fields: 10
+  Total Constructors: 3
+  Total Methods: 1
+    - Public: 1
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final HttpConnectionFactory connFactory
+  private final ConnectionConfig connectionConfig
+  private final RequestConfig requestConfig
+  private final HttpProcessor httpProcessor
+  private final HttpRequestExecutor requestExec
+  private final ProxyAuthenticationStrategy proxyAuthStrategy [DELETE]
+  private final HttpAuthenticator authenticator
+  private final AuthState proxyAuthState
+  private final Lookup authSchemeRegistry
+  private final ConnectionReuseStrategy reuseStrategy
+
+CONSTRUCTORS:
+  [public ProxyClient(HttpConnectionFactory connFactory, ConnectionConfig connectionConfig, RequestConfig requestConfig)]
+  [public ProxyClient(RequestConfig requestConfig)]
+  [public ProxyClient()]
+
+PUBLIC METHODS:
+  [public Socket tunnel(HttpHost proxy, HttpHost target, Credentials credentials)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.http.impl.client
+Class: public class ProxyClient
+
+OVERVIEW:
+  Total Fields: 10
+  Total Constructors: 3
+  Total Methods: 1
+    - Public: 1
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final HttpConnectionFactory connFactory
+  private final ConnectionConfig connectionConfig
+  private final RequestConfig requestConfig
+  private final HttpProcessor httpProcessor
+  private final HttpRequestExecutor requestExec
+  private final AuthenticationStrategy proxyAuthStrategy [ADD]
+  private final HttpAuthenticator authenticator
+  private final AuthState proxyAuthState
+  private final Lookup authSchemeRegistry
+  private final ConnectionReuseStrategy reuseStrategy
+
+CONSTRUCTORS:
+  [public ProxyClient(HttpConnectionFactory connFactory, ConnectionConfig connectionConfig, RequestConfig requestConfig)]
+  [public ProxyClient(RequestConfig requestConfig)]
+  [public ProxyClient()]
+
+PUBLIC METHODS:
+  [public Socket tunnel(HttpHost proxy, HttpHost target, Credentials credentials)]
+
+
+============================================================
+File: httpclient/src/main/java/org/apache/http/impl/client/TargetAuthenticationStrategy.java
+============================================================
+Status: Deleted file
+
+Change statistics:
+  Added[ADD]: 0 members
+  Deleted[DELETE]: 3 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.http.impl.client
+Class: public class TargetAuthenticationStrategy extends AuthenticationStrategyImpl
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 1
+  Total Methods: 1
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 1
+
+FIELDS:
+  public static final TargetAuthenticationStrategy INSTANCE [DELETE]
+
+CONSTRUCTORS:
+  [public TargetAuthenticationStrategy()] [DELETE]
+
+PACKAGE METHODS:
+  [package Collection getPreferredAuthSchemes(RequestConfig config)] [DELETE]
+
+
+
+============================================================
+File: httpclient/src/test/java/org/apache/http/impl/auth/TestAuthChallengeParser.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 0 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.http.impl.auth
+Class: public class TestAuthChallengeParser
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 0
+  Total Methods: 19
+    - Public: 19
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private AuthChallengeParser parser
+
+PUBLIC METHODS:
+  [public void setUp()]
+  [public void testParseBasicToken()]
+  [public void testParseTokenWithBlanks()]
+  [public void testParseTokenDelimited()]
+  [public void testParseParameterSimple()]
+  [public void testParseParameterDelimited()]
+  [public void testParseParameterQuoted()]
+  [public void testParseParameterEscaped()]
+  [public void testParseParameterNoValue()]
+  [public void testParseBasicAuthChallenge()]
+  [public void testParseAuthChallengeWithBlanks()]
+  [public void testParseMultipleAuthChallenge()]
+  [public void testParseMultipleAuthChallengeWithParams()]
+  [public void testParseEmptyAuthChallenge1()]
+  [public void testParseMalformedAuthChallenge1()]
+  [public void testParseMalformedAuthChallenge2()]
+  [public void testParseMalformedAuthChallenge3()]
+  [public void testParseValidAuthChallenge1()]
+  [public void testParseValidAuthChallenge2()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.http.impl.auth
+Class: public class TestAuthChallengeParser
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 0
+  Total Methods: 20
+    - Public: 20
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private AuthChallengeParser parser
+
+PUBLIC METHODS:
+  [public void setUp()]
+  [public void testParseBasicToken()]
+  [public void testParseTokenWithBlank()] [ADD]
+  [public void testParseTokenWithBlanks()]
+  [public void testParseTokenDelimited()]
+  [public void testParseParameterSimple()]
+  [public void testParseParameterDelimited()]
+  [public void testParseParameterQuoted()]
+  [public void testParseParameterEscaped()]
+  [public void testParseParameterNoValue()]
+  [public void testParseBasicAuthChallenge()]
+  [public void testParseAuthChallengeWithBlanks()]
+  [public void testParseMultipleAuthChallenge()]
+  [public void testParseMultipleAuthChallengeWithParams()]
+  [public void testParseEmptyAuthChallenge1()]
+  [public void testParseMalformedAuthChallenge1()]
+  [public void testParseMalformedAuthChallenge2()]
+  [public void testParseMalformedAuthChallenge3()]
+  [public void testParseValidAuthChallenge1()]
+  [public void testParseValidAuthChallenge2()]
+
+
+============================================================
+File: httpclient/src/test/java/org/apache/http/impl/auth/TestBasicScheme.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 0 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.http.impl.auth
+Class: public class TestBasicScheme
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 6
+    - Public: 6
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+PUBLIC METHODS:
+  [public void testBasicAuthenticationEmptyChallenge()]
+  [public void testBasicAuthenticationWith88591Chars()]
+  [public void testBasicAuthentication()]
+  [public void testBasicProxyAuthentication()]
+  [public void testSerialization()]
+  [public void testSerializationUnchallenged()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.http.impl.auth
+Class: public class TestBasicScheme
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 7
+    - Public: 6
+    - Private: 1
+    - Protected: 0
+    - Package: 0
+
+PUBLIC METHODS:
+  [public void testBasicAuthenticationEmptyChallenge()]
+  [public void testBasicAuthenticationWith88591Chars()]
+  [public void testBasicAuthentication()]
+  [public void testBasicProxyAuthentication()]
+  [public void testSerialization()]
+  [public void testSerializationUnchallenged()]
+
+PRIVATE METHODS:
+  [private static AuthChallenge parse(String s)] [ADD]
+
+
+============================================================
+File: httpclient/src/test/java/org/apache/http/impl/auth/TestDigestScheme.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.http.impl.auth
+Class: public class TestDigestScheme
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 26
+    - Public: 25
+    - Private: 1
+    - Protected: 0
+    - Package: 0
+
+PUBLIC METHODS:
+  [public void testDigestAuthenticationEmptyChallenge1()]
+  [public void testDigestAuthenticationEmptyChallenge2()]
+  [public void testDigestAuthenticationWithDefaultCreds()]
+  [public void testDigestAuthentication()]
+  [public void testDigestAuthenticationInvalidInput()]
+  [public void testDigestAuthenticationOverrideParameter()] [DELETE]
+  [public void testDigestAuthenticationWithSHA()]
+  [public void testDigestAuthenticationWithQueryStringInDigestURI()]
+  [public void testDigestAuthenticationWithMultipleRealms()]
+  [public void testDigestAuthenticationNoRealm()]
+  [public void testDigestAuthenticationNoNonce()]
+  [public void testDigestAuthenticationMD5Sess()]
+  [public void testDigestAuthenticationMD5SessNoQop()]
+  [public void testDigestAuthenticationMD5SessUnknownQop()]
+  [public void testDigestAuthenticationUnknownAlgo()]
+  [public void testDigestAuthenticationWithStaleNonce()]
+  [public void testDigestNouceCount()]
+  [public void testDigestMD5SessA1AndCnonceConsistency()]
+  [public void testHttpEntityDigest()]
+  [public void testDigestAuthenticationQopAuthInt()]
+  [public void testDigestAuthenticationQopAuthIntNullEntity()]
+  [public void testDigestAuthenticationQopAuthOrAuthIntNonRepeatableEntity()]
+  [public void testParameterCaseSensitivity()]
+  [public void testDigestAuthenticationQopIntOnlyNonRepeatableEntity()]
+  [public void testSerialization()]
+
+PRIVATE METHODS:
+  [private static Map parseAuthResponse(Header authResponse)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.http.impl.auth
+Class: public class TestDigestScheme
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 26
+    - Public: 24
+    - Private: 2
+    - Protected: 0
+    - Package: 0
+
+PUBLIC METHODS:
+  [public void testDigestAuthenticationEmptyChallenge1()]
+  [public void testDigestAuthenticationEmptyChallenge2()]
+  [public void testDigestAuthenticationWithDefaultCreds()]
+  [public void testDigestAuthentication()]
+  [public void testDigestAuthenticationInvalidInput()]
+  [public void testDigestAuthenticationWithSHA()]
+  [public void testDigestAuthenticationWithQueryStringInDigestURI()]
+  [public void testDigestAuthenticationWithMultipleRealms()]
+  [public void testDigestAuthenticationNoRealm()]
+  [public void testDigestAuthenticationNoNonce()]
+  [public void testDigestAuthenticationMD5Sess()]
+  [public void testDigestAuthenticationMD5SessNoQop()]
+  [public void testDigestAuthenticationMD5SessUnknownQop()]
+  [public void testDigestAuthenticationUnknownAlgo()]
+  [public void testDigestAuthenticationWithStaleNonce()]
+  [public void testDigestNouceCount()]
+  [public void testDigestMD5SessA1AndCnonceConsistency()]
+  [public void testHttpEntityDigest()]
+  [public void testDigestAuthenticationQopAuthInt()]
+  [public void testDigestAuthenticationQopAuthIntNullEntity()]
+  [public void testDigestAuthenticationQopAuthOrAuthIntNonRepeatableEntity()]
+  [public void testParameterCaseSensitivity()]
+  [public void testDigestAuthenticationQopIntOnlyNonRepeatableEntity()]
+  [public void testSerialization()]
+
+PRIVATE METHODS:
+  [private static AuthChallenge parse(String s)] [ADD]
+  [private static Map parseAuthResponse(Header authResponse)]
+
+
+============================================================
+File: httpclient/src/test/java/org/apache/http/impl/auth/TestHttpAuthenticator.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 2 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.http.impl.auth
+Class: public class TestHttpAuthenticator
+
+OVERVIEW:
+  Total Fields: 10
+  Total Constructors: 0
+  Total Methods: 22
+    - Public: 22
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private AuthenticationStrategy defltAuthStrategy [DELETE]
+  private AuthState authState
+  private AuthScheme authScheme
+  private HttpContext context
+  private HttpHost defaultHost
+  private Credentials credentials
+  private BasicCredentialsProvider credentialsProvider
+  private Lookup authSchemeRegistry
+  private AuthCache authCache
+  private HttpAuthenticator httpAuthenticator
+
+PUBLIC METHODS:
+  [public void setUp()]
+  [public void testAuthenticationRequested()] [DELETE]
+  [public void testAuthenticationRequestedAfterSuccess()]
+  [public void testAuthenticationNotRequestedUnchallenged()]
+  [public void testAuthenticationNotRequestedSuccess1()]
+  [public void testAuthenticationNotRequestedSuccess2()]
+  [public void testAuthentication()]
+  [public void testAuthenticationNoChallenges()]
+  [public void testAuthenticationNoSupportedChallenges()]
+  [public void testAuthenticationNoCredentials()]
+  [public void testAuthenticationFailed()]
+  [public void testAuthenticationFailedPreviously()]
+  [public void testAuthenticationFailure()]
+  [public void testAuthenticationHandshaking()]
+  [public void testAuthenticationNoMatchingChallenge()]
+  [public void testAuthenticationException()]
+  [public void testAuthFailureState()]
+  [public void testAuthChallengeStateNoOption()]
+  [public void testAuthChallengeStateOneOptions()]
+  [public void testAuthChallengeStateMultipleOption()]
+  [public void testAuthSuccess()]
+  [public void testAuthSuccessConnectionBased()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.http.impl.auth
+Class: public class TestHttpAuthenticator
+
+OVERVIEW:
+  Total Fields: 9
+  Total Constructors: 0
+  Total Methods: 22
+    - Public: 22
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private AuthState authState
+  private AuthScheme authScheme
+  private HttpContext context
+  private HttpHost defaultHost
+  private Credentials credentials
+  private BasicCredentialsProvider credentialsProvider
+  private Lookup authSchemeRegistry
+  private AuthCache authCache
+  private HttpAuthenticator httpAuthenticator
+
+PUBLIC METHODS:
+  [public void setUp()]
+  [public void testUpdateAuthState()] [ADD]
+  [public void testAuthenticationRequestedAfterSuccess()]
+  [public void testAuthenticationNotRequestedUnchallenged()]
+  [public void testAuthenticationNotRequestedSuccess1()]
+  [public void testAuthenticationNotRequestedSuccess2()]
+  [public void testAuthentication()]
+  [public void testAuthenticationNoChallenges()]
+  [public void testAuthenticationNoSupportedChallenges()]
+  [public void testAuthenticationNoCredentials()]
+  [public void testAuthenticationFailed()]
+  [public void testAuthenticationFailedPreviously()]
+  [public void testAuthenticationFailure()]
+  [public void testAuthenticationHandshaking()]
+  [public void testAuthenticationNoMatchingChallenge()]
+  [public void testAuthenticationException()]
+  [public void testAuthFailureState()]
+  [public void testAuthChallengeStateNoOption()]
+  [public void testAuthChallengeStateOneOptions()]
+  [public void testAuthChallengeStateMultipleOption()]
+  [public void testAuthSuccess()]
+  [public void testAuthSuccessConnectionBased()]
+
+
+============================================================
+File: httpclient/src/test/java/org/apache/http/impl/auth/TestNonStandardHttpScheme.java
+============================================================
+Status: New file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 0 members
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.http.impl.auth
+Class: public class TestNonStandardHttpScheme
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 1
+    - Public: 1
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+PUBLIC METHODS:
+  [public void testProcessChallenge()] [ADD]
+
+
+============================================================
+File: httpclient/src/test/java/org/apache/http/impl/auth/TestRFC2617Scheme.java
+============================================================
+Status: Deleted file
+
+Change statistics:
+  Added[ADD]: 0 members
+  Deleted[DELETE]: 7 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.http.impl.auth
+Class: public class TestRFC2617Scheme
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 7
+    - Public: 7
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+PUBLIC METHODS:
+  [public void testProcessChallenge()] [DELETE]
+  [public void testProcessChallengeWithLotsOfBlanks()] [DELETE]
+  [public void testNullHeader()] [DELETE]
+  [public void testInvalidHeader()] [DELETE]
+  [public void testInvalidSchemeName()] [DELETE]
+  [public void testInvalidHeaderValue()] [DELETE]
+  [public void testSerialization()] [DELETE]
+
+
+
+============================================================
+File: httpclient/src/test/java/org/apache/http/impl/auth/TestStandardHttpScheme.java
+============================================================
+Status: New file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 0 members
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.http.impl.auth
+Class: public class TestStandardHttpScheme
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 1
+    - Public: 1
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+PUBLIC METHODS:
+  [public void testProcessChallenge()] [ADD]
+
+
+============================================================
+File: httpclient/src/test/java/org/apache/http/impl/client/TestAuthenticationStrategy.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 0 members
+  Deleted[DELETE]: 13 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.http.impl.client
+Class: public class TestAuthenticationStrategy
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 20
+    - Public: 20
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+PUBLIC METHODS:
+  [public void testIsAuthenticationRequestedInvalidInput()] [DELETE]
+  [public void testTargetAuthRequested()] [DELETE]
+  [public void testProxyAuthRequested()] [DELETE]
+  [public void testGetChallengesInvalidInput()] [DELETE]
+  [public void testGetChallenges()] [DELETE]
+  [public void testSelectInvalidInput()]
+  [public void testSelectNoSchemeRegistry()]
+  [public void testSelectNoCredentialsProvider()]
+  [public void testNoCredentials()]
+  [public void testCredentialsFound()]
+  [public void testUnsupportedScheme()]
+  [public void testCustomAuthPreference()]
+  [public void testAuthSucceededInvalidInput()] [DELETE]
+  [public void testAuthSucceeded()] [DELETE]
+  [public void testAuthSucceededNoCache()] [DELETE]
+  [public void testAuthScemeNotCompleted()] [DELETE]
+  [public void testAuthScemeNonCacheable()] [DELETE]
+  [public void testAuthFailedInvalidInput()] [DELETE]
+  [public void testAuthFailed()] [DELETE]
+  [public void testAuthFailedNoCache()] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.http.impl.client
+Class: public class TestAuthenticationStrategy
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 7
+    - Public: 7
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+PUBLIC METHODS:
+  [public void testSelectInvalidInput()]
+  [public void testSelectNoSchemeRegistry()]
+  [public void testSelectNoCredentialsProvider()]
+  [public void testNoCredentials()]
+  [public void testCredentialsFound()]
+  [public void testUnsupportedScheme()]
+  [public void testCustomAuthPreference()]
+

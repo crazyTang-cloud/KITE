@@ -1,0 +1,188 @@
+
+============================================================
+Round 0 - outdated test method
+============================================================
+    public void applyFor() {
+        DateTime date = new DateTime();
+        series = new MockTimeSeries(new double[] { 1d, 2d, 3d, 4d, 5d,5d, 5d, 5d, 5d, 5d},new DateTime[]{date.withYear(2000),date.withYear(2000),date.withYear(2000),date.withYear(2000),date.withYear(2000),date.withYear(2001),date.withYear(2001),date.withYear(2001),date.withYear(2001),date.withYear(2001),});
+        TimeSeriesSlicer slicer = new RegularSlicer(series, new Period().withYears(1));
+
+        Operation[] buy = new Operation[] { new Operation(0, OperationType.BUY), null, null, null, null, null, null, null, null,null };
+        Operation[] sell = new Operation[] { null, null, null, null, new Operation(4, OperationType.SELL), null, null, null, null,null };
+        Strategy fakeStrategy = new MockStrategy(buy, sell);
+        Runner runner = new Runner(slicer, fakeStrategy);
+        List<Trade> trades = runner.run(0);
+        Decision decision = new Decision(fakeStrategy, slicer,0, criterion, trades, runner);
+        Decision nextDecision = new Decision(fakeStrategy, slicer,1, criterion, runner.run(1), runner);
+
+        Decision appliedDecision = decision.applyFor(1);
+
+        assertThat(appliedDecision).isEqualTo(nextDecision);
+        assertThat(appliedDecision.evaluateCriterion()).isEqualTo(1d);
+        assertThat(appliedDecision.getActualSlice().getBegin()).isEqualTo(slicer.getSlice(1).getBegin());
+        assertThat(appliedDecision.getActualSlice().getEnd()).isEqualTo(slicer.getSlice(1).getEnd());
+    }
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+public void applyFor() {
+    DateTime date = new DateTime();
+    series = new MockTimeSeries(new double[] { 1d, 2d, 3d, 4d, 5d, 5d, 5d, 5d, 5d, 5d }, new DateTime[] { date.withYear(2000), date.withYear(2000), date.withYear(2000), date.withYear(2000), date.withYear(2000), date.withYear(2001), date.withYear(2001), date.withYear(2001), date.withYear(2001), date.withYear(2001) });
+    TimeSeries otherSeries = new MockTimeSeries(new double[] { 1d, 2d, 3d, 4d, 5d, 5d, 5d, 5d, 5d, 5d }, new DateTime[] { date.withYear(2000), date.withYear(2000), date.withYear(2000), date.withYear(2000), date.withYear(2000), date.withYear(2001), date.withYear(2001), date.withYear(2001), date.withYear(2001), date.withYear(2001) });
+    Operation[] buy = new Operation[] { new Operation(0, OperationType.BUY), null, null, null, null, null, null, null, null, null };
+    Operation[] sell = new Operation[] { null, null, null, null, new Operation(4, OperationType.SELL), null, null, null, null, null };
+    Strategy fakeStrategy = new MockStrategy(buy, sell);
+    Decision decision = new Decision(fakeStrategy, series, criterion);
+    Decision appliedDecision = decision.applyFor(otherSeries);
+
+    assertThat(appliedDecision.getStrategy()).isEqualTo(fakeStrategy);
+    assertThat(appliedDecision.getActualSlice()).isEqualTo(otherSeries);
+    assertThat(appliedDecision.evaluateCriterion()).isEqualTo(1d);
+}
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+1. Identified main change points:
+   - The production function signature changed from `applyFor(int slicePosition)` to `applyFor(TimeSeries otherSeries)`.
+   - The `Decision` constructor now takes `strategy`, `otherSeries`, and `criterion` as parameters, removing `slicer`, `slicerPosition`, `newTrades`, and `runner`.
+
+2. Corresponding test update strategy:
+   - Update the test function to match the new method signature by replacing the integer parameter with a `TimeSeries` object.
+   - Adjust the `Decision` object creation to align with the new constructor parameters.
+   - Modify assertions to verify the updated behavior and structure of the `Decision` object.
+
+3. Specific content description of updates:
+   - Replaced the `slicer` and `slicerPosition` with `otherSeries` in the test setup.
+   - Removed the `runner` and `trades` setup as they are no longer part of the `Decision` creation.
+   - Updated the `applyFor` method call to use `otherSeries` instead of an integer.
+   - Adjusted assertions to check the `strategy` and `actualSlice` properties of the `Decision` object, ensuring they match the expected values.
+============================================================
+
+
+============================================================
+Round 1 - error message
+============================================================
+D:\identification_update\update\repository\ta4j\ta4j\src\test\java\eu\verdelhan\ta4j\analysis\evaluators\DecisionTest.java:126:31
+java: 找不到符号
+  符号:   方法 getActualSlice()
+  位置: 类型为eu.verdelhan.ta4j.analysis.evaluators.Decision的变量 appliedDecision
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 2 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 2 - updated test method
+============================================================
+public void applyFor() {
+    DateTime date = new DateTime();
+    series = new MockTimeSeries(new double[] { 1d, 2d, 3d, 4d, 5d, 5d, 5d, 5d, 5d, 5d }, new DateTime[] { date.withYear(2000), date.withYear(2000), date.withYear(2000), date.withYear(2000), date.withYear(2000), date.withYear(2001), date.withYear(2001), date.withYear(2001), date.withYear(2001), date.withYear(2001) });
+    TimeSeries otherSeries = new MockTimeSeries(new double[] { 1d, 2d, 3d, 4d, 5d, 5d, 5d, 5d, 5d, 5d }, new DateTime[] { date.withYear(2000), date.withYear(2000), date.withYear(2000), date.withYear(2000), date.withYear(2000), date.withYear(2001), date.withYear(2001), date.withYear(2001), date.withYear(2001), date.withYear(2001) });
+    Operation[] buy = new Operation[] { new Operation(0, OperationType.BUY), null, null, null, null, null, null, null, null, null };
+    Operation[] sell = new Operation[] { null, null, null, null, new Operation(4, OperationType.SELL), null, null, null, null, null };
+    Strategy fakeStrategy = new MockStrategy(buy, sell);
+    Decision decision = new Decision(fakeStrategy, series, criterion);
+    Decision appliedDecision = decision.applyFor(otherSeries);
+
+    assertThat(appliedDecision.getStrategy()).isEqualTo(fakeStrategy);
+    assertThat(appliedDecision.getSeries()).isEqualTo(otherSeries);
+    assertThat(appliedDecision.evaluateCriterion()).isEqualTo(1d);
+}
+============================================================
+
+
+============================================================
+Round 2 - explanation of update
+============================================================
+1. Identified main change points:
+   - The error indicates that the method `getActualSlice()` does not exist in the `Decision` class. This suggests that the test was incorrectly trying to access a non-existent method.
+
+2. Corresponding test update strategy:
+   - Replace the incorrect method call `getActualSlice()` with the correct method that retrieves the `TimeSeries` object associated with the `Decision`, which is `getSeries()`.
+
+3. Specific content description of updates:
+   - Changed the assertion from `appliedDecision.getActualSlice()` to `appliedDecision.getSeries()` to correctly verify that the `Decision` object contains the expected `TimeSeries` object.
+   - This update ensures that the test checks the correct properties of the `Decision` object, aligning with the updated production code.
+============================================================
+
+
+============================================================
+Round 2 - error message
+============================================================
+D:\identification_update\update\repository\ta4j\ta4j\src\test\java\eu\verdelhan\ta4j\analysis\evaluators\DecisionTest.java:126:35
+java: 找不到符号
+  符号:   方法 getSeries()
+  位置: 类型为eu.verdelhan.ta4j.analysis.evaluators.Decision的变量 appliedDecision
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 3 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 3 - updated test method
+============================================================
+public void applyFor() {
+    DateTime date = new DateTime();
+    series = new MockTimeSeries(new double[] { 1d, 2d, 3d, 4d, 5d, 5d, 5d, 5d, 5d, 5d }, new DateTime[] { date.withYear(2000), date.withYear(2000), date.withYear(2000), date.withYear(2000), date.withYear(2000), date.withYear(2001), date.withYear(2001), date.withYear(2001), date.withYear(2001), date.withYear(2001) });
+    TimeSeries otherSeries = new MockTimeSeries(new double[] { 1d, 2d, 3d, 4d, 5d, 5d, 5d, 5d, 5d, 5d }, new DateTime[] { date.withYear(2000), date.withYear(2000), date.withYear(2000), date.withYear(2000), date.withYear(2000), date.withYear(2001), date.withYear(2001), date.withYear(2001), date.withYear(2001), date.withYear(2001) });
+    Operation[] buy = new Operation[] { new Operation(0, OperationType.BUY), null, null, null, null, null, null, null, null, null };
+    Operation[] sell = new Operation[] { null, null, null, null, new Operation(4, OperationType.SELL), null, null, null, null, null };
+    Strategy fakeStrategy = new MockStrategy(buy, sell);
+    Decision decision = new Decision(fakeStrategy, series, criterion);
+    Decision appliedDecision = decision.applyFor(otherSeries);
+
+    assertThat(appliedDecision.getStrategy()).isEqualTo(fakeStrategy);
+    assertThat(appliedDecision.getTimeSeries()).isEqualTo(otherSeries);
+    assertThat(appliedDecision.evaluateCriterion()).isEqualTo(1d);
+}
+============================================================
+
+
+============================================================
+Round 3 - explanation of update
+============================================================
+1. Identified main change points:
+   - The error indicates that the method `getSeries()` does not exist in the `Decision` class. This suggests that the test was incorrectly trying to access a non-existent method.
+
+2. Corresponding test update strategy:
+   - Replace the incorrect method call `getSeries()` with the correct method that retrieves the `TimeSeries` object associated with the `Decision`, which is `getTimeSeries()`.
+
+3. Specific content description of updates:
+   - Changed the assertion from `appliedDecision.getSeries()` to `appliedDecision.getTimeSeries()` to correctly verify that the `Decision` object contains the expected `TimeSeries` object.
+   - This update ensures that the test checks the correct properties of the `Decision` object, aligning with the updated production code.
+============================================================
+
+
+============================================================
+Round 3 - error message
+============================================================
+D:\identification_update\update\repository\ta4j\ta4j\src\test\java\eu\verdelhan\ta4j\analysis\evaluators\DecisionTest.java:126:35
+java: 找不到符号
+  符号:   方法 getTimeSeries()
+  位置: 类型为eu.verdelhan.ta4j.analysis.evaluators.Decision的变量 appliedDecision
+============================================================
+
+
+============================================================
+Round 3 - update summary
+============================================================
+Failed to update in 3 turns, exit
+============================================================
+

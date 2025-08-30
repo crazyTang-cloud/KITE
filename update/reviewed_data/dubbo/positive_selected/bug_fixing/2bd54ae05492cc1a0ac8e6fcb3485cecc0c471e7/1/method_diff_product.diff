@@ -1,0 +1,28 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,18 +1,10 @@
+-    public static Properties getProperties() {
+-        //TODO remove global instance PROPERTIES from ConfigUtils
+-        if (PROPERTIES == null) {
+-            synchronized (ConfigUtils.class) {
+-                if (PROPERTIES == null) {
+-                    String path = System.getProperty(CommonConstants.DUBBO_PROPERTIES_KEY);
+-                    if (path == null || path.length() == 0) {
+-                        path = System.getenv(CommonConstants.DUBBO_PROPERTIES_KEY);
+-                        if (path == null || path.length() == 0) {
+-                            path = CommonConstants.DEFAULT_DUBBO_PROPERTIES;
+-                        }
+-                    }
+-                    PROPERTIES = ConfigUtils.loadProperties(path, false, true);
+-                }
++    public static Properties getProperties(Set<ClassLoader> classLoaders) {
++        String path = System.getProperty(CommonConstants.DUBBO_PROPERTIES_KEY);
++        if (path == null || path.length() == 0) {
++            path = System.getenv(CommonConstants.DUBBO_PROPERTIES_KEY);
++            if (path == null || path.length() == 0) {
++                path = CommonConstants.DEFAULT_DUBBO_PROPERTIES;
+             }
+         }
+-        return PROPERTIES;
++        return ConfigUtils.loadProperties(classLoaders, path, false, true);
+     }

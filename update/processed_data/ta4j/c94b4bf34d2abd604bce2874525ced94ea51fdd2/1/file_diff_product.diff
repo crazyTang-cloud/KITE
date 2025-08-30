@@ -1,0 +1,42 @@
+diff --git a/ta4j/src/main/java/eu/verdelhan/ta4j/indicators/trackers/bollingerbands/BollingerBandsUpperIndicator.java b/ta4j/src/main/java/eu/verdelhan/ta4j/indicators/trackers/bollingerbands/BollingerBandsUpperIndicator.java
+index 22e736bb7..cf9fb5677 100644
+--- a/ta4j/src/main/java/eu/verdelhan/ta4j/indicators/trackers/bollingerbands/BollingerBandsUpperIndicator.java
++++ b/ta4j/src/main/java/eu/verdelhan/ta4j/indicators/trackers/bollingerbands/BollingerBandsUpperIndicator.java
+@@ -23,6 +23,7 @@
+ package eu.verdelhan.ta4j.indicators.trackers.bollingerbands;
+ 
+ import eu.verdelhan.ta4j.Indicator;
++import eu.verdelhan.ta4j.TADecimal;
+ import eu.verdelhan.ta4j.indicators.helpers.StandardDeviationIndicator;
+ 
+ /**
+@@ -31,8 +32,9 @@
+  * High.
+  * 
+  */
+-public class BollingerBandsUpperIndicator implements Indicator<Double> {
+-    private final Indicator<? extends Number> indicator;
++public class BollingerBandsUpperIndicator implements Indicator<TADecimal> {
++
++    private final Indicator<? extends TADecimal> indicator;
+ 
+     private final BollingerBandsMiddleIndicator bbm;
+ 
+@@ -41,14 +43,14 @@ public BollingerBandsUpperIndicator(BollingerBandsMiddleIndicator bbm, StandardD
+         this.indicator = standardDeviation;
+     }
+ 
+-    public BollingerBandsUpperIndicator(BollingerBandsMiddleIndicator bbm, Indicator<? extends Number> indicator) {
++    public BollingerBandsUpperIndicator(BollingerBandsMiddleIndicator bbm, Indicator<? extends TADecimal> indicator) {
+         this.bbm = bbm;
+         this.indicator = indicator;
+     }
+ 
+     @Override
+-    public Double getValue(int index) {
+-        return bbm.getValue(index).doubleValue() + 2 * indicator.getValue(index).doubleValue();
++    public TADecimal getValue(int index) {
++        return bbm.getValue(index).plus(indicator.getValue(index).multipliedBy(TADecimal.TWO));
+     }
+ 
+     @Override

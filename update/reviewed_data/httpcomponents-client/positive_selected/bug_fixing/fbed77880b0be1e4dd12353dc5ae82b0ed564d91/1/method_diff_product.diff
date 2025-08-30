@@ -1,0 +1,18 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,10 +1,10 @@
+-    public boolean mayReturnStaleWhileRevalidating(final HttpCacheEntry entry, final Instant now) {
+-        final ResponseCacheControl cacheControl = CacheControlHeaderParser.INSTANCE.parse(entry);
+-        if (cacheControl.getStaleWhileRevalidate() >= 0) {
+-            final TimeValue staleness = getStaleness(entry, now);
+-            if (staleness.compareTo(TimeValue.ofSeconds(cacheControl.getStaleWhileRevalidate())) <= 0) {
++    public boolean mayReturnStaleWhileRevalidating(final ResponseCacheControl responseCacheControl,
++                                                   final HttpCacheEntry entry, final Instant now) {
++        if (responseCacheControl.getStaleWhileRevalidate() >= 0) {
++            final TimeValue staleness = getStaleness(responseCacheControl, entry, now);
++            if (staleness.compareTo(TimeValue.ofSeconds(responseCacheControl.getStaleWhileRevalidate())) <= 0) {
+                 return true;
+             }
+         }
+         return false;
+     }

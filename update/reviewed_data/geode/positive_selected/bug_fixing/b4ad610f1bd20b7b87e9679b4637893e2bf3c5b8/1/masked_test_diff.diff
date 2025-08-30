@@ -1,0 +1,38 @@
+diff --git a/geode-connectors/src/test/java/org/apache/geode/connectors/jdbc/internal/ColumnValueTest.java b/geode-connectors/src/test/java/org/apache/geode/connectors/jdbc/internal/ColumnValueTest.java
+index 0000000..1111111 100644
+--- a/geode-connectors/src/test/java/org/apache/geode/connectors/jdbc/internal/ColumnValueTest.java
++++ b/geode-connectors/src/test/java/org/apache/geode/connectors/jdbc/internal/ColumnValueTest.java
+ 
+ import static org.assertj.core.api.Assertions.assertThat;
+ 
++import java.sql.JDBCType;
++
+ import org.junit.Before;
+ import org.junit.Test;
+ import org.junit.experimental.categories.Category;
+@@ -27,12 +29,13 @@
+ 
+   private static final String COLUMN_NAME = "columnName";
+   private static final Object VALUE = new Object();
++  private static final JDBCType DATA_TYPE = JDBCType.VARCHAR;
+ 
+   private ColumnValue value;
+ 
+   @Before
+   public void setup() {
+-    value = new ColumnValue(true, COLUMN_NAME, VALUE);
++    value = new ColumnValue(true, COLUMN_NAME, VALUE, DATA_TYPE.getVendorTypeNumber());
+   }
+ 
+   @Test
+@@ -51,5 +54,10 @@
+   }
+ 
+   @Test
++  public void hasCorrectDataType() {
++    assertThat(value.getDataType()).isSameAs(DATA_TYPE.getVendorTypeNumber());
++  }
++
++  @Test
+   
+ }

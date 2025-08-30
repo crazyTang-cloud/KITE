@@ -1,0 +1,23 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,17 +1,12 @@
+-	public void close() throws IOException {
+-		// propagate exceptions
+-		flush();
+-		
++	public void close() {
++		// make sure we terminate the thread in any case
+ 		if (outputFlusher != null) {
++			outputFlusher.terminate();
+ 			try {
+-				outputFlusher.terminate();
+ 				outputFlusher.join();
+ 			}
+ 			catch (InterruptedException e) {
+ 				// ignore on close
+ 			}
+ 		}
+-
+-		// final check for asynchronous errors, before we exit with a green light
+-		checkErroneous();
+ 	}

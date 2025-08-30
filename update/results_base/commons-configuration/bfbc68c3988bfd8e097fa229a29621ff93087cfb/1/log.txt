@@ -1,0 +1,57 @@
+
+============================================================
+Round 0 - outdated test method
+============================================================
+    public void testConfigurationsAt()
+    {
+        List<HierarchicalConfiguration> lstFlds = config.configurationsAt("tables.table(1).fields.field");
+        assertEquals("Wrong size of fields", fields[1].length, lstFlds.size());
+        for (int i = 0; i < fields[1].length; i++)
+        {
+            HierarchicalConfiguration sub = lstFlds.get(i);
+            assertEquals("Wrong field at position " + i, fields[1][i], sub
+                    .getString("name"));
+        }
+    }
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+public void testConfigurationsAt()
+{
+    List<SubnodeConfiguration> lstFlds = config.configurationsAt("tables.table(1).fields.field");
+    assertEquals("Wrong size of fields", fields[1].length, lstFlds.size());
+    for (int i = 0; i < fields[1].length; i++)
+    {
+        SubnodeConfiguration sub = lstFlds.get(i);
+        assertEquals("Wrong field at position " + i, fields[1][i], sub
+                .getString("name"));
+    }
+}
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+1. Identified main change points:
+   - The return type of the `configurationsAt` method in the production code was changed from `List<HierarchicalConfiguration>` to `List<SubnodeConfiguration>`.
+   - The type of the list and its elements in the method was updated accordingly.
+
+2. Corresponding test update strategy:
+   - The test function needs to be updated to reflect the change in the return type of the `configurationsAt` method.
+   - Ensure that the test function uses the correct type (`SubnodeConfiguration`) when interacting with the list returned by the method.
+
+3. Specific content description of updates:
+   - Changed the type of the list `lstFlds` from `List<HierarchicalConfiguration>` to `List<SubnodeConfiguration>`.
+   - Updated the type of the variable `sub` within the loop from `HierarchicalConfiguration` to `SubnodeConfiguration`.
+   - These changes ensure that the test function correctly interacts with the updated return type of the `configurationsAt` method, verifying that the method behaves as expected with the new type.
+============================================================
+

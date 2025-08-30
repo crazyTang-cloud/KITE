@@ -1,0 +1,26 @@
+diff --git a/flink-runtime/src/main/java/org/apache/flink/runtime/instance/InstanceManager.java b/flink-runtime/src/main/java/org/apache/flink/runtime/instance/InstanceManager.java
+index b1a47d62d63ab..10c89e4565d43 100644
+--- a/flink-runtime/src/main/java/org/apache/flink/runtime/instance/InstanceManager.java
++++ b/flink-runtime/src/main/java/org/apache/flink/runtime/instance/InstanceManager.java
+@@ -19,6 +19,7 @@
+ package org.apache.flink.runtime.instance;
+ 
+ import java.util.ArrayList;
++import java.util.Collection;
+ import java.util.HashMap;
+ import java.util.HashSet;
+ import java.util.Iterator;
+@@ -231,11 +232,11 @@ public int getTotalNumberOfSlots() {
+ 		return this.totalNumberOfAliveTaskSlots;
+ 	}
+ 	
+-	public Map<InstanceID, Instance> getAllRegisteredInstances() {
++	public Collection<Instance> getAllRegisteredInstances() {
+ 		synchronized (this.lock) {
+ 			// return a copy (rather than a Collections.unmodifiable(...) wrapper), such that
+ 			// concurrent modifications do not interfere with the traversals or lookups
+-			return new HashMap<InstanceID, Instance>(this.registeredHostsById);
++			return new HashSet<Instance>(registeredHostsById.values());
+ 		}
+ 	}
+ 	

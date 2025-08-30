@@ -1,0 +1,49 @@
+diff --git a/src/test/java/org/apache/commons/collections4/FluentIterableTest.java b/src/test/java/org/apache/commons/collections4/FluentIterableTest.java
+index 0000000..1111111 100644
+--- a/src/test/java/org/apache/commons/collections4/FluentIterableTest.java
++++ b/src/test/java/org/apache/commons/collections4/FluentIterableTest.java
+         Collections.sort(combinedList);
+         assertEquals(combinedList, result);
+ 
+-        result = FluentIterable.of(iterableOdd).collate(null).toList();
+-        List<Integer> expected = IterableUtils.toList(iterableOdd);
+-        assertEquals(expected, result);
++        try {
++            FluentIterable.of(iterableOdd).collate(null).toList();
++            fail("expecting NullPointerException");
++        } catch (NullPointerException npe) {
++            // expected
++        }
+     }
+ 
+     @Test
+@@ -299,9 +302,12 @@
+         Collections.sort(combinedList);
+         assertEquals(combinedList, result);
+ 
+-        result = FluentIterable.of(iterableOdd).zip((Iterable<Integer>) null).toList();
+-        List<Integer> expected = IterableUtils.toList(iterableOdd);
+-        assertEquals(expected, result);
++        try {
++            FluentIterable.of(iterableOdd).zip((Iterable<Integer>) null).toList();
++            fail("expecting NullPointerException");
++        } catch (NullPointerException npe) {
++            // expected
++        }
+         
+         result = FluentIterable.of(Arrays.asList(1, 4, 7)).zip(Arrays.asList(2, 5, 8), Arrays.asList(3, 6, 9)).toList();
+         combinedList = Arrays.asList(1, 2, 3, 4, 5, 6, 7, 8, 9);
+@@ -344,7 +350,12 @@
+ 
+     @Test
+     public void size() {
+-        assertEquals(0, FluentIterable.of((Iterable<?>) null).size());
++        try {
++            FluentIterable.of((Iterable<?>) null).size();
++            fail("expecting NullPointerException");
++        } catch (NullPointerException npe) {
++            // expected
++        }
+         assertEquals(0, FluentIterable.of(emptyIterable).size());
+         assertEquals(IterableUtils.toList(iterableOdd).size(), FluentIterable.of(iterableOdd).size());
+     }

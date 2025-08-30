@@ -1,0 +1,19 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,8 +1,9 @@
+-    public MailboxACL getACL() {
+-        ResultSet resultSet = getStoredACLRow();
+-        if (resultSet.isExhausted()) {
+-            return SimpleMailboxACL.EMPTY;
+-        }
+-        String serializedACL = resultSet.one().getString(CassandraACLTable.ACL);
+-        return deserializeACL(serializedACL);
++    public CompletableFuture<MailboxACL> getACL() {
++        return  getStoredACLRow().thenApply(resultSet -> {
++            if (resultSet.isExhausted()) {
++                return SimpleMailboxACL.EMPTY;
++            }
++            String serializedACL = resultSet.one().getString(CassandraACLTable.ACL);
++            return deserializeACL(serializedACL);
++        });
+     }

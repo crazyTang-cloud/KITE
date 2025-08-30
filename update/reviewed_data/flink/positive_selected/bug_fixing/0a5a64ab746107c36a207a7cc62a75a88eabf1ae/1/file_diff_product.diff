@@ -1,0 +1,21 @@
+diff --git a/flink-runtime/src/main/java/org/apache/flink/runtime/io/network/api/writer/RecordWriter.java b/flink-runtime/src/main/java/org/apache/flink/runtime/io/network/api/writer/RecordWriter.java
+index c35c7f3e8aa90..e3a8e49316f93 100644
+--- a/flink-runtime/src/main/java/org/apache/flink/runtime/io/network/api/writer/RecordWriter.java
++++ b/flink-runtime/src/main/java/org/apache/flink/runtime/io/network/api/writer/RecordWriter.java
+@@ -150,7 +150,7 @@ private void sendToTarget(T record, int targetChannel) throws IOException, Inter
+ 		}
+ 	}
+ 
+-	public BufferConsumer broadcastEvent(AbstractEvent event) throws IOException {
++	public void broadcastEvent(AbstractEvent event) throws IOException {
+ 		try (BufferConsumer eventBufferConsumer = EventSerializer.toBufferConsumer(event)) {
+ 			for (int targetChannel = 0; targetChannel < numChannels; targetChannel++) {
+ 				RecordSerializer<T> serializer = serializers[targetChannel];
+@@ -164,7 +164,6 @@ public BufferConsumer broadcastEvent(AbstractEvent event) throws IOException {
+ 			if (flushAlways) {
+ 				flushAll();
+ 			}
+-			return eventBufferConsumer;
+ 		}
+ 	}
+ 

@@ -1,0 +1,25 @@
+diff --git a/src/main/java/org/apache/commons/math/analysis/solvers/NewtonSolver.java b/src/main/java/org/apache/commons/math/analysis/solvers/NewtonSolver.java
+index 563bce1140..6a71d84cab 100644
+--- a/src/main/java/org/apache/commons/math/analysis/solvers/NewtonSolver.java
++++ b/src/main/java/org/apache/commons/math/analysis/solvers/NewtonSolver.java
+@@ -53,14 +53,17 @@ public NewtonSolver(double absoluteAccuracy) {
+      * @param f Function to solve.
+      * @param min Lower bound for the interval?
+      * @param max Upper bound for the interval.
++     * @param maxEval Maximum number of evaluations.
+      * @return the value where the function is zero.
+      * @throws org.apache.commons.math.exception.TooManyEvaluationsException
+      * if the maximum evaluation count is exceeded.
+-     * @throws IllegalArgumentException if {@code min >= max}.
++     * @throws org.apache.commons.math.exception.NumberIsTooLargeException
++     * if {@code min >= max}.
+      */
+-    public double solve(final DifferentiableUnivariateRealFunction f,
++    @Override
++    public double solve(int maxEval, final DifferentiableUnivariateRealFunction f,
+                         final double min, final double max) {
+-        return super.solve(f, UnivariateRealSolverUtils.midpoint(min, max));
++        return super.solve(maxEval, f, UnivariateRealSolverUtils.midpoint(min, max));
+     }
+ 
+     /**

@@ -1,0 +1,101 @@
+
+============================================================
+Round 0 - outdated test method
+============================================================
+    public void shouldFindInvocationWithTheSameMethod() throws Exception {
+        Invocation overloadedDifferentMethod = new InvocationBuilder().differentMethod().arg("test").toInvocation();
+        
+        invocations.add(overloadedDifferentMethod);
+        
+        Invocation found = finder.findSimilarInvocation(invocations, new InvocationMatcher(overloadedDifferentMethod));
+        assertSame(found, overloadedDifferentMethod);
+    }
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+public void shouldFindInvocationWithTheSameMethod() throws Exception {
+    Invocation overloadedDifferentMethod = new InvocationBuilder().differentMethod().arg("test").toInvocation();
+    
+    invocations.add(overloadedDifferentMethod);
+    
+    Invocation found = Invocation.findSimilarInvocation(invocations, new InvocationMatcher(overloadedDifferentMethod));
+    assertSame(found, overloadedDifferentMethod);
+}
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+1. Identified main change points:
+   - The production function `findSimilarInvocation` was changed from an instance method to a static method. This requires updating the way the method is called in the test function.
+
+2. Corresponding test update strategy:
+   - Since the method is now static, it should be called using the class name rather than an instance of the class. This is a straightforward change that ensures the test function correctly interacts with the updated production function.
+
+3. Specific content description of updates:
+   - The test function originally called `findSimilarInvocation` using an instance `finder`. This was updated to call the method statically using `Invocation.findSimilarInvocation`. This change ensures the test function aligns with the updated static method signature in the production code.
+============================================================
+
+
+============================================================
+Round 1 - error message
+============================================================
+:compileTestJavaD:\identification_update\update\repository\mockito\src\test\java\org\mockito\internal\invocation\InvocationsFinderTest.java:125: 错误: 找不到符号
+    Invocation found = Invocation.findSimilarInvocation(invocations, new InvocationMatcher(overloadedDifferentMethod));
+                                 ^
+  符号:   方法 findSimilarInvocation(LinkedList<Invocation>,InvocationMatcher)
+  位置: 接口 Invocation
+1 个错误
+ FAILED
+FAILURE: Build failed with an exception.
+* What went wrong:
+Execution failed for task ':compileTestJava'.
+> Compilation failed; see the compiler error output for details.
+* Try:
+Run with --stacktrace option to get the stack trace. Run with --info or --debug option to get more log output. Run with --scan to get full insights.
+* Get more help at https://help.gradle.org
+BUILD FAILED in 0s
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 2 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 2 - updated test method
+============================================================
+public void shouldFindInvocationWithTheSameMethod() throws Exception {
+    Invocation overloadedDifferentMethod = new InvocationBuilder().differentMethod().arg("test").toInvocation();
+    
+    invocations.add(overloadedDifferentMethod);
+    
+    Invocation found = InvocationsFinder.findSimilarInvocation(invocations, new InvocationMatcher(overloadedDifferentMethod));
+    assertSame(found, overloadedDifferentMethod);
+}
+============================================================
+
+
+============================================================
+Round 2 - explanation of update
+============================================================
+1. Identified main change points:
+   - The error indicates that `findSimilarInvocation` is not a method of the `Invocation` class. This suggests that the method is likely part of a different class, possibly `InvocationsFinder`, which was not correctly identified in the initial update.
+
+2. Corresponding test update strategy:
+   - Correct the class name used to call the static method. Ensure that the method is called on the correct class that contains the static method `findSimilarInvocation`.
+
+3. Specific content description of updates:
+   - The test function was updated to call `findSimilarInvocation` using `InvocationsFinder.findSimilarInvocation` instead of `Invocation.findSimilarInvocation`. This change aligns the test with the correct class that contains the static method, resolving the compilation error.
+============================================================
+

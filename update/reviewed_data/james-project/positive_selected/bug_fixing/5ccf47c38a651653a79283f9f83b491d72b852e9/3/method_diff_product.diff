@@ -1,0 +1,11 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,6 +1,5 @@
+-    public Mailbox findMailboxById(MailboxId id) throws MailboxException {
++    public Mono<Mailbox> findMailboxById(MailboxId id) {
+         CassandraId mailboxId = (CassandraId) id;
+         return retrieveMailbox(mailboxId)
+-            .blockOptional()
+-            .orElseThrow(() -> new MailboxNotFoundException(id));
++            .switchIfEmpty(Mono.error(() -> new MailboxNotFoundException(id)));
+     }

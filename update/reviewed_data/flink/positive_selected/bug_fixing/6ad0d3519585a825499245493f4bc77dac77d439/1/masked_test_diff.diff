@@ -1,0 +1,41 @@
+diff --git a/flink-runtime-web/src/test/java/org/apache/flink/runtime/webmonitor/handlers/HandlerRedirectUtilsTest.java b/flink-runtime-web/src/test/java/org/apache/flink/runtime/webmonitor/handlers/HandlerRedirectUtilsTest.java
+index 0000000..1111111 100644
+--- a/flink-runtime-web/src/test/java/org/apache/flink/runtime/webmonitor/handlers/HandlerRedirectUtilsTest.java
++++ b/flink-runtime-web/src/test/java/org/apache/flink/runtime/webmonitor/handlers/HandlerRedirectUtilsTest.java
+ package org.apache.flink.runtime.webmonitor.handlers;
+ 
+ import org.apache.flink.api.common.time.Time;
++import org.apache.flink.runtime.akka.AkkaJobManagerGateway;
+ import org.apache.flink.runtime.jobmaster.JobManagerGateway;
+ import org.apache.flink.util.TestLogger;
+ 
+ import org.junit.Assert;
+ import org.junit.Test;
+ 
++import java.util.Optional;
+ import java.util.concurrent.CompletableFuture;
+ 
+ import static org.mockito.Matchers.any;
+@@ -47,16 +49,19 @@
+ 
+ 	@Test
+ 	public void testGetRedirectAddressWithRemoteAkkaPath() throws Exception {
+-		JobManagerGateway jobManagerGateway = mock(JobManagerGateway.class);
++		JobManagerGateway jobManagerGateway = mock(AkkaJobManagerGateway.class);
+ 		when(jobManagerGateway.getAddress()).thenReturn(remotePath);
+ 		when(jobManagerGateway.getHostname()).thenReturn(remoteHostname);
+ 		when(jobManagerGateway.requestWebPort(any(Time.class))).thenReturn(CompletableFuture.completedFuture(webPort));
++		when(jobManagerGateway.requestRestAddress(any(Time.class))).thenCallRealMethod();
+ 
+-		String redirectingAddress = HandlerRedirectUtils.getRedirectAddress(
++		Optional<CompletableFuture<String>> optRedirectingAddress = HandlerRedirectUtils.getRedirectAddress(
+ 			localJobManagerAddress,
+ 			jobManagerGateway,
+ 			Time.seconds(3L));
+ 
+-		Assert.assertEquals(remoteURL, redirectingAddress);
++		Assert.assertTrue(optRedirectingAddress.isPresent());
++
++		Assert.assertEquals(remoteURL, optRedirectingAddress.get().get());
+ 	}
+ }

@@ -1,0 +1,991 @@
+================================================================================
+JAVA FILE COMMIT DIFFERENCE ANALYSIS REPORT
+================================================================================
+Old commit: 2c622471fad856111b2ebdaef4141b4666de4402
+New commit: 1ad82350765566b2afabbab9ec15ad5ccd54951a
+Scanned file count: 12
+Files with AST changes: 8
+
+============================================================
+File: src/main/java/org/mockito/internal/matchers/ContainsExtraTypeInfo.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.mockito.internal.matchers
+Class: public interface ContainsExtraTypeInfo
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 2
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 2
+
+PACKAGE METHODS:
+  [package String toStringWithType()] [DELETE]
+  [package boolean typeMatches(Object target)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.mockito.internal.matchers
+Class: public interface ContainsExtraTypeInfo
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 3
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 3
+
+PACKAGE METHODS:
+  [package String toStringWithType(String className)] [ADD]
+  [package boolean typeMatches(Object target)]
+  [package Object getWanted()] [ADD]
+
+
+============================================================
+File: src/main/java/org/mockito/internal/matchers/Equals.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 2 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.mockito.internal.matchers
+Class: public class Equals implements ArgumentMatcher, ContainsExtraTypeInfo, Serializable
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 1
+  Total Methods: 8
+    - Public: 6
+    - Private: 1
+    - Protected: 1
+    - Package: 0
+
+FIELDS:
+  private final Object wanted
+
+CONSTRUCTORS:
+  [public Equals(Object wanted)]
+
+PUBLIC METHODS:
+  [public boolean matches(Object actual)]
+  [public String toString()]
+  [public boolean equals(Object o)]
+  [public int hashCode()]
+  [public String toStringWithType()] [DELETE]
+  [public boolean typeMatches(Object target)]
+
+PROTECTED METHODS:
+  [protected final Object getWanted()] [DELETE]
+
+PRIVATE METHODS:
+  [private String describe(Object object)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.mockito.internal.matchers
+Class: public class Equals implements ArgumentMatcher, ContainsExtraTypeInfo, Serializable
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 1
+  Total Methods: 8
+    - Public: 7
+    - Private: 1
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final Object wanted
+
+CONSTRUCTORS:
+  [public Equals(Object wanted)]
+
+PUBLIC METHODS:
+  [public boolean matches(Object actual)]
+  [public String toString()]
+  [public final Object getWanted()] [ADD]
+  [public boolean equals(Object o)]
+  [public int hashCode()]
+  [public String toStringWithType(String className)] [ADD]
+  [public boolean typeMatches(Object target)]
+
+PRIVATE METHODS:
+  [private String describe(Object object)]
+
+
+============================================================
+File: src/main/java/org/mockito/internal/reporting/PrintSettings.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 0 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.mockito.internal.reporting
+Class: public class PrintSettings
+
+OVERVIEW:
+  Total Fields: 3
+  Total Constructors: 0
+  Total Methods: 8
+    - Public: 8
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  public static final int MAX_LINE_LENGTH
+  private boolean multiline
+  private List withTypeInfo
+
+PUBLIC METHODS:
+  [public void setMultiline(boolean multiline)]
+  [public boolean isMultiline()]
+  [public static PrintSettings verboseMatchers(Integer indexesOfMatchers)]
+  [public boolean extraTypeInfoFor(int argumentIndex)]
+  [public void setMatchersToBeDescribedWithExtraTypeInfo(Integer indexesOfMatchers)]
+  [public String print(List matchers, Invocation invocation)]
+  [public String print(Invocation invocation)]
+  [public String print(MatchableInvocation invocation)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.mockito.internal.reporting
+Class: public class PrintSettings
+
+OVERVIEW:
+  Total Fields: 4
+  Total Constructors: 0
+  Total Methods: 10
+    - Public: 10
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  public static final int MAX_LINE_LENGTH
+  private boolean multiline
+  private List withTypeInfo
+  private Set withFullyQualifiedName [ADD]
+
+PUBLIC METHODS:
+  [public void setMultiline(boolean multiline)]
+  [public boolean isMultiline()]
+  [public static PrintSettings verboseMatchers(Integer indexesOfMatchers)]
+  [public boolean extraTypeInfoFor(int argumentIndex)]
+  [public boolean fullyQualifiedNameFor(String simpleClassName)] [ADD]
+  [public void setMatchersToBeDescribedWithExtraTypeInfo(Integer indexesOfMatchers)]
+  [public void setMatchersToBeDescribedWithFullName(Set indexesOfMatchers)] [ADD]
+  [public String print(List matchers, Invocation invocation)]
+  [public String print(Invocation invocation)]
+  [public String print(MatchableInvocation invocation)]
+
+
+============================================================
+File: src/main/java/org/mockito/internal/reporting/SmartPrinter.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.mockito.internal.reporting
+Class: public class SmartPrinter
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 2
+  Total Methods: 3
+    - Public: 2
+    - Private: 1
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final String wanted
+  private final List actuals
+
+CONSTRUCTORS:
+  [public SmartPrinter(MatchableInvocation wanted, Invocation actual, Integer indexesOfMatchersToBeDescribedWithExtraTypeInfo)]
+  [public SmartPrinter(MatchableInvocation wanted, List allActualInvocations, Integer indexesOfMatchersToBeDescribedWithExtraTypeInfo)] [DELETE]
+
+PUBLIC METHODS:
+  [public String getWanted()]
+  [public List getActuals()]
+
+PRIVATE METHODS:
+  [private static boolean isMultiLine(MatchableInvocation wanted, List allActualInvocations)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.mockito.internal.reporting
+Class: public class SmartPrinter
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 2
+  Total Methods: 3
+    - Public: 2
+    - Private: 1
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final String wanted
+  private final List actuals
+
+CONSTRUCTORS:
+  [public SmartPrinter(MatchableInvocation wanted, Invocation actual, Integer indexesOfMatchersToBeDescribedWithExtraTypeInfo)]
+  [public SmartPrinter(MatchableInvocation wanted, List allActualInvocations, Integer indexesOfMatchersToBeDescribedWithExtraTypeInfo, Set classNamesToBeDescribedWithFullName)] [ADD]
+
+PUBLIC METHODS:
+  [public String getWanted()]
+  [public List getActuals()]
+
+PRIVATE METHODS:
+  [private static boolean isMultiLine(MatchableInvocation wanted, List allActualInvocations)]
+
+
+============================================================
+File: src/main/java/org/mockito/internal/verification/argumentmatching/ArgumentMatchingTool.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 0 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.mockito.internal.verification.argumentmatching
+Class: public class ArgumentMatchingTool
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 1
+  Total Methods: 3
+    - Public: 1
+    - Private: 2
+    - Protected: 0
+    - Package: 0
+
+CONSTRUCTORS:
+  [private ArgumentMatchingTool()]
+
+PUBLIC METHODS:
+  [public static Integer getSuspiciouslyNotMatchingArgsIndexes(List matchers, Object arguments)]
+
+PRIVATE METHODS:
+  [private static boolean safelyMatches(ArgumentMatcher m, Object arg)]
+  [private static boolean toStringEquals(ArgumentMatcher m, Object arg)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.mockito.internal.verification.argumentmatching
+Class: public class ArgumentMatchingTool
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 1
+  Total Methods: 4
+    - Public: 2
+    - Private: 2
+    - Protected: 0
+    - Package: 0
+
+CONSTRUCTORS:
+  [private ArgumentMatchingTool()]
+
+PUBLIC METHODS:
+  [public static Integer getSuspiciouslyNotMatchingArgsIndexes(List matchers, Object arguments)]
+  [public static Set getNotMatchingArgsWithSameName(List matchers, Object arguments)] [ADD]
+
+PRIVATE METHODS:
+  [private static boolean safelyMatches(ArgumentMatcher m, Object arg)]
+  [private static boolean toStringEquals(ArgumentMatcher m, Object arg)]
+
+
+============================================================
+File: src/test/java/org/mockitousage/IMethods.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 6 members
+  Deleted[DELETE]: 0 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.mockitousage
+Class: public interface IMethods
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 114
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 114
+
+PACKAGE METHODS:
+  [package boolean booleanReturningMethod()]
+  [package Boolean booleanObjectReturningMethod()]
+  [package byte byteReturningMethod()]
+  [package Byte byteObjectReturningMethod()]
+  [package short shortReturningMethod()]
+  [package Short shortObjectReturningMethod()]
+  [package char charReturningMethod()]
+  [package Character charObjectReturningMethod()]
+  [package int intReturningMethod()]
+  [package Integer integerReturningMethod()]
+  [package long longReturningMethod()]
+  [package Long longObjectReturningMethod()]
+  [package float floatReturningMethod()]
+  [package Float floatObjectReturningMethod()]
+  [package double doubleReturningMethod()]
+  [package Double doubleObjectReturningMethod()]
+  [package Object objectReturningMethod(Object objects)]
+  [package Object objectReturningMethodNoArgs()]
+  [package String oneArg(boolean value)]
+  [package String oneArg(Boolean value)]
+  [package String forBoolean(Boolean value)]
+  [package String oneArg(byte value)]
+  [package String oneArg(Byte value)]
+  [package String forByte(Byte value)]
+  [package String oneArg(short value)]
+  [package String oneArg(Short value)]
+  [package String forShort(Short value)]
+  [package String oneArg(char value)]
+  [package String oneArg(Character value)]
+  [package String forCharacter(Character value)]
+  [package String oneArg(int value)]
+  [package String oneArg(Integer value)]
+  [package String forInteger(Integer value)]
+  [package String oneArg(long value)]
+  [package String oneArg(Long value)]
+  [package String forLong(Long value)]
+  [package String oneArg(float value)]
+  [package String oneArg(Float value)]
+  [package String forFloat(Float value)]
+  [package String oneArg(double value)]
+  [package String oneArg(Double value)]
+  [package String forDouble(Double value)]
+  [package String oneArg(Object value)]
+  [package String oneArg(String value)]
+  [package String throwsNothing(boolean value)]
+  [package String throwsIOException(int count)]
+  [package String throwsError(int count)]
+  [package String simpleMethod()]
+  [package String differentMethod()]
+  [package String differentMethod(String argument)]
+  [package String otherMethod()]
+  [package String simpleMethod(String argument)]
+  [package String simpleMethod(Collection collection)]
+  [package String simpleMethod(Object argument)]
+  [package String simpleMethod(int argument)]
+  [package String simpleMethod(String argOne, Integer argTwo)]
+  [package String simpleMethod(String one, Integer two, Integer three, Integer four, Integer five)]
+  [package String simpleMethod(String one, Integer two, Integer three, Integer four, Integer five, Integer six)]
+  [package String simpleMethod(String one, String two)]
+  [package Object threeArgumentMethod(int valueOne, Object valueTwo, String valueThree)]
+  [package String threeArgumentMethodWithStrings(int valueOne, String valueTwo, String valueThree)]
+  [package String fourArgumentMethod(int valueOne, String valueTwo, String valueThree, boolean array)]
+  [package void twoArgumentMethod(int one, int two)]
+  [package void arrayMethod(String strings)]
+  [package String oneArray(boolean array)]
+  [package String oneArray(byte array)]
+  [package String oneArray(char array)]
+  [package String oneArray(double array)]
+  [package String oneArray(float array)]
+  [package String oneArray(int array)]
+  [package String oneArray(long array)]
+  [package String oneArray(short array)]
+  [package String oneArray(Object array)]
+  [package String canThrowException()]
+  [package String oneArray(String array)]
+  [package void varargsString(int i, String string)]
+  [package Object varargsObject(int i, Object object)]
+  [package void varargsbyte(byte bytes)]
+  [package int varargs(Object object)]
+  [package String varargsReturningString(Object object)]
+  [package int varargs(String string)]
+  [package void mixedVarargs(Object i, String string)]
+  [package String mixedVarargsReturningString(Object i, String string)]
+  [package String mixedVarargsReturningStringArray(Object i, String string)]
+  [package Object mixedVarargsReturningObjectArray(Object i, String string)]
+  [package List listReturningMethod(Object objects)]
+  [package LinkedList linkedListReturningMethod()]
+  [package String toString()]
+  [package String toString(String foo)]
+  [package void voidMethod()]
+  [package Void voidReturningMethod()]
+  [package String forList(List list)]
+  [package String forSet(Set anySet)]
+  [package String forMap(Map map)]
+  [package String forCollection(Collection collection)]
+  [package String forIterable(Iterable iterable)]
+  [package Object arrayReturningMethod()]
+  [package IMethods iMethodsReturningMethod()]
+  [package String stringReturningMethod()]
+  [package Object objectArgMethod(Object str)]
+  [package Object listArgMethod(List list)]
+  [package Object collectionArgMethod(Collection collection)]
+  [package Object iterableArgMethod(Iterable collection)]
+  [package Object setArgMethod(Set set)]
+  [package void longArg(long longArg)]
+  [package void intArgumentMethod(int i)]
+  [package int intArgumentReturningInt(int i)]
+  [package boolean equals(String str)]
+  [package boolean equals()]
+  [package int hashCode(String str)]
+  [package int toIntPrimitive(Integer i)]
+  [package Integer toIntWrapper(int i)]
+  [package String forObject(Object object)]
+  [package String genericToString(T arg)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.mockitousage
+Class: public interface IMethods
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 120
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 120
+
+PACKAGE METHODS:
+  [package boolean booleanReturningMethod()]
+  [package Boolean booleanObjectReturningMethod()]
+  [package byte byteReturningMethod()]
+  [package Byte byteObjectReturningMethod()]
+  [package short shortReturningMethod()]
+  [package Short shortObjectReturningMethod()]
+  [package char charReturningMethod()]
+  [package Character charObjectReturningMethod()]
+  [package int intReturningMethod()]
+  [package Integer integerReturningMethod()]
+  [package long longReturningMethod()]
+  [package Long longObjectReturningMethod()]
+  [package float floatReturningMethod()]
+  [package Float floatObjectReturningMethod()]
+  [package double doubleReturningMethod()]
+  [package Double doubleObjectReturningMethod()]
+  [package Object objectReturningMethod(Object objects)]
+  [package Object objectReturningMethodNoArgs()]
+  [package String oneArg(boolean value)]
+  [package String oneArg(Boolean value)]
+  [package String forBoolean(Boolean value)]
+  [package String oneArg(byte value)]
+  [package String oneArg(Byte value)]
+  [package String forByte(Byte value)]
+  [package String oneArg(short value)]
+  [package String oneArg(Short value)]
+  [package String forShort(Short value)]
+  [package String oneArg(char value)]
+  [package String oneArg(Character value)]
+  [package String forCharacter(Character value)]
+  [package String oneArg(int value)]
+  [package String oneArg(Integer value)]
+  [package String forInteger(Integer value)]
+  [package String oneArg(long value)]
+  [package String oneArg(Long value)]
+  [package String forLong(Long value)]
+  [package String oneArg(float value)]
+  [package String oneArg(Float value)]
+  [package String forFloat(Float value)]
+  [package String oneArg(double value)]
+  [package String oneArg(Double value)]
+  [package String forDouble(Double value)]
+  [package String oneArg(Object value)]
+  [package String oneArg(String value)]
+  [package String throwsNothing(boolean value)]
+  [package String throwsIOException(int count)]
+  [package String throwsError(int count)]
+  [package String simpleMethod()]
+  [package String differentMethod()]
+  [package String differentMethod(String argument)]
+  [package String otherMethod()]
+  [package String simpleMethod(String argument)]
+  [package String simpleMethod(Collection collection)]
+  [package String simpleMethod(Object argument)]
+  [package String simpleMethod(int argument)]
+  [package String simpleMethod(String argOne, Integer argTwo)]
+  [package String simpleMethod(String one, Integer two, Integer three, Integer four, Integer five)]
+  [package String simpleMethod(String one, Integer two, Integer three, Integer four, Integer five, Integer six)]
+  [package String simpleMethod(String one, String two)]
+  [package Object threeArgumentMethod(int valueOne, Object valueTwo, String valueThree)]
+  [package String threeArgumentMethodWithStrings(int valueOne, String valueTwo, String valueThree)]
+  [package String fourArgumentMethod(int valueOne, String valueTwo, String valueThree, boolean array)]
+  [package void twoArgumentMethod(int one, int two)]
+  [package void arrayMethod(String strings)]
+  [package String oneArray(boolean array)]
+  [package String oneArray(byte array)]
+  [package String oneArray(char array)]
+  [package String oneArray(double array)]
+  [package String oneArray(float array)]
+  [package String oneArray(int array)]
+  [package String oneArray(long array)]
+  [package String oneArray(short array)]
+  [package String oneArray(Object array)]
+  [package String canThrowException()]
+  [package String oneArray(String array)]
+  [package void varargsString(int i, String string)]
+  [package Object varargsObject(int i, Object object)]
+  [package void varargsbyte(byte bytes)]
+  [package int varargs(Object object)]
+  [package String varargsReturningString(Object object)]
+  [package int varargs(String string)]
+  [package void mixedVarargs(Object i, String string)]
+  [package String mixedVarargsReturningString(Object i, String string)]
+  [package String mixedVarargsReturningStringArray(Object i, String string)]
+  [package Object mixedVarargsReturningObjectArray(Object i, String string)]
+  [package List listReturningMethod(Object objects)]
+  [package LinkedList linkedListReturningMethod()]
+  [package String toString()]
+  [package String toString(String foo)]
+  [package void voidMethod()]
+  [package Void voidReturningMethod()]
+  [package String forList(List list)]
+  [package String forSet(Set anySet)]
+  [package String forMap(Map map)]
+  [package String forCollection(Collection collection)]
+  [package String forIterable(Iterable iterable)]
+  [package Object arrayReturningMethod()]
+  [package IMethods iMethodsReturningMethod()]
+  [package String stringReturningMethod()]
+  [package Object objectArgMethod(Object str)]
+  [package Object listArgMethod(List list)]
+  [package Object collectionArgMethod(Collection collection)]
+  [package Object iterableArgMethod(Iterable collection)]
+  [package Object setArgMethod(Set set)]
+  [package void longArg(long longArg)]
+  [package void intArgumentMethod(int i)]
+  [package int intArgumentReturningInt(int i)]
+  [package boolean equals(String str)]
+  [package boolean equals()]
+  [package int hashCode(String str)]
+  [package int toIntPrimitive(Integer i)]
+  [package Integer toIntWrapper(int i)]
+  [package String forObject(Object object)]
+  [package String genericToString(T arg)]
+  [package void overloadedMethodWithSameClassNameArguments(java javaDate, Date date)] [ADD]
+  [package void overloadedMethodWithSameClassNameArguments(Date date, java javaDate)] [ADD]
+  [package void overloadedMethodWithDifferentClassNameArguments(String String, Integer i)] [ADD]
+  [package void overloadedMethodWithDifferentClassNameArguments(Integer i, String string)] [ADD]
+  [package void overloadedMethodWithSameClassNameArguments(java javaDate, String string, Date date)] [ADD]
+  [package void overloadedMethodWithSameClassNameArguments(Date date, String string, java javaDate)] [ADD]
+
+
+============================================================
+File: src/test/java/org/mockitousage/MethodsImpl.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 6 members
+  Deleted[DELETE]: 0 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.mockitousage
+Class: public class MethodsImpl implements IMethods
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 113
+    - Public: 113
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+PUBLIC METHODS:
+  [public boolean booleanReturningMethod()]
+  [public Boolean booleanObjectReturningMethod()]
+  [public byte byteReturningMethod()]
+  [public Byte byteObjectReturningMethod()]
+  [public short shortReturningMethod()]
+  [public Short shortObjectReturningMethod()]
+  [public char charReturningMethod()]
+  [public Character charObjectReturningMethod()]
+  [public int intReturningMethod()]
+  [public Integer integerReturningMethod()]
+  [public long longReturningMethod()]
+  [public Long longObjectReturningMethod()]
+  [public float floatReturningMethod()]
+  [public Float floatObjectReturningMethod()]
+  [public double doubleReturningMethod()]
+  [public Double doubleObjectReturningMethod()]
+  [public Object objectReturningMethod(Object objects)]
+  [public Object objectReturningMethodNoArgs()]
+  [public String oneArg(boolean value)]
+  [public String oneArg(Boolean value)]
+  [public String forBoolean(Boolean value)]
+  [public String oneArg(byte value)]
+  [public String oneArg(Byte value)]
+  [public String forByte(Byte value)]
+  [public String oneArg(short value)]
+  [public String oneArg(Short value)]
+  [public String forShort(Short value)]
+  [public String oneArg(char value)]
+  [public String oneArg(Character value)]
+  [public String forCharacter(Character value)]
+  [public String oneArg(int value)]
+  [public String oneArg(Integer value)]
+  [public String forInteger(Integer value)]
+  [public String oneArg(long value)]
+  [public String oneArg(Long value)]
+  [public String forLong(Long value)]
+  [public String oneArg(float value)]
+  [public String oneArg(Float value)]
+  [public String forFloat(Float value)]
+  [public String oneArg(double value)]
+  [public String oneArg(Double value)]
+  [public String forDouble(Double value)]
+  [public String oneArg(Object value)]
+  [public String oneArg(String value)]
+  [public String throwsNothing(boolean value)]
+  [public String throwsIOException(int count)]
+  [public String throwsError(int count)]
+  [public String simpleMethod()]
+  [public String differentMethod()]
+  [public String differentMethod(String argument)]
+  [public String otherMethod()]
+  [public String simpleMethod(String argument)]
+  [public String simpleMethod(Collection collection)]
+  [public String simpleMethod(Object argument)]
+  [public String simpleMethod(int argument)]
+  [public String simpleMethod(String argOne, Integer argTwo)]
+  [public String simpleMethod(String one, Integer two, Integer three, Integer four, Integer five)]
+  [public String simpleMethod(String one, Integer two, Integer three, Integer four, Integer five, Integer six)]
+  [public String simpleMethod(String one, String two)]
+  [public Object threeArgumentMethod(int valueOne, Object valueTwo, String valueThree)]
+  [public String threeArgumentMethodWithStrings(int valueOne, String valueTwo, String valueThree)]
+  [public String fourArgumentMethod(int valueOne, String valueTwo, String valueThree, boolean array)]
+  [public void twoArgumentMethod(int one, int two)]
+  [public void arrayMethod(String strings)]
+  [public String oneArray(boolean array)]
+  [public String oneArray(byte array)]
+  [public String oneArray(char array)]
+  [public String oneArray(double array)]
+  [public String oneArray(float array)]
+  [public String oneArray(int array)]
+  [public String oneArray(long array)]
+  [public String oneArray(short array)]
+  [public String oneArray(Object array)]
+  [public String canThrowException()]
+  [public String oneArray(String array)]
+  [public void varargsString(int i, String string)]
+  [public Object varargsObject(int i, Object object)]
+  [public int varargs(Object object)]
+  [public String varargsReturningString(Object object)]
+  [public int varargs(String string)]
+  [public void mixedVarargs(Object i, String string)]
+  [public String mixedVarargsReturningString(Object i, String string)]
+  [public String mixedVarargsReturningStringArray(Object i, String string)]
+  [public Object mixedVarargsReturningObjectArray(Object i, String string)]
+  [public void varargsbyte(byte bytes)]
+  [public List listReturningMethod(Object objects)]
+  [public LinkedList linkedListReturningMethod()]
+  [public String toString(String foo)]
+  [public void voidMethod()]
+  [public String forList(List list)]
+  [public String forSet(Set anySet)]
+  [public String forMap(Map map)]
+  [public String forCollection(Collection collection)]
+  [public String forIterable(Iterable iterable)]
+  [public Object arrayReturningMethod()]
+  [public IMethods iMethodsReturningMethod()]
+  [public String stringReturningMethod()]
+  [public Object objectArgMethod(Object str)]
+  [public Object listArgMethod(List list)]
+  [public Object collectionArgMethod(Collection collection)]
+  [public Object iterableArgMethod(Iterable iterable)]
+  [public Object setArgMethod(Set set)]
+  [public void longArg(long longArg)]
+  [public void intArgumentMethod(int i)]
+  [public int intArgumentReturningInt(int i)]
+  [public boolean equals(String str)]
+  [public boolean equals()]
+  [public int hashCode(String str)]
+  [public int toIntPrimitive(Integer i)]
+  [public Integer toIntWrapper(int i)]
+  [public String forObject(Object object)]
+  [public Void voidReturningMethod()]
+  [public String genericToString(T arg)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.mockitousage
+Class: public class MethodsImpl implements IMethods
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 119
+    - Public: 119
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+PUBLIC METHODS:
+  [public boolean booleanReturningMethod()]
+  [public Boolean booleanObjectReturningMethod()]
+  [public byte byteReturningMethod()]
+  [public Byte byteObjectReturningMethod()]
+  [public short shortReturningMethod()]
+  [public Short shortObjectReturningMethod()]
+  [public char charReturningMethod()]
+  [public Character charObjectReturningMethod()]
+  [public int intReturningMethod()]
+  [public Integer integerReturningMethod()]
+  [public long longReturningMethod()]
+  [public Long longObjectReturningMethod()]
+  [public float floatReturningMethod()]
+  [public Float floatObjectReturningMethod()]
+  [public double doubleReturningMethod()]
+  [public Double doubleObjectReturningMethod()]
+  [public Object objectReturningMethod(Object objects)]
+  [public Object objectReturningMethodNoArgs()]
+  [public String oneArg(boolean value)]
+  [public String oneArg(Boolean value)]
+  [public String forBoolean(Boolean value)]
+  [public String oneArg(byte value)]
+  [public String oneArg(Byte value)]
+  [public String forByte(Byte value)]
+  [public String oneArg(short value)]
+  [public String oneArg(Short value)]
+  [public String forShort(Short value)]
+  [public String oneArg(char value)]
+  [public String oneArg(Character value)]
+  [public String forCharacter(Character value)]
+  [public String oneArg(int value)]
+  [public String oneArg(Integer value)]
+  [public String forInteger(Integer value)]
+  [public String oneArg(long value)]
+  [public String oneArg(Long value)]
+  [public String forLong(Long value)]
+  [public String oneArg(float value)]
+  [public String oneArg(Float value)]
+  [public String forFloat(Float value)]
+  [public String oneArg(double value)]
+  [public String oneArg(Double value)]
+  [public String forDouble(Double value)]
+  [public String oneArg(Object value)]
+  [public String oneArg(String value)]
+  [public String throwsNothing(boolean value)]
+  [public String throwsIOException(int count)]
+  [public String throwsError(int count)]
+  [public String simpleMethod()]
+  [public String differentMethod()]
+  [public String differentMethod(String argument)]
+  [public String otherMethod()]
+  [public String simpleMethod(String argument)]
+  [public String simpleMethod(Collection collection)]
+  [public String simpleMethod(Object argument)]
+  [public String simpleMethod(int argument)]
+  [public String simpleMethod(String argOne, Integer argTwo)]
+  [public String simpleMethod(String one, Integer two, Integer three, Integer four, Integer five)]
+  [public String simpleMethod(String one, Integer two, Integer three, Integer four, Integer five, Integer six)]
+  [public String simpleMethod(String one, String two)]
+  [public Object threeArgumentMethod(int valueOne, Object valueTwo, String valueThree)]
+  [public String threeArgumentMethodWithStrings(int valueOne, String valueTwo, String valueThree)]
+  [public String fourArgumentMethod(int valueOne, String valueTwo, String valueThree, boolean array)]
+  [public void twoArgumentMethod(int one, int two)]
+  [public void arrayMethod(String strings)]
+  [public String oneArray(boolean array)]
+  [public String oneArray(byte array)]
+  [public String oneArray(char array)]
+  [public String oneArray(double array)]
+  [public String oneArray(float array)]
+  [public String oneArray(int array)]
+  [public String oneArray(long array)]
+  [public String oneArray(short array)]
+  [public String oneArray(Object array)]
+  [public String canThrowException()]
+  [public String oneArray(String array)]
+  [public void varargsString(int i, String string)]
+  [public Object varargsObject(int i, Object object)]
+  [public int varargs(Object object)]
+  [public String varargsReturningString(Object object)]
+  [public int varargs(String string)]
+  [public void mixedVarargs(Object i, String string)]
+  [public String mixedVarargsReturningString(Object i, String string)]
+  [public String mixedVarargsReturningStringArray(Object i, String string)]
+  [public Object mixedVarargsReturningObjectArray(Object i, String string)]
+  [public void varargsbyte(byte bytes)]
+  [public List listReturningMethod(Object objects)]
+  [public LinkedList linkedListReturningMethod()]
+  [public String toString(String foo)]
+  [public void voidMethod()]
+  [public String forList(List list)]
+  [public String forSet(Set anySet)]
+  [public String forMap(Map map)]
+  [public String forCollection(Collection collection)]
+  [public String forIterable(Iterable iterable)]
+  [public Object arrayReturningMethod()]
+  [public IMethods iMethodsReturningMethod()]
+  [public String stringReturningMethod()]
+  [public Object objectArgMethod(Object str)]
+  [public Object listArgMethod(List list)]
+  [public Object collectionArgMethod(Collection collection)]
+  [public Object iterableArgMethod(Iterable iterable)]
+  [public Object setArgMethod(Set set)]
+  [public void longArg(long longArg)]
+  [public void intArgumentMethod(int i)]
+  [public int intArgumentReturningInt(int i)]
+  [public boolean equals(String str)]
+  [public boolean equals()]
+  [public int hashCode(String str)]
+  [public int toIntPrimitive(Integer i)]
+  [public Integer toIntWrapper(int i)]
+  [public String forObject(Object object)]
+  [public Void voidReturningMethod()]
+  [public String genericToString(T arg)]
+  [public void overloadedMethodWithSameClassNameArguments(java javaDate, Date date)] [ADD]
+  [public void overloadedMethodWithSameClassNameArguments(Date date, java javaDate)] [ADD]
+  [public void overloadedMethodWithDifferentClassNameArguments(String string, Integer i)] [ADD]
+  [public void overloadedMethodWithDifferentClassNameArguments(Integer i, String string)] [ADD]
+  [public void overloadedMethodWithSameClassNameArguments(java javaDate, String string, Date date)] [ADD]
+  [public void overloadedMethodWithSameClassNameArguments(Date date, String string, java javaDate)] [ADD]
+
+
+============================================================
+File: src/test/java/org/mockitousage/verification/DescriptiveMessagesWhenVerificationFailsTest.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 0 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.mockitousage.verification
+Class: public class DescriptiveMessagesWhenVerificationFailsTest extends TestBase
+
+OVERVIEW:
+  Total Fields: 3
+  Total Constructors: 0
+  Total Methods: 25
+    - Public: 25
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private IMethods mock
+  private IMethods iHavefunkyName
+  private IMethods veeeeeeeeeeeeeeeeeeeeeeeerylongNameMock
+
+PUBLIC METHODS:
+  [public void setup()]
+  [public void should_print_method_name()]
+  [public void should_print_method_name_and_arguments()]
+  [public void should_print_actual_and_wanted_in_line()]
+  [public void should_print_actual_and_wanted_in_multiple_lines()]
+  [public void should_print_actual_and_wanted_when_actual_method_name_and_wanted_method_name_are_the_same()]
+  [public void should_print_actual_and_unverified_wanted_when_the_difference_is_about_arguments()]
+  [public void should_print_first_unexpected_invocation()]
+  [public void should_print_first_unexpected_invocation_when_verifying_zero_interactions()]
+  [public void should_print_first_unexpected_invocation_when_verifying_no_interactions()]
+  [public void should_print_method_name_when_verifying_at_least_once()]
+  [public void should_print_method_when_matcher_used()]
+  [public void should_print_method_when_missing_invocation_with_array_matcher()]
+  [public void should_print_method_when_missing_invocation_with_vararg_matcher()]
+  [public void should_print_method_when_missing_invocation_with_matcher()]
+  [public void should_print_null_arguments()]
+  [public void should_say_never_wanted_but_invoked()]
+  [public void should_show_right_actual_method()]
+  [public void should_print_field_name_when_annotations_used()]
+  [public void should_print_interactions_on_mock_when_ordinary_verification_fail()]
+  [public void should_never_break_method_string_when_no_args_in_method()]
+  [public void should_print_method_name_and_arguments_of_other_interactions_with_different_methods()]
+  [public void should_print_method_name_and_arguments_of_other_interactions_of_same_method()]
+  [public void test1()]
+  [public void test2()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.mockitousage.verification
+Class: public class DescriptiveMessagesWhenVerificationFailsTest extends TestBase
+
+OVERVIEW:
+  Total Fields: 3
+  Total Constructors: 0
+  Total Methods: 28
+    - Public: 28
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private IMethods mock
+  private IMethods iHavefunkyName
+  private IMethods veeeeeeeeeeeeeeeeeeeeeeeerylongNameMock
+
+PUBLIC METHODS:
+  [public void setup()]
+  [public void should_print_method_name()]
+  [public void should_print_method_name_and_arguments()]
+  [public void should_print_actual_and_wanted_in_line()]
+  [public void should_print_actual_and_wanted_in_multiple_lines()]
+  [public void should_print_actual_and_wanted_when_actual_method_name_and_wanted_method_name_are_the_same()]
+  [public void should_print_actual_and_unverified_wanted_when_the_difference_is_about_arguments()]
+  [public void should_print_first_unexpected_invocation()]
+  [public void should_print_first_unexpected_invocation_when_verifying_zero_interactions()]
+  [public void should_print_first_unexpected_invocation_when_verifying_no_interactions()]
+  [public void should_print_method_name_when_verifying_at_least_once()]
+  [public void should_print_method_when_matcher_used()]
+  [public void should_print_method_when_missing_invocation_with_array_matcher()]
+  [public void should_print_method_when_missing_invocation_with_vararg_matcher()]
+  [public void should_print_method_when_missing_invocation_with_matcher()]
+  [public void should_print_null_arguments()]
+  [public void should_say_never_wanted_but_invoked()]
+  [public void should_show_right_actual_method()]
+  [public void should_print_field_name_when_annotations_used()]
+  [public void should_print_interactions_on_mock_when_ordinary_verification_fail()]
+  [public void should_never_break_method_string_when_no_args_in_method()]
+  [public void should_print_method_name_and_arguments_of_other_interactions_with_different_methods()]
+  [public void should_print_fully_qualified_name_when_arguments_classes_have_same_simple_name()] [ADD]
+  [public void should_not_print_fully_qualified_name_when_arguments_classes_have_different_simple_name()] [ADD]
+  [public void should_print_fully_qualified_name_when_some_arguments_classes_have_same_simple_name()] [ADD]
+  [public void should_print_method_name_and_arguments_of_other_interactions_of_same_method()]
+  [public void test1()]
+  [public void test2()]
+

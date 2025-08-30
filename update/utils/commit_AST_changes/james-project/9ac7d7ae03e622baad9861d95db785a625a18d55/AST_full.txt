@@ -1,0 +1,376 @@
+================================================================================
+JAVA FILE COMMIT DIFFERENCE ANALYSIS REPORT
+================================================================================
+Old commit: 543284e21ad90147e6668741a228a3388195b18a
+New commit: 9ac7d7ae03e622baad9861d95db785a625a18d55
+Scanned file count: 19
+Files with AST changes: 5
+
+============================================================
+File: mailbox/api/src/main/java/org/apache/james/mailbox/quota/QuotaRootResolver.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.quota
+Class: public interface QuotaRootResolver
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 4
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 4
+
+PACKAGE METHODS:
+  [package QuotaRoot getQuotaRoot(MailboxPath mailboxPath)]
+  [package QuotaRoot getQuotaRoot(MailboxId mailboxId, MailboxSession mailboxSession)] [DELETE]
+  [package QuotaRoot fromString(String serializedQuotaRoot)]
+  [package List retrieveAssociatedMailboxes(QuotaRoot quotaRoot, MailboxSession mailboxSession)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.quota
+Class: public interface QuotaRootResolver
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 4
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 4
+
+PACKAGE METHODS:
+  [package QuotaRoot getQuotaRoot(MailboxPath mailboxPath)]
+  [package QuotaRoot getQuotaRoot(MailboxId mailboxId)] [ADD]
+  [package QuotaRoot fromString(String serializedQuotaRoot)]
+  [package List retrieveAssociatedMailboxes(QuotaRoot quotaRoot, MailboxSession mailboxSession)]
+
+
+============================================================
+File: mailbox/store/src/main/java/org/apache/james/mailbox/store/event/MailboxEventDispatcher.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.store.event
+Class: public class MailboxEventDispatcher
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 2
+  Total Methods: 15
+    - Public: 15
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final MailboxListener listener
+  private final EventFactory eventFactory
+
+CONSTRUCTORS:
+  [public MailboxEventDispatcher(DelegatingMailboxListener delegatingMailboxListener)]
+  [private MailboxEventDispatcher(MailboxListener listener, EventFactory eventFactory)]
+
+PUBLIC METHODS:
+  [public static MailboxEventDispatcher ofListener(MailboxListener mailboxListener)]
+  [public void added(MailboxSession session, SortedMap uids, Mailbox mailbox, Map cachedMessages)]
+  [public void added(MailboxSession session, Mailbox mailbox, MailboxMessage mailboxMessage)]
+  [public void added(MailboxSession session, MessageMetaData messageMetaData, Mailbox mailbox)]
+  [public void expunged(MailboxSession session, Map uids, Mailbox mailbox)]
+  [public void expunged(MailboxSession session, MessageMetaData messageMetaData, Mailbox mailbox)]
+  [public void flagsUpdated(MailboxSession session, List uids, Mailbox mailbox, List uflags)]
+  [public void flagsUpdated(MailboxSession session, MessageUid uid, Mailbox mailbox, UpdatedFlags uflags)]
+  [public void mailboxRenamed(MailboxSession session, MailboxPath from, Mailbox to)]
+  [public void mailboxDeleted(MailboxSession session, Mailbox mailbox, QuotaRoot quotaRoot, QuotaCount deletedMessageCount, QuotaSize totalDeletedSize)]
+  [public void mailboxAdded(MailboxSession session, Mailbox mailbox)]
+  [public void aclUpdated(MailboxSession session, MailboxPath mailboxPath, ACLDiff aclDiff, MailboxId mailboxId)]
+  [public void moved(MailboxSession session, MessageMoves messageMoves, Map messages)]
+  [public void quota(MailboxSession session, QuotaRoot quotaRoot, Quota countQuota, Quota sizeQuota)] [DELETE]
+  [public void event(Event event)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.store.event
+Class: public class MailboxEventDispatcher
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 2
+  Total Methods: 15
+    - Public: 15
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final MailboxListener listener
+  private final EventFactory eventFactory
+
+CONSTRUCTORS:
+  [public MailboxEventDispatcher(DelegatingMailboxListener delegatingMailboxListener)]
+  [private MailboxEventDispatcher(MailboxListener listener, EventFactory eventFactory)]
+
+PUBLIC METHODS:
+  [public static MailboxEventDispatcher ofListener(MailboxListener mailboxListener)]
+  [public void added(MailboxSession session, SortedMap uids, Mailbox mailbox, Map cachedMessages)]
+  [public void added(MailboxSession session, Mailbox mailbox, MailboxMessage mailboxMessage)]
+  [public void added(MailboxSession session, MessageMetaData messageMetaData, Mailbox mailbox)]
+  [public void expunged(MailboxSession session, Map uids, Mailbox mailbox)]
+  [public void expunged(MailboxSession session, MessageMetaData messageMetaData, Mailbox mailbox)]
+  [public void flagsUpdated(MailboxSession session, List uids, Mailbox mailbox, List uflags)]
+  [public void flagsUpdated(MailboxSession session, MessageUid uid, Mailbox mailbox, UpdatedFlags uflags)]
+  [public void mailboxRenamed(MailboxSession session, MailboxPath from, Mailbox to)]
+  [public void mailboxDeleted(MailboxSession session, Mailbox mailbox, QuotaRoot quotaRoot, QuotaCount deletedMessageCount, QuotaSize totalDeletedSize)]
+  [public void mailboxAdded(MailboxSession session, Mailbox mailbox)]
+  [public void aclUpdated(MailboxSession session, MailboxPath mailboxPath, ACLDiff aclDiff, MailboxId mailboxId)]
+  [public void moved(MailboxSession session, MessageMoves messageMoves, Map messages)]
+  [public void quota(User user, QuotaRoot quotaRoot, Quota countQuota, Quota sizeQuota)] [ADD]
+  [public void event(Event event)]
+
+
+============================================================
+File: mailbox/store/src/main/java/org/apache/james/mailbox/store/quota/DefaultUserQuotaRootResolver.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 2 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.store.quota
+Class: public class DefaultUserQuotaRootResolver implements UserQuotaRootResolver
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 1
+  Total Methods: 6
+    - Public: 6
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  public static final String SEPARATOR
+  private final MailboxSessionMapperFactory factory
+
+CONSTRUCTORS:
+  [public DefaultUserQuotaRootResolver(MailboxSessionMapperFactory factory)] [DELETE]
+
+PUBLIC METHODS:
+  [public QuotaRoot forUser(User user)]
+  [public QuotaRoot getQuotaRoot(MailboxPath mailboxPath)]
+  [public QuotaRoot getQuotaRoot(MailboxId mailboxId, MailboxSession mailboxSession)] [DELETE]
+  [public QuotaRoot fromString(String serializedQuotaRoot)]
+  [public List retrieveAssociatedMailboxes(QuotaRoot quotaRoot, MailboxSession mailboxSession)]
+  [public List toParts(String serializedQuotaRoot)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.store.quota
+Class: public class DefaultUserQuotaRootResolver implements UserQuotaRootResolver
+
+OVERVIEW:
+  Total Fields: 3
+  Total Constructors: 1
+  Total Methods: 6
+    - Public: 6
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  public static final String SEPARATOR
+  private final MailboxManager mailboxManager [ADD]
+  private final MailboxSessionMapperFactory factory
+
+CONSTRUCTORS:
+  [public DefaultUserQuotaRootResolver(MailboxManager mailboxManager, MailboxSessionMapperFactory factory)] [ADD]
+
+PUBLIC METHODS:
+  [public QuotaRoot forUser(User user)]
+  [public QuotaRoot getQuotaRoot(MailboxPath mailboxPath)]
+  [public QuotaRoot getQuotaRoot(MailboxId mailboxId)] [ADD]
+  [public QuotaRoot fromString(String serializedQuotaRoot)]
+  [public List retrieveAssociatedMailboxes(QuotaRoot quotaRoot, MailboxSession mailboxSession)]
+  [public List toParts(String serializedQuotaRoot)]
+
+
+============================================================
+File: mailbox/store/src/test/java/org/apache/james/mailbox/store/quota/DefaultUserQuotaRootResolverTest.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.store.quota
+Class: public class DefaultUserQuotaRootResolverTest
+
+OVERVIEW:
+  Total Fields: 10
+  Total Constructors: 0
+  Total Methods: 8
+    - Public: 8
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  public static final MailboxPath MAILBOX_PATH [DELETE]
+  public static final SimpleMailbox MAILBOX
+  private final static MailboxPath PATH_LIKE
+  private final static MailboxPath MAILBOX_PATH_2
+  private final static SimpleMailbox MAILBOX_2
+  private final static QuotaRoot QUOTA_ROOT
+  private final static MailboxId MAILBOX_ID
+  public static final MailboxSession MAILBOX_SESSION
+  private DefaultUserQuotaRootResolver testee
+  private MailboxSessionMapperFactory mockedFactory
+
+PUBLIC METHODS:
+  [public void setUp()]
+  [public void getQuotaRootShouldReturnUserRelatedQuotaRoot()]
+  [public void getQuotaRootShouldThrowWhenNamespaceContainsSeparator()]
+  [public void getQuotaRootShouldThrowWhenUserContainsSeparator()]
+  [public void getQuotaRootShouldWorkWhenUserIsNull()]
+  [public void retrieveAssociatedMailboxesShouldWork()]
+  [public void getQuotaRootShouldReturnUserValueWhenCalledWithMailboxId()]
+  [public void retrieveAssociatedMailboxesShouldThrowWhenQuotaRootContainsSeparator2Times()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.store.quota
+Class: public class DefaultUserQuotaRootResolverTest
+
+OVERVIEW:
+  Total Fields: 10
+  Total Constructors: 0
+  Total Methods: 8
+    - Public: 8
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final static MailboxPath MAILBOX_PATH [ADD]
+  public static final SimpleMailbox MAILBOX
+  private final static MailboxPath PATH_LIKE
+  private final static MailboxPath MAILBOX_PATH_2
+  private final static SimpleMailbox MAILBOX_2
+  private final static QuotaRoot QUOTA_ROOT
+  private final static MailboxId MAILBOX_ID
+  public static final MailboxSession MAILBOX_SESSION
+  private DefaultUserQuotaRootResolver testee
+  private MailboxSessionMapperFactory mockedFactory
+
+PUBLIC METHODS:
+  [public void setUp()]
+  [public void getQuotaRootShouldReturnUserRelatedQuotaRoot()]
+  [public void getQuotaRootShouldThrowWhenNamespaceContainsSeparator()]
+  [public void getQuotaRootShouldThrowWhenUserContainsSeparator()]
+  [public void getQuotaRootShouldWorkWhenUserIsNull()]
+  [public void retrieveAssociatedMailboxesShouldWork()]
+  [public void retrieveAssociatedMailboxesShouldThrowWhenQuotaRootContainsSeparator2Times()]
+  [public void getQuotaRootShouldReturnUserValueWhenCalledWithMailboxId()]
+
+
+============================================================
+File: mailbox/store/src/test/java/org/apache/james/mailbox/store/quota/ListeningCurrentQuotaUpdaterTest.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.store.quota
+Class: public class ListeningCurrentQuotaUpdaterTest
+
+OVERVIEW:
+  Total Fields: 7
+  Total Constructors: 0
+  Total Methods: 7
+    - Public: 7
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final static int SIZE
+  private final static MailboxId MAILBOX_ID
+  private final static QuotaRoot QUOTA_ROOT
+  private final static MailboxSession MAILBOX_SESSION [DELETE]
+  private StoreCurrentQuotaManager mockedCurrentQuotaManager
+  private QuotaRootResolver mockedQuotaRootResolver
+  private ListeningCurrentQuotaUpdater testee
+
+PUBLIC METHODS:
+  [public void setUp()]
+  [public void addedEventShouldIncreaseCurrentQuotaValues()]
+  [public void expungedEventShouldDecreaseCurrentQuotaValues()]
+  [public void emptyExpungedEventShouldNotTriggerDecrease()]
+  [public void emptyAddedEventShouldNotTriggerDecrease()]
+  [public void mailboxDeletionEventShouldDecreaseCurrentQuotaValues()]
+  [public void mailboxDeletionEventShouldDoNothingWhenEmptyMailbox()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.store.quota
+Class: public class ListeningCurrentQuotaUpdaterTest
+
+OVERVIEW:
+  Total Fields: 8
+  Total Constructors: 0
+  Total Methods: 7
+    - Public: 7
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final static int SIZE
+  private final static MailboxId MAILBOX_ID
+  private final static String BENWA [ADD]
+  private final static User USER_BENWA [ADD]
+  private final static QuotaRoot QUOTA_ROOT
+  private StoreCurrentQuotaManager mockedCurrentQuotaManager
+  private QuotaRootResolver mockedQuotaRootResolver
+  private ListeningCurrentQuotaUpdater testee
+
+PUBLIC METHODS:
+  [public void setUp()]
+  [public void addedEventShouldIncreaseCurrentQuotaValues()]
+  [public void expungedEventShouldDecreaseCurrentQuotaValues()]
+  [public void emptyExpungedEventShouldNotTriggerDecrease()]
+  [public void emptyAddedEventShouldNotTriggerDecrease()]
+  [public void mailboxDeletionEventShouldDecreaseCurrentQuotaValues()]
+  [public void mailboxDeletionEventShouldDoNothingWhenEmptyMailbox()]
+

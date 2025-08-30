@@ -1,0 +1,25 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,15 +1,11 @@
+-    public boolean removeMapping(K key, V item) {
+-        boolean result = false;
+-        final Collection<V> col = getMap().get(key);
+-        if (col == null) {
++    public boolean removeMapping(final Object key, final Object value) {
++        final Collection<V> coll = getMap().get(key);
++        if (coll == null) {
+             return false;
+         }
+-        result = col.remove(item);
+-        if (!result) {
+-            return false;
++        boolean changed = coll.remove(value);
++        if (coll.isEmpty()) {
++            getMap().remove(key);
+         }
+-        if (col.isEmpty()) {
+-            remove(key);
+-        }
+-        return true;
++        return changed;
+     }

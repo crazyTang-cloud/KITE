@@ -1,0 +1,42 @@
+diff --git a/mailbox/cassandra/src/main/java/org/apache/james/mailbox/cassandra/mail/CassandraMessageDAO.java b/mailbox/cassandra/src/main/java/org/apache/james/mailbox/cassandra/mail/CassandraMessageDAO.java
+index d9d6eaf96eb..ed29a11e796 100644
+--- a/mailbox/cassandra/src/main/java/org/apache/james/mailbox/cassandra/mail/CassandraMessageDAO.java
++++ b/mailbox/cassandra/src/main/java/org/apache/james/mailbox/cassandra/mail/CassandraMessageDAO.java
+@@ -57,6 +57,7 @@
+ import org.apache.james.backends.cassandra.init.CassandraTypesProvider;
+ import org.apache.james.backends.cassandra.utils.CassandraAsyncExecutor;
+ import org.apache.james.mailbox.cassandra.CassandraMessageId;
++import org.apache.james.mailbox.cassandra.Limit;
+ import org.apache.james.mailbox.cassandra.table.CassandraMessageV1Table.Attachments;
+ import org.apache.james.mailbox.cassandra.table.CassandraMessageV1Table.Properties;
+ import org.apache.james.mailbox.exception.MailboxException;
+@@ -186,9 +187,13 @@ private ByteBuffer toByteBuffer(InputStream stream) throws IOException {
+         return ByteBuffer.wrap(ByteStreams.toByteArray(stream));
+     }
+ 
+-    public CompletableFuture<Stream<Pair<MessageWithoutAttachment, Stream<MessageAttachmentRepresentation>>>> retrieveMessages(List<ComposedMessageIdWithMetaData> messageIds, FetchType fetchType, Optional<Integer> limit) {
++    public CompletableFuture<Stream<Pair<MessageWithoutAttachment, Stream<MessageAttachmentRepresentation>>>> retrieveMessages(
++        List<ComposedMessageIdWithMetaData> messageIds,
++        FetchType fetchType,
++        Limit limit
++    ) {
+         return CompletableFutureUtil.chainAll(
+-            getLimitedIdStream(messageIds.stream().distinct(), limit)
++            limit.applyOnStream(messageIds.stream().distinct())
+                 .collect(JamesCollectors.chunker(cassandraConfiguration.getMessageReadChunkSize())),
+             ids -> FluentFutureStream.of(
+                 ids.stream()
+@@ -199,13 +204,6 @@ public CompletableFuture<Stream<Pair<MessageWithoutAttachment, Stream<MessageAtt
+             .thenApply(stream -> stream.flatMap(Function.identity()));
+     }
+ 
+-    private Stream<ComposedMessageIdWithMetaData> getLimitedIdStream(Stream<ComposedMessageIdWithMetaData> messageIds, Optional<Integer> limit) {
+-        return limit
+-            .filter(value -> value > 0)
+-            .map(messageIds::limit)
+-            .orElse(messageIds);
+-    }
+-
+     private CompletableFuture<ResultSet> retrieveRow(ComposedMessageIdWithMetaData messageId, FetchType fetchType) {
+         CassandraMessageId cassandraMessageId = (CassandraMessageId) messageId.getComposedMessageId().getMessageId();
+ 

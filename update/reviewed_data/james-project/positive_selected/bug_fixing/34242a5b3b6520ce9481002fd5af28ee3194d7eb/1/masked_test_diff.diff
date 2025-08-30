@@ -1,0 +1,48 @@
+diff --git a/mailbox/zoo-seq-provider/src/test/java/org/apache/james/mailbox/store/mail/ZooUidProviderTest.java b/mailbox/zoo-seq-provider/src/test/java/org/apache/james/mailbox/store/mail/ZooUidProviderTest.java
+index 0000000..1111111 100644
+--- a/mailbox/zoo-seq-provider/src/test/java/org/apache/james/mailbox/store/mail/ZooUidProviderTest.java
++++ b/mailbox/zoo-seq-provider/src/test/java/org/apache/james/mailbox/store/mail/ZooUidProviderTest.java
+ 
+ import java.util.UUID;
+ 
++import org.apache.james.mailbox.MessageUid;
+ import org.apache.james.mailbox.model.MailboxId;
+ import org.apache.james.mailbox.model.MailboxPath;
+ import org.apache.james.mailbox.store.mail.model.impl.SimpleMailbox;
+@@ -29,6 +30,7 @@
+ import org.junit.Before;
+ import org.junit.Test;
+ 
++import com.google.common.base.Optional;
+ import com.netflix.curator.RetryPolicy;
+ import com.netflix.curator.framework.CuratorFramework;
+ import com.netflix.curator.framework.CuratorFrameworkFactory;
+@@ -169,10 +171,10 @@
+ 	    @Test
+ 	    public void testLastUid() throws Exception {
+ 	        System.out.println("Testing lastUid");
+-	        long result = uuidProvider.lastUid(null, mailboxUUID);
+-	        assertEquals("Next UID is 0", 0, result);
+-	        result = uuidProvider.nextUid(null, mailboxUUID);
+-	        assertEquals("Next UID is 1", 1, result);
++	        Optional<MessageUid> result = uuidProvider.lastUid(null, mailboxUUID);
++	        assertEquals("Next UID is empty", Optional.absent(), result);
++	        MessageUid nextResult = uuidProvider.nextUid(null, mailboxUUID);
++	        assertEquals("Next UID is 1", 1, nextResult.asLong());
+ 	    }
+ 	
+ 	    /**
+@@ -181,9 +183,9 @@
+ 	    @Test
+ 	    public void testLongLastUid() throws Exception {
+ 	        System.out.println("Testing long lastUid");
+-	        long result = longProvider.lastUid(null, mailboxLong);
+-	        assertEquals("Next UID is 0", 0, result);
+-	        result = longProvider.nextUid(null, mailboxLong);
+-	        assertEquals("Next UID is 1", 1, result);
++	        Optional<MessageUid> result = longProvider.lastUid(null, mailboxLong);
++	        assertEquals("Next UID is empty", Optional.absent(), result);
++	        MessageUid nextResult = longProvider.nextUid(null, mailboxLong);
++	        assertEquals("Next UID is 1", 1, nextResult.asLong());
+ 	    }
+ 	}

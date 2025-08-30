@@ -1,0 +1,137 @@
+diff --git a/mailbox/api/src/test/java/org/apache/james/mailbox/MailboxManagerTest.java b/mailbox/api/src/test/java/org/apache/james/mailbox/MailboxManagerTest.java
+index 0000000..1111111 100644
+--- a/mailbox/api/src/test/java/org/apache/james/mailbox/MailboxManagerTest.java
++++ b/mailbox/api/src/test/java/org/apache/james/mailbox/MailboxManagerTest.java
+             session = mailboxManager.createSystemSession(USER_1);
+             mailboxManager.startProcessingRequest(session);
+ 
+-            assertThat(mailboxManager.hasInbox(session)).isFalse();
++            assertThat(Mono.from(mailboxManager.hasInbox(session)).block()).isFalse();
+         }
+ 
+         @Test
+@@ -196,7 +196,7 @@
+             Optional<MailboxId> mailboxId = mailboxManager.createMailbox(MailboxPath.forUser(USER_1, "iNbOx"), session);
+             MessageManager retrievedMailbox = mailboxManager.getMailbox(MailboxPath.inbox(session), session);
+ 
+-            assertThat(mailboxManager.hasInbox(session)).isTrue();
++            assertThat(Mono.from(mailboxManager.hasInbox(session)).block()).isTrue();
+             assertThat(mailboxId.get()).isEqualTo(retrievedMailbox.getId());
+         }
+ 
+@@ -232,7 +232,7 @@
+             Optional<MailboxId> mailboxId = mailboxManager.createMailbox(MailboxPath.forUser(USER_1, "iNbOx.submailbox"), session);
+             MessageManager retrievedMailbox = mailboxManager.getMailbox(MailboxPath.inbox(session), session);
+ 
+-            assertThat(mailboxManager.hasInbox(session)).isTrue();
++            assertThat(Mono.from(mailboxManager.hasInbox(session)).block()).isTrue();
+         }
+ 
+         @Test
+@@ -244,7 +244,7 @@
+             Optional<MailboxId> mailboxId = mailboxManager.createMailbox(childPath, session);
+             MessageManager retrievedMailbox = mailboxManager.getMailbox(childPath, session);
+ 
+-            assertThat(mailboxManager.hasInbox(session)).isTrue();
++            assertThat(Mono.from(mailboxManager.hasInbox(session)).block()).isTrue();
+             assertThat(mailboxId.get()).isEqualTo(retrievedMailbox.getId());
+         }
+     }
+@@ -1514,7 +1514,7 @@
+             mailboxManager.startProcessingRequest(session);
+ 
+             MailboxPath inbox = MailboxPath.inbox(session);
+-            assertThat(mailboxManager.mailboxExists(inbox, session)).isFalse();
++            assertThat(Mono.from(mailboxManager.mailboxExists(inbox, session)).block()).isFalse();
+         }
+ 
+         @Test
+@@ -1525,7 +1525,7 @@
+             MailboxPath inbox = MailboxPath.inbox(session);
+             mailboxManager.createMailbox(inbox, session);
+ 
+-            assertThat(mailboxManager.mailboxExists(inbox, session)).isTrue();
++            assertThat(Mono.from(mailboxManager.mailboxExists(inbox, session)).block()).isTrue();
+         }
+ 
+         @Test
+@@ -1651,7 +1651,7 @@
+             MailboxPath inbox = MailboxPath.inbox(session);
+             mailboxManager.createMailbox(inbox, session);
+ 
+-            assertThat(mailboxManager.mailboxExists(new MailboxPath(inbox, "INBOX.Test"), session)).isFalse();
++            assertThat(Mono.from(mailboxManager.mailboxExists(new MailboxPath(inbox, "INBOX.Test"), session)).block()).isFalse();
+         }
+ 
+         @Test
+@@ -1664,7 +1664,7 @@
+             MailboxPath inboxSubMailbox = new MailboxPath(inbox, "INBOX.Test");
+             mailboxManager.createMailbox(inboxSubMailbox, session);
+ 
+-            assertThat(mailboxManager.mailboxExists(inboxSubMailbox, session)).isTrue();
++            assertThat(Mono.from(mailboxManager.mailboxExists(inboxSubMailbox, session)).block()).isTrue();
+         }
+ 
+         @Test
+@@ -1679,8 +1679,8 @@
+ 
+             mailboxManager.deleteMailbox(inbox, session);
+ 
+-            assertThat(mailboxManager.mailboxExists(inbox, session)).isFalse();
+-            assertThat(mailboxManager.mailboxExists(inboxSubMailbox, session)).isTrue();
++            assertThat(Mono.from(mailboxManager.mailboxExists(inbox, session)).block()).isFalse();
++            assertThat(Mono.from(mailboxManager.mailboxExists(inboxSubMailbox, session)).block()).isTrue();
+         }
+ 
+ 
+@@ -1696,8 +1696,8 @@
+ 
+             mailboxManager.deleteMailbox(inboxId, session);
+ 
+-            assertThat(mailboxManager.mailboxExists(inbox, session)).isFalse();
+-            assertThat(mailboxManager.mailboxExists(inboxSubMailbox, session)).isTrue();
++            assertThat(Mono.from(mailboxManager.mailboxExists(inbox, session)).block()).isFalse();
++            assertThat(Mono.from(mailboxManager.mailboxExists(inboxSubMailbox, session)).block()).isTrue();
+         }
+ 
+         @Test
+@@ -1737,8 +1737,8 @@
+ 
+             mailboxManager.deleteMailbox(inboxSubMailbox, session);
+ 
+-            assertThat(mailboxManager.mailboxExists(inbox, session)).isTrue();
+-            assertThat(mailboxManager.mailboxExists(inboxSubMailbox, session)).isFalse();
++            assertThat(Mono.from(mailboxManager.mailboxExists(inbox, session)).block()).isTrue();
++            assertThat(Mono.from(mailboxManager.mailboxExists(inboxSubMailbox, session)).block()).isFalse();
+         }
+ 
+         @Test
+@@ -1753,8 +1753,8 @@
+ 
+             mailboxManager.deleteMailbox(inboxSubMailboxId, session);
+ 
+-            assertThat(mailboxManager.mailboxExists(inbox, session)).isTrue();
+-            assertThat(mailboxManager.mailboxExists(inboxSubMailbox, session)).isFalse();
++            assertThat(Mono.from(mailboxManager.mailboxExists(inbox, session)).block()).isTrue();
++            assertThat(Mono.from(mailboxManager.mailboxExists(inboxSubMailbox, session)).block()).isFalse();
+         }
+ 
+         @Test
+@@ -1781,7 +1781,7 @@
+             MailboxPath trash = MailboxPath.forUser(USER_2, "Trash");
+             mailboxManager.createMailbox(trash, session);
+ 
+-            assertThat(mailboxManager.mailboxExists(trash, session)).isTrue();
++            assertThat(Mono.from(mailboxManager.mailboxExists(trash, session)).block()).isTrue();
+         }
+ 
+         @Test
+@@ -1790,7 +1790,7 @@
+             MailboxPath nestedFolder = MailboxPath.forUser(USER_2, "INBOX.testfolder");
+             mailboxManager.createMailbox(nestedFolder, session);
+ 
+-            assertThat(mailboxManager.mailboxExists(nestedFolder, session)).isTrue();
++            assertThat(Mono.from(mailboxManager.mailboxExists(nestedFolder, session)).block()).isTrue();
+             mailboxManager.getMailbox(MailboxPath.inbox(session), session)
+                 .appendMessage(AppendCommand.from(message), session);
+         }

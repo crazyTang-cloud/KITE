@@ -1,0 +1,4 @@
+    public void should_validate_mock() {
+        assertFalse(MockUtil.isMock("i mock a mock"));
+        assertTrue(MockUtil.isMock(Mockito.mock(List.class)));
+    }

@@ -1,0 +1,8 @@
+  public void testRevert() {
+    Rotation r = new Rotation(0.001, 0.36, 0.48, 0.8, true);
+    Rotation reverted = r.revert();
+    checkRotation(r.applyTo(reverted), 1, 0, 0, 0);
+    checkRotation(reverted.applyTo(r), 1, 0, 0, 0);
+    Assert.assertEquals(r.getAngle(), reverted.getAngle(), 1.0e-12);
+    Assert.assertEquals(-1, Vector3D.dotProduct(r.getAxis(), reverted.getAxis()), 1.0e-12);
+  }

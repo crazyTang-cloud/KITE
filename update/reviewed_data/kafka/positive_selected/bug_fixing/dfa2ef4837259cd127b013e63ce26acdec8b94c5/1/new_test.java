@@ -1,0 +1,6 @@
+    public void shouldHaveAssignedTaskIfActiveTaskAssigned() throws Exception {
+        final TaskId tid = new TaskId(0, 2);
+
+        client.assign(tid, true);
+        assertTrue(client.hasAssignedTask(tid));
+    }

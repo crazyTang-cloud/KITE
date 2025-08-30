@@ -1,0 +1,43 @@
+diff --git a/src/test/java/org/cactoos/time/DateOfTest.java b/src/test/java/org/cactoos/time/DateOfTest.java
+index 0000000..1111111 100644
+--- a/src/test/java/org/cactoos/time/DateOfTest.java
++++ b/src/test/java/org/cactoos/time/DateOfTest.java
+  */
+ package org.cactoos.time;
+ 
++import java.time.LocalDateTime;
+ import java.time.OffsetDateTime;
+ import java.time.ZoneId;
+ import java.time.ZoneOffset;
+@@ -47,11 +48,9 @@
+         throws Exception {
+         MatcherAssert.assertThat(
+             "Can't parse a ZonedDateTime with default/ISO format.",
+-            ZonedDateTime.from(
+-                new DateOf(
+-                    "2017-12-13T14:15:16.000000017+01:00[Europe/Berlin]"
+-                ).value()
+-            ),
++            new DateOf.Zoned(
++            "2017-12-13T14:15:16.000000017+01:00[Europe/Berlin]"
++            ).value(),
+             Matchers.is(
+                 ZonedDateTime.of(
+                 2017, 12, 13, 14, 15, 16, 17, ZoneId.of("Europe/Berlin")
+@@ -63,4 +62,16 @@
+     @Test
+     
+ 
++    @Test
++    public final void testParsingIsoFormattedStringToLocalDateTime()
++        throws Exception {
++        MatcherAssert.assertThat(
++            "Can't parse a LocalDateTime with default/ISO format.",
++            new DateOf.Local(
++            "2017-12-13T14:15:16.000000017+01:00[Europe/Berlin]"
++            ).value(),
++            Matchers.is(LocalDateTime.of(2017, 12, 13, 14, 15, 16, 17))
++        );
++    }
++
+ }

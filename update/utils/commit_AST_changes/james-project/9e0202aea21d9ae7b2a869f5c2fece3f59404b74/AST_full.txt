@@ -1,0 +1,430 @@
+================================================================================
+JAVA FILE COMMIT DIFFERENCE ANALYSIS REPORT
+================================================================================
+Old commit: f7b97417befff3cc08cbc78e972bcb7d74a9f139
+New commit: 9e0202aea21d9ae7b2a869f5c2fece3f59404b74
+Scanned file count: 7
+Files with AST changes: 6
+
+============================================================
+File: mailbox/backup/src/main/java/org/apache/james/mailbox/backup/Backup.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.backup
+Class: public interface Backup
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 1
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 1
+
+PACKAGE METHODS:
+  [package void archive(Stream messages, OutputStream destination)] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.backup
+Class: public interface Backup
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 1
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 1
+
+PACKAGE METHODS:
+  [package void archive(List mailboxes, Stream messages, OutputStream destination)] [ADD]
+
+
+============================================================
+File: mailbox/backup/src/main/java/org/apache/james/mailbox/backup/Zipper.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.backup
+Class: public class Zipper implements Backup
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 1
+  Total Methods: 2
+    - Public: 1
+    - Private: 1
+    - Protected: 0
+    - Package: 0
+
+CONSTRUCTORS:
+  [public Zipper()]
+
+PUBLIC METHODS:
+  [public void archive(Stream messages, OutputStream destination)] [DELETE]
+
+PRIVATE METHODS:
+  [private void storeInArchive(MailboxMessage message, ZipArchiveOutputStream archiveOutputStream)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.backup
+Class: public class Zipper implements Backup
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 1
+  Total Methods: 3
+    - Public: 1
+    - Private: 2
+    - Protected: 0
+    - Package: 0
+
+CONSTRUCTORS:
+  [public Zipper()]
+
+PUBLIC METHODS:
+  [public void archive(List mailboxes, Stream messages, OutputStream destination)] [ADD]
+
+PRIVATE METHODS:
+  [private void storeInArchive(Mailbox mailbox, ZipArchiveOutputStream archiveOutputStream)] [ADD]
+  [private void storeInArchive(MailboxMessage message, ZipArchiveOutputStream archiveOutputStream)]
+
+
+============================================================
+File: mailbox/backup/src/test/java/org/apache/james/mailbox/backup/MailboxMessageFixture.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 0 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.backup
+Class: public interface MailboxMessageFixture
+
+OVERVIEW:
+  Total Fields: 14
+  Total Constructors: 0
+  Total Methods: 0
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  package ZonedDateTime DATE_1
+  package ZonedDateTime DATE_2
+  package MessageId MESSAGE_ID_FACTORY
+  package Charset MESSAGE_CHARSET
+  package String MESSAGE_CONTENT_1
+  package SharedByteArrayInputStream CONTENT_STREAM_1
+  package String MESSAGE_CONTENT_2
+  package SharedByteArrayInputStream CONTENT_STREAM_2
+  package MessageId MESSAGE_ID_1
+  package MessageId MESSAGE_ID_2
+  package long SIZE_1
+  package long SIZE_2
+  package SimpleMailboxMessage MESSAGE_1
+  package SimpleMailboxMessage MESSAGE_2
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.backup
+Class: public interface MailboxMessageFixture
+
+OVERVIEW:
+  Total Fields: 16
+  Total Constructors: 0
+  Total Methods: 0
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  package ZonedDateTime DATE_1
+  package ZonedDateTime DATE_2
+  package MessageId MESSAGE_ID_FACTORY
+  package Charset MESSAGE_CHARSET
+  package String MESSAGE_CONTENT_1
+  package SharedByteArrayInputStream CONTENT_STREAM_1
+  package String MESSAGE_CONTENT_2
+  package SharedByteArrayInputStream CONTENT_STREAM_2
+  package MessageId MESSAGE_ID_1
+  package MessageId MESSAGE_ID_2
+  package long SIZE_1
+  package long SIZE_2
+  package Mailbox MAILBOX_1 [ADD]
+  package Mailbox MAILBOX_2 [ADD]
+  package SimpleMailboxMessage MESSAGE_1
+  package SimpleMailboxMessage MESSAGE_2
+
+
+============================================================
+File: mailbox/backup/src/test/java/org/apache/james/mailbox/backup/ZipArchiveEntryAssert.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 0 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.backup
+Class: public class ZipArchiveEntryAssert extends AbstractAssert
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 1
+  Total Methods: 7
+    - Public: 4
+    - Private: 3
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final ZipFile zipFile
+  private final ZipArchiveEntry actual
+
+CONSTRUCTORS:
+  [private ZipArchiveEntryAssert(ZipFile zipFile, ZipArchiveEntry zipArchiveEntry)]
+
+PUBLIC METHODS:
+  [public static ZipArchiveEntryAssert assertThatZipEntry(ZipFile zipFile, ZipArchiveEntry zipArchiveEntry)]
+  [public ZipArchiveEntryAssert hasName(String name)]
+  [public ZipArchiveEntryAssert hasStringContent(String content)]
+  [public ZipArchiveEntryAssert containsExtraFields(ZipExtraField expectedExtraFields)]
+
+PRIVATE METHODS:
+  [private static BasicErrorMessageFactory shouldHaveName(ZipArchiveEntry zipArchiveEntry, String expected)]
+  [private static BasicErrorMessageFactory contentShouldBePresent(ZipArchiveEntry zipArchiveEntry)]
+  [private static BasicErrorMessageFactory shouldHaveContent(ZipArchiveEntry zipArchiveEntry, String expectedContent, String actualContent)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.backup
+Class: public class ZipArchiveEntryAssert extends AbstractAssert
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 1
+  Total Methods: 9
+    - Public: 5
+    - Private: 4
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final ZipFile zipFile
+  private final ZipArchiveEntry actual
+
+CONSTRUCTORS:
+  [private ZipArchiveEntryAssert(ZipFile zipFile, ZipArchiveEntry zipArchiveEntry)]
+
+PUBLIC METHODS:
+  [public static ZipArchiveEntryAssert assertThatZipEntry(ZipFile zipFile, ZipArchiveEntry zipArchiveEntry)]
+  [public ZipArchiveEntryAssert isDirectory()] [ADD]
+  [public ZipArchiveEntryAssert hasName(String name)]
+  [public ZipArchiveEntryAssert hasStringContent(String content)]
+  [public ZipArchiveEntryAssert containsExtraFields(ZipExtraField expectedExtraFields)]
+
+PRIVATE METHODS:
+  [private static BasicErrorMessageFactory shouldBeADirectory(ZipArchiveEntry zipArchiveEntry)] [ADD]
+  [private static BasicErrorMessageFactory shouldHaveName(ZipArchiveEntry zipArchiveEntry, String expected)]
+  [private static BasicErrorMessageFactory contentShouldBePresent(ZipArchiveEntry zipArchiveEntry)]
+  [private static BasicErrorMessageFactory shouldHaveContent(ZipArchiveEntry zipArchiveEntry, String expectedContent, String actualContent)]
+
+
+============================================================
+File: mailbox/backup/src/test/java/org/apache/james/mailbox/backup/ZipAssertTest.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 0 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.backup
+Class: public class ZipAssertTest
+
+OVERVIEW:
+  Total Fields: 8
+  Total Constructors: 0
+  Total Methods: 15
+    - Public: 14
+    - Private: 0
+    - Protected: 0
+    - Package: 1
+
+FIELDS:
+  public final static String ENTRY_NAME
+  public final static String ENTRY_NAME_2
+  public final static String STRING_ENTRY_CONTENT
+  public final static String STRING_ENTRY_CONTENT_2
+  public final static byte ENTRY_CONTENT
+  public final static byte ENTRY_CONTENT_2
+  public final static SizeExtraField EXTRA_FIELD
+  private File destination
+
+PUBLIC METHODS:
+  [public void hasNoEntryShouldNotThrowWhenEmpty()]
+  [public void hasNoEntryShouldThrowWhenNotEmpty()]
+  [public void containsExactlyEntriesMatchingShouldNotThrowWhenBothEmpty()]
+  [public void containsExactlyEntriesMatchingShouldNotThrowWhenRightOrder()]
+  [public void hasNameShouldThrowWhenWrongName()]
+  [public void containsExactlyEntriesMatchingShouldNotThrowWhenWrongOrder()]
+  [public void containsExactlyEntriesMatchingShouldThrowWhenExpectingMoreEntries()]
+  [public void containsExactlyEntriesMatchingShouldThrowWhenExpectingLessEntries()]
+  [public void hasStringContentShouldNotThrowWhenIdentical()]
+  [public void hasStringContentShouldThrowWhenDifferent()]
+  [public void containsExactlyExtraFieldsShouldNotThrowWhenBothEmpty()]
+  [public void containsExactlyExtraFieldsShouldThrowWhenMissingExpectedField()]
+  [public void containsExactlyExtraFieldsShouldNotThrowWhenUnexpectedField()]
+  [public void containsExactlyExtraFieldsShouldNotThrowWhenContainingExpectedExtraFields()]
+
+PACKAGE METHODS:
+  [package void beforeEach(TemporaryFolderExtension temporaryFolder)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.backup
+Class: public class ZipAssertTest
+
+OVERVIEW:
+  Total Fields: 9
+  Total Constructors: 0
+  Total Methods: 17
+    - Public: 16
+    - Private: 0
+    - Protected: 0
+    - Package: 1
+
+FIELDS:
+  public final static String ENTRY_NAME
+  public final static String ENTRY_NAME_2
+  public final static String DIRECTORY_NAME [ADD]
+  public final static String STRING_ENTRY_CONTENT
+  public final static String STRING_ENTRY_CONTENT_2
+  public final static byte ENTRY_CONTENT
+  public final static byte ENTRY_CONTENT_2
+  public final static SizeExtraField EXTRA_FIELD
+  private File destination
+
+PUBLIC METHODS:
+  [public void hasNoEntryShouldNotThrowWhenEmpty()]
+  [public void hasNoEntryShouldThrowWhenNotEmpty()]
+  [public void containsExactlyEntriesMatchingShouldNotThrowWhenBothEmpty()]
+  [public void containsExactlyEntriesMatchingShouldNotThrowWhenRightOrder()]
+  [public void hasNameShouldThrowWhenWrongName()]
+  [public void isDirectoryShouldThrowWhenNotADirectory()] [ADD]
+  [public void isDirectoryShouldNotThrowWhenDirectory()] [ADD]
+  [public void containsExactlyEntriesMatchingShouldNotThrowWhenWrongOrder()]
+  [public void containsExactlyEntriesMatchingShouldThrowWhenExpectingMoreEntries()]
+  [public void containsExactlyEntriesMatchingShouldThrowWhenExpectingLessEntries()]
+  [public void hasStringContentShouldNotThrowWhenIdentical()]
+  [public void hasStringContentShouldThrowWhenDifferent()]
+  [public void containsExactlyExtraFieldsShouldNotThrowWhenBothEmpty()]
+  [public void containsExactlyExtraFieldsShouldThrowWhenMissingExpectedField()]
+  [public void containsExactlyExtraFieldsShouldNotThrowWhenUnexpectedField()]
+  [public void containsExactlyExtraFieldsShouldNotThrowWhenContainingExpectedExtraFields()]
+
+PACKAGE METHODS:
+  [package void beforeEach(TemporaryFolderExtension temporaryFolder)]
+
+
+============================================================
+File: mailbox/backup/src/test/java/org/apache/james/mailbox/backup/ZipperTest.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 0 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.backup
+Class: class ZipperTest
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 0
+  Total Methods: 6
+    - Public: 0
+    - Private: 1
+    - Protected: 0
+    - Package: 5
+
+FIELDS:
+  private Zipper testee
+  private ByteArrayOutputStream output
+
+PACKAGE METHODS:
+  [package void beforeEach()]
+  [package void archiveShouldWriteEmptyValidArchiveWhenNoMessage()]
+  [package void archiveShouldWriteOneMessageWhenOne()]
+  [package void archiveShouldWriteTwoMessagesWhenTwo()]
+  [package void archiveShouldWriteSizeMetadata()]
+
+PRIVATE METHODS:
+  [private SeekableInMemoryByteChannel toSeekableByteChannel(ByteArrayOutputStream output)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.backup
+Class: class ZipperTest
+
+OVERVIEW:
+  Total Fields: 3
+  Total Constructors: 0
+  Total Methods: 8
+    - Public: 0
+    - Private: 1
+    - Protected: 0
+    - Package: 7
+
+FIELDS:
+  private final static List NO_MAILBOXES [ADD]
+  private Zipper testee
+  private ByteArrayOutputStream output
+
+PACKAGE METHODS:
+  [package void beforeEach()]
+  [package void archiveShouldWriteEmptyValidArchiveWhenNoMessage()]
+  [package void archiveShouldWriteOneMessageWhenOne()]
+  [package void archiveShouldWriteTwoMessagesWhenTwo()]
+  [package void archiveShouldWriteSizeMetadata()]
+  [package void archiveShouldWriteOneMailboxWhenPresent()] [ADD]
+  [package void archiveShouldWriteMailboxesWhenPresent()] [ADD]
+
+PRIVATE METHODS:
+  [private SeekableInMemoryByteChannel toSeekableByteChannel(ByteArrayOutputStream output)]
+

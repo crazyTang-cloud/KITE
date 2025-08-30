@@ -1,0 +1,81 @@
+
+============================================================
+Round 0 - outdated test method
+============================================================
+    public final void testParsingIsoFormattedStringToOffsetDateTime()
+        throws Exception {
+        MatcherAssert.assertThat(
+            "Can't parse a OffsetDateTime with default/ISO format.",
+            OffsetDateTime.from(
+                new DateOf(
+                    "2017-12-13T14:15:16.000000017+01:00[Europe/Berlin]"
+                ).value()
+            ),
+            Matchers.is(
+                OffsetDateTime.of(
+                    2017, 12, 13, 14, 15, 16, 17, ZoneOffset.ofHours(1)
+                )
+            )
+        );
+    }
+============================================================
+
+
+============================================================
+Round 0 - error message
+============================================================
+D:\identification_update\update\repository\cactoos\src\test\java\org\cactoos\time\DateOfTest.java:68:17
+java: 对于DateOf(java.lang.String), 找不到合适的构造器
+    构造器 org.cactoos.time.DateOf.DateOf(java.lang.String,java.lang.String,org.cactoos.Func)不适用
+      (实际参数列表和形式参数列表长度不同)
+    构造器 org.cactoos.time.DateOf.DateOf(java.lang.String,org.cactoos.Func)不适用
+      (实际参数列表和形式参数列表长度不同)
+    构造器 org.cactoos.time.DateOf.DateOf(java.lang.String,java.time.format.DateTimeFormatter,org.cactoos.Func)不适用
+      (实际参数列表和形式参数列表长度不同)
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+public final void testParsingIsoFormattedStringToOffsetDateTime()
+    throws Exception {
+    MatcherAssert.assertThat(
+        "Can't parse a OffsetDateTime with default/ISO format.",
+        new DateOf.Offset(
+            "2017-12-13T14:15:16.000000017+01:00[Europe/Berlin]"
+        ).value(),
+        Matchers.is(
+            OffsetDateTime.of(
+                2017, 12, 13, 14, 15, 16, 17, ZoneOffset.ofHours(1)
+            )
+        )
+    );
+}
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+1. Main change point identification based on diff analysis:
+   - The production code changed the `DateOf` class to use a generic type `T` instead of `TemporalAccessor`. Additionally, new convenience classes like `DateOf.Offset` were introduced to handle specific types like `OffsetDateTime`.
+
+2. Problem localization and solutions based on error messages:
+   - The error message indicated that the constructor `DateOf(String)` was no longer available. The updated constructors require a `Func` parameter to convert `TemporalAccessor` to the desired type.
+
+3. Precise repair strategies based on key code lines:
+   - The test function was updated to use the `DateOf.Offset` class, which is specifically designed to parse strings into `OffsetDateTime` objects. This class internally handles the conversion using the appropriate `Func`.
+
+4. Specific content description of updates and verification points:
+   - The test function now uses `new DateOf.Offset(...)` instead of `new DateOf(...)`. This change ensures that the string is parsed directly into an `OffsetDateTime` object, aligning with the updated production code.
+
+5. Real basis for each code change:
+   - The change to use `DateOf.Offset` is based on the new convenience class introduced in the production code, which simplifies parsing to `OffsetDateTime` and matches the test's requirements.
+============================================================
+

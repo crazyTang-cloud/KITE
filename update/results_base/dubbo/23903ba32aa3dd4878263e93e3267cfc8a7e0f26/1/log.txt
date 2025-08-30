@@ -1,0 +1,90 @@
+
+============================================================
+Round 0 - outdated test method
+============================================================
+    void build() {
+        ConfigCenterBuilder builder = new ConfigCenterBuilder();
+        builder.check(true).protocol("protocol").address("address").appConfigFile("appConfigFile").appName("appName")
+                .cluster("cluster").configFile("configFile").group("group").highestPriority(false)
+                .namespace("namespace").password("password").timeout(1000L).username("usernama")
+                .appendParameter("default.num", "one").id("id").prefix("prefix");
+
+        ConfigCenterConfig config = builder.build();
+        ConfigCenterConfig config2 = builder.build();
+
+        Assertions.assertTrue(config.isCheck());
+        Assertions.assertFalse(config.isHighestPriority());
+        Assertions.assertEquals(1000L, config.getTimeout());
+        Assertions.assertEquals("protocol", config.getProtocol());
+        Assertions.assertEquals("address", config.getAddress());
+        Assertions.assertEquals("appConfigFile", config.getAppConfigFile());
+        Assertions.assertEquals("appName", config.getAppName());
+        Assertions.assertEquals("cluster", config.getCluster());
+        Assertions.assertEquals("configFile", config.getConfigFile());
+        Assertions.assertEquals("group", config.getGroup());
+        Assertions.assertEquals("namespace", config.getNamespace());
+        Assertions.assertEquals("password", config.getPassword());
+        Assertions.assertEquals("usernama", config.getUsername());
+        Assertions.assertTrue(config.getParameters().containsKey("default.num"));
+        Assertions.assertEquals("one", config.getParameters().get("default.num"));
+        Assertions.assertEquals("id", config.getId());
+        Assertions.assertEquals("prefix", config.getPrefix());
+
+        Assertions.assertNotSame(config, config2);
+    }
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+void build() {
+    ConfigCenterBuilder builder = new ConfigCenterBuilder();
+    builder.check(true).protocol("protocol").address("address").appConfigFile("appConfigFile")
+            .cluster("cluster").configFile("configFile").group("group").highestPriority(false)
+            .namespace("namespace").password("password").timeout(1000L).username("usernama")
+            .appendParameter("default.num", "one").id("id").prefix("prefix");
+
+    ConfigCenterConfig config = builder.build();
+    ConfigCenterConfig config2 = builder.build();
+
+    Assertions.assertTrue(config.isCheck());
+    Assertions.assertFalse(config.isHighestPriority());
+    Assertions.assertEquals(1000L, config.getTimeout());
+    Assertions.assertEquals("protocol", config.getProtocol());
+    Assertions.assertEquals("address", config.getAddress());
+    Assertions.assertEquals("appConfigFile", config.getAppConfigFile());
+    Assertions.assertEquals("cluster", config.getCluster());
+    Assertions.assertEquals("configFile", config.getConfigFile());
+    Assertions.assertEquals("group", config.getGroup());
+    Assertions.assertEquals("namespace", config.getNamespace());
+    Assertions.assertEquals("password", config.getPassword());
+    Assertions.assertEquals("usernama", config.getUsername());
+    Assertions.assertTrue(config.getParameters().containsKey("default.num"));
+    Assertions.assertEquals("one", config.getParameters().get("default.num"));
+    Assertions.assertEquals("id", config.getId());
+    Assertions.assertEquals("prefix", config.getPrefix());
+
+    Assertions.assertNotSame(config, config2);
+}
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+1. Identified main change points:
+   - The `setAppName` method call was removed from the `build` method in the production code.
+   
+2. Corresponding test update strategy:
+   - Remove the assertion related to `appName` since the production code no longer sets this attribute. This ensures the test function aligns with the updated production function behavior.
+
+3. Specific content description of updates:
+   - The line `Assertions.assertEquals("appName", config.getAppName());` was removed from the test function. This change reflects the removal of the `setAppName` method call in the production function, ensuring the test does not check for an attribute that is no longer set.
+============================================================
+

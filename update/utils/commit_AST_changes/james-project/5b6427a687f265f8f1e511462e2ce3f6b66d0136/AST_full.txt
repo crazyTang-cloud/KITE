@@ -1,0 +1,672 @@
+================================================================================
+JAVA FILE COMMIT DIFFERENCE ANALYSIS REPORT
+================================================================================
+Old commit: 0fff2612df3a2ee47e3f86938ea09ea4e6873e43
+New commit: 5b6427a687f265f8f1e511462e2ce3f6b66d0136
+Scanned file count: 11
+Files with AST changes: 11
+
+============================================================
+File: backends-common/elasticsearch/src/main/java/org/apache/james/backends/es/DeleteByQueryPerformer.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 4 members
+  Deleted[DELETE]: 4 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.backends.es
+Class: public class DeleteByQueryPerformer
+
+OVERVIEW:
+  Total Fields: 4
+  Total Constructors: 1
+  Total Methods: 4
+    - Public: 1
+    - Private: 3
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final static TimeValue TIMEOUT
+  private final RestHighLevelClient client
+  private final int batchSize
+  private final WriteAliasName aliasName
+
+CONSTRUCTORS:
+  [public DeleteByQueryPerformer(RestHighLevelClient client, int batchSize, WriteAliasName aliasName)] [DELETE]
+
+PUBLIC METHODS:
+  [public Mono perform(QueryBuilder queryBuilder)] [DELETE]
+
+PRIVATE METHODS:
+  [private SearchRequest prepareSearch(QueryBuilder queryBuilder)] [DELETE]
+  [private SearchSourceBuilder searchSourceBuilder(QueryBuilder queryBuilder)]
+  [private Mono deleteRetrievedIds(RestHighLevelClient client, SearchResponse searchResponse)] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.backends.es
+Class: public class DeleteByQueryPerformer
+
+OVERVIEW:
+  Total Fields: 4
+  Total Constructors: 1
+  Total Methods: 4
+    - Public: 1
+    - Private: 3
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final static TimeValue TIMEOUT
+  private final RestHighLevelClient client
+  private final int batchSize
+  private final WriteAliasName aliasName
+
+CONSTRUCTORS:
+  [package DeleteByQueryPerformer(RestHighLevelClient client, int batchSize, WriteAliasName aliasName)] [ADD]
+
+PUBLIC METHODS:
+  [public Mono perform(QueryBuilder queryBuilder, RoutingKey routingKey)] [ADD]
+
+PRIVATE METHODS:
+  [private SearchRequest prepareSearch(QueryBuilder queryBuilder, RoutingKey routingKey)] [ADD]
+  [private SearchSourceBuilder searchSourceBuilder(QueryBuilder queryBuilder)]
+  [private Mono deleteRetrievedIds(RestHighLevelClient client, SearchResponse searchResponse, RoutingKey routingKey)] [ADD]
+
+
+============================================================
+File: backends-common/elasticsearch/src/main/java/org/apache/james/backends/es/DocumentId.java
+============================================================
+Status: New file
+
+Change statistics:
+  Added[ADD]: 6 members
+  Deleted[DELETE]: 0 members
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.backends.es
+Class: public class DocumentId
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 1
+  Total Methods: 4
+    - Public: 4
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final String value [ADD]
+
+CONSTRUCTORS:
+  [private DocumentId(String value)] [ADD]
+
+PUBLIC METHODS:
+  [public static DocumentId fromString(String value)] [ADD]
+  [public String asString()] [ADD]
+  [public final boolean equals(Object o)] [ADD]
+  [public final int hashCode()] [ADD]
+
+
+============================================================
+File: backends-common/elasticsearch/src/main/java/org/apache/james/backends/es/ElasticSearchIndexer.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 5 members
+  Deleted[DELETE]: 4 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.backends.es
+Class: public class ElasticSearchIndexer
+
+OVERVIEW:
+  Total Fields: 6
+  Total Constructors: 2
+  Total Methods: 5
+    - Public: 4
+    - Private: 1
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final static int DEBUG_MAX_LENGTH_CONTENT
+  private final static int DEFAULT_BATCH_SIZE
+  private final static Logger LOGGER
+  private final RestHighLevelClient client
+  private final AliasName aliasName
+  private final DeleteByQueryPerformer deleteByQueryPerformer
+
+CONSTRUCTORS:
+  [public ElasticSearchIndexer(RestHighLevelClient client, WriteAliasName aliasName)]
+  [public ElasticSearchIndexer(RestHighLevelClient client, WriteAliasName aliasName, int batchSize)]
+
+PUBLIC METHODS:
+  [public IndexResponse index(String id, String content)] [DELETE]
+  [public Optional update(List updatedDocumentParts)] [DELETE]
+  [public Optional delete(List ids)] [DELETE]
+  [public void deleteAllMatchingQuery(QueryBuilder queryBuilder)] [DELETE]
+
+PRIVATE METHODS:
+  [private void checkArgument(String content)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.backends.es
+Class: public class ElasticSearchIndexer
+
+OVERVIEW:
+  Total Fields: 6
+  Total Constructors: 2
+  Total Methods: 6
+    - Public: 4
+    - Private: 2
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final static int DEBUG_MAX_LENGTH_CONTENT
+  private final static int DEFAULT_BATCH_SIZE
+  private final static Logger LOGGER
+  private final RestHighLevelClient client
+  private final AliasName aliasName
+  private final DeleteByQueryPerformer deleteByQueryPerformer
+
+CONSTRUCTORS:
+  [public ElasticSearchIndexer(RestHighLevelClient client, WriteAliasName aliasName)]
+  [public ElasticSearchIndexer(RestHighLevelClient client, WriteAliasName aliasName, int batchSize)]
+
+PUBLIC METHODS:
+  [public IndexResponse index(DocumentId id, String content, RoutingKey routingKey)] [ADD]
+  [public Optional update(List updatedDocumentParts, RoutingKey routingKey)] [ADD]
+  [public Optional delete(List ids, RoutingKey routingKey)] [ADD]
+  [public void deleteAllMatchingQuery(QueryBuilder queryBuilder, RoutingKey routingKey)] [ADD]
+
+PRIVATE METHODS:
+  [private void logContent(DocumentId id, String content)] [ADD]
+  [private void checkArgument(String content)]
+
+
+============================================================
+File: backends-common/elasticsearch/src/main/java/org/apache/james/backends/es/RoutingKey.java
+============================================================
+Status: New file
+
+Change statistics:
+  Added[ADD]: 6 members
+  Deleted[DELETE]: 0 members
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.backends.es
+Class: public class RoutingKey
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 1
+  Total Methods: 4
+    - Public: 4
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final String value [ADD]
+
+CONSTRUCTORS:
+  [private RoutingKey(String value)] [ADD]
+
+PUBLIC METHODS:
+  [public static RoutingKey fromString(String value)] [ADD]
+  [public String asString()] [ADD]
+  [public final boolean equals(Object o)] [ADD]
+  [public final int hashCode()] [ADD]
+
+
+============================================================
+File: backends-common/elasticsearch/src/main/java/org/apache/james/backends/es/UpdatedRepresentation.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 3 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.backends.es
+Class: public class UpdatedRepresentation
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 1
+  Total Methods: 5
+    - Public: 5
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final String id [DELETE]
+  private final String updatedDocumentPart
+
+CONSTRUCTORS:
+  [public UpdatedRepresentation(String id, String updatedDocumentPart)] [DELETE]
+
+PUBLIC METHODS:
+  [public String getId()] [DELETE]
+  [public String getUpdatedDocumentPart()]
+  [public final boolean equals(Object o)]
+  [public final int hashCode()]
+  [public String toString()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.backends.es
+Class: public class UpdatedRepresentation
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 1
+  Total Methods: 5
+    - Public: 5
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final DocumentId id [ADD]
+  private final String updatedDocumentPart
+
+CONSTRUCTORS:
+  [public UpdatedRepresentation(DocumentId id, String updatedDocumentPart)] [ADD]
+
+PUBLIC METHODS:
+  [public DocumentId getId()] [ADD]
+  [public String getUpdatedDocumentPart()]
+  [public final boolean equals(Object o)]
+  [public final int hashCode()]
+  [public String toString()]
+
+
+============================================================
+File: backends-common/elasticsearch/src/test/java/org/apache/james/backends/es/DocumentIdTest.java
+============================================================
+Status: New file
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 0 members
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.backends.es
+Class: class DocumentIdTest
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 3
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 3
+
+PACKAGE METHODS:
+  [package void documentIdShouldRespectBeanContract()] [ADD]
+  [package void fromStringShouldThrowWhenNull()] [ADD]
+  [package void fromStringShouldThrowWhenEmpty()] [ADD]
+
+
+============================================================
+File: backends-common/elasticsearch/src/test/java/org/apache/james/backends/es/ElasticSearchIndexerTest.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 4 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.backends.es
+Class: public class ElasticSearchIndexerTest
+
+OVERVIEW:
+  Total Fields: 7
+  Total Constructors: 0
+  Total Methods: 15
+    - Public: 15
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final static int MINIMUM_BATCH_SIZE
+  private final static IndexName INDEX_NAME
+  private final static WriteAliasName ALIAS_NAME
+  private final static ConditionFactory CALMLY_AWAIT
+  public DockerElasticSearchRule elasticSearch
+  private ElasticSearchIndexer testee
+  private RestHighLevelClient client
+
+PUBLIC METHODS:
+  [public void setup()]
+  [public void tearDown()]
+  [public void indexMessageShouldWork()]
+  [public void indexMessageShouldThrowWhenJsonIsNull()]
+  [public void updateMessages()]
+  [public void updateMessageShouldThrowWhenJsonIsNull()]
+  [public void updateMessageShouldThrowWhenIdIsNull()]
+  [public void updateMessageShouldThrowWhenJsonIsEmpty()]
+  [public void updateMessageShouldThrowWhenIdIsEmpty()] [DELETE]
+  [public void deleteByQueryShouldWorkOnSingleMessage()]
+  [public void deleteByQueryShouldWorkWhenMultipleMessages()]
+  [public void deleteMessage()]
+  [public void deleteShouldWorkWhenMultipleMessages()]
+  [public void updateMessagesShouldNotThrowWhenEmptyList()]
+  [public void deleteMessagesShouldNotThrowWhenEmptyList()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.backends.es
+Class: public class ElasticSearchIndexerTest
+
+OVERVIEW:
+  Total Fields: 9
+  Total Constructors: 0
+  Total Methods: 16
+    - Public: 16
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final static int MINIMUM_BATCH_SIZE
+  private final static IndexName INDEX_NAME
+  private final static WriteAliasName ALIAS_NAME
+  private final static ConditionFactory CALMLY_AWAIT
+  private final static RoutingKey ROUTING [ADD]
+  private final static DocumentId DOCUMENT_ID [ADD]
+  public DockerElasticSearchRule elasticSearch
+  private ElasticSearchIndexer testee
+  private RestHighLevelClient client
+
+PUBLIC METHODS:
+  [public static RoutingKey useDocumentId(DocumentId documentId)] [ADD]
+  [public void setup()]
+  [public void tearDown()]
+  [public void indexMessageShouldWork()]
+  [public void indexMessageShouldThrowWhenJsonIsNull()]
+  [public void updateMessages()]
+  [public void updateMessageShouldThrowWhenJsonIsNull()]
+  [public void updateMessageShouldThrowWhenIdIsNull()]
+  [public void updateMessageShouldThrowWhenJsonIsEmpty()]
+  [public void updateMessageShouldThrowWhenRoutingKeyIsNull()] [ADD]
+  [public void deleteByQueryShouldWorkOnSingleMessage()]
+  [public void deleteByQueryShouldWorkWhenMultipleMessages()]
+  [public void deleteMessage()]
+  [public void deleteShouldWorkWhenMultipleMessages()]
+  [public void updateMessagesShouldNotThrowWhenEmptyList()]
+  [public void deleteMessagesShouldNotThrowWhenEmptyList()]
+
+
+============================================================
+File: backends-common/elasticsearch/src/test/java/org/apache/james/backends/es/RoutingKeyTest.java
+============================================================
+Status: New file
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 0 members
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.backends.es
+Class: class RoutingKeyTest
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 3
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 3
+
+PACKAGE METHODS:
+  [package void routingKeyShouldRespectBeanContract()] [ADD]
+  [package void fromStringShouldThrowWhenNull()] [ADD]
+  [package void fromStringShouldThrowWhenEmpty()] [ADD]
+
+
+============================================================
+File: mailbox/elasticsearch/src/main/java/org/apache/james/mailbox/elasticsearch/events/ElasticSearchListeningMessageSearchIndex.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.elasticsearch.events
+Class: public class ElasticSearchListeningMessageSearchIndex extends ListeningMessageSearchIndex
+
+OVERVIEW:
+  Total Fields: 6
+  Total Constructors: 1
+  Total Methods: 12
+    - Public: 8
+    - Private: 4
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final static Logger LOGGER
+  private final static String ID_SEPARATOR
+  private final static Group GROUP
+  private final ElasticSearchIndexer elasticSearchIndexer
+  private final ElasticSearchSearcher searcher
+  private final MessageToElasticSearchJson messageToElasticSearchJson
+
+CONSTRUCTORS:
+  [public ElasticSearchListeningMessageSearchIndex(MailboxSessionMapperFactory factory, ElasticSearchIndexer indexer, ElasticSearchSearcher searcher, MessageToElasticSearchJson messageToElasticSearchJson, SessionProvider sessionProvider)]
+
+PUBLIC METHODS:
+  [public Group getDefaultGroup()]
+  [public EnumSet getSupportedCapabilities(EnumSet messageCapabilities)]
+  [public Stream search(MailboxSession session, Mailbox mailbox, SearchQuery searchQuery)]
+  [public List search(MailboxSession session, Collection mailboxIds, SearchQuery searchQuery, long limit)]
+  [public void add(MailboxSession session, Mailbox mailbox, MailboxMessage message)]
+  [public void delete(MailboxSession session, Mailbox mailbox, Collection expungedUids)]
+  [public void deleteAll(MailboxSession session, MailboxId mailboxId)]
+  [public void update(MailboxSession session, Mailbox mailbox, List updatedFlagsList)]
+
+PRIVATE METHODS:
+  [private String generateIndexedJson(Mailbox mailbox, MailboxMessage message, MailboxSession session)]
+  [private UpdatedRepresentation createUpdatedDocumentPartFromUpdatedFlags(Mailbox mailbox, UpdatedFlags updatedFlags)]
+  [private String indexIdFor(Mailbox mailbox, MessageUid uid)] [DELETE]
+  [private void logIfNoMessageId(SearchResult searchResult)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.elasticsearch.events
+Class: public class ElasticSearchListeningMessageSearchIndex extends ListeningMessageSearchIndex
+
+OVERVIEW:
+  Total Fields: 6
+  Total Constructors: 1
+  Total Methods: 13
+    - Public: 8
+    - Private: 5
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final static Logger LOGGER
+  private final static String ID_SEPARATOR
+  private final static Group GROUP
+  private final ElasticSearchIndexer elasticSearchIndexer
+  private final ElasticSearchSearcher searcher
+  private final MessageToElasticSearchJson messageToElasticSearchJson
+
+CONSTRUCTORS:
+  [public ElasticSearchListeningMessageSearchIndex(MailboxSessionMapperFactory factory, ElasticSearchIndexer indexer, ElasticSearchSearcher searcher, MessageToElasticSearchJson messageToElasticSearchJson, SessionProvider sessionProvider)]
+
+PUBLIC METHODS:
+  [public Group getDefaultGroup()]
+  [public EnumSet getSupportedCapabilities(EnumSet messageCapabilities)]
+  [public Stream search(MailboxSession session, Mailbox mailbox, SearchQuery searchQuery)]
+  [public List search(MailboxSession session, Collection mailboxIds, SearchQuery searchQuery, long limit)]
+  [public void add(MailboxSession session, Mailbox mailbox, MailboxMessage message)]
+  [public void delete(MailboxSession session, Mailbox mailbox, Collection expungedUids)]
+  [public void deleteAll(MailboxSession session, MailboxId mailboxId)]
+  [public void update(MailboxSession session, Mailbox mailbox, List updatedFlagsList)]
+
+PRIVATE METHODS:
+  [private String generateIndexedJson(Mailbox mailbox, MailboxMessage message, MailboxSession session)]
+  [private UpdatedRepresentation createUpdatedDocumentPartFromUpdatedFlags(Mailbox mailbox, UpdatedFlags updatedFlags)]
+  [private DocumentId indexIdFor(Mailbox mailbox, MessageUid uid)] [ADD]
+  [private void logIfNoMessageId(SearchResult searchResult)]
+  [private RoutingKey toRoutingKey(MailboxId mailboxId)] [ADD]
+
+
+============================================================
+File: mailbox/elasticsearch/src/main/java/org/apache/james/mailbox/elasticsearch/search/ElasticSearchSearcher.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 0 members
+  Deleted[DELETE]: 16 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.mailbox.elasticsearch.search
+Class: public class ElasticSearchSearcher
+
+OVERVIEW:
+  Total Fields: 10
+  Total Constructors: 1
+  Total Methods: 5
+    - Public: 1
+    - Private: 4
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  public static final int DEFAULT_SEARCH_SIZE [DELETE]
+  private final static Logger LOGGER [DELETE]
+  private final static TimeValue TIMEOUT [DELETE]
+  private final static ImmutableList STORED_FIELDS [DELETE]
+  private final RestHighLevelClient client [DELETE]
+  private final QueryConverter queryConverter [DELETE]
+  private final int size [DELETE]
+  private final MailboxId mailboxIdFactory [DELETE]
+  private final MessageId messageIdFactory [DELETE]
+  private final AliasName aliasName [DELETE]
+
+CONSTRUCTORS:
+  [public ElasticSearchSearcher(RestHighLevelClient client, QueryConverter queryConverter, int size, MailboxId mailboxIdFactory, MessageId messageIdFactory, ReadAliasName aliasName)] [DELETE]
+
+PUBLIC METHODS:
+  [public Stream search(Collection mailboxIds, SearchQuery query, Optional limit)] [DELETE]
+
+PRIVATE METHODS:
+  [private SearchRequest prepareSearch(Collection users, SearchQuery query, Optional limit)] [DELETE]
+  [private int computeRequiredSize(Optional limit)] [DELETE]
+  [private Stream extractContentFromHit(SearchHit hit)] [DELETE]
+  [private Optional retrieveMessageIdField(SearchHit hit)] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+AST parsing exception, unable to provide valid file-level information
+
+============================================================
+File: mailbox/plugin/quota-search-elasticsearch/src/main/java/org/apache/james/quota/search/elasticsearch/events/ElasticSearchQuotaMailboxListener.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 0 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.quota.search.elasticsearch.events
+Class: public class ElasticSearchQuotaMailboxListener implements MailboxListener
+
+OVERVIEW:
+  Total Fields: 3
+  Total Constructors: 1
+  Total Methods: 4
+    - Public: 3
+    - Private: 1
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final static Group GROUP
+  private final ElasticSearchIndexer indexer
+  private final QuotaRatioToElasticSearchJson quotaRatioToElasticSearchJson
+
+CONSTRUCTORS:
+  [public ElasticSearchQuotaMailboxListener(ElasticSearchIndexer indexer, QuotaRatioToElasticSearchJson quotaRatioToElasticSearchJson)]
+
+PUBLIC METHODS:
+  [public Group getDefaultGroup()]
+  [public boolean isHandling(Event event)]
+  [public void event(Event event)]
+
+PRIVATE METHODS:
+  [private void handleEvent(QuotaUsageUpdatedEvent event)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.quota.search.elasticsearch.events
+Class: public class ElasticSearchQuotaMailboxListener implements MailboxListener
+
+OVERVIEW:
+  Total Fields: 3
+  Total Constructors: 1
+  Total Methods: 6
+    - Public: 3
+    - Private: 3
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final static Group GROUP
+  private final ElasticSearchIndexer indexer
+  private final QuotaRatioToElasticSearchJson quotaRatioToElasticSearchJson
+
+CONSTRUCTORS:
+  [public ElasticSearchQuotaMailboxListener(ElasticSearchIndexer indexer, QuotaRatioToElasticSearchJson quotaRatioToElasticSearchJson)]
+
+PUBLIC METHODS:
+  [public Group getDefaultGroup()]
+  [public boolean isHandling(Event event)]
+  [public void event(Event event)]
+
+PRIVATE METHODS:
+  [private void handleEvent(QuotaUsageUpdatedEvent event)]
+  [private RoutingKey toRoutingKey(User user)] [ADD]
+  [private DocumentId toDocumentId(User user)] [ADD]
+

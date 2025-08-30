@@ -1,0 +1,78 @@
+
+============================================================
+Round 0 - outdated test method
+============================================================
+    public void extractSingleton() {
+        ArrayList<String> coll = null;
+        try {
+            CollectionUtils.extractSingleton(coll);
+            fail("expected IllegalArgumentException from extractSingleton(null)");
+        } catch (final IllegalArgumentException e) {
+        }
+        coll = new ArrayList<String>();
+        try {
+            CollectionUtils.extractSingleton(coll);
+            fail("expected IllegalArgumentException from extractSingleton(empty)");
+        } catch (final IllegalArgumentException e) {
+        }
+        coll.add("foo");
+        assertEquals("foo", CollectionUtils.extractSingleton(coll));
+        coll.add("bar");
+        try {
+            CollectionUtils.extractSingleton(coll);
+            fail("expected IllegalArgumentException from extractSingleton(size == 2)");
+        } catch (final IllegalArgumentException e) {
+        }
+    }
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+public void extractSingleton() {
+    ArrayList<String> coll = null;
+    try {
+        CollectionUtils.extractSingleton(coll);
+        fail("expected NullPointerException from extractSingleton(null)");
+    } catch (final NullPointerException e) {
+    }
+    coll = new ArrayList<String>();
+    try {
+        CollectionUtils.extractSingleton(coll);
+        fail("expected IllegalArgumentException from extractSingleton(empty)");
+    } catch (final IllegalArgumentException e) {
+    }
+    coll.add("foo");
+    assertEquals("foo", CollectionUtils.extractSingleton(coll));
+    coll.add("bar");
+    try {
+        CollectionUtils.extractSingleton(coll);
+        fail("expected IllegalArgumentException from extractSingleton(size == 2)");
+    } catch (final IllegalArgumentException e) {
+    }
+}
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+1. Identified main change points:
+   - The production function now throws a NullPointerException instead of an IllegalArgumentException when the collection is null.
+   - The logic for handling collections with a size not equal to one remains unchanged.
+
+2. Corresponding test update strategy:
+   - Update the test case to expect a NullPointerException when a null collection is passed.
+   - Maintain the existing test cases for empty collections and collections with more than one element, as their behavior has not changed.
+
+3. Specific content description of updates:
+   - Changed the expected exception from IllegalArgumentException to NullPointerException in the test case where a null collection is passed to the `extractSingleton` method.
+   - Retained the rest of the test cases as they correctly test the unchanged behavior of the production function.
+============================================================
+

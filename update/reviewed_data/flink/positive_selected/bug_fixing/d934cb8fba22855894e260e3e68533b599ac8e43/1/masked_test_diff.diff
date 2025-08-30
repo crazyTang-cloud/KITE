@@ -1,0 +1,32 @@
+diff --git a/flink-libraries/flink-cep/src/test/java/org/apache/flink/cep/nfa/sharedbuffer/SharedBufferTest.java b/flink-libraries/flink-cep/src/test/java/org/apache/flink/cep/nfa/sharedbuffer/SharedBufferTest.java
+index 0000000..1111111 100644
+--- a/flink-libraries/flink-cep/src/test/java/org/apache/flink/cep/nfa/sharedbuffer/SharedBufferTest.java
++++ b/flink-libraries/flink-cep/src/test/java/org/apache/flink/cep/nfa/sharedbuffer/SharedBufferTest.java
+ import org.junit.Test;
+ 
+ import java.util.ArrayList;
+-import java.util.Collection;
+-import java.util.Collections;
+ import java.util.HashMap;
+ import java.util.Iterator;
+ import java.util.LinkedHashMap;
+@@ -110,8 +108,8 @@
+ 		NodeId bb = sharedBuffer.put("bb", eventIds[3], aa, DeweyNumber.fromString("1.0.0.0"));
+ 		NodeId c = sharedBuffer.put("c", eventIds[4], bb, DeweyNumber.fromString("1.0.0.0.0"));
+ 
+-		Collection<Map<String, List<Event>>> patternsResult = sharedBuffer.extractPatterns(c,
+-			DeweyNumber.fromString("1.0.0.0.0"));
++		Map<String, List<Event>> patternsResult = sharedBuffer.materializeMatch(sharedBuffer.extractPatterns(c,
++			DeweyNumber.fromString("1.0.0.0.0")).get(0));
+ 
+ 		List<String> expectedOrder = new ArrayList<>();
+ 		expectedOrder.add("a");
+@@ -124,7 +122,7 @@
+ 			sharedBuffer.releaseEvent(eventId);
+ 		}
+ 
+-		List<String> resultOrder = new ArrayList<>(patternsResult.iterator().next().keySet());
++		List<String> resultOrder = new ArrayList<>(patternsResult.keySet());
+ 		assertEquals(expectedOrder, resultOrder);
+ 	}
+ 

@@ -1,0 +1,55 @@
+diff --git a/server/data/data-library/src/test/java/org/apache/james/rrt/lib/MappingImplTest.java b/server/data/data-library/src/test/java/org/apache/james/rrt/lib/MappingImplTest.java
+index 0000000..1111111 100644
+--- a/server/data/data-library/src/test/java/org/apache/james/rrt/lib/MappingImplTest.java
++++ b/server/data/data-library/src/test/java/org/apache/james/rrt/lib/MappingImplTest.java
+ import static org.assertj.core.api.Assertions.assertThat;
+ import static org.assertj.core.api.Assertions.assertThatThrownBy;
+ 
++import org.apache.james.core.Domain;
+ import org.junit.Test;
+ 
+ public class MappingImplTest {
+@@ -70,7 +71,7 @@
+     
+     @Test
+     public void appendDomainShouldWorkOnValidDomain() {
+-        assertThat(MappingImpl.address("abc").appendDomain("domain")).isEqualTo(MappingImpl.address("abc@domain"));
++        assertThat(MappingImpl.address("abc").appendDomain(Domain.of("domain"))).isEqualTo(MappingImpl.address("abc@domain"));
+     }
+     
+     @Test
+@@ -81,11 +82,6 @@
+         MappingImpl.address("abc@d").appendDomain(null);
+     }
+     
+-    @Test
+-    public void appendDomainShouldWorkWhenEmptyDomain() {
+-        assertThat(MappingImpl.address("abc").appendDomain("")).isEqualTo(MappingImpl.address("abc@"));
+-    }
+-
+     @Test
+     public void getTypeShouldReturnAddressWhenNoPrefix() {
+         assertThat(MappingImpl.address("abc").getType()).isEqualTo(Mapping.Type.Address);
+@@ -108,12 +104,12 @@
+ 
+     @Test
+     public void getTypeShouldReturnDomainWhenDomainPrefix() {
+-        assertThat(MappingImpl.domain("abc").getType()).isEqualTo(Mapping.Type.Domain);
++        assertThat(MappingImpl.domain(Domain.of("abc")).getType()).isEqualTo(Mapping.Type.Domain);
+     }
+     
+     @Test(expected = IllegalStateException.class)
+     public void getErrorMessageShouldThrowWhenMappingIsNotAnError() {
+-        MappingImpl.domain("toto").getErrorMessage();
++        MappingImpl.domain(Domain.of("toto")).getErrorMessage();
+     }
+     
+     @Test
+@@ -149,6 +145,6 @@
+ 
+     @Test
+     public void getAddressShouldThrowForDomain() {
+-        assertThatThrownBy(() -> MappingImpl.domain("value").getAddress()).isInstanceOf(IllegalStateException.class);
++        assertThatThrownBy(() -> MappingImpl.domain(Domain.of("value")).getAddress()).isInstanceOf(IllegalStateException.class);
+     }
+ }

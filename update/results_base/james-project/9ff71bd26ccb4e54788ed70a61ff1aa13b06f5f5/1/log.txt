@@ -1,0 +1,80 @@
+
+============================================================
+Round 0 - outdated test method
+============================================================
+    public void buildShouldWork() throws Exception {
+        byte[] ics = ByteStreams.toByteArray(ClassLoader.getSystemResourceAsStream("ics/meeting.ics"));
+        Calendar calendar = new CalendarBuilder().build(new ByteArrayInputStream(ics));
+
+        MailAddress recipient = MailAddressFixture.ANY_AT_JAMES;
+        MailAddress sender = MailAddressFixture.OTHER_AT_JAMES;
+        ICAL ical = ICAL.builder()
+            .recipient(recipient)
+            .sender(sender)
+            .from(calendar, ics)
+            .build();
+
+        assertThat(ical.getRecipient()).isEqualTo(recipient.asString());
+        assertThat(ical.getSender()).isEqualTo(sender.asString());
+        assertThat(ical.getUid())
+            .contains("f1514f44bf39311568d640727cff54e819573448d09d2e5677987ff29caa01a9e047feb2aab16e43439a608f28671ab7" +
+                "c10e754ce92be513f8e04ae9ff15e65a9819cf285a6962bc");
+        assertThat(ical.getMethod()).contains("REQUEST");
+        assertThat(ical.getRecurrenceId()).isEmpty();
+        assertThat(ical.getDtstamp()).contains("20170106T115036Z");
+        assertThat(ical.getSequence()).isEqualTo("0");
+        assertThat(ical.getIcal()).isEqualTo(new String(ics, "UTF-8"));
+    }
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+public void buildShouldWork() throws Exception {
+    byte[] ics = ByteStreams.toByteArray(ClassLoader.getSystemResourceAsStream("ics/meeting.ics"));
+    Calendar calendar = new CalendarBuilder().build(new ByteArrayInputStream(ics));
+
+    MailAddress recipient = MailAddressFixture.ANY_AT_JAMES;
+    String sender = MailAddressFixture.OTHER_AT_JAMES.asString();
+    ICAL ical = ICAL.builder()
+        .recipient(recipient)
+        .sender(sender)
+        .from(calendar, ics)
+        .build();
+
+    assertThat(ical.getRecipient()).isEqualTo(recipient.asString());
+    assertThat(ical.getSender()).isEqualTo(sender);
+    assertThat(ical.getUid())
+        .contains("f1514f44bf39311568d640727cff54e819573448d09d2e5677987ff29caa01a9e047feb2aab16e43439a608f28671ab7" +
+            "c10e754ce92be513f8e04ae9ff15e65a9819cf285a6962bc");
+    assertThat(ical.getMethod()).contains("REQUEST");
+    assertThat(ical.getRecurrenceId()).isEmpty();
+    assertThat(ical.getDtstamp()).contains("20170106T115036Z");
+    assertThat(ical.getSequence()).isEqualTo("0");
+    assertThat(ical.getIcal()).isEqualTo(new String(ics, "UTF-8"));
+}
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+1. Identified main change points:
+   - The production function `sender` method signature changed from accepting a `MailAddress` object to a `String`.
+   - The `sender` field in the `ICAL` builder now directly takes a `String` instead of calling `asString()` on a `MailAddress` object.
+
+2. Corresponding test update strategy:
+   - Update the test to pass a `String` representation of the sender instead of a `MailAddress` object.
+   - Ensure that the `assertThat` statement for the sender checks against the `String` value directly.
+
+3. Specific content description of updates:
+   - Changed the `sender` variable in the test from `MailAddress` to `String` by calling `asString()` on `MailAddressFixture.OTHER_AT_JAMES`.
+   - Updated the `assertThat` statement for `ical.getSender()` to compare it directly with the `String` value of the sender.
+============================================================
+

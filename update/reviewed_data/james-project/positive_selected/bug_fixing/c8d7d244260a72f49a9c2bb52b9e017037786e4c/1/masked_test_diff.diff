@@ -1,0 +1,30 @@
+diff --git a/mailbox/cassandra/src/test/java/org/apache/james/mailbox/cassandra/mail/CassandraMailboxCounterDAOTest.java b/mailbox/cassandra/src/test/java/org/apache/james/mailbox/cassandra/mail/CassandraMailboxCounterDAOTest.java
+index 0000000..1111111 100644
+--- a/mailbox/cassandra/src/test/java/org/apache/james/mailbox/cassandra/mail/CassandraMailboxCounterDAOTest.java
++++ b/mailbox/cassandra/src/test/java/org/apache/james/mailbox/cassandra/mail/CassandraMailboxCounterDAOTest.java
+ 
+     @Test
+     void retrieveMailboxCounterShouldReturnEmptyByDefault() throws Exception {
+-        assertThat(testee.retrieveMailboxCounters(mailbox).hasElement().block()).isFalse();
++        assertThat(testee.retrieveMailboxCounters(MAILBOX_ID).hasElement().block()).isFalse();
+     }
+ 
+     @Test
+@@ -86,7 +86,7 @@
+     void incrementUnseenShouldAddOneWhenAbsentOnMailboxCounters() throws Exception {
+         testee.incrementUnseen(MAILBOX_ID).block();
+ 
+-        assertThat(testee.retrieveMailboxCounters(mailbox).block())
++        assertThat(testee.retrieveMailboxCounters(MAILBOX_ID).block())
+             .isEqualTo(MailboxCounters.builder()
+                 .count(0L)
+                 .unseen(1L)
+@@ -97,7 +97,7 @@
+     void incrementCountShouldAddOneWhenAbsentOnMailboxCounters() throws Exception {
+         testee.incrementCount(MAILBOX_ID).block();
+ 
+-        assertThat(testee.retrieveMailboxCounters(mailbox).block())
++        assertThat(testee.retrieveMailboxCounters(MAILBOX_ID).block())
+             .isEqualTo(MailboxCounters.builder()
+                 .count(1L)
+                 .unseen(0L)

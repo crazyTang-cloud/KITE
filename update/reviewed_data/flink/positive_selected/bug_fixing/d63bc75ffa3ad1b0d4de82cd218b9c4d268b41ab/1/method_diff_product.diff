@@ -1,0 +1,24 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,13 +1,10 @@
+-	MultiTaskSlotLocality getResolvedRootSlot(AbstractID groupId, Collection<TaskManagerLocation> locationPreferences) {
+-		Preconditions.checkNotNull(locationPreferences);
+-
+-		final MultiTaskSlotLocality multiTaskSlotLocality;
+-
+-		if (locationPreferences.isEmpty()) {
+-			multiTaskSlotLocality = getResolvedRootSlotWithoutLocationPreferences(groupId);
+-		} else {
+-			multiTaskSlotLocality = getResolvedRootSlotWithLocationPreferences(groupId, locationPreferences);
++	MultiTaskSlotLocality getResolvedRootSlot(AbstractID groupId, SlotProfile.ProfileToSlotContextMatcher matcher) {
++		synchronized (lock) {
++			Collection<Set<MultiTaskSlot>> resolvedRootSlotsValues = this.resolvedRootSlots.values();
++			return matcher.findMatchWithLocality(
++				resolvedRootSlotsValues.stream().flatMap(Collection::stream),
++				(MultiTaskSlot multiTaskSlot) -> multiTaskSlot.getSlotContextFuture().join(),
++				(MultiTaskSlot multiTaskSlot) -> !multiTaskSlot.contains(groupId),
++				MultiTaskSlotLocality::of);
+ 		}
+-
+-		return multiTaskSlotLocality;
+ 	}

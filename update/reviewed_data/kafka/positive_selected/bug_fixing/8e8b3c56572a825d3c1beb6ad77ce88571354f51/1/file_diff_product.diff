@@ -1,0 +1,22 @@
+diff --git a/clients/src/main/java/org/apache/kafka/common/record/FileRecords.java b/clients/src/main/java/org/apache/kafka/common/record/FileRecords.java
+index 32ca1a7e4e257..35431d81592d6 100644
+--- a/clients/src/main/java/org/apache/kafka/common/record/FileRecords.java
++++ b/clients/src/main/java/org/apache/kafka/common/record/FileRecords.java
+@@ -230,7 +230,7 @@ public int truncateTo(int targetSize) throws IOException {
+     }
+ 
+     @Override
+-    public Records downConvert(byte toMagic) {
++    public Records downConvert(byte toMagic, long firstOffset) {
+         List<? extends RecordBatch> batches = Utils.toList(batches().iterator());
+         if (batches.isEmpty()) {
+             // This indicates that the message is too large, which means that the buffer is not large
+@@ -242,7 +242,7 @@ public Records downConvert(byte toMagic) {
+             // one full message, even if it requires exceeding the max fetch size requested by the client.
+             return this;
+         } else {
+-            return downConvert(batches, toMagic);
++            return downConvert(batches, toMagic, firstOffset);
+         }
+     }
+ 

@@ -1,0 +1,78 @@
+diff --git a/server/protocols/jmap/src/test/java/org/apache/james/jmap/methods/RequestHandlerTest.java b/server/protocols/jmap/src/test/java/org/apache/james/jmap/methods/RequestHandlerTest.java
+index 0000000..1111111 100644
+--- a/server/protocols/jmap/src/test/java/org/apache/james/jmap/methods/RequestHandlerTest.java
++++ b/server/protocols/jmap/src/test/java/org/apache/james/jmap/methods/RequestHandlerTest.java
+ 
+ package org.apache.james.jmap.methods;
+ 
++import static org.assertj.core.api.Assertions.tuple;
+ import static org.mockito.Mockito.mock;
+ import static org.assertj.core.api.Assertions.assertThat;
+ 
+ import javax.inject.Inject;
+ import javax.servlet.http.HttpServletRequest;
+ 
+-import org.apache.james.jmap.methods.Method.Response.Name;
+ import org.apache.james.jmap.model.AuthenticatedProtocolRequest;
++import org.apache.james.jmap.model.ClientId;
+ import org.apache.james.jmap.model.ProtocolRequest;
+ import org.apache.james.jmap.model.ProtocolResponse;
+ import org.apache.james.mailbox.MailboxSession;
+@@ -41,6 +42,10 @@
+ import com.google.common.base.Preconditions;
+ import com.google.common.collect.ImmutableSet;
+ 
++import java.util.List;
++import java.util.stream.Collectors;
++import java.util.stream.Stream;
++
+ public class RequestHandlerTest {
+ 
+     public static class TestJmapRequest implements JmapRequest {
+@@ -94,20 +99,20 @@
+         }
+ 
+         @Override
+-        public Method.Response.Name responseName() {
+-            return Method.Response.name("testMethod");
+-        }
+-        
+-        @Override
+         public Class<? extends JmapRequest> requestType() {
+             return TestJmapRequest.class;
+         }
+ 
+         @Override
+-        public TestJmapResponse process(JmapRequest request, MailboxSession mailboxSession) {
++        public Stream<JmapResponse> process(JmapRequest request, ClientId clientId, MailboxSession mailboxSession) {
+             Preconditions.checkArgument(request instanceof TestJmapRequest);
+             TestJmapRequest typedRequest = (TestJmapRequest) request;
+-            return new TestJmapResponse(typedRequest.getId(), typedRequest.getName(), "works");
++            return Stream.of(
++                    JmapResponse.builder()
++                            .response(new TestJmapResponse(typedRequest.getId(), typedRequest.getName(), "works"))
++                            .responseName(Response.name("test"))
++                            .clientId(ClientId.of("#0"))
++                            .build());
+         }
+     }
+ 
+@@ -180,17 +185,12 @@
+         }
+         
+         @Override
+-        public Name responseName() {
+-            return null;
+-        }
+-
+-        @Override
+         public Class<? extends JmapRequest> requestType() {
+             return null;
+         }
+         
+         @Override
+-        public Method.Response process(JmapRequest request, MailboxSession mailboxSession) {
++        public Stream<JmapResponse> process(JmapRequest request, ClientId clientId, MailboxSession mailboxSession) {
+             return null;
+         }
+     }

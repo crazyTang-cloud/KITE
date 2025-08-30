@@ -1,0 +1,70 @@
+diff --git a/httpclient5-cache/src/test/java/org/apache/hc/client5/http/impl/cache/TestBasicHttpCache.java b/httpclient5-cache/src/test/java/org/apache/hc/client5/http/impl/cache/TestBasicHttpCache.java
+index 0000000..1111111 100644
+--- a/httpclient5-cache/src/test/java/org/apache/hc/client5/http/impl/cache/TestBasicHttpCache.java
++++ b/httpclient5-cache/src/test/java/org/apache/hc/client5/http/impl/cache/TestBasicHttpCache.java
+         final HttpRequest origRequest = new HttpGet("http://foo.example.com/bar");
+         origRequest.setHeader("Accept-Encoding","gzip");
+ 
+-        final ByteArrayBuffer buf = HttpTestUtils.getRandomBuffer(128);
++        final ByteArrayBuffer buf = HttpTestUtils.makeRandomBuffer(128);
+         final HttpResponse origResponse = new BasicHttpResponse(HttpStatus.SC_OK, "OK");
+         origResponse.setHeader("Date", DateUtils.formatStandardDate(Instant.now()));
+         origResponse.setHeader("Cache-Control", "max-age=3600, public");
+@@ -218,7 +218,7 @@
+         origResponse.setHeader("Vary", "Accept-Encoding");
+         origResponse.setHeader("Content-Encoding","gzip");
+ 
+-        impl.createCacheEntry(host, origRequest, origResponse, buf, Instant.now(), Instant.now());
++        impl.createEntry(host, origRequest, origResponse, buf, Instant.now(), Instant.now());
+ 
+         final HttpRequest request = new HttpGet("http://foo.example.com/bar");
+         final HttpCacheEntry result = impl.getCacheEntry(host, request);
+@@ -232,7 +232,7 @@
+         final HttpRequest origRequest = new HttpGet("http://foo.example.com/bar");
+         origRequest.setHeader("Accept-Encoding","gzip");
+ 
+-        final ByteArrayBuffer buf = HttpTestUtils.getRandomBuffer(128);
++        final ByteArrayBuffer buf = HttpTestUtils.makeRandomBuffer(128);
+         final HttpResponse origResponse = new BasicHttpResponse(HttpStatus.SC_OK, "OK");
+         origResponse.setHeader("Date", DateUtils.formatStandardDate(Instant.now()));
+         origResponse.setHeader("Cache-Control", "max-age=3600, public");
+@@ -240,7 +240,7 @@
+         origResponse.setHeader("Vary", "Accept-Encoding");
+         origResponse.setHeader("Content-Encoding","gzip");
+ 
+-        impl.createCacheEntry(host, origRequest, origResponse, buf, Instant.now(), Instant.now());
++        impl.createEntry(host, origRequest, origResponse, buf, Instant.now(), Instant.now());
+ 
+         final HttpRequest request = new HttpGet("http://foo.example.com/bar");
+         request.setHeader("Accept-Encoding","gzip");
+@@ -255,7 +255,7 @@
+         final HttpRequest origRequest = new HttpGet("http://foo.example.com/bar");
+         origRequest.setHeader("Accept-Encoding", "gzip");
+ 
+-        final ByteArrayBuffer buf = HttpTestUtils.getRandomBuffer(128);
++        final ByteArrayBuffer buf = HttpTestUtils.makeRandomBuffer(128);
+ 
+         // Create two response variants with different Date headers
+         final HttpResponse origResponse1 = new BasicHttpResponse(HttpStatus.SC_OK, "OK");
+@@ -271,8 +271,8 @@
+         origResponse2.setHeader(HttpHeaders.VARY, "Accept-Encoding");
+ 
+         // Store the two variants in cache
+-        impl.createCacheEntry(host, origRequest, origResponse1, buf, Instant.now(), Instant.now());
+-        impl.createCacheEntry(host, origRequest, origResponse2, buf, Instant.now(), Instant.now());
++        impl.createEntry(host, origRequest, origResponse1, buf, Instant.now(), Instant.now());
++        impl.createEntry(host, origRequest, origResponse2, buf, Instant.now(), Instant.now());
+ 
+         final HttpRequest request = new HttpGet("http://foo.example.com/bar");
+         request.setHeader("Accept-Encoding", "gzip");
+@@ -323,8 +323,8 @@
+         resp2.setHeader("Content-Encoding","gzip");
+         resp2.setHeader("Vary", "Accept-Encoding");
+ 
+-        impl.createCacheEntry(host, req1, resp1, null, Instant.now(), Instant.now());
+-        impl.createCacheEntry(host, req2, resp2, null, Instant.now(), Instant.now());
++        impl.createEntry(host, req1, resp1, null, Instant.now(), Instant.now());
++        impl.createEntry(host, req2, resp2, null, Instant.now(), Instant.now());
+ 
+         final Map<String,Variant> variants = impl.getVariantCacheEntriesWithEtags(host, req1);
+ 

@@ -1,0 +1,27 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,15 +1,13 @@
+-    public void assignFromUser(Collection<TopicPartition> partitions) {
++    public void assignFromUser(Set<TopicPartition> partitions) {
+         setSubscriptionType(SubscriptionType.USER_ASSIGNED);
+ 
+-        this.userAssignment.clear();
+-        this.userAssignment.addAll(partitions);
++        if (!this.assignment.keySet().equals(partitions)) {
++            this.userAssignment = partitions;
+ 
+-        for (TopicPartition partition : partitions)
+-            if (!assignment.containsKey(partition))
+-                addAssignedPartition(partition);
+-
+-        this.assignment.keySet().retainAll(this.userAssignment);
+-
+-        this.needsPartitionAssignment = false;
+-        this.needsFetchCommittedOffsets = true;
++            for (TopicPartition partition : partitions)
++                if (!assignment.containsKey(partition))
++                    addAssignedPartition(partition);
++            this.assignment.keySet().retainAll(this.userAssignment);
++            this.needsFetchCommittedOffsets = true;
++        }
+     }

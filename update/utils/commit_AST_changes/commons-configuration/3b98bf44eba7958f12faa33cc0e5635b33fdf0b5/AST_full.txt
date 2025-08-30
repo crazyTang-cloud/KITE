@@ -1,0 +1,2516 @@
+================================================================================
+JAVA FILE COMMIT DIFFERENCE ANALYSIS REPORT
+================================================================================
+Old commit: 76b8cbfb0dc7e343e1cfc8981acff8c68f9dfcbe
+New commit: 3b98bf44eba7958f12faa33cc0e5635b33fdf0b5
+Scanned file count: 30
+Files with AST changes: 21
+
+============================================================
+File: src/main/java/org/apache/commons/configuration/AbstractConfiguration.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 4 members
+  Deleted[DELETE]: 4 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.configuration
+Class: public abstract class AbstractConfiguration extends BaseEventSource implements Configuration
+
+OVERVIEW:
+  Total Fields: 14
+  Total Constructors: 1
+  Total Methods: 66
+    - Public: 57
+    - Private: 1
+    - Protected: 8
+    - Package: 0
+
+FIELDS:
+  public final static int EVENT_ADD_PROPERTY
+  public final static int EVENT_CLEAR_PROPERTY
+  public final static int EVENT_SET_PROPERTY
+  public final static int EVENT_CLEAR
+  public final static int EVENT_READ_PROPERTY
+  protected final static String START_TOKEN
+  protected final static String END_TOKEN
+  private final static char DISABLED_DELIMITER
+  private static char defaultListDelimiter
+  private char listDelimiter
+  private boolean delimiterParsingDisabled
+  private boolean throwExceptionOnMissing
+  private StrSubstitutor substitutor [DELETE]
+  private Log log
+
+CONSTRUCTORS:
+  [public AbstractConfiguration()]
+
+PUBLIC METHODS:
+  [public static void setDefaultListDelimiter(char delimiter)]
+  [public static void setDelimiter(char delimiter)]
+  [public static char getDefaultListDelimiter()]
+  [public static char getDelimiter()]
+  [public void setListDelimiter(char listDelimiter)]
+  [public char getListDelimiter()]
+  [public boolean isDelimiterParsingDisabled()]
+  [public void setDelimiterParsingDisabled(boolean delimiterParsingDisabled)]
+  [public void setThrowExceptionOnMissing(boolean throwExceptionOnMissing)]
+  [public boolean isThrowExceptionOnMissing()]
+  [public synchronized StrSubstitutor getSubstitutor()] [DELETE]
+  [public ConfigurationInterpolator getInterpolator()]
+  [public Log getLogger()]
+  [public void setLogger(Log log)]
+  [public void addErrorLogListener()]
+  [public void addProperty(String key, Object value)]
+  [public Configuration subset(String prefix)]
+  [public ImmutableConfiguration immutableSubset(String prefix)]
+  [public void setProperty(String key, Object value)]
+  [public void clearProperty(String key)]
+  [public void clear()]
+  [public Iterator getKeys(String prefix)]
+  [public Properties getProperties(String key)]
+  [public Properties getProperties(String key, Properties defaults)]
+  [public boolean getBoolean(String key)]
+  [public boolean getBoolean(String key, boolean defaultValue)]
+  [public Boolean getBoolean(String key, Boolean defaultValue)]
+  [public byte getByte(String key)]
+  [public byte getByte(String key, byte defaultValue)]
+  [public Byte getByte(String key, Byte defaultValue)]
+  [public double getDouble(String key)]
+  [public double getDouble(String key, double defaultValue)]
+  [public Double getDouble(String key, Double defaultValue)]
+  [public float getFloat(String key)]
+  [public float getFloat(String key, float defaultValue)]
+  [public Float getFloat(String key, Float defaultValue)]
+  [public int getInt(String key)]
+  [public int getInt(String key, int defaultValue)]
+  [public Integer getInteger(String key, Integer defaultValue)]
+  [public long getLong(String key)]
+  [public long getLong(String key, long defaultValue)]
+  [public Long getLong(String key, Long defaultValue)]
+  [public short getShort(String key)]
+  [public short getShort(String key, short defaultValue)]
+  [public Short getShort(String key, Short defaultValue)]
+  [public BigDecimal getBigDecimal(String key)]
+  [public BigDecimal getBigDecimal(String key, BigDecimal defaultValue)]
+  [public BigInteger getBigInteger(String key)]
+  [public BigInteger getBigInteger(String key, BigInteger defaultValue)]
+  [public String getString(String key)]
+  [public String getString(String key, String defaultValue)]
+  [public String getStringArray(String key)]
+  [public List getList(String key)]
+  [public List getList(String key, List defaultValue)]
+  [public void copy(Configuration c)]
+  [public void append(Configuration c)]
+  [public Configuration interpolatedConfiguration()]
+
+PROTECTED METHODS:
+  [protected ConfigurationInterpolator createInterpolator()] [DELETE]
+  [protected abstract void addPropertyDirect(String key, Object value)]
+  [protected String interpolate(String base)]
+  [protected Object interpolate(Object value)]
+  [protected String interpolateHelper(String base, List priorVariables)] [DELETE]
+  [protected void clearPropertyDirect(String key)]
+  [protected Object resolveContainerStore(String key)]
+  [protected boolean isScalarValue(Object value)]
+
+PRIVATE METHODS:
+  [private void addPropertyValues(String key, Object value, char delimiter)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.configuration
+Class: public abstract class AbstractConfiguration extends BaseEventSource implements Configuration
+
+OVERVIEW:
+  Total Fields: 14
+  Total Constructors: 1
+  Total Methods: 66
+    - Public: 58
+    - Private: 2
+    - Protected: 6
+    - Package: 0
+
+FIELDS:
+  public final static int EVENT_ADD_PROPERTY
+  public final static int EVENT_CLEAR_PROPERTY
+  public final static int EVENT_SET_PROPERTY
+  public final static int EVENT_CLEAR
+  public final static int EVENT_READ_PROPERTY
+  protected final static String START_TOKEN
+  protected final static String END_TOKEN
+  private final static char DISABLED_DELIMITER
+  private static char defaultListDelimiter
+  private char listDelimiter
+  private boolean delimiterParsingDisabled
+  private boolean throwExceptionOnMissing
+  private volatile ConfigurationInterpolator interpolator [ADD]
+  private Log log
+
+CONSTRUCTORS:
+  [public AbstractConfiguration()]
+
+PUBLIC METHODS:
+  [public static void setDefaultListDelimiter(char delimiter)]
+  [public static void setDelimiter(char delimiter)]
+  [public static char getDefaultListDelimiter()]
+  [public static char getDelimiter()]
+  [public void setListDelimiter(char listDelimiter)]
+  [public char getListDelimiter()]
+  [public boolean isDelimiterParsingDisabled()]
+  [public void setDelimiterParsingDisabled(boolean delimiterParsingDisabled)]
+  [public void setThrowExceptionOnMissing(boolean throwExceptionOnMissing)]
+  [public boolean isThrowExceptionOnMissing()]
+  [public ConfigurationInterpolator getInterpolator()]
+  [public final void setInterpolator(ConfigurationInterpolator ci)] [ADD]
+  [public final void installInterpolator(Map prefixLookups, Collection defLookups)] [ADD]
+  [public Log getLogger()]
+  [public void setLogger(Log log)]
+  [public void addErrorLogListener()]
+  [public void addProperty(String key, Object value)]
+  [public Configuration subset(String prefix)]
+  [public ImmutableConfiguration immutableSubset(String prefix)]
+  [public void setProperty(String key, Object value)]
+  [public void clearProperty(String key)]
+  [public void clear()]
+  [public Iterator getKeys(String prefix)]
+  [public Properties getProperties(String key)]
+  [public Properties getProperties(String key, Properties defaults)]
+  [public boolean getBoolean(String key)]
+  [public boolean getBoolean(String key, boolean defaultValue)]
+  [public Boolean getBoolean(String key, Boolean defaultValue)]
+  [public byte getByte(String key)]
+  [public byte getByte(String key, byte defaultValue)]
+  [public Byte getByte(String key, Byte defaultValue)]
+  [public double getDouble(String key)]
+  [public double getDouble(String key, double defaultValue)]
+  [public Double getDouble(String key, Double defaultValue)]
+  [public float getFloat(String key)]
+  [public float getFloat(String key, float defaultValue)]
+  [public Float getFloat(String key, Float defaultValue)]
+  [public int getInt(String key)]
+  [public int getInt(String key, int defaultValue)]
+  [public Integer getInteger(String key, Integer defaultValue)]
+  [public long getLong(String key)]
+  [public long getLong(String key, long defaultValue)]
+  [public Long getLong(String key, Long defaultValue)]
+  [public short getShort(String key)]
+  [public short getShort(String key, short defaultValue)]
+  [public Short getShort(String key, Short defaultValue)]
+  [public BigDecimal getBigDecimal(String key)]
+  [public BigDecimal getBigDecimal(String key, BigDecimal defaultValue)]
+  [public BigInteger getBigInteger(String key)]
+  [public BigInteger getBigInteger(String key, BigInteger defaultValue)]
+  [public String getString(String key)]
+  [public String getString(String key, String defaultValue)]
+  [public String getStringArray(String key)]
+  [public List getList(String key)]
+  [public List getList(String key, List defaultValue)]
+  [public void copy(Configuration c)]
+  [public void append(Configuration c)]
+  [public Configuration interpolatedConfiguration()]
+
+PROTECTED METHODS:
+  [protected abstract void addPropertyDirect(String key, Object value)]
+  [protected String interpolate(String base)]
+  [protected Object interpolate(Object value)]
+  [protected void clearPropertyDirect(String key)]
+  [protected Object resolveContainerStore(String key)]
+  [protected boolean isScalarValue(Object value)]
+
+PRIVATE METHODS:
+  [private void installDefaultInterpolator()] [ADD]
+  [private void addPropertyValues(String key, Object value, char delimiter)]
+
+
+============================================================
+File: src/main/java/org/apache/commons/configuration/Configuration.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 0 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.configuration
+Class: public interface Configuration extends ImmutableConfiguration
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 5
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 5
+
+PACKAGE METHODS:
+  [package Configuration subset(String prefix)]
+  [package void addProperty(String key, Object value)]
+  [package void setProperty(String key, Object value)]
+  [package void clearProperty(String key)]
+  [package void clear()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.configuration
+Class: public interface Configuration extends ImmutableConfiguration
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 8
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 8
+
+PACKAGE METHODS:
+  [package Configuration subset(String prefix)]
+  [package void addProperty(String key, Object value)]
+  [package void setProperty(String key, Object value)]
+  [package void clearProperty(String key)]
+  [package void clear()]
+  [package ConfigurationInterpolator getInterpolator()] [ADD]
+  [package void setInterpolator(ConfigurationInterpolator ci)] [ADD]
+  [package void installInterpolator(Map prefixLookups, Collection defLookups)] [ADD]
+
+
+============================================================
+File: src/main/java/org/apache/commons/configuration/ConfigurationLookup.java
+============================================================
+Status: New file
+
+Change statistics:
+  Added[ADD]: 4 members
+  Deleted[DELETE]: 0 members
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.configuration
+Class: public class ConfigurationLookup implements Lookup
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 1
+  Total Methods: 2
+    - Public: 2
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final ImmutableConfiguration configuration [ADD]
+
+CONSTRUCTORS:
+  [public ConfigurationLookup(ImmutableConfiguration config)] [ADD]
+
+PUBLIC METHODS:
+  [public ImmutableConfiguration getConfiguration()] [ADD]
+  [public Object lookup(String variable)] [ADD]
+
+
+============================================================
+File: src/main/java/org/apache/commons/configuration/DefaultConfigurationBuilder.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.configuration
+Class: public class DefaultConfigurationBuilder extends XMLConfiguration implements ConfigurationBuilder
+
+OVERVIEW:
+  Total Fields: 43
+  Total Constructors: 4
+  Total Methods: 22
+    - Public: 7
+    - Private: 5
+    - Protected: 10
+    - Package: 0
+
+FIELDS:
+  public final static String ADDITIONAL_NAME
+  public final static int EVENT_ERR_LOAD_OPTIONAL
+  package final static String CONFIG_BEAN_FACTORY_NAME
+  package final static String ATTR_NAME
+  package final static String ATTR_ATNAME
+  package final static String ATTR_AT_RES
+  package final static String ATTR_AT
+  package final static String ATTR_OPTIONALNAME
+  package final static String ATTR_OPTIONAL_RES
+  package final static String ATTR_OPTIONAL
+  package final static String ATTR_FILENAME
+  package final static String ATTR_FORCECREATE
+  package final static String KEY_SYSTEM_PROPS
+  package final static String SEC_HEADER
+  package final static String KEY_UNION
+  package final static String CONFIG_SECTIONS
+  package final static String KEY_OVERRIDE
+  package final static String KEY_OVERRIDE_LIST
+  package final static String KEY_ADDITIONAL_LIST
+  package final static String KEY_CONFIGURATION_PROVIDERS
+  package final static String KEY_PROVIDER_KEY
+  package final static String KEY_CONFIGURATION_LOOKUPS
+  package final static String KEY_ENTITY_RESOLVER
+  package final static String KEY_LOOKUP_KEY
+  package final static String FILE_SYSTEM
+  package final static String KEY_RESULT
+  package final static String KEY_COMBINER
+  package final static String EXT_XML
+  private final static ConfigurationProvider PROPERTIES_PROVIDER
+  private final static ConfigurationProvider XML_PROVIDER
+  private final static ConfigurationProvider JNDI_PROVIDER
+  private final static ConfigurationProvider SYSTEM_PROVIDER
+  private final static ConfigurationProvider INI_PROVIDER
+  private final static ConfigurationProvider ENV_PROVIDER
+  private final static ConfigurationProvider PLIST_PROVIDER
+  private final static ConfigurationProvider BUILDER_PROVIDER
+  private final static String DEFAULT_TAGS
+  private final static ConfigurationProvider DEFAULT_PROVIDERS
+  private final static long serialVersionUID
+  private final StrLookup combinedConfigLookup [DELETE]
+  private CombinedConfiguration constructedConfiguration
+  private final Map providers
+  private String configurationBasePath
+
+CONSTRUCTORS:
+  [public DefaultConfigurationBuilder()]
+  [public DefaultConfigurationBuilder(File file)]
+  [public DefaultConfigurationBuilder(String fileName)]
+  [public DefaultConfigurationBuilder(URL url)]
+
+PUBLIC METHODS:
+  [public String getConfigurationBasePath()]
+  [public void setConfigurationBasePath(String configurationBasePath)]
+  [public void addConfigurationProvider(String tagName, ConfigurationProvider provider)]
+  [public ConfigurationProvider removeConfigurationProvider(String tagName)]
+  [public ConfigurationProvider providerForTag(String tagName)]
+  [public Configuration getConfiguration()]
+  [public CombinedConfiguration getConfiguration(boolean load)]
+
+PROTECTED METHODS:
+  [protected CombinedConfiguration createResultConfiguration()]
+  [protected CombinedConfiguration createAdditionalsConfiguration(CombinedConfiguration resultConfig)]
+  [protected void initCombinedConfiguration(CombinedConfiguration config, List containedConfigs, String keyListNodes)]
+  [protected void registerDefaultProviders()]
+  [protected void registerConfiguredProviders()]
+  [protected void registerConfiguredLookups()]
+  [protected void initFileSystem()]
+  [protected void initSystemProperties()]
+  [protected void configureEntityResolver()]
+  [protected Object interpolate(Object value)]
+
+PRIVATE METHODS:
+  [private AbstractConfiguration createConfigurationAt(ConfigurationDeclaration decl)]
+  [private List fetchChildConfigs(ConfigurationNode node)]
+  [private List fetchChildConfigs(String key)]
+  [private List fetchTopLevelOverrideConfigs()]
+  [private void registerBeanFactory()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.configuration
+Class: public class DefaultConfigurationBuilder extends XMLConfiguration implements ConfigurationBuilder
+
+OVERVIEW:
+  Total Fields: 43
+  Total Constructors: 4
+  Total Methods: 22
+    - Public: 7
+    - Private: 5
+    - Protected: 10
+    - Package: 0
+
+FIELDS:
+  public final static String ADDITIONAL_NAME
+  public final static int EVENT_ERR_LOAD_OPTIONAL
+  package final static String CONFIG_BEAN_FACTORY_NAME
+  package final static String ATTR_NAME
+  package final static String ATTR_ATNAME
+  package final static String ATTR_AT_RES
+  package final static String ATTR_AT
+  package final static String ATTR_OPTIONALNAME
+  package final static String ATTR_OPTIONAL_RES
+  package final static String ATTR_OPTIONAL
+  package final static String ATTR_FILENAME
+  package final static String ATTR_FORCECREATE
+  package final static String KEY_SYSTEM_PROPS
+  package final static String SEC_HEADER
+  package final static String KEY_UNION
+  package final static String CONFIG_SECTIONS
+  package final static String KEY_OVERRIDE
+  package final static String KEY_OVERRIDE_LIST
+  package final static String KEY_ADDITIONAL_LIST
+  package final static String KEY_CONFIGURATION_PROVIDERS
+  package final static String KEY_PROVIDER_KEY
+  package final static String KEY_CONFIGURATION_LOOKUPS
+  package final static String KEY_ENTITY_RESOLVER
+  package final static String KEY_LOOKUP_KEY
+  package final static String FILE_SYSTEM
+  package final static String KEY_RESULT
+  package final static String KEY_COMBINER
+  package final static String EXT_XML
+  private final static ConfigurationProvider PROPERTIES_PROVIDER
+  private final static ConfigurationProvider XML_PROVIDER
+  private final static ConfigurationProvider JNDI_PROVIDER
+  private final static ConfigurationProvider SYSTEM_PROVIDER
+  private final static ConfigurationProvider INI_PROVIDER
+  private final static ConfigurationProvider ENV_PROVIDER
+  private final static ConfigurationProvider PLIST_PROVIDER
+  private final static ConfigurationProvider BUILDER_PROVIDER
+  private final static String DEFAULT_TAGS
+  private final static ConfigurationProvider DEFAULT_PROVIDERS
+  private final static long serialVersionUID
+  private final Lookup combinedConfigLookup [ADD]
+  private CombinedConfiguration constructedConfiguration
+  private final Map providers
+  private String configurationBasePath
+
+CONSTRUCTORS:
+  [public DefaultConfigurationBuilder()]
+  [public DefaultConfigurationBuilder(File file)]
+  [public DefaultConfigurationBuilder(String fileName)]
+  [public DefaultConfigurationBuilder(URL url)]
+
+PUBLIC METHODS:
+  [public String getConfigurationBasePath()]
+  [public void setConfigurationBasePath(String configurationBasePath)]
+  [public void addConfigurationProvider(String tagName, ConfigurationProvider provider)]
+  [public ConfigurationProvider removeConfigurationProvider(String tagName)]
+  [public ConfigurationProvider providerForTag(String tagName)]
+  [public Configuration getConfiguration()]
+  [public CombinedConfiguration getConfiguration(boolean load)]
+
+PROTECTED METHODS:
+  [protected CombinedConfiguration createResultConfiguration()]
+  [protected CombinedConfiguration createAdditionalsConfiguration(CombinedConfiguration resultConfig)]
+  [protected void initCombinedConfiguration(CombinedConfiguration config, List containedConfigs, String keyListNodes)]
+  [protected void registerDefaultProviders()]
+  [protected void registerConfiguredProviders()]
+  [protected void registerConfiguredLookups()]
+  [protected void initFileSystem()]
+  [protected void initSystemProperties()]
+  [protected void configureEntityResolver()]
+  [protected Object interpolate(Object value)]
+
+PRIVATE METHODS:
+  [private AbstractConfiguration createConfigurationAt(ConfigurationDeclaration decl)]
+  [private List fetchChildConfigs(ConfigurationNode node)]
+  [private List fetchChildConfigs(String key)]
+  [private List fetchTopLevelOverrideConfigs()]
+  [private void registerBeanFactory()]
+
+
+============================================================
+File: src/main/java/org/apache/commons/configuration/DynamicCombinedConfiguration.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.configuration
+Class: public class DynamicCombinedConfiguration extends CombinedConfiguration
+
+OVERVIEW:
+  Total Fields: 8
+  Total Constructors: 2
+  Total Methods: 79
+    - Public: 77
+    - Private: 1
+    - Protected: 1
+    - Package: 0
+
+FIELDS:
+  private static ThreadLocal recursive
+  private final ConcurrentMap configs
+  private List configurations
+  private Map namedConfigurations
+  private String keyPattern
+  private NodeCombiner nodeCombiner
+  private String loggerName
+  private StrSubstitutor localSubst [DELETE]
+
+CONSTRUCTORS:
+  [public DynamicCombinedConfiguration(NodeCombiner comb)]
+  [public DynamicCombinedConfiguration()]
+
+PUBLIC METHODS:
+  [public void setKeyPattern(String pattern)]
+  [public String getKeyPattern()]
+  [public void setLoggerName(String name)]
+  [public NodeCombiner getNodeCombiner()]
+  [public void setNodeCombiner(NodeCombiner nodeCombiner)]
+  [public void addConfiguration(AbstractConfiguration config, String name, String at)]
+  [public int getNumberOfConfigurations()]
+  [public Configuration getConfiguration(int index)]
+  [public Configuration getConfiguration(String name)]
+  [public Set getConfigurationNames()]
+  [public Configuration removeConfiguration(String name)]
+  [public boolean removeConfiguration(Configuration config)]
+  [public Configuration removeConfigurationAt(int index)]
+  [public ConfigurationNode getRootNode()]
+  [public void setRootNode(ConfigurationNode rootNode)]
+  [public void addProperty(String key, Object value)]
+  [public void clear()]
+  [public void clearProperty(String key)]
+  [public boolean containsKey(String key)]
+  [public BigDecimal getBigDecimal(String key, BigDecimal defaultValue)]
+  [public BigDecimal getBigDecimal(String key)]
+  [public BigInteger getBigInteger(String key, BigInteger defaultValue)]
+  [public BigInteger getBigInteger(String key)]
+  [public boolean getBoolean(String key, boolean defaultValue)]
+  [public Boolean getBoolean(String key, Boolean defaultValue)]
+  [public boolean getBoolean(String key)]
+  [public byte getByte(String key, byte defaultValue)]
+  [public Byte getByte(String key, Byte defaultValue)]
+  [public byte getByte(String key)]
+  [public double getDouble(String key, double defaultValue)]
+  [public Double getDouble(String key, Double defaultValue)]
+  [public double getDouble(String key)]
+  [public float getFloat(String key, float defaultValue)]
+  [public Float getFloat(String key, Float defaultValue)]
+  [public float getFloat(String key)]
+  [public int getInt(String key, int defaultValue)]
+  [public int getInt(String key)]
+  [public Integer getInteger(String key, Integer defaultValue)]
+  [public Iterator getKeys()]
+  [public Iterator getKeys(String prefix)]
+  [public List getList(String key, List defaultValue)]
+  [public List getList(String key)]
+  [public long getLong(String key, long defaultValue)]
+  [public Long getLong(String key, Long defaultValue)]
+  [public long getLong(String key)]
+  [public Properties getProperties(String key)]
+  [public Object getProperty(String key)]
+  [public short getShort(String key, short defaultValue)]
+  [public Short getShort(String key, Short defaultValue)]
+  [public short getShort(String key)]
+  [public String getString(String key, String defaultValue)]
+  [public String getString(String key)]
+  [public String getStringArray(String key)]
+  [public boolean isEmpty()]
+  [public void setProperty(String key, Object value)]
+  [public Configuration subset(String prefix)]
+  [public ExpressionEngine getExpressionEngine()]
+  [public void setExpressionEngine(ExpressionEngine expressionEngine)]
+  [public void addNodes(String key, Collection nodes)]
+  [public SubnodeConfiguration configurationAt(String key, boolean supportUpdates)]
+  [public SubnodeConfiguration configurationAt(String key)]
+  [public List configurationsAt(String key)]
+  [public void clearTree(String key)]
+  [public int getMaxIndex(String key)]
+  [public Configuration interpolatedConfiguration()]
+  [public Configuration getSource(String key)]
+  [public void addConfigurationListener(ConfigurationListener l)]
+  [public boolean removeConfigurationListener(ConfigurationListener l)]
+  [public Collection getConfigurationListeners()]
+  [public void clearConfigurationListeners()]
+  [public void addErrorListener(ConfigurationErrorListener l)]
+  [public boolean removeErrorListener(ConfigurationErrorListener l)]
+  [public void clearErrorListeners()]
+  [public Collection getErrorListeners()]
+  [public Object clone()]
+  [public void invalidate()]
+  [public void invalidateAll()]
+
+PROTECTED METHODS:
+  [protected Object resolveContainerStore(String key)]
+
+PRIVATE METHODS:
+  [private CombinedConfiguration getCurrentConfig()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.configuration
+Class: public class DynamicCombinedConfiguration extends CombinedConfiguration
+
+OVERVIEW:
+  Total Fields: 8
+  Total Constructors: 2
+  Total Methods: 80
+    - Public: 77
+    - Private: 2
+    - Protected: 1
+    - Package: 0
+
+FIELDS:
+  private static ThreadLocal recursive
+  private final ConcurrentMap configs
+  private List configurations
+  private Map namedConfigurations
+  private String keyPattern
+  private NodeCombiner nodeCombiner
+  private String loggerName
+  private final ConfigurationInterpolator localSubst [ADD]
+
+CONSTRUCTORS:
+  [public DynamicCombinedConfiguration(NodeCombiner comb)]
+  [public DynamicCombinedConfiguration()]
+
+PUBLIC METHODS:
+  [public void setKeyPattern(String pattern)]
+  [public String getKeyPattern()]
+  [public void setLoggerName(String name)]
+  [public NodeCombiner getNodeCombiner()]
+  [public void setNodeCombiner(NodeCombiner nodeCombiner)]
+  [public void addConfiguration(AbstractConfiguration config, String name, String at)]
+  [public int getNumberOfConfigurations()]
+  [public Configuration getConfiguration(int index)]
+  [public Configuration getConfiguration(String name)]
+  [public Set getConfigurationNames()]
+  [public Configuration removeConfiguration(String name)]
+  [public boolean removeConfiguration(Configuration config)]
+  [public Configuration removeConfigurationAt(int index)]
+  [public ConfigurationNode getRootNode()]
+  [public void setRootNode(ConfigurationNode rootNode)]
+  [public void addProperty(String key, Object value)]
+  [public void clear()]
+  [public void clearProperty(String key)]
+  [public boolean containsKey(String key)]
+  [public BigDecimal getBigDecimal(String key, BigDecimal defaultValue)]
+  [public BigDecimal getBigDecimal(String key)]
+  [public BigInteger getBigInteger(String key, BigInteger defaultValue)]
+  [public BigInteger getBigInteger(String key)]
+  [public boolean getBoolean(String key, boolean defaultValue)]
+  [public Boolean getBoolean(String key, Boolean defaultValue)]
+  [public boolean getBoolean(String key)]
+  [public byte getByte(String key, byte defaultValue)]
+  [public Byte getByte(String key, Byte defaultValue)]
+  [public byte getByte(String key)]
+  [public double getDouble(String key, double defaultValue)]
+  [public Double getDouble(String key, Double defaultValue)]
+  [public double getDouble(String key)]
+  [public float getFloat(String key, float defaultValue)]
+  [public Float getFloat(String key, Float defaultValue)]
+  [public float getFloat(String key)]
+  [public int getInt(String key, int defaultValue)]
+  [public int getInt(String key)]
+  [public Integer getInteger(String key, Integer defaultValue)]
+  [public Iterator getKeys()]
+  [public Iterator getKeys(String prefix)]
+  [public List getList(String key, List defaultValue)]
+  [public List getList(String key)]
+  [public long getLong(String key, long defaultValue)]
+  [public Long getLong(String key, Long defaultValue)]
+  [public long getLong(String key)]
+  [public Properties getProperties(String key)]
+  [public Object getProperty(String key)]
+  [public short getShort(String key, short defaultValue)]
+  [public Short getShort(String key, Short defaultValue)]
+  [public short getShort(String key)]
+  [public String getString(String key, String defaultValue)]
+  [public String getString(String key)]
+  [public String getStringArray(String key)]
+  [public boolean isEmpty()]
+  [public void setProperty(String key, Object value)]
+  [public Configuration subset(String prefix)]
+  [public ExpressionEngine getExpressionEngine()]
+  [public void setExpressionEngine(ExpressionEngine expressionEngine)]
+  [public void addNodes(String key, Collection nodes)]
+  [public SubnodeConfiguration configurationAt(String key, boolean supportUpdates)]
+  [public SubnodeConfiguration configurationAt(String key)]
+  [public List configurationsAt(String key)]
+  [public void clearTree(String key)]
+  [public int getMaxIndex(String key)]
+  [public Configuration interpolatedConfiguration()]
+  [public Configuration getSource(String key)]
+  [public void addConfigurationListener(ConfigurationListener l)]
+  [public boolean removeConfigurationListener(ConfigurationListener l)]
+  [public Collection getConfigurationListeners()]
+  [public void clearConfigurationListeners()]
+  [public void addErrorListener(ConfigurationErrorListener l)]
+  [public boolean removeErrorListener(ConfigurationErrorListener l)]
+  [public void clearErrorListeners()]
+  [public Collection getErrorListeners()]
+  [public Object clone()]
+  [public void invalidate()]
+  [public void invalidateAll()]
+
+PROTECTED METHODS:
+  [protected Object resolveContainerStore(String key)]
+
+PRIVATE METHODS:
+  [private CombinedConfiguration getCurrentConfig()]
+  [private ConfigurationInterpolator initLocalInterpolator()] [ADD]
+
+
+============================================================
+File: src/main/java/org/apache/commons/configuration/MultiFileHierarchicalConfiguration.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.configuration
+Class: public class MultiFileHierarchicalConfiguration extends AbstractHierarchicalFileConfiguration implements ConfigurationListener, ConfigurationErrorListener, EntityResolverSupport
+
+OVERVIEW:
+  Total Fields: 12
+  Total Constructors: 2
+  Total Methods: 95
+    - Public: 91
+    - Private: 3
+    - Protected: 1
+    - Package: 0
+
+FIELDS:
+  private static ThreadLocal recursive
+  private final ConcurrentMap configurationsMap
+  private String pattern
+  private boolean init
+  private boolean ignoreException
+  private boolean schemaValidation
+  private boolean validating
+  private boolean attributeSplittingDisabled
+  private String loggerName
+  private ReloadingStrategy fileStrategy
+  private EntityResolver entityResolver
+  private StrSubstitutor localSubst [DELETE]
+
+CONSTRUCTORS:
+  [public MultiFileHierarchicalConfiguration()]
+  [public MultiFileHierarchicalConfiguration(String pathPattern)]
+
+PUBLIC METHODS:
+  [public void setLoggerName(String name)]
+  [public void setFilePattern(String pathPattern)]
+  [public boolean isSchemaValidation()]
+  [public void setSchemaValidation(boolean schemaValidation)]
+  [public boolean isValidating()]
+  [public void setValidating(boolean validating)]
+  [public boolean isAttributeSplittingDisabled()]
+  [public void setAttributeSplittingDisabled(boolean attributeSplittingDisabled)]
+  [public ReloadingStrategy getReloadingStrategy()]
+  [public void setReloadingStrategy(ReloadingStrategy strategy)]
+  [public void setEntityResolver(EntityResolver entityResolver)]
+  [public EntityResolver getEntityResolver()]
+  [public void setIgnoreException(boolean ignoreException)]
+  [public void addProperty(String key, Object value)]
+  [public void clear()]
+  [public void clearProperty(String key)]
+  [public boolean containsKey(String key)]
+  [public BigDecimal getBigDecimal(String key, BigDecimal defaultValue)]
+  [public BigDecimal getBigDecimal(String key)]
+  [public BigInteger getBigInteger(String key, BigInteger defaultValue)]
+  [public BigInteger getBigInteger(String key)]
+  [public boolean getBoolean(String key, boolean defaultValue)]
+  [public Boolean getBoolean(String key, Boolean defaultValue)]
+  [public boolean getBoolean(String key)]
+  [public byte getByte(String key, byte defaultValue)]
+  [public Byte getByte(String key, Byte defaultValue)]
+  [public byte getByte(String key)]
+  [public double getDouble(String key, double defaultValue)]
+  [public Double getDouble(String key, Double defaultValue)]
+  [public double getDouble(String key)]
+  [public float getFloat(String key, float defaultValue)]
+  [public Float getFloat(String key, Float defaultValue)]
+  [public float getFloat(String key)]
+  [public int getInt(String key, int defaultValue)]
+  [public int getInt(String key)]
+  [public Integer getInteger(String key, Integer defaultValue)]
+  [public Iterator getKeys()]
+  [public Iterator getKeys(String prefix)]
+  [public List getList(String key, List defaultValue)]
+  [public List getList(String key)]
+  [public long getLong(String key, long defaultValue)]
+  [public Long getLong(String key, Long defaultValue)]
+  [public long getLong(String key)]
+  [public Properties getProperties(String key)]
+  [public Object getProperty(String key)]
+  [public short getShort(String key, short defaultValue)]
+  [public Short getShort(String key, Short defaultValue)]
+  [public short getShort(String key)]
+  [public String getString(String key, String defaultValue)]
+  [public String getString(String key)]
+  [public String getStringArray(String key)]
+  [public boolean isEmpty()]
+  [public void setProperty(String key, Object value)]
+  [public Configuration subset(String prefix)]
+  [public Object getReloadLock()]
+  [public ConfigurationNode getRootNode()]
+  [public void setRootNode(ConfigurationNode rootNode)]
+  [public ExpressionEngine getExpressionEngine()]
+  [public void setExpressionEngine(ExpressionEngine expressionEngine)]
+  [public void addNodes(String key, Collection nodes)]
+  [public SubnodeConfiguration configurationAt(String key, boolean supportUpdates)]
+  [public SubnodeConfiguration configurationAt(String key)]
+  [public List configurationsAt(String key)]
+  [public void clearTree(String key)]
+  [public int getMaxIndex(String key)]
+  [public Configuration interpolatedConfiguration()]
+  [public void addConfigurationListener(ConfigurationListener l)]
+  [public boolean removeConfigurationListener(ConfigurationListener l)]
+  [public Collection getConfigurationListeners()]
+  [public void clearConfigurationListeners()]
+  [public void addErrorListener(ConfigurationErrorListener l)]
+  [public boolean removeErrorListener(ConfigurationErrorListener l)]
+  [public void clearErrorListeners()]
+  [public Collection getErrorListeners()]
+  [public void save(Writer writer)]
+  [public void load(Reader reader)]
+  [public void load()]
+  [public void load(String fileName)]
+  [public void load(File file)]
+  [public void load(URL url)]
+  [public void load(InputStream in)]
+  [public void load(InputStream in, String encoding)]
+  [public void save()]
+  [public void save(String fileName)]
+  [public void save(File file)]
+  [public void save(URL url)]
+  [public void save(OutputStream out)]
+  [public void save(OutputStream out, String encoding)]
+  [public void configurationChanged(ConfigurationEvent event)]
+  [public void configurationError(ConfigurationErrorEvent event)]
+  [public void removeConfiguration()]
+
+PROTECTED METHODS:
+  [protected Object resolveContainerStore(String key)]
+
+PRIVATE METHODS:
+  [private AbstractHierarchicalFileConfiguration getConfiguration()]
+  [private boolean isThrowable(Throwable throwable)]
+  [private ReloadingStrategy createReloadingStrategy()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.configuration
+Class: public class MultiFileHierarchicalConfiguration extends AbstractHierarchicalFileConfiguration implements ConfigurationListener, ConfigurationErrorListener, EntityResolverSupport
+
+OVERVIEW:
+  Total Fields: 12
+  Total Constructors: 2
+  Total Methods: 96
+    - Public: 91
+    - Private: 4
+    - Protected: 1
+    - Package: 0
+
+FIELDS:
+  private static ThreadLocal recursive
+  private final ConcurrentMap configurationsMap
+  private String pattern
+  private boolean init
+  private boolean ignoreException
+  private boolean schemaValidation
+  private boolean validating
+  private boolean attributeSplittingDisabled
+  private String loggerName
+  private ReloadingStrategy fileStrategy
+  private EntityResolver entityResolver
+  private final ConfigurationInterpolator localSubst [ADD]
+
+CONSTRUCTORS:
+  [public MultiFileHierarchicalConfiguration()]
+  [public MultiFileHierarchicalConfiguration(String pathPattern)]
+
+PUBLIC METHODS:
+  [public void setLoggerName(String name)]
+  [public void setFilePattern(String pathPattern)]
+  [public boolean isSchemaValidation()]
+  [public void setSchemaValidation(boolean schemaValidation)]
+  [public boolean isValidating()]
+  [public void setValidating(boolean validating)]
+  [public boolean isAttributeSplittingDisabled()]
+  [public void setAttributeSplittingDisabled(boolean attributeSplittingDisabled)]
+  [public ReloadingStrategy getReloadingStrategy()]
+  [public void setReloadingStrategy(ReloadingStrategy strategy)]
+  [public void setEntityResolver(EntityResolver entityResolver)]
+  [public EntityResolver getEntityResolver()]
+  [public void setIgnoreException(boolean ignoreException)]
+  [public void addProperty(String key, Object value)]
+  [public void clear()]
+  [public void clearProperty(String key)]
+  [public boolean containsKey(String key)]
+  [public BigDecimal getBigDecimal(String key, BigDecimal defaultValue)]
+  [public BigDecimal getBigDecimal(String key)]
+  [public BigInteger getBigInteger(String key, BigInteger defaultValue)]
+  [public BigInteger getBigInteger(String key)]
+  [public boolean getBoolean(String key, boolean defaultValue)]
+  [public Boolean getBoolean(String key, Boolean defaultValue)]
+  [public boolean getBoolean(String key)]
+  [public byte getByte(String key, byte defaultValue)]
+  [public Byte getByte(String key, Byte defaultValue)]
+  [public byte getByte(String key)]
+  [public double getDouble(String key, double defaultValue)]
+  [public Double getDouble(String key, Double defaultValue)]
+  [public double getDouble(String key)]
+  [public float getFloat(String key, float defaultValue)]
+  [public Float getFloat(String key, Float defaultValue)]
+  [public float getFloat(String key)]
+  [public int getInt(String key, int defaultValue)]
+  [public int getInt(String key)]
+  [public Integer getInteger(String key, Integer defaultValue)]
+  [public Iterator getKeys()]
+  [public Iterator getKeys(String prefix)]
+  [public List getList(String key, List defaultValue)]
+  [public List getList(String key)]
+  [public long getLong(String key, long defaultValue)]
+  [public Long getLong(String key, Long defaultValue)]
+  [public long getLong(String key)]
+  [public Properties getProperties(String key)]
+  [public Object getProperty(String key)]
+  [public short getShort(String key, short defaultValue)]
+  [public Short getShort(String key, Short defaultValue)]
+  [public short getShort(String key)]
+  [public String getString(String key, String defaultValue)]
+  [public String getString(String key)]
+  [public String getStringArray(String key)]
+  [public boolean isEmpty()]
+  [public void setProperty(String key, Object value)]
+  [public Configuration subset(String prefix)]
+  [public Object getReloadLock()]
+  [public ConfigurationNode getRootNode()]
+  [public void setRootNode(ConfigurationNode rootNode)]
+  [public ExpressionEngine getExpressionEngine()]
+  [public void setExpressionEngine(ExpressionEngine expressionEngine)]
+  [public void addNodes(String key, Collection nodes)]
+  [public SubnodeConfiguration configurationAt(String key, boolean supportUpdates)]
+  [public SubnodeConfiguration configurationAt(String key)]
+  [public List configurationsAt(String key)]
+  [public void clearTree(String key)]
+  [public int getMaxIndex(String key)]
+  [public Configuration interpolatedConfiguration()]
+  [public void addConfigurationListener(ConfigurationListener l)]
+  [public boolean removeConfigurationListener(ConfigurationListener l)]
+  [public Collection getConfigurationListeners()]
+  [public void clearConfigurationListeners()]
+  [public void addErrorListener(ConfigurationErrorListener l)]
+  [public boolean removeErrorListener(ConfigurationErrorListener l)]
+  [public void clearErrorListeners()]
+  [public Collection getErrorListeners()]
+  [public void save(Writer writer)]
+  [public void load(Reader reader)]
+  [public void load()]
+  [public void load(String fileName)]
+  [public void load(File file)]
+  [public void load(URL url)]
+  [public void load(InputStream in)]
+  [public void load(InputStream in, String encoding)]
+  [public void save()]
+  [public void save(String fileName)]
+  [public void save(File file)]
+  [public void save(URL url)]
+  [public void save(OutputStream out)]
+  [public void save(OutputStream out, String encoding)]
+  [public void configurationChanged(ConfigurationEvent event)]
+  [public void configurationError(ConfigurationErrorEvent event)]
+  [public void removeConfiguration()]
+
+PROTECTED METHODS:
+  [protected Object resolveContainerStore(String key)]
+
+PRIVATE METHODS:
+  [private AbstractHierarchicalFileConfiguration getConfiguration()]
+  [private boolean isThrowable(Throwable throwable)]
+  [private ReloadingStrategy createReloadingStrategy()]
+  [private ConfigurationInterpolator initLocalInterpolator()] [ADD]
+
+
+============================================================
+File: src/main/java/org/apache/commons/configuration/PatternSubtreeConfigurationWrapper.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 0 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.configuration
+Class: public class PatternSubtreeConfigurationWrapper extends AbstractHierarchicalFileConfiguration
+
+OVERVIEW:
+  Total Fields: 5
+  Total Constructors: 1
+  Total Methods: 67
+    - Public: 63
+    - Private: 3
+    - Protected: 1
+    - Package: 0
+
+FIELDS:
+  private static ThreadLocal recursive
+  private final AbstractHierarchicalFileConfiguration config
+  private final String path
+  private final boolean trailing
+  private boolean init
+
+CONSTRUCTORS:
+  [public PatternSubtreeConfigurationWrapper(AbstractHierarchicalFileConfiguration config, String path)]
+
+PUBLIC METHODS:
+  [public Object getReloadLock()]
+  [public void addProperty(String key, Object value)]
+  [public void clear()]
+  [public void clearProperty(String key)]
+  [public boolean containsKey(String key)]
+  [public BigDecimal getBigDecimal(String key, BigDecimal defaultValue)]
+  [public BigDecimal getBigDecimal(String key)]
+  [public BigInteger getBigInteger(String key, BigInteger defaultValue)]
+  [public BigInteger getBigInteger(String key)]
+  [public boolean getBoolean(String key, boolean defaultValue)]
+  [public Boolean getBoolean(String key, Boolean defaultValue)]
+  [public boolean getBoolean(String key)]
+  [public byte getByte(String key, byte defaultValue)]
+  [public Byte getByte(String key, Byte defaultValue)]
+  [public byte getByte(String key)]
+  [public double getDouble(String key, double defaultValue)]
+  [public Double getDouble(String key, Double defaultValue)]
+  [public double getDouble(String key)]
+  [public float getFloat(String key, float defaultValue)]
+  [public Float getFloat(String key, Float defaultValue)]
+  [public float getFloat(String key)]
+  [public int getInt(String key, int defaultValue)]
+  [public int getInt(String key)]
+  [public Integer getInteger(String key, Integer defaultValue)]
+  [public Iterator getKeys()]
+  [public Iterator getKeys(String prefix)]
+  [public List getList(String key, List defaultValue)]
+  [public List getList(String key)]
+  [public long getLong(String key, long defaultValue)]
+  [public Long getLong(String key, Long defaultValue)]
+  [public long getLong(String key)]
+  [public Properties getProperties(String key)]
+  [public Object getProperty(String key)]
+  [public short getShort(String key, short defaultValue)]
+  [public Short getShort(String key, Short defaultValue)]
+  [public short getShort(String key)]
+  [public String getString(String key, String defaultValue)]
+  [public String getString(String key)]
+  [public String getStringArray(String key)]
+  [public boolean isEmpty()]
+  [public void setProperty(String key, Object value)]
+  [public Configuration subset(String prefix)]
+  [public ConfigurationNode getRootNode()]
+  [public void setRootNode(ConfigurationNode rootNode)]
+  [public ExpressionEngine getExpressionEngine()]
+  [public void setExpressionEngine(ExpressionEngine expressionEngine)]
+  [public void addNodes(String key, Collection nodes)]
+  [public SubnodeConfiguration configurationAt(String key, boolean supportUpdates)]
+  [public SubnodeConfiguration configurationAt(String key)]
+  [public List configurationsAt(String key)]
+  [public void clearTree(String key)]
+  [public int getMaxIndex(String key)]
+  [public Configuration interpolatedConfiguration()]
+  [public void addConfigurationListener(ConfigurationListener l)]
+  [public boolean removeConfigurationListener(ConfigurationListener l)]
+  [public Collection getConfigurationListeners()]
+  [public void clearConfigurationListeners()]
+  [public void addErrorListener(ConfigurationErrorListener l)]
+  [public boolean removeErrorListener(ConfigurationErrorListener l)]
+  [public void clearErrorListeners()]
+  [public void save(Writer writer)]
+  [public void load(Reader reader)]
+  [public Collection getErrorListeners()]
+
+PROTECTED METHODS:
+  [protected Object resolveContainerStore(String key)]
+
+PRIVATE METHODS:
+  [private BaseHierarchicalConfiguration getConfig()]
+  [private String makePath()]
+  [private String makePath(String item)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.configuration
+Class: public class PatternSubtreeConfigurationWrapper extends AbstractHierarchicalFileConfiguration
+
+OVERVIEW:
+  Total Fields: 5
+  Total Constructors: 1
+  Total Methods: 68
+    - Public: 63
+    - Private: 4
+    - Protected: 1
+    - Package: 0
+
+FIELDS:
+  private static ThreadLocal recursive
+  private final AbstractHierarchicalFileConfiguration config
+  private final String path
+  private final boolean trailing
+  private boolean init
+
+CONSTRUCTORS:
+  [public PatternSubtreeConfigurationWrapper(AbstractHierarchicalFileConfiguration config, String path)]
+
+PUBLIC METHODS:
+  [public Object getReloadLock()]
+  [public void addProperty(String key, Object value)]
+  [public void clear()]
+  [public void clearProperty(String key)]
+  [public boolean containsKey(String key)]
+  [public BigDecimal getBigDecimal(String key, BigDecimal defaultValue)]
+  [public BigDecimal getBigDecimal(String key)]
+  [public BigInteger getBigInteger(String key, BigInteger defaultValue)]
+  [public BigInteger getBigInteger(String key)]
+  [public boolean getBoolean(String key, boolean defaultValue)]
+  [public Boolean getBoolean(String key, Boolean defaultValue)]
+  [public boolean getBoolean(String key)]
+  [public byte getByte(String key, byte defaultValue)]
+  [public Byte getByte(String key, Byte defaultValue)]
+  [public byte getByte(String key)]
+  [public double getDouble(String key, double defaultValue)]
+  [public Double getDouble(String key, Double defaultValue)]
+  [public double getDouble(String key)]
+  [public float getFloat(String key, float defaultValue)]
+  [public Float getFloat(String key, Float defaultValue)]
+  [public float getFloat(String key)]
+  [public int getInt(String key, int defaultValue)]
+  [public int getInt(String key)]
+  [public Integer getInteger(String key, Integer defaultValue)]
+  [public Iterator getKeys()]
+  [public Iterator getKeys(String prefix)]
+  [public List getList(String key, List defaultValue)]
+  [public List getList(String key)]
+  [public long getLong(String key, long defaultValue)]
+  [public Long getLong(String key, Long defaultValue)]
+  [public long getLong(String key)]
+  [public Properties getProperties(String key)]
+  [public Object getProperty(String key)]
+  [public short getShort(String key, short defaultValue)]
+  [public Short getShort(String key, Short defaultValue)]
+  [public short getShort(String key)]
+  [public String getString(String key, String defaultValue)]
+  [public String getString(String key)]
+  [public String getStringArray(String key)]
+  [public boolean isEmpty()]
+  [public void setProperty(String key, Object value)]
+  [public Configuration subset(String prefix)]
+  [public ConfigurationNode getRootNode()]
+  [public void setRootNode(ConfigurationNode rootNode)]
+  [public ExpressionEngine getExpressionEngine()]
+  [public void setExpressionEngine(ExpressionEngine expressionEngine)]
+  [public void addNodes(String key, Collection nodes)]
+  [public SubnodeConfiguration configurationAt(String key, boolean supportUpdates)]
+  [public SubnodeConfiguration configurationAt(String key)]
+  [public List configurationsAt(String key)]
+  [public void clearTree(String key)]
+  [public int getMaxIndex(String key)]
+  [public Configuration interpolatedConfiguration()]
+  [public void addConfigurationListener(ConfigurationListener l)]
+  [public boolean removeConfigurationListener(ConfigurationListener l)]
+  [public Collection getConfigurationListeners()]
+  [public void clearConfigurationListeners()]
+  [public void addErrorListener(ConfigurationErrorListener l)]
+  [public boolean removeErrorListener(ConfigurationErrorListener l)]
+  [public void clearErrorListeners()]
+  [public void save(Writer writer)]
+  [public void load(Reader reader)]
+  [public Collection getErrorListeners()]
+
+PROTECTED METHODS:
+  [protected Object resolveContainerStore(String key)]
+
+PRIVATE METHODS:
+  [private BaseHierarchicalConfiguration getConfig()]
+  [private String makePath()]
+  [private String makePath(String item)]
+  [private String substitute(String pattern)] [ADD]
+
+
+============================================================
+File: src/main/java/org/apache/commons/configuration/PropertyConverter.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.configuration
+Class: public final class PropertyConverter
+
+OVERVIEW:
+  Total Fields: 8
+  Total Constructors: 1
+  Total Methods: 29
+    - Public: 21
+    - Private: 3
+    - Protected: 0
+    - Package: 5
+
+FIELDS:
+  package final static char LIST_ESC_CHAR
+  package final static String LIST_ESCAPE
+  private final static String HEX_PREFIX
+  private final static int HEX_RADIX
+  private final static String BIN_PREFIX
+  private final static int BIN_RADIX
+  private final static Class CONSTR_ARGS
+  private final static String INTERNET_ADDRESS_CLASSNAME
+
+CONSTRUCTORS:
+  [private PropertyConverter()]
+
+PUBLIC METHODS:
+  [public static Object to(Class cls, Object value, Object params)]
+  [public static Boolean toBoolean(Object value)]
+  [public static Byte toByte(Object value)]
+  [public static Short toShort(Object value)]
+  [public static Integer toInteger(Object value)]
+  [public static Long toLong(Object value)]
+  [public static Float toFloat(Object value)]
+  [public static Double toDouble(Object value)]
+  [public static BigInteger toBigInteger(Object value)]
+  [public static BigDecimal toBigDecimal(Object value)]
+  [public static URL toURL(Object value)]
+  [public static Locale toLocale(Object value)]
+  [public static List split(String s, char delimiter, boolean trim)]
+  [public static List split(String s, char delimiter)]
+  [public static String escapeDelimiters(String s, char delimiter)]
+  [public static String escapeListDelimiter(String s, char delimiter)]
+  [public static Color toColor(Object value)]
+  [public static Date toDate(Object value, String format)]
+  [public static Calendar toCalendar(Object value, String format)]
+  [public static Iterator toIterator(Object value, char delimiter)]
+  [public static Object interpolate(Object value, AbstractConfiguration config)] [DELETE]
+
+PACKAGE METHODS:
+  [package static Number toNumber(Object value, Class targetClass)]
+  [package static InetAddress toInetAddress(Object value)]
+  [package static Object toInternetAddress(Object value)]
+  [package static boolean isEnum(Class cls)]
+  [package static E toEnum(Object value, Class cls)]
+
+PRIVATE METHODS:
+  [private static Collection flatten(Object value, char delimiter)]
+  [private static void flattenIterator(Collection target, Iterator it, char delimiter)]
+  [private static Object convertToEnum(Class enumClass, Object value)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.configuration
+Class: public final class PropertyConverter
+
+OVERVIEW:
+  Total Fields: 8
+  Total Constructors: 1
+  Total Methods: 29
+    - Public: 21
+    - Private: 3
+    - Protected: 0
+    - Package: 5
+
+FIELDS:
+  package final static char LIST_ESC_CHAR
+  package final static String LIST_ESCAPE
+  private final static String HEX_PREFIX
+  private final static int HEX_RADIX
+  private final static String BIN_PREFIX
+  private final static int BIN_RADIX
+  private final static Class CONSTR_ARGS
+  private final static String INTERNET_ADDRESS_CLASSNAME
+
+CONSTRUCTORS:
+  [private PropertyConverter()]
+
+PUBLIC METHODS:
+  [public static Object to(Class cls, Object value, Object params)]
+  [public static Boolean toBoolean(Object value)]
+  [public static Byte toByte(Object value)]
+  [public static Short toShort(Object value)]
+  [public static Integer toInteger(Object value)]
+  [public static Long toLong(Object value)]
+  [public static Float toFloat(Object value)]
+  [public static Double toDouble(Object value)]
+  [public static BigInteger toBigInteger(Object value)]
+  [public static BigDecimal toBigDecimal(Object value)]
+  [public static URL toURL(Object value)]
+  [public static Locale toLocale(Object value)]
+  [public static List split(String s, char delimiter, boolean trim)]
+  [public static List split(String s, char delimiter)]
+  [public static String escapeDelimiters(String s, char delimiter)]
+  [public static String escapeListDelimiter(String s, char delimiter)]
+  [public static Color toColor(Object value)]
+  [public static Date toDate(Object value, String format)]
+  [public static Calendar toCalendar(Object value, String format)]
+  [public static Iterator toIterator(Object value, char delimiter)]
+  [public static Object interpolate(Object value, Configuration config)] [ADD]
+
+PACKAGE METHODS:
+  [package static Number toNumber(Object value, Class targetClass)]
+  [package static InetAddress toInetAddress(Object value)]
+  [package static Object toInternetAddress(Object value)]
+  [package static boolean isEnum(Class cls)]
+  [package static E toEnum(Object value, Class cls)]
+
+PRIVATE METHODS:
+  [private static Collection flatten(Object value, char delimiter)]
+  [private static void flattenIterator(Collection target, Iterator it, char delimiter)]
+  [private static Object convertToEnum(Class enumClass, Object value)]
+
+
+============================================================
+File: src/main/java/org/apache/commons/configuration/SubnodeConfiguration.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.configuration
+Class: public class SubnodeConfiguration extends HierarchicalReloadableConfiguration
+
+OVERVIEW:
+  Total Fields: 3
+  Total Constructors: 1
+  Total Methods: 10
+    - Public: 5
+    - Private: 0
+    - Protected: 5
+    - Package: 0
+
+FIELDS:
+  private final static long serialVersionUID
+  private BaseHierarchicalConfiguration parent
+  private String subnodeKey
+
+CONSTRUCTORS:
+  [public SubnodeConfiguration(BaseHierarchicalConfiguration parent, ConfigurationNode root)]
+
+PUBLIC METHODS:
+  [public BaseHierarchicalConfiguration getParent()]
+  [public String getSubnodeKey()]
+  [public void setSubnodeKey(String subnodeKey)]
+  [public ConfigurationNode getRootNode()]
+  [public void clearAndDetachFromParent()]
+
+PROTECTED METHODS:
+  [protected SubnodeConfiguration createSubnodeConfiguration(ConfigurationNode node)]
+  [protected SubnodeConfiguration createSubnodeConfiguration(ConfigurationNode node, String subnodeKey)]
+  [protected ConfigurationNode createNode(String name)]
+  [protected void initFromParent(BaseHierarchicalConfiguration parentConfig)]
+  [protected ConfigurationInterpolator createInterpolator()] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.configuration
+Class: public class SubnodeConfiguration extends HierarchicalReloadableConfiguration
+
+OVERVIEW:
+  Total Fields: 3
+  Total Constructors: 1
+  Total Methods: 10
+    - Public: 5
+    - Private: 1
+    - Protected: 4
+    - Package: 0
+
+FIELDS:
+  private final static long serialVersionUID
+  private BaseHierarchicalConfiguration parent
+  private String subnodeKey
+
+CONSTRUCTORS:
+  [public SubnodeConfiguration(BaseHierarchicalConfiguration parent, ConfigurationNode root)]
+
+PUBLIC METHODS:
+  [public BaseHierarchicalConfiguration getParent()]
+  [public String getSubnodeKey()]
+  [public void setSubnodeKey(String subnodeKey)]
+  [public ConfigurationNode getRootNode()]
+  [public void clearAndDetachFromParent()]
+
+PROTECTED METHODS:
+  [protected SubnodeConfiguration createSubnodeConfiguration(ConfigurationNode node)]
+  [protected SubnodeConfiguration createSubnodeConfiguration(ConfigurationNode node, String subnodeKey)]
+  [protected ConfigurationNode createNode(String name)]
+  [protected void initFromParent(BaseHierarchicalConfiguration parentConfig)]
+
+PRIVATE METHODS:
+  [private void initInterpolator()] [ADD]
+
+
+============================================================
+File: src/main/java/org/apache/commons/configuration/SubsetConfiguration.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 2 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.configuration
+Class: public class SubsetConfiguration extends AbstractConfiguration
+
+OVERVIEW:
+  Total Fields: 3
+  Total Constructors: 2
+  Total Methods: 21
+    - Public: 16
+    - Private: 0
+    - Protected: 5
+    - Package: 0
+
+FIELDS:
+  protected Configuration parent
+  protected String prefix
+  protected String delimiter
+
+CONSTRUCTORS:
+  [public SubsetConfiguration(Configuration parent, String prefix)]
+  [public SubsetConfiguration(Configuration parent, String prefix, String delimiter)]
+
+PUBLIC METHODS:
+  [public Configuration getParent()]
+  [public String getPrefix()]
+  [public void setPrefix(String prefix)]
+  [public Configuration subset(String prefix)]
+  [public boolean isEmpty()]
+  [public boolean containsKey(String key)]
+  [public void addPropertyDirect(String key, Object value)]
+  [public Object getProperty(String key)]
+  [public Iterator getKeys(String prefix)]
+  [public Iterator getKeys()]
+  [public void setThrowExceptionOnMissing(boolean throwExceptionOnMissing)]
+  [public boolean isThrowExceptionOnMissing()]
+  [public char getListDelimiter()]
+  [public void setListDelimiter(char delim)]
+  [public boolean isDelimiterParsingDisabled()]
+  [public void setDelimiterParsingDisabled(boolean delimiterParsingDisabled)]
+
+PROTECTED METHODS:
+  [protected String getParentKey(String key)]
+  [protected String getChildKey(String key)]
+  [protected void clearPropertyDirect(String key)]
+  [protected Object interpolate(Object base)] [DELETE]
+  [protected String interpolate(String base)] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.configuration
+Class: public class SubsetConfiguration extends AbstractConfiguration
+
+OVERVIEW:
+  Total Fields: 3
+  Total Constructors: 2
+  Total Methods: 20
+    - Public: 16
+    - Private: 1
+    - Protected: 3
+    - Package: 0
+
+FIELDS:
+  protected Configuration parent
+  protected String prefix
+  protected String delimiter
+
+CONSTRUCTORS:
+  [public SubsetConfiguration(Configuration parent, String prefix)]
+  [public SubsetConfiguration(Configuration parent, String prefix, String delimiter)]
+
+PUBLIC METHODS:
+  [public Configuration getParent()]
+  [public String getPrefix()]
+  [public void setPrefix(String prefix)]
+  [public Configuration subset(String prefix)]
+  [public boolean isEmpty()]
+  [public boolean containsKey(String key)]
+  [public void addPropertyDirect(String key, Object value)]
+  [public Object getProperty(String key)]
+  [public Iterator getKeys(String prefix)]
+  [public Iterator getKeys()]
+  [public void setThrowExceptionOnMissing(boolean throwExceptionOnMissing)]
+  [public boolean isThrowExceptionOnMissing()]
+  [public char getListDelimiter()]
+  [public void setListDelimiter(char delim)]
+  [public boolean isDelimiterParsingDisabled()]
+  [public void setDelimiterParsingDisabled(boolean delimiterParsingDisabled)]
+
+PROTECTED METHODS:
+  [protected String getParentKey(String key)]
+  [protected String getChildKey(String key)]
+  [protected void clearPropertyDirect(String key)]
+
+PRIVATE METHODS:
+  [private void initInterpolator()] [ADD]
+
+
+============================================================
+File: src/main/java/org/apache/commons/configuration/interpol/ConfigurationInterpolator.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 17 members
+  Deleted[DELETE]: 16 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.configuration.interpol
+Class: public class ConfigurationInterpolator extends StrLookup
+
+OVERVIEW:
+  Total Fields: 8
+  Total Constructors: 1
+  Total Methods: 13
+    - Public: 11
+    - Private: 0
+    - Protected: 2
+    - Package: 0
+
+FIELDS:
+  public final static String PREFIX_SYSPROPERTIES [DELETE]
+  public final static String PREFIX_CONSTANTS [DELETE]
+  public final static String PREFIX_ENVIRONMENT [DELETE]
+  private final static char PREFIX_SEPARATOR
+  private static Map globalLookups [DELETE]
+  private Map localLookups [DELETE]
+  private StrLookup defaultLookup [DELETE]
+  private ConfigurationInterpolator parentInterpolator [DELETE]
+
+CONSTRUCTORS:
+  [public ConfigurationInterpolator()]
+
+PUBLIC METHODS:
+  [public static void registerGlobalLookup(String prefix, StrLookup lookup)] [DELETE]
+  [public static boolean deregisterGlobalLookup(String prefix)] [DELETE]
+  [public void registerLookup(String prefix, StrLookup lookup)] [DELETE]
+  [public boolean deregisterLookup(String prefix)]
+  [public Set prefixSet()]
+  [public StrLookup getDefaultLookup()] [DELETE]
+  [public void setDefaultLookup(StrLookup defaultLookup)] [DELETE]
+  [public String lookup(String var)] [DELETE]
+  [public void registerLocalLookups(ConfigurationInterpolator interpolator)] [DELETE]
+  [public void setParentInterpolator(ConfigurationInterpolator parentInterpolator)]
+  [public ConfigurationInterpolator getParentInterpolator()]
+
+PROTECTED METHODS:
+  [protected StrLookup fetchNoPrefixLookup()] [DELETE]
+  [protected StrLookup fetchLookupForPrefix(String prefix)] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.configuration.interpol
+Class: public class ConfigurationInterpolator
+
+OVERVIEW:
+  Total Fields: 5
+  Total Constructors: 1
+  Total Methods: 17
+    - Public: 15
+    - Private: 1
+    - Protected: 1
+    - Package: 0
+
+FIELDS:
+  private final static char PREFIX_SEPARATOR
+  private final Map prefixLookups [ADD]
+  private final List defaultLookups [ADD]
+  private final StrSubstitutor substitutor [ADD]
+  private volatile ConfigurationInterpolator parentInterpolator [ADD]
+
+CONSTRUCTORS:
+  [public ConfigurationInterpolator()]
+
+PUBLIC METHODS:
+  [public Map getLookups()] [ADD]
+  [public void registerLookup(String prefix, Lookup lookup)] [ADD]
+  [public void registerLookups(Map lookups)] [ADD]
+  [public boolean deregisterLookup(String prefix)]
+  [public Set prefixSet()]
+  [public List getDefaultLookups()] [ADD]
+  [public void addDefaultLookup(Lookup defaultLookup)] [ADD]
+  [public void addDefaultLookups(Collection lookups)] [ADD]
+  [public boolean removeDefaultLookup(Lookup lookup)] [ADD]
+  [public void setParentInterpolator(ConfigurationInterpolator parentInterpolator)]
+  [public ConfigurationInterpolator getParentInterpolator()]
+  [public boolean isEnableSubstitutionInVariables()] [ADD]
+  [public void setEnableSubstitutionInVariables(boolean f)] [ADD]
+  [public Object interpolate(Object value)] [ADD]
+  [public Object resolve(String var)] [ADD]
+
+PROTECTED METHODS:
+  [protected Lookup fetchLookupForPrefix(String prefix)] [ADD]
+
+PRIVATE METHODS:
+  [private StrSubstitutor initSubstitutor()] [ADD]
+
+
+============================================================
+File: src/main/java/org/apache/commons/configuration/interpol/ConstantLookup.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.configuration.interpol
+Class: public class ConstantLookup extends StrLookup
+
+OVERVIEW:
+  Total Fields: 3
+  Total Constructors: 0
+  Total Methods: 4
+    - Public: 2
+    - Private: 0
+    - Protected: 2
+    - Package: 0
+
+FIELDS:
+  private final static char FIELD_SEPRATOR
+  private static Map constantCache
+  private Log log
+
+PUBLIC METHODS:
+  [public String lookup(String var)] [DELETE]
+  [public static void clear()]
+
+PROTECTED METHODS:
+  [protected Object resolveField(String className, String fieldName)]
+  [protected Class fetchClass(String className)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.configuration.interpol
+Class: public class ConstantLookup implements Lookup
+
+OVERVIEW:
+  Total Fields: 3
+  Total Constructors: 0
+  Total Methods: 4
+    - Public: 2
+    - Private: 0
+    - Protected: 2
+    - Package: 0
+
+FIELDS:
+  private final static char FIELD_SEPRATOR
+  private static Map constantCache
+  private Log log
+
+PUBLIC METHODS:
+  [public Object lookup(String var)] [ADD]
+  [public static void clear()]
+
+PROTECTED METHODS:
+  [protected Object resolveField(String className, String fieldName)]
+  [protected Class fetchClass(String className)]
+
+
+============================================================
+File: src/main/java/org/apache/commons/configuration/interpol/EnvironmentLookup.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 0 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.configuration.interpol
+Class: public class EnvironmentLookup extends StrLookup
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 0
+  Total Methods: 1
+    - Public: 1
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final EnvironmentConfiguration environmentConfig [DELETE]
+
+PUBLIC METHODS:
+  [public String lookup(String key)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.configuration.interpol
+Class: public class EnvironmentLookup implements Lookup
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 1
+    - Public: 1
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+PUBLIC METHODS:
+  [public String lookup(String key)]
+
+
+============================================================
+File: src/main/java/org/apache/commons/configuration/interpol/ExprLookup.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 0 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.configuration.interpol
+Class: public class ExprLookup extends StrLookup
+
+OVERVIEW:
+  Total Fields: 8
+  Total Constructors: 3
+  Total Methods: 8
+    - Public: 6
+    - Private: 2
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final static String CLASS
+  private final static String DEFAULT_PREFIX
+  private final static String DEFAULT_SUFFIX
+  private AbstractConfiguration configuration
+  private final JexlEngine engine
+  private Variables variables
+  private String prefixMatcher
+  private String suffixMatcher
+
+CONSTRUCTORS:
+  [public ExprLookup()]
+  [public ExprLookup(Variables list)]
+  [public ExprLookup(Variables list, String prefix, String suffix)]
+
+PUBLIC METHODS:
+  [public void setVariablePrefixMatcher(String prefix)]
+  [public void setVariableSuffixMatcher(String suffix)]
+  [public void setVariables(Variables list)]
+  [public Variables getVariables()]
+  [public void setConfiguration(AbstractConfiguration config)]
+  [public String lookup(String var)]
+
+PRIVATE METHODS:
+  [private JexlContext createContext()]
+  [private void initializeContext(JexlContext ctx)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.configuration.interpol
+Class: public class ExprLookup implements Lookup
+
+OVERVIEW:
+  Total Fields: 9
+  Total Constructors: 3
+  Total Methods: 9
+    - Public: 6
+    - Private: 3
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final static String CLASS
+  private final static String DEFAULT_PREFIX
+  private final static String DEFAULT_SUFFIX
+  private AbstractConfiguration configuration
+  private StrSubstitutor substitutor [ADD]
+  private final JexlEngine engine
+  private Variables variables
+  private String prefixMatcher
+  private String suffixMatcher
+
+CONSTRUCTORS:
+  [public ExprLookup()]
+  [public ExprLookup(Variables list)]
+  [public ExprLookup(Variables list, String prefix, String suffix)]
+
+PUBLIC METHODS:
+  [public void setVariablePrefixMatcher(String prefix)]
+  [public void setVariableSuffixMatcher(String suffix)]
+  [public void setVariables(Variables list)]
+  [public Variables getVariables()]
+  [public void setConfiguration(AbstractConfiguration config)]
+  [public String lookup(String var)]
+
+PRIVATE METHODS:
+  [private void installSubstitutor(AbstractConfiguration config)] [ADD]
+  [private JexlContext createContext()]
+  [private void initializeContext(JexlContext ctx)]
+
+
+============================================================
+File: src/test/java/org/apache/commons/configuration/InterpolationTestHelper.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 0 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.configuration
+Class: public class InterpolationTestHelper
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 10
+    - Public: 10
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+PUBLIC METHODS:
+  [public static void testInterpolation(Configuration config)]
+  [public static void testMultipleInterpolation(Configuration config)]
+  [public static void testInterpolationLoop(Configuration config)]
+  [public static void testInterpolationSubset(Configuration config)]
+  [public static void testInterpolationUnknownProperty(Configuration config)]
+  [public static void testInterpolationSystemProperties(Configuration config)]
+  [public static void testInterpolationConstants(Configuration config)]
+  [public static void testInterpolationEscaped(Configuration config)]
+  [public static void testGetInterpolator(AbstractConfiguration config)]
+  [public static Configuration testInterpolatedConfiguration(AbstractConfiguration config)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.configuration
+Class: public class InterpolationTestHelper
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 11
+    - Public: 11
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+PUBLIC METHODS:
+  [public static void testInterpolation(Configuration config)]
+  [public static void testMultipleInterpolation(Configuration config)]
+  [public static void testInterpolationLoop(Configuration config)]
+  [public static void testInterpolationSubset(Configuration config)]
+  [public static void testInterpolationUnknownProperty(Configuration config)]
+  [public static void testInterpolationSystemProperties(Configuration config)]
+  [public static void testInterpolationEnvironment(Configuration config)] [ADD]
+  [public static void testInterpolationConstants(Configuration config)]
+  [public static void testInterpolationEscaped(Configuration config)]
+  [public static void testGetInterpolator(AbstractConfiguration config)]
+  [public static Configuration testInterpolatedConfiguration(AbstractConfiguration config)]
+
+
+============================================================
+File: src/test/java/org/apache/commons/configuration/TestBaseConfiguration.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 4 members
+  Deleted[DELETE]: 0 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.configuration
+Class: public class TestBaseConfiguration
+
+OVERVIEW:
+  Total Fields: 4
+  Total Constructors: 0
+  Total Methods: 55
+    - Public: 55
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  package final static String KEY_NUMBER
+  protected BaseConfiguration config
+  protected static Class missingElementException
+  protected static Class incompatibleElementException
+
+PUBLIC METHODS:
+  [public void setUp()]
+  [public void testThrowExceptionOnMissing()]
+  [public void testGetProperty()]
+  [public void testGetByte()]
+  [public void testGetByteUnknown()]
+  [public void testGetByteIncompatibleType()]
+  [public void testGetShort()]
+  [public void testGetShortUnknown()]
+  [public void testGetShortIncompatibleType()]
+  [public void testGetLong()]
+  [public void testGetLongUnknown()]
+  [public void testGetLongIncompatibleTypes()]
+  [public void testGetFloat()]
+  [public void testGetFloatUnknown()]
+  [public void testGetFloatIncompatibleType()]
+  [public void testGetDouble()]
+  [public void testGetDoubleUnknown()]
+  [public void testGetDoubleIncompatibleType()]
+  [public void testGetBigDecimal()]
+  [public void testGetBigDecimalUnknown()]
+  [public void testGetBigDecimalIncompatibleType()]
+  [public void testGetBigInteger()]
+  [public void testGetBigIntegerUnknown()]
+  [public void testGetBigIntegerIncompatibleType()]
+  [public void testGetString()]
+  [public void testGetStringUnknown()]
+  [public void testGetBoolean()]
+  [public void testGetBooleanUnknown()]
+  [public void testGetBooleanIncompatibleType()]
+  [public void testGetList()]
+  [public void testGetStringForListValue()]
+  [public void testGetInterpolatedList()]
+  [public void testGetInterpolatedPrimitives()]
+  [public void testCommaSeparatedString()]
+  [public void testCommaSeparatedStringEscaped()]
+  [public void testAddProperty()]
+  [public void testPropertyAccess()]
+  [public void testSubset()]
+  [public void testInterpolation()]
+  [public void testMultipleInterpolation()]
+  [public void testInterpolationLoop()]
+  [public void testInterpolationSubset()]
+  [public void testInterpolationUnknownProperty()]
+  [public void testInterpolationSystemProperties()]
+  [public void testInterpolationConstants()]
+  [public void testInterpolationEscaped()]
+  [public void testGetInterpolator()]
+  [public void testInterpolatedConfiguration()]
+  [public void testGetHexadecimalValue()]
+  [public void testGetBinaryValue()]
+  [public void testResolveContainerStore()]
+  [public void testNumberConversions()]
+  [public void testClone()]
+  [public void testCloneModify()]
+  [public void testCloneListProperty()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.configuration
+Class: public class TestBaseConfiguration
+
+OVERVIEW:
+  Total Fields: 4
+  Total Constructors: 0
+  Total Methods: 59
+    - Public: 59
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  package final static String KEY_NUMBER
+  protected BaseConfiguration config
+  protected static Class missingElementException
+  protected static Class incompatibleElementException
+
+PUBLIC METHODS:
+  [public void setUp()]
+  [public void testThrowExceptionOnMissing()]
+  [public void testGetProperty()]
+  [public void testGetByte()]
+  [public void testGetByteUnknown()]
+  [public void testGetByteIncompatibleType()]
+  [public void testGetShort()]
+  [public void testGetShortUnknown()]
+  [public void testGetShortIncompatibleType()]
+  [public void testGetLong()]
+  [public void testGetLongUnknown()]
+  [public void testGetLongIncompatibleTypes()]
+  [public void testGetFloat()]
+  [public void testGetFloatUnknown()]
+  [public void testGetFloatIncompatibleType()]
+  [public void testGetDouble()]
+  [public void testGetDoubleUnknown()]
+  [public void testGetDoubleIncompatibleType()]
+  [public void testGetBigDecimal()]
+  [public void testGetBigDecimalUnknown()]
+  [public void testGetBigDecimalIncompatibleType()]
+  [public void testGetBigInteger()]
+  [public void testGetBigIntegerUnknown()]
+  [public void testGetBigIntegerIncompatibleType()]
+  [public void testGetString()]
+  [public void testGetStringUnknown()]
+  [public void testGetBoolean()]
+  [public void testGetBooleanUnknown()]
+  [public void testGetBooleanIncompatibleType()]
+  [public void testGetList()]
+  [public void testGetStringForListValue()]
+  [public void testGetInterpolatedList()]
+  [public void testGetInterpolatedPrimitives()]
+  [public void testCommaSeparatedString()]
+  [public void testCommaSeparatedStringEscaped()]
+  [public void testAddProperty()]
+  [public void testPropertyAccess()]
+  [public void testSubset()]
+  [public void testInterpolation()]
+  [public void testMultipleInterpolation()]
+  [public void testInterpolationLoop()]
+  [public void testInterpolationSubset()]
+  [public void testInterpolationUnknownProperty()]
+  [public void testInterpolationSystemProperties()]
+  [public void testInterpolationEnvironment()] [ADD]
+  [public void testInterpolationConstants()]
+  [public void testInterpolationEscaped()]
+  [public void testGetInterpolator()]
+  [public void testInterpolatedConfiguration()]
+  [public void testSetInterpolator()] [ADD]
+  [public void testInstallInterpolator()] [ADD]
+  [public void testNoInterpolator()] [ADD]
+  [public void testGetHexadecimalValue()]
+  [public void testGetBinaryValue()]
+  [public void testResolveContainerStore()]
+  [public void testNumberConversions()]
+  [public void testClone()]
+  [public void testCloneModify()]
+  [public void testCloneListProperty()]
+
+
+============================================================
+File: src/test/java/org/apache/commons/configuration/TestConfigurationLookup.java
+============================================================
+Status: New file
+
+Change statistics:
+  Added[ADD]: 7 members
+  Deleted[DELETE]: 0 members
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.configuration
+Class: public class TestConfigurationLookup
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 0
+  Total Methods: 5
+    - Public: 5
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final static String VAR [ADD]
+  private final static Object VALUE [ADD]
+
+PUBLIC METHODS:
+  [public void testInitNoConfig()] [ADD]
+  [public void testLookupSuccess()] [ADD]
+  [public void testLookupNotFound()] [ADD]
+  [public void testLookupNotFoundEx()] [ADD]
+  [public void testLookupComplex()] [ADD]
+
+
+============================================================
+File: src/test/java/org/apache/commons/configuration/TestPropertyConverter.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 0 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.configuration
+Class: public class TestPropertyConverter
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 0
+  Total Methods: 29
+    - Public: 29
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final static Class ENUM_CLASS
+
+PUBLIC METHODS:
+  [public void testSplit()]
+  [public void testSplitNoTrim()]
+  [public void testSplitWithEscapedSeparator()]
+  [public void testSplitEmptyValues()]
+  [public void testSplitWithEndingSlash()]
+  [public void testSplitNull()]
+  [public void testSplitEscapeEscapeChar()]
+  [public void testEscapeDelimiters()]
+  [public void testEscapeListDelimiter()]
+  [public void testToIterator()]
+  [public void testInterpolateString()]
+  [public void testInterpolateObject()]
+  [public void testInterpolateRecursive()]
+  [public void testCyclicInterpolation()]
+  [public void testInterpolationUnknownVariable()]
+  [public void testToNumberDirect()]
+  [public void testToNumberFromString()]
+  [public void testToNumberFromHexString()]
+  [public void testToNumberFromInvalidHexString()]
+  [public void testToNumberFromBinaryString()]
+  [public void testToNumberFromInvalidBinaryString()]
+  [public void testToNumberFromInvalidString()]
+  [public void testToNumberWithInvalidClass()]
+  [public void testToEnumFromEnum()]
+  [public void testToEnumFromString()]
+  [public void testToEnumFromInvalidString()]
+  [public void testToEnumFromNumber()]
+  [public void testToEnumFromInvalidNumber()]
+  [public void testToNoConversionNeeded()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.configuration
+Class: public class TestPropertyConverter
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 0
+  Total Methods: 30
+    - Public: 30
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final static Class ENUM_CLASS
+
+PUBLIC METHODS:
+  [public void testSplit()]
+  [public void testSplitNoTrim()]
+  [public void testSplitWithEscapedSeparator()]
+  [public void testSplitEmptyValues()]
+  [public void testSplitWithEndingSlash()]
+  [public void testSplitNull()]
+  [public void testSplitEscapeEscapeChar()]
+  [public void testEscapeDelimiters()]
+  [public void testEscapeListDelimiter()]
+  [public void testToIterator()]
+  [public void testInterpolateString()]
+  [public void testInterpolateObject()]
+  [public void testInterpolateRecursive()]
+  [public void testCyclicInterpolation()]
+  [public void testInterpolationUnknownVariable()]
+  [public void testInterpolationNoInterpolator()] [ADD]
+  [public void testToNumberDirect()]
+  [public void testToNumberFromString()]
+  [public void testToNumberFromHexString()]
+  [public void testToNumberFromInvalidHexString()]
+  [public void testToNumberFromBinaryString()]
+  [public void testToNumberFromInvalidBinaryString()]
+  [public void testToNumberFromInvalidString()]
+  [public void testToNumberWithInvalidClass()]
+  [public void testToEnumFromEnum()]
+  [public void testToEnumFromString()]
+  [public void testToEnumFromInvalidString()]
+  [public void testToEnumFromNumber()]
+  [public void testToEnumFromInvalidNumber()]
+  [public void testToNoConversionNeeded()]
+
+
+============================================================
+File: src/test/java/org/apache/commons/configuration/TestSubsetConfiguration.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 0 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.configuration
+Class: public class TestSubsetConfiguration
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 0
+  Total Methods: 20
+    - Public: 20
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  package final static String TEST_DIR
+  package final static String TEST_FILE
+
+PUBLIC METHODS:
+  [public void testGetProperty()]
+  [public void testSetProperty()]
+  [public void testGetParentKey()]
+  [public void testGetChildKey()]
+  [public void testGetKeys()]
+  [public void testGetKeysWithPrefix()]
+  [public void testGetList()]
+  [public void testGetParent()]
+  [public void testGetPrefix()]
+  [public void testSetPrefix()]
+  [public void testThrowExceptionOnMissing()]
+  [public void testNested()]
+  [public void testClear()]
+  [public void testSetListDelimiter()]
+  [public void testGetListDelimiter()]
+  [public void testSetDelimiterParsingDisabled()]
+  [public void testIsDelimiterParsingDisabled()]
+  [public void testInterpolator()]
+  [public void testLocalLookupsInInterpolatorAreInherited()]
+  [public void testInterpolationForKeysOfTheParent()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.configuration
+Class: public class TestSubsetConfiguration
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 0
+  Total Methods: 21
+    - Public: 21
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  package final static String TEST_DIR
+  package final static String TEST_FILE
+
+PUBLIC METHODS:
+  [public void testInitNoParent()] [ADD]
+  [public void testGetProperty()]
+  [public void testSetProperty()]
+  [public void testGetParentKey()]
+  [public void testGetChildKey()]
+  [public void testGetKeys()]
+  [public void testGetKeysWithPrefix()]
+  [public void testGetList()]
+  [public void testGetParent()]
+  [public void testGetPrefix()]
+  [public void testSetPrefix()]
+  [public void testThrowExceptionOnMissing()]
+  [public void testNested()]
+  [public void testClear()]
+  [public void testSetListDelimiter()]
+  [public void testGetListDelimiter()]
+  [public void testSetDelimiterParsingDisabled()]
+  [public void testIsDelimiterParsingDisabled()]
+  [public void testInterpolator()]
+  [public void testLocalLookupsInInterpolatorAreInherited()]
+  [public void testInterpolationForKeysOfTheParent()]
+
+
+============================================================
+File: src/test/java/org/apache/commons/configuration/interpol/TestConfigurationInterpolator.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 26 members
+  Deleted[DELETE]: 18 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.configuration.interpol
+Class: public class TestConfigurationInterpolator
+
+OVERVIEW:
+  Total Fields: 4
+  Total Constructors: 0
+  Total Methods: 25
+    - Public: 24
+    - Private: 1
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final static String TEST_PREFIX
+  private final static String TEST_NAME
+  private final static String TEST_VALUE
+  private ConfigurationInterpolator interpolator
+
+PUBLIC METHODS:
+  [public void setUp()]
+  [public void tearDown()] [DELETE]
+  [public void testInit()]
+  [public void testRegisterGlobalLookupNullPrefix()] [DELETE]
+  [public void testRegisterGlobalLookupNull()] [DELETE]
+  [public void testRegisterGlobalLookup()] [DELETE]
+  [public void testDeregisterGlobalLookup()] [DELETE]
+  [public void testDeregisterGlobalLookupNonExisting()] [DELETE]
+  [public void testRegisterLookup()]
+  [public void testRegisterLookupNull()]
+  [public void testRegisterLookupNullPrefix()]
+  [public void testDeregisterLookup()]
+  [public void testDeregisterLookupNonExisting()]
+  [public void testLookupWithPrefix()] [DELETE]
+  [public void testLookupWithUnknownPrefix()] [DELETE]
+  [public void testLookupDefault()] [DELETE]
+  [public void testLookupNoDefault()] [DELETE]
+  [public void testLookupEmptyPrefix()] [DELETE]
+  [public void testLookupEmptyVarName()] [DELETE]
+  [public void testLookupDefaultEmptyVarName()] [DELETE]
+  [public void testLookupNull()] [DELETE]
+  [public void testLookupSysProperties()] [DELETE]
+  [public void testLookupConstants()] [DELETE]
+  [public void testLookupDefaultAfterPrefixFails()] [DELETE]
+
+PRIVATE METHODS:
+  [private StrLookup setUpTestLookup()] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.configuration.interpol
+Class: public class TestConfigurationInterpolator
+
+OVERVIEW:
+  Total Fields: 4
+  Total Constructors: 0
+  Total Methods: 33
+    - Public: 31
+    - Private: 2
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final static String TEST_PREFIX
+  private final static String TEST_NAME
+  private final static String TEST_VALUE
+  private ConfigurationInterpolator interpolator
+
+PUBLIC METHODS:
+  [public void setUp()]
+  [public void testInit()]
+  [public void testRegisterLookup()]
+  [public void testRegisterLookupNull()]
+  [public void testRegisterLookupNullPrefix()]
+  [public void testDeregisterLookup()]
+  [public void testDeregisterLookupNonExisting()]
+  [public void testResolveWithPrefix()] [ADD]
+  [public void testResolveWithUnknownPrefix()] [ADD]
+  [public void testResolveDefault()] [ADD]
+  [public void testResolveNoDefault()] [ADD]
+  [public void testResolveEmptyPrefix()] [ADD]
+  [public void testResolveEmptyVarName()] [ADD]
+  [public void testResolveDefaultEmptyVarName()] [ADD]
+  [public void testResolveNull()] [ADD]
+  [public void testResolveDefaultAfterPrefixFails()] [ADD]
+  [public void testRegisterLookups()] [ADD]
+  [public void testRegisterLookupsNull()] [ADD]
+  [public void testGetLookupsModify()] [ADD]
+  [public void testAddDefaultLookups()] [ADD]
+  [public void testAddDefaultLookupsNull()] [ADD]
+  [public void testGetDefaultLookupsModify()] [ADD]
+  [public void testRemoveDefaultLookup()] [ADD]
+  [public void testRemoveDefaultLookupNonExisting()] [ADD]
+  [public void testPrefixSetModify()] [ADD]
+  [public void testResolveParentVariableFound()] [ADD]
+  [public void testResolveParentVariableNotFound()] [ADD]
+  [public void testInterpolateObject()] [ADD]
+  [public void testInterpolateString()] [ADD]
+  [public void testInterpolateStringUnknownVariable()] [ADD]
+  [public void testEnableSubstitutionInVariables()] [ADD]
+
+PRIVATE METHODS:
+  [private static Lookup setUpTestLookup()] [ADD]
+  [private static Lookup setUpTestLookup(String var, String value)] [ADD]
+
+
+============================================================
+File: src/test/java/org/apache/commons/configuration/interpol/TestExprLookup.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 0 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.configuration.interpol
+Class: public class TestExprLookup
+
+OVERVIEW:
+  Total Fields: 3
+  Total Constructors: 0
+  Total Methods: 1
+    - Public: 1
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private static File TEST_FILE
+  private static String PATTERN1
+  private static String PATTERN2
+
+PUBLIC METHODS:
+  [public void testLookup()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.configuration.interpol
+Class: public class TestExprLookup
+
+OVERVIEW:
+  Total Fields: 3
+  Total Constructors: 0
+  Total Methods: 2
+    - Public: 2
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private static File TEST_FILE
+  private static String PATTERN1
+  private static String PATTERN2
+
+PUBLIC METHODS:
+  [public void testLookup()]
+  [public void testLookupNoConfiguration()] [ADD]
+

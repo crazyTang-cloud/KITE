@@ -1,0 +1,88 @@
+diff --git a/mailbox/elasticsearch/src/test/java/org/apache/james/mailbox/elasticsearch/events/ElasticSearchListeningMessageSearchIndexTest.java b/mailbox/elasticsearch/src/test/java/org/apache/james/mailbox/elasticsearch/events/ElasticSearchListeningMessageSearchIndexTest.java
+index 0000000..1111111 100644
+--- a/mailbox/elasticsearch/src/test/java/org/apache/james/mailbox/elasticsearch/events/ElasticSearchListeningMessageSearchIndexTest.java
++++ b/mailbox/elasticsearch/src/test/java/org/apache/james/mailbox/elasticsearch/events/ElasticSearchListeningMessageSearchIndexTest.java
+         testee.add(session, mailbox, MESSAGE_1).block();
+         elasticSearch.awaitForElasticSearch();
+ 
+-        testee.delete(session, mailbox, Lists.newArrayList(MESSAGE_UID_1)).block();
++        testee.delete(session, mailbox.getMailboxId(), Lists.newArrayList(MESSAGE_UID_1)).block();
+         elasticSearch.awaitForElasticSearch();
+ 
+         SearchQuery query = SearchQuery.of(SearchQuery.all());
+@@ -290,7 +290,7 @@
+ 
+         elasticSearch.awaitForElasticSearch();
+ 
+-        testee.delete(session, mailbox, Lists.newArrayList(MESSAGE_UID_1)).block();
++        testee.delete(session, mailbox.getMailboxId(), Lists.newArrayList(MESSAGE_UID_1)).block();
+         elasticSearch.awaitForElasticSearch();
+ 
+         SearchQuery query = SearchQuery.of(SearchQuery.all());
+@@ -305,7 +305,7 @@
+ 
+         elasticSearch.awaitForElasticSearch();
+ 
+-        testee.delete(session, mailbox, Lists.newArrayList(MESSAGE_UID_1, MESSAGE_UID_2)).block();
++        testee.delete(session, mailbox.getMailboxId(), Lists.newArrayList(MESSAGE_UID_1, MESSAGE_UID_2)).block();
+         elasticSearch.awaitForElasticSearch();
+ 
+         SearchQuery query = SearchQuery.of(SearchQuery.all());
+@@ -318,8 +318,8 @@
+         testee.add(session, mailbox, MESSAGE_1).block();
+         elasticSearch.awaitForElasticSearch();
+ 
+-        testee.delete(session, mailbox, Lists.newArrayList(MESSAGE_UID_1)).block();
+-        testee.delete(session, mailbox, Lists.newArrayList(MESSAGE_UID_1)).block();
++        testee.delete(session, mailbox.getMailboxId(), Lists.newArrayList(MESSAGE_UID_1)).block();
++        testee.delete(session, mailbox.getMailboxId(), Lists.newArrayList(MESSAGE_UID_1)).block();
+         elasticSearch.awaitForElasticSearch();
+ 
+         SearchQuery query = SearchQuery.of(SearchQuery.all());
+@@ -329,7 +329,7 @@
+ 
+     @Test
+     void deleteShouldNotThrowOnUnknownMessageUid() {
+-        assertThatCode(() -> testee.delete(session, mailbox, Lists.newArrayList(MESSAGE_UID_1)).block())
++        assertThatCode(() -> testee.delete(session, mailbox.getMailboxId(), Lists.newArrayList(MESSAGE_UID_1)).block())
+             .doesNotThrowAnyException();
+     }
+ 
+@@ -338,7 +338,7 @@
+         elasticSearch.getDockerElasticSearch().pause();
+         Thread.sleep(Duration.FIVE_SECONDS.getValueInMS()); // Docker pause is asynchronous and we found no way to poll for it
+ 
+-        assertThatThrownBy(() -> testee.delete(session, mailbox, Lists.newArrayList(MESSAGE_UID_1)).block())
++        assertThatThrownBy(() -> testee.delete(session, mailbox.getMailboxId(), Lists.newArrayList(MESSAGE_UID_1)).block())
+             .hasCauseInstanceOf(IOException.class);
+ 
+         elasticSearch.getDockerElasticSearch().unpause();
+@@ -357,7 +357,7 @@
+             .newFlags(newFlags)
+             .build();
+ 
+-        testee.update(session, mailbox, Lists.newArrayList(updatedFlags)).block();
++        testee.update(session, mailbox.getMailboxId(), Lists.newArrayList(updatedFlags)).block();
+         elasticSearch.awaitForElasticSearch();
+ 
+         SearchQuery query = SearchQuery.of(SearchQuery.flagIsSet(Flags.Flag.ANSWERED));
+@@ -381,8 +381,8 @@
+             .newFlags(newFlags)
+             .build();
+ 
+-        testee.update(session, mailbox, Lists.newArrayList(updatedFlags)).block();
+-        testee.update(session, mailbox, Lists.newArrayList(updatedFlags)).block();
++        testee.update(session, mailbox.getMailboxId(), Lists.newArrayList(updatedFlags)).block();
++        testee.update(session, mailbox.getMailboxId(), Lists.newArrayList(updatedFlags)).block();
+         elasticSearch.awaitForElasticSearch();
+ 
+         SearchQuery query = SearchQuery.of(SearchQuery.flagIsSet(Flags.Flag.ANSWERED));
+@@ -403,7 +403,7 @@
+             .newFlags(newFlags)
+             .build();
+ 
+-        assertThatThrownBy(() -> testee.update(session, mailbox, Lists.newArrayList(updatedFlags)).block())
++        assertThatThrownBy(() -> testee.update(session, mailbox.getMailboxId(), Lists.newArrayList(updatedFlags)).block())
+             .hasCauseInstanceOf(IOException.class);
+ 
+         elasticSearch.getDockerElasticSearch().unpause();

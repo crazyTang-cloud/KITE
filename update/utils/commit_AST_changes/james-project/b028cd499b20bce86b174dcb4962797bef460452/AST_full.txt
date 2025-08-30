@@ -1,0 +1,535 @@
+================================================================================
+JAVA FILE COMMIT DIFFERENCE ANALYSIS REPORT
+================================================================================
+Old commit: 4d82b400dcc3ae1aee9a25393216a1c460f966d2
+New commit: b028cd499b20bce86b174dcb4962797bef460452
+Scanned file count: 14
+Files with AST changes: 7
+
+============================================================
+File: server/blob/blob-api/src/main/java/org/apache/james/blob/api/BlobStore.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.blob.api
+Class: public interface BlobStore
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 4
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 4
+
+PACKAGE METHODS:
+  [package Mono save(byte data)]
+  [package Mono save(InputStream data)] [DELETE]
+  [package Mono readBytes(BlobId blobId)]
+  [package InputStream read(BlobId blobId)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.blob.api
+Class: public interface BlobStore
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 4
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 4
+
+PACKAGE METHODS:
+  [package Mono save(byte data)]
+  [package Mono save(InputStream data, long contentLength)] [ADD]
+  [package Mono readBytes(BlobId blobId)]
+  [package InputStream read(BlobId blobId)]
+
+
+============================================================
+File: server/blob/blob-api/src/main/java/org/apache/james/blob/api/MetricableBlobStore.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.blob.api
+Class: public class MetricableBlobStore implements BlobStore
+
+OVERVIEW:
+  Total Fields: 8
+  Total Constructors: 1
+  Total Methods: 4
+    - Public: 4
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  public static final String BLOB_STORE_IMPLEMENTATION
+  package static final String BLOB_STORE_METRIC_PREFIX
+  package static final String SAVE_BYTES_TIMER_NAME
+  package static final String SAVE_INPUT_STREAM_TIMER_NAME
+  package static final String READ_BYTES_TIMER_NAME
+  package static final String READ_TIMER_NAME
+  private final MetricFactory metricFactory
+  private final BlobStore blobStoreImpl
+
+CONSTRUCTORS:
+  [public MetricableBlobStore(MetricFactory metricFactory, BlobStore blobStoreImpl)]
+
+PUBLIC METHODS:
+  [public Mono save(byte data)]
+  [public Mono save(InputStream data)] [DELETE]
+  [public Mono readBytes(BlobId blobId)]
+  [public InputStream read(BlobId blobId)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.blob.api
+Class: public class MetricableBlobStore implements BlobStore
+
+OVERVIEW:
+  Total Fields: 8
+  Total Constructors: 1
+  Total Methods: 4
+    - Public: 4
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  public static final String BLOB_STORE_IMPLEMENTATION
+  package static final String BLOB_STORE_METRIC_PREFIX
+  package static final String SAVE_BYTES_TIMER_NAME
+  package static final String SAVE_INPUT_STREAM_TIMER_NAME
+  package static final String READ_BYTES_TIMER_NAME
+  package static final String READ_TIMER_NAME
+  private final MetricFactory metricFactory
+  private final BlobStore blobStoreImpl
+
+CONSTRUCTORS:
+  [public MetricableBlobStore(MetricFactory metricFactory, BlobStore blobStoreImpl)]
+
+PUBLIC METHODS:
+  [public Mono save(byte data)]
+  [public Mono save(InputStream data, long contentLength)] [ADD]
+  [public Mono readBytes(BlobId blobId)]
+  [public InputStream read(BlobId blobId)]
+
+
+============================================================
+File: server/blob/blob-api/src/test/java/org/apache/james/blob/api/FixedLengthInputStreamTest.java
+============================================================
+Status: New file
+
+Change statistics:
+  Added[ADD]: 4 members
+  Deleted[DELETE]: 0 members
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.blob.api
+Class: class FixedLengthInputStreamTest
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 4
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 4
+
+PACKAGE METHODS:
+  [package void fixedLengthInputStreamShouldThrowWhenInputStreamIsNull()] [ADD]
+  [package void fixedLengthInputStreamShouldThrowWhenContentLengthIsNegative()] [ADD]
+  [package void lengthShouldBeStored()] [ADD]
+  [package void inputStreamShouldBeStored()] [ADD]
+
+
+============================================================
+File: server/blob/blob-cassandra/src/main/java/org/apache/james/blob/cassandra/CassandraBlobsDAO.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.blob.cassandra
+Class: public class CassandraBlobsDAO implements BlobStore
+
+OVERVIEW:
+  Total Fields: 10
+  Total Constructors: 2
+  Total Methods: 18
+    - Public: 4
+    - Private: 14
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private static final int PREFETCH
+  private static final int MAX_CONCURRENCY
+  private final CassandraAsyncExecutor cassandraAsyncExecutor
+  private final PreparedStatement insert
+  private final PreparedStatement insertPart
+  private final PreparedStatement select
+  private final PreparedStatement selectPart
+  private final DataChunker dataChunker
+  private final CassandraConfiguration configuration
+  private final HashBlobId blobIdFactory
+
+CONSTRUCTORS:
+  [public CassandraBlobsDAO(Session session, CassandraConfiguration cassandraConfiguration, HashBlobId blobIdFactory)]
+  [public CassandraBlobsDAO(Session session)]
+
+PUBLIC METHODS:
+  [public Mono save(byte data)]
+  [public Mono readBytes(BlobId blobId)]
+  [public InputStream read(BlobId blobId)]
+  [public Mono save(InputStream data)] [DELETE]
+
+PRIVATE METHODS:
+  [private PreparedStatement prepareSelect(Session session)]
+  [private PreparedStatement prepareSelectPart(Session session)]
+  [private PreparedStatement prepareInsert(Session session)]
+  [private PreparedStatement prepareInsertPart(Session session)]
+  [private Mono saveAsMono(byte data)]
+  [private Mono saveBlobParts(byte data, BlobId blobId)]
+  [private int numToCount(int number)]
+  [private Integer getChunkNum(Pair pair)]
+  [private Mono writePart(ByteBuffer data, BlobId blobId, int position)]
+  [private Mono saveBlobPartsReferences(BlobId blobId, int numberOfChunk)]
+  [private Mono selectRowCount(BlobId blobId)]
+  [private byte rowToData(Row row)]
+  [private Mono readPart(BlobId blobId, int position)]
+  [private Flux readBlobParts(BlobId blobId)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.blob.cassandra
+Class: public class CassandraBlobsDAO implements BlobStore
+
+OVERVIEW:
+  Total Fields: 10
+  Total Constructors: 2
+  Total Methods: 18
+    - Public: 4
+    - Private: 14
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private static final int PREFETCH
+  private static final int MAX_CONCURRENCY
+  private final CassandraAsyncExecutor cassandraAsyncExecutor
+  private final PreparedStatement insert
+  private final PreparedStatement insertPart
+  private final PreparedStatement select
+  private final PreparedStatement selectPart
+  private final DataChunker dataChunker
+  private final CassandraConfiguration configuration
+  private final HashBlobId blobIdFactory
+
+CONSTRUCTORS:
+  [public CassandraBlobsDAO(Session session, CassandraConfiguration cassandraConfiguration, HashBlobId blobIdFactory)]
+  [public CassandraBlobsDAO(Session session)]
+
+PUBLIC METHODS:
+  [public Mono save(byte data)]
+  [public Mono readBytes(BlobId blobId)]
+  [public InputStream read(BlobId blobId)]
+  [public Mono save(InputStream data, long contentLength)] [ADD]
+
+PRIVATE METHODS:
+  [private PreparedStatement prepareSelect(Session session)]
+  [private PreparedStatement prepareSelectPart(Session session)]
+  [private PreparedStatement prepareInsert(Session session)]
+  [private PreparedStatement prepareInsertPart(Session session)]
+  [private Mono saveAsMono(byte data)]
+  [private Mono saveBlobParts(byte data, BlobId blobId)]
+  [private int numToCount(int number)]
+  [private Integer getChunkNum(Pair pair)]
+  [private Mono writePart(ByteBuffer data, BlobId blobId, int position)]
+  [private Mono saveBlobPartsReferences(BlobId blobId, int numberOfChunk)]
+  [private Mono selectRowCount(BlobId blobId)]
+  [private byte rowToData(Row row)]
+  [private Mono readPart(BlobId blobId, int position)]
+  [private Flux readBlobParts(BlobId blobId)]
+
+
+============================================================
+File: server/blob/blob-memory/src/main/java/org/apache/james/blob/memory/MemoryBlobStore.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.blob.memory
+Class: public class MemoryBlobStore implements BlobStore
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 1
+  Total Methods: 5
+    - Public: 4
+    - Private: 1
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final ConcurrentHashMap blobs
+  private final BlobId factory
+
+CONSTRUCTORS:
+  [public MemoryBlobStore(BlobId factory)]
+
+PUBLIC METHODS:
+  [public Mono save(byte data)]
+  [public Mono save(InputStream data)] [DELETE]
+  [public Mono readBytes(BlobId blobId)]
+  [public InputStream read(BlobId blobId)]
+
+PRIVATE METHODS:
+  [private byte retrieveStoredValue(BlobId blobId)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.blob.memory
+Class: public class MemoryBlobStore implements BlobStore
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 1
+  Total Methods: 5
+    - Public: 4
+    - Private: 1
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final ConcurrentHashMap blobs
+  private final BlobId factory
+
+CONSTRUCTORS:
+  [public MemoryBlobStore(BlobId factory)]
+
+PUBLIC METHODS:
+  [public Mono save(byte data)]
+  [public Mono save(InputStream data, long contentLength)] [ADD]
+  [public Mono readBytes(BlobId blobId)]
+  [public InputStream read(BlobId blobId)]
+
+PRIVATE METHODS:
+  [private byte retrieveStoredValue(BlobId blobId)]
+
+
+============================================================
+File: server/blob/blob-objectstorage/src/main/java/org/apache/james/blob/objectstorage/ObjectStorageBlobsDAO.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 2 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.blob.objectstorage
+Class: public class ObjectStorageBlobsDAO implements BlobStore
+
+OVERVIEW:
+  Total Fields: 6
+  Total Constructors: 1
+  Total Methods: 12
+    - Public: 10
+    - Private: 2
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private static final Location DEFAULT_LOCATION
+  private static final Logger LOGGER
+  private final BlobId blobIdFactory
+  private final ContainerName containerName
+  private final org blobStore
+  private final PayloadCodec payloadCodec
+
+CONSTRUCTORS:
+  [package ObjectStorageBlobsDAO(ContainerName containerName, BlobId blobIdFactory, org blobStore, PayloadCodec payloadCodec)]
+
+PUBLIC METHODS:
+  [public static ObjectStorageBlobsDAOBuilder builder(SwiftTempAuthObjectStorage testConfig)]
+  [public static ObjectStorageBlobsDAOBuilder builder(SwiftKeystone2ObjectStorage testConfig)]
+  [public static ObjectStorageBlobsDAOBuilder builder(SwiftKeystone3ObjectStorage testConfig)]
+  [public Mono createContainer(ContainerName name)]
+  [public Mono save(byte data)]
+  [public Mono save(InputStream data)] [DELETE]
+  [public Mono readBytes(BlobId blobId)]
+  [public InputStream read(BlobId blobId)]
+  [public void deleteContainer()]
+  [public PayloadCodec getPayloadCodec()]
+
+PRIVATE METHODS:
+  [private Mono updateBlobId(BlobId from, BlobId to)]
+  [private Mono save(InputStream data, BlobId id)] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.blob.objectstorage
+Class: public class ObjectStorageBlobsDAO implements BlobStore
+
+OVERVIEW:
+  Total Fields: 6
+  Total Constructors: 1
+  Total Methods: 12
+    - Public: 10
+    - Private: 2
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private static final Location DEFAULT_LOCATION
+  private static final Logger LOGGER
+  private final BlobId blobIdFactory
+  private final ContainerName containerName
+  private final org blobStore
+  private final PayloadCodec payloadCodec
+
+CONSTRUCTORS:
+  [package ObjectStorageBlobsDAO(ContainerName containerName, BlobId blobIdFactory, org blobStore, PayloadCodec payloadCodec)]
+
+PUBLIC METHODS:
+  [public static ObjectStorageBlobsDAOBuilder builder(SwiftTempAuthObjectStorage testConfig)]
+  [public static ObjectStorageBlobsDAOBuilder builder(SwiftKeystone2ObjectStorage testConfig)]
+  [public static ObjectStorageBlobsDAOBuilder builder(SwiftKeystone3ObjectStorage testConfig)]
+  [public Mono createContainer(ContainerName name)]
+  [public Mono save(byte data)]
+  [public Mono save(InputStream data, long contentLength)] [ADD]
+  [public Mono readBytes(BlobId blobId)]
+  [public InputStream read(BlobId blobId)]
+  [public void deleteContainer()]
+  [public PayloadCodec getPayloadCodec()]
+
+PRIVATE METHODS:
+  [private Mono updateBlobId(BlobId from, BlobId to)]
+  [private Mono save(InputStream data, long contentLength, BlobId id)] [ADD]
+
+
+============================================================
+File: server/blob/blob-union/src/main/java/org/apache/james/blob/union/UnionBlobStore.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.james.blob.union
+Class: public class UnionBlobStore implements BlobStore
+
+OVERVIEW:
+  Total Fields: 4
+  Total Constructors: 1
+  Total Methods: 11
+    - Public: 6
+    - Private: 4
+    - Protected: 0
+    - Package: 1
+
+FIELDS:
+  private static final Logger LOGGER
+  private static final int UNAVAILABLE
+  private final BlobStore currentBlobStore
+  private final BlobStore legacyBlobStore
+
+CONSTRUCTORS:
+  [private UnionBlobStore(BlobStore currentBlobStore, BlobStore legacyBlobStore)]
+
+PUBLIC METHODS:
+  [public static RequireCurrent builder()]
+  [public Mono save(byte data)]
+  [public Mono save(InputStream data)] [DELETE]
+  [public Mono readBytes(BlobId blobId)]
+  [public InputStream read(BlobId blobId)]
+  [public String toString()]
+
+PACKAGE METHODS:
+  [package boolean streamHasContent(PushbackInputStream pushBackIS)]
+
+PRIVATE METHODS:
+  [private InputStream readFallBackIfEmptyResult(BlobId blobId)]
+  [private Mono readBytesFallBackIfFailsOrEmptyResult(BlobId blobId)]
+  [private Mono saveToCurrentFallbackIfFails(Mono currentSavingOperation, Supplier fallbackSavingOperationSupplier)]
+  [private Mono logAndReturnEmpty(Throwable throwable)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.james.blob.union
+Class: public class UnionBlobStore implements BlobStore
+
+OVERVIEW:
+  Total Fields: 4
+  Total Constructors: 1
+  Total Methods: 11
+    - Public: 6
+    - Private: 4
+    - Protected: 0
+    - Package: 1
+
+FIELDS:
+  private static final Logger LOGGER
+  private static final int UNAVAILABLE
+  private final BlobStore currentBlobStore
+  private final BlobStore legacyBlobStore
+
+CONSTRUCTORS:
+  [private UnionBlobStore(BlobStore currentBlobStore, BlobStore legacyBlobStore)]
+
+PUBLIC METHODS:
+  [public static RequireCurrent builder()]
+  [public Mono save(byte data)]
+  [public Mono save(InputStream data, long contentLength)] [ADD]
+  [public Mono readBytes(BlobId blobId)]
+  [public InputStream read(BlobId blobId)]
+  [public String toString()]
+
+PACKAGE METHODS:
+  [package boolean streamHasContent(PushbackInputStream pushBackIS)]
+
+PRIVATE METHODS:
+  [private InputStream readFallBackIfEmptyResult(BlobId blobId)]
+  [private Mono readBytesFallBackIfFailsOrEmptyResult(BlobId blobId)]
+  [private Mono saveToCurrentFallbackIfFails(Mono currentSavingOperation, Supplier fallbackSavingOperationSupplier)]
+  [private Mono logAndReturnEmpty(Throwable throwable)]
+

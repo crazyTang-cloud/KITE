@@ -1,0 +1,14 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,8 +1,8 @@
+-    public void cancelTask(TaskId id, Consumer<TaskExecutionDetailsUpdater> updateDetails) {
++    public void cancelTask(TaskId id, Listener listener) {
+         Optional.ofNullable(idToFuture.remove(id))
+             .ifPresent(future -> {
+-                requestCancellation(updateDetails, future);
++                requestCancellation(future);
+                 waitUntilFutureIsCancelled(future).blockFirst();
+-                effectivelyCancelled(updateDetails);
++                listener.cancelled();
+             });
+     }

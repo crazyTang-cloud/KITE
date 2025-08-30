@@ -1,0 +1,45 @@
+diff --git a/flink-connectors/flink-connector-filesystem/src/main/java/org/apache/flink/streaming/connectors/fs/StringWriter.java b/flink-connectors/flink-connector-filesystem/src/main/java/org/apache/flink/streaming/connectors/fs/StringWriter.java
+index 5c81b15bf1a0e..122bc7fc195c8 100644
+--- a/flink-connectors/flink-connector-filesystem/src/main/java/org/apache/flink/streaming/connectors/fs/StringWriter.java
++++ b/flink-connectors/flink-connector-filesystem/src/main/java/org/apache/flink/streaming/connectors/fs/StringWriter.java
+@@ -26,7 +26,6 @@
+ import java.nio.charset.Charset;
+ import java.nio.charset.IllegalCharsetNameException;
+ import java.nio.charset.UnsupportedCharsetException;
+-import java.util.Objects;
+ 
+ /**
+  * A {@link Writer} that uses {@code toString()} on the input elements and writes them to
+@@ -87,29 +86,11 @@ public void write(T element) throws IOException {
+ 	}
+ 
+ 	@Override
+-	public Writer<T> duplicate() {
++	public StringWriter<T> duplicate() {
+ 		return new StringWriter<>(this);
+ 	}
+ 
+-	@Override
+-	public int hashCode() {
+-		return Objects.hash(super.hashCode(), charsetName);
+-	}
+-
+-	@Override
+-	public boolean equals(Object other) {
+-		if (this == other) {
+-			return true;
+-		}
+-		if (other == null) {
+-			return false;
+-		}
+-		if (getClass() != other.getClass()) {
+-			return false;
+-		}
+-		StringWriter<T> writer = (StringWriter<T>) other;
+-		// field comparison
+-		return Objects.equals(charsetName, writer.charsetName)
+-			&& super.equals(other);
++	String getCharsetName() {
++		return charsetName;
+ 	}
+ }

@@ -1,0 +1,21 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,13 +1,15 @@
+-	public static SSLEngineFactory createInternalServerSSLEngineFactory(final Configuration config) throws Exception {
++	public static SSLHandlerFactory createInternalServerSSLEngineFactory(final Configuration config) throws Exception {
+ 		SSLContext sslContext = createInternalSSLContext(config);
+ 		if (sslContext == null) {
+ 			throw new IllegalConfigurationException("SSL is not enabled for internal communication.");
+ 		}
+ 
+-		return new SSLEngineFactory(
++		return new SSLHandlerFactory(
+ 				sslContext,
+ 				getEnabledProtocols(config),
+ 				getEnabledCipherSuites(config),
+ 				false,
+-				true);
++				true,
++				config.getInteger(SecurityOptions.SSL_INTERNAL_HANDSHAKE_TIMEOUT),
++				config.getInteger(SecurityOptions.SSL_INTERNAL_CLOSE_NOTIFY_FLUSH_TIMEOUT));
+ 	}

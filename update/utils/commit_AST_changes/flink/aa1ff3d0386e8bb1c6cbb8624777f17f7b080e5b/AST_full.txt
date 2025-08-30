@@ -1,0 +1,244 @@
+================================================================================
+JAVA FILE COMMIT DIFFERENCE ANALYSIS REPORT
+================================================================================
+Old commit: bc9696086cb7e3d4890de5b526fff397c0a7f1f3
+New commit: aa1ff3d0386e8bb1c6cbb8624777f17f7b080e5b
+Scanned file count: 9
+Files with AST changes: 3
+
+============================================================
+File: nephele/nephele-common/src/main/java/eu/stratosphere/nephele/services/iomanager/RawComparator.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: eu.stratosphere.nephele.services.iomanager
+Class: public interface RawComparator
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 1
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 1
+
+PACKAGE METHODS:
+  [package int compare(byte key1, byte key2, int start1, int start2, int len1, int len2)] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: eu.stratosphere.nephele.services.iomanager
+Class: public interface RawComparator
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 1
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 1
+
+PACKAGE METHODS:
+  [package int compare(byte key1, byte key2, int start1, int start2)] [ADD]
+
+
+============================================================
+File: pact/pact-runtime/src/main/java/eu/stratosphere/pact/runtime/sort/BufferSortableGuaranteed.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 14 members
+  Deleted[DELETE]: 16 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: eu.stratosphere.pact.runtime.sort
+Class: public final class BufferSortableGuaranteed extends MemoryBacked implements IndexedSortable
+
+OVERVIEW:
+  Total Fields: 18
+  Total Constructors: 1
+  Total Methods: 17
+    - Public: 12
+    - Private: 4
+    - Protected: 1
+    - Package: 0
+
+FIELDS:
+  protected int position [DELETE]
+  private HeapStackDataOutputView outputView
+  private final MemoryIOWrapper memoryWrapper
+  private final RawComparator comparator
+  private final SerializationFactory keySerialization
+  private final SerializationFactory valSerialization
+  private final Serializer keySerializer
+  private final Serializer valSerializer
+  private final Deserializer keyDeserializer
+  private final Deserializer valDeserializer
+  private static final int KEY_LEN [DELETE]
+  private static final int VAL_LEN [DELETE]
+  private static final int KEY_START [DELETE]
+  private static final int VAL_START [DELETE]
+  private static final int INDEX_ENTRY_SIZE [DELETE]
+  private static final int OFFSET_ENTRY_SIZE [DELETE]
+  private static final int STACK_ENTRY_SIZE
+  private int pairsCount
+
+CONSTRUCTORS:
+  [public BufferSortableGuaranteed(MemorySegment memory, RawComparator comparator, SerializationFactory keySerialization, SerializationFactory valSerialization)]
+
+PUBLIC METHODS:
+  [public boolean bind(MemorySegment memory)]
+  [public void reset()]
+  [public int getPosition()]
+  [public K getKey(int position)] [DELETE]
+  [public V getValue(int position)] [DELETE]
+  [public boolean write(Pair pair)] [DELETE]
+  [public void writeToChannel(Writer writer)]
+  [public void writeToChannel(Writer writer, int start, int num)]
+  [public int compare(int i, int j)]
+  [public void swap(int i, int j)]
+  [public int size()]
+  [public Iterator getIterator()] [DELETE]
+
+PROTECTED METHODS:
+  [protected boolean isEmpty()] [DELETE]
+
+PRIVATE METHODS:
+  [private final int readIndexKeyAbs(int absPosition)] [DELETE]
+  [private final int readIndexValueAbs(int absPosition)] [DELETE]
+  [private final void writeOffset(int position, int offset)] [DELETE]
+  [private final int readOffset(int position)] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: eu.stratosphere.pact.runtime.sort
+Class: public final class BufferSortableGuaranteed extends MemoryBacked implements IndexedSortable
+
+OVERVIEW:
+  Total Fields: 15
+  Total Constructors: 1
+  Total Methods: 18
+    - Public: 15
+    - Private: 3
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private static final int OFFSET_LEN [ADD]
+  private static final int OFFSET_POSITION_LEN [ADD]
+  private static final int STACK_ENTRY_SIZE
+  private final MemoryIOWrapper memoryWrapper
+  private final RawComparator comparator
+  private final SerializationFactory keySerialization
+  private final SerializationFactory valSerialization
+  private final Serializer keySerializer
+  private final Serializer valSerializer
+  private final Deserializer keyDeserializer
+  private final Deserializer valDeserializer
+  private HeapStackDataOutputView outputView
+  private RandomAccessView randomAccessView [ADD]
+  private int position [ADD]
+  private int pairsCount
+
+CONSTRUCTORS:
+  [public BufferSortableGuaranteed(MemorySegment memory, RawComparator comparator, SerializationFactory keySerialization, SerializationFactory valSerialization)]
+
+PUBLIC METHODS:
+  [public boolean bind(MemorySegment memory)]
+  [public void reset()]
+  [public boolean isEmpty()] [ADD]
+  [public int getPosition()]
+  [public int getCapacity()] [ADD]
+  [public int getOccupancy()] [ADD]
+  [public void getKey(K target, int logicalPosition)] [ADD]
+  [public void getKeyValuePair(KeyValuePair target, int logicalPosition)] [ADD]
+  [public boolean write(KeyValuePair pair)] [ADD]
+  [public void writeToChannel(Writer writer)]
+  [public void writeToChannel(Writer writer, int start, int num)]
+  [public int compare(int i, int j)]
+  [public void swap(int i, int j)]
+  [public int size()]
+  [public final Iterator getIterator()] [ADD]
+
+PRIVATE METHODS:
+  [private final int readPairOffset(int physicalOffsetPosition)] [ADD]
+  [private final void writeOffsetPosition(int logicalPosition, int offset)] [ADD]
+  [private final int readOffsetPosition(int logicalPosition)] [ADD]
+
+
+============================================================
+File: pact/pact-runtime/src/main/java/eu/stratosphere/pact/runtime/sort/DeserializerComparator.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: eu.stratosphere.pact.runtime.sort
+Class: public final class DeserializerComparator implements RawComparator
+
+OVERVIEW:
+  Total Fields: 5
+  Total Constructors: 1
+  Total Methods: 1
+    - Public: 1
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final DataInputBuffer buffer
+  private final Deserializer deserializer
+  private final Comparator comparator
+  private T key1
+  private T key2
+
+CONSTRUCTORS:
+  [public DeserializerComparator(Deserializer deserializer, Comparator comparator)]
+
+PUBLIC METHODS:
+  [public int compare(byte keyBytes1, byte keyBytes2, int startKey1, int startKey2, int lenKey1, int lenKey2)] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: eu.stratosphere.pact.runtime.sort
+Class: public final class DeserializerComparator implements RawComparator
+
+OVERVIEW:
+  Total Fields: 5
+  Total Constructors: 1
+  Total Methods: 1
+    - Public: 1
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final DataInputBuffer buffer
+  private final Deserializer deserializer
+  private final Comparator comparator
+  private T key1
+  private T key2
+
+CONSTRUCTORS:
+  [public DeserializerComparator(Deserializer deserializer, Comparator comparator)]
+
+PUBLIC METHODS:
+  [public int compare(byte keyBytes1, byte keyBytes2, int startKey1, int startKey2)] [ADD]
+

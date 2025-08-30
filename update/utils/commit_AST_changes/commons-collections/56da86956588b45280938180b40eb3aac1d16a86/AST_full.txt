@@ -1,0 +1,594 @@
+================================================================================
+JAVA FILE COMMIT DIFFERENCE ANALYSIS REPORT
+================================================================================
+Old commit: bd8e9506b3b85bd9263da88e45b6ad05d022e9fa
+New commit: 56da86956588b45280938180b40eb3aac1d16a86
+Scanned file count: 10
+Files with AST changes: 6
+
+============================================================
+File: src/main/java/org/apache/commons/collections4/bloomfilter/BloomFilter.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.collections4.bloomfilter
+Class: public interface BloomFilter extends IndexProducer, BitMapProducer
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 0
+  Total Methods: 19
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 19
+
+FIELDS:
+  package int SPARSE
+
+PACKAGE METHODS:
+  [package int cardinality()]
+  [package int characteristics()]
+  [package void clear()]
+  [package default boolean contains(BitMapProducer bitMapProducer)]
+  [package default boolean contains(BloomFilter other)]
+  [package default boolean contains(Hasher hasher)]
+  [package boolean contains(IndexProducer indexProducer)]
+  [package BloomFilter copy()] [DELETE]
+  [package default int estimateIntersection(BloomFilter other)]
+  [package default int estimateN()]
+  [package default int estimateUnion(BloomFilter other)]
+  [package Shape getShape()]
+  [package default boolean isEmpty()]
+  [package default boolean isFull()]
+  [package boolean merge(BitMapProducer bitMapProducer)]
+  [package default boolean merge(BloomFilter other)]
+  [package default boolean merge(Hasher hasher)]
+  [package boolean merge(IndexProducer indexProducer)]
+  [package default IndexProducer uniqueIndices()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.collections4.bloomfilter
+Class: public interface BloomFilter extends IndexProducer, BitMapProducer
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 0
+  Total Methods: 19
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 19
+
+FIELDS:
+  package int SPARSE
+
+PACKAGE METHODS:
+  [package int cardinality()]
+  [package int characteristics()]
+  [package void clear()]
+  [package default boolean contains(BitMapProducer bitMapProducer)]
+  [package default boolean contains(BloomFilter other)]
+  [package default boolean contains(Hasher hasher)]
+  [package boolean contains(IndexProducer indexProducer)]
+  [package T copy()] [ADD]
+  [package default int estimateIntersection(BloomFilter other)]
+  [package default int estimateN()]
+  [package default int estimateUnion(BloomFilter other)]
+  [package Shape getShape()]
+  [package default boolean isEmpty()]
+  [package default boolean isFull()]
+  [package boolean merge(BitMapProducer bitMapProducer)]
+  [package default boolean merge(BloomFilter other)]
+  [package default boolean merge(Hasher hasher)]
+  [package boolean merge(IndexProducer indexProducer)]
+  [package default IndexProducer uniqueIndices()]
+
+
+============================================================
+File: src/main/java/org/apache/commons/collections4/bloomfilter/LayerManager.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 4 members
+  Deleted[DELETE]: 2 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.collections4.bloomfilter
+Class: public class LayerManager implements BloomFilterProducer
+
+OVERVIEW:
+  Total Fields: 4
+  Total Constructors: 1
+  Total Methods: 10
+    - Public: 7
+    - Private: 1
+    - Protected: 0
+    - Package: 2
+
+FIELDS:
+  private final LinkedList filters
+  private final Consumer filterCleanup
+  private final Predicate extendCheck
+  private final Supplier filterSupplier
+
+CONSTRUCTORS:
+  [private LayerManager(Supplier filterSupplier, Predicate extendCheck, Consumer filterCleanup, boolean initialize)]
+
+PUBLIC METHODS:
+  [public static Builder builder()]
+  [public final void clear()]
+  [public LayerManager copy()]
+  [public boolean forEachBloomFilter(Predicate bloomFilterPredicate)]
+  [public final BloomFilter get(int depth)] [DELETE]
+  [public final int getDepth()]
+  [public final BloomFilter getTarget()] [DELETE]
+
+PACKAGE METHODS:
+  [package void next()]
+  [package void cleanup()]
+
+PRIVATE METHODS:
+  [private void addFilter()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.collections4.bloomfilter
+Class: public class LayerManager implements BloomFilterProducer
+
+OVERVIEW:
+  Total Fields: 4
+  Total Constructors: 1
+  Total Methods: 12
+    - Public: 9
+    - Private: 1
+    - Protected: 0
+    - Package: 2
+
+FIELDS:
+  private final LinkedList filters
+  private final Consumer filterCleanup
+  private final Predicate extendCheck
+  private final Supplier filterSupplier
+
+CONSTRUCTORS:
+  [private LayerManager(Supplier filterSupplier, Predicate extendCheck, Consumer filterCleanup, boolean initialize)]
+
+PUBLIC METHODS:
+  [public static Builder builder()]
+  [public final void clear()]
+  [public LayerManager copy()]
+  [public boolean forEachBloomFilter(Predicate bloomFilterPredicate)]
+  [public final T get(int depth)] [ADD]
+  [public final int getDepth()]
+  [public final T first()] [ADD]
+  [public final T last()] [ADD]
+  [public final T getTarget()] [ADD]
+
+PACKAGE METHODS:
+  [package void next()]
+  [package void cleanup()]
+
+PRIVATE METHODS:
+  [private void addFilter()]
+
+
+============================================================
+File: src/main/java/org/apache/commons/collections4/bloomfilter/LayeredBloomFilter.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 3 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.collections4.bloomfilter
+Class: public class LayeredBloomFilter implements BloomFilter, BloomFilterProducer
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 1
+  Total Methods: 32
+    - Public: 29
+    - Private: 3
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final Shape shape
+  private LayerManager layerManager [DELETE]
+
+CONSTRUCTORS:
+  [public LayeredBloomFilter(Shape shape, LayerManager layerManager)]
+
+PUBLIC METHODS:
+  [public static LayeredBloomFilter fixed(Shape shape, int maxDepth)] [DELETE]
+  [public int cardinality()]
+  [public int characteristics()]
+  [public final void clear()]
+  [public boolean contains(BitMapProducer bitMapProducer)]
+  [public boolean contains(BloomFilter other)]
+  [public boolean contains(BloomFilterProducer producer)]
+  [public boolean contains(Hasher hasher)]
+  [public boolean contains(IndexProducer indexProducer)]
+  [public LayeredBloomFilter copy()]
+  [public int estimateN()]
+  [public int estimateUnion(BloomFilter other)]
+  [public int find(BitMapProducer bitMapProducer)]
+  [public int find(BloomFilter bf)]
+  [public int find(Hasher hasher)]
+  [public int find(IndexProducer indexProducer)]
+  [public BloomFilter flatten()]
+  [public boolean forEachBitMap(LongPredicate predicate)]
+  [public final boolean forEachBloomFilter(Predicate bloomFilterPredicate)]
+  [public boolean forEachIndex(IntPredicate predicate)]
+  [public BloomFilter get(int depth)] [DELETE]
+  [public final int getDepth()]
+  [public final Shape getShape()]
+  [public boolean isEmpty()]
+  [public boolean merge(BitMapProducer bitMapProducer)]
+  [public boolean merge(BloomFilter bf)]
+  [public boolean merge(IndexProducer indexProducer)]
+  [public void next()]
+  [public void cleanup()]
+
+PRIVATE METHODS:
+  [private BloomFilter createFilter(BitMapProducer bitMapProducer)]
+  [private BloomFilter createFilter(Hasher hasher)]
+  [private BloomFilter createFilter(IndexProducer indexProducer)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.collections4.bloomfilter
+Class: public class LayeredBloomFilter implements BloomFilter, BloomFilterProducer
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 1
+  Total Methods: 31
+    - Public: 28
+    - Private: 3
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final Shape shape
+  private final LayerManager layerManager [ADD]
+
+CONSTRUCTORS:
+  [public LayeredBloomFilter(Shape shape, LayerManager layerManager)]
+
+PUBLIC METHODS:
+  [public int cardinality()]
+  [public int characteristics()]
+  [public final void clear()]
+  [public boolean contains(BitMapProducer bitMapProducer)]
+  [public boolean contains(BloomFilter other)]
+  [public boolean contains(BloomFilterProducer producer)]
+  [public boolean contains(Hasher hasher)]
+  [public boolean contains(IndexProducer indexProducer)]
+  [public LayeredBloomFilter copy()]
+  [public int estimateN()]
+  [public int estimateUnion(BloomFilter other)]
+  [public int find(BitMapProducer bitMapProducer)]
+  [public int find(BloomFilter bf)]
+  [public int find(Hasher hasher)]
+  [public int find(IndexProducer indexProducer)]
+  [public BloomFilter flatten()]
+  [public boolean forEachBitMap(LongPredicate predicate)]
+  [public final boolean forEachBloomFilter(Predicate bloomFilterPredicate)]
+  [public boolean forEachIndex(IntPredicate predicate)]
+  [public T get(int depth)] [ADD]
+  [public final int getDepth()]
+  [public final Shape getShape()]
+  [public boolean isEmpty()]
+  [public boolean merge(BitMapProducer bitMapProducer)]
+  [public boolean merge(BloomFilter bf)]
+  [public boolean merge(IndexProducer indexProducer)]
+  [public void next()]
+  [public void cleanup()]
+
+PRIVATE METHODS:
+  [private BloomFilter createFilter(BitMapProducer bitMapProducer)]
+  [private BloomFilter createFilter(Hasher hasher)]
+  [private BloomFilter createFilter(IndexProducer indexProducer)]
+
+
+============================================================
+File: src/main/java/org/apache/commons/collections4/bloomfilter/WrappedBloomFilter.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 2 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.collections4.bloomfilter
+Class: public abstract class WrappedBloomFilter implements BloomFilter
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 1
+  Total Methods: 22
+    - Public: 22
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  package final BloomFilter wrapped [DELETE]
+
+CONSTRUCTORS:
+  [public WrappedBloomFilter(BloomFilter bf)]
+
+PUBLIC METHODS:
+  [public long asBitMapArray()]
+  [public int asIndexArray()]
+  [public int cardinality()]
+  [public int characteristics()]
+  [public void clear()]
+  [public boolean contains(BitMapProducer bitMapProducer)]
+  [public boolean contains(BloomFilter other)]
+  [public boolean contains(Hasher hasher)]
+  [public boolean contains(IndexProducer indexProducer)]
+  [public BloomFilter copy()] [DELETE]
+  [public int estimateIntersection(BloomFilter other)]
+  [public int estimateN()]
+  [public int estimateUnion(BloomFilter other)]
+  [public boolean forEachBitMap(LongPredicate predicate)]
+  [public boolean forEachBitMapPair(BitMapProducer other, LongBiPredicate func)]
+  [public boolean forEachIndex(IntPredicate predicate)]
+  [public Shape getShape()]
+  [public boolean isFull()]
+  [public boolean merge(BitMapProducer bitMapProducer)]
+  [public boolean merge(BloomFilter other)]
+  [public boolean merge(Hasher hasher)]
+  [public boolean merge(IndexProducer indexProducer)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.collections4.bloomfilter
+Class: public abstract class WrappedBloomFilter implements BloomFilter
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 1
+  Total Methods: 22
+    - Public: 21
+    - Private: 0
+    - Protected: 1
+    - Package: 0
+
+FIELDS:
+  private final BloomFilter wrapped [ADD]
+
+CONSTRUCTORS:
+  [public WrappedBloomFilter(BloomFilter bf)]
+
+PUBLIC METHODS:
+  [public long asBitMapArray()]
+  [public int asIndexArray()]
+  [public int cardinality()]
+  [public int characteristics()]
+  [public void clear()]
+  [public boolean contains(BitMapProducer bitMapProducer)]
+  [public boolean contains(BloomFilter other)]
+  [public boolean contains(Hasher hasher)]
+  [public boolean contains(IndexProducer indexProducer)]
+  [public int estimateIntersection(BloomFilter other)]
+  [public int estimateN()]
+  [public int estimateUnion(BloomFilter other)]
+  [public boolean forEachBitMap(LongPredicate predicate)]
+  [public boolean forEachBitMapPair(BitMapProducer other, LongBiPredicate func)]
+  [public boolean forEachIndex(IntPredicate predicate)]
+  [public Shape getShape()]
+  [public boolean isFull()]
+  [public boolean merge(BitMapProducer bitMapProducer)]
+  [public boolean merge(BloomFilter other)]
+  [public boolean merge(Hasher hasher)]
+  [public boolean merge(IndexProducer indexProducer)]
+
+PROTECTED METHODS:
+  [protected BloomFilter getWrapped()] [ADD]
+
+
+============================================================
+File: src/test/java/org/apache/commons/collections4/bloomfilter/LayerManagerTest.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.collections4.bloomfilter
+Class: public class LayerManagerTest
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 0
+  Total Methods: 17
+    - Public: 16
+    - Private: 1
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private Shape shape [DELETE]
+
+PUBLIC METHODS:
+  [public void testAdvanceOnCount(int breakAt)]
+  [public void testAdvanceOnCountInvalidArguments()]
+  [public void testAdvanceOnPopulated()]
+  [public void testAdvanceOnSaturation()]
+  [public void testBuilder()]
+  [public void testClear()]
+  [public void testCopy()]
+  [public void testForEachBloomFilter()]
+  [public void testGet()]
+  [public void testNeverAdvance()]
+  [public void testNextAndGetDepth()]
+  [public void testNoCleanup()]
+  [public void testOnMaxSize(int maxSize)]
+  [public void testOnMaxSizeIllegalValues()]
+  [public void testRemoveEmptyTarget()]
+  [public void testTarget()]
+
+PRIVATE METHODS:
+  [private LayerManager testingBuilder()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.collections4.bloomfilter
+Class: public class LayerManagerTest
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 0
+  Total Methods: 17
+    - Public: 16
+    - Private: 1
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final Shape shape [ADD]
+
+PUBLIC METHODS:
+  [public void testAdvanceOnCount(int breakAt)]
+  [public void testAdvanceOnCountInvalidArguments()]
+  [public void testAdvanceOnPopulated()]
+  [public void testAdvanceOnSaturation()]
+  [public void testBuilder()]
+  [public void testClear()]
+  [public void testCopy()]
+  [public void testForEachBloomFilter()]
+  [public void testGet()]
+  [public void testNeverAdvance()]
+  [public void testNextAndGetDepth()]
+  [public void testNoCleanup()]
+  [public void testOnMaxSize(int maxSize)]
+  [public void testOnMaxSizeIllegalValues()]
+  [public void testRemoveEmptyTarget()]
+  [public void testTarget()]
+
+PRIVATE METHODS:
+  [private LayerManager testingBuilder()]
+
+
+============================================================
+File: src/test/java/org/apache/commons/collections4/bloomfilter/LayeredBloomFilterTest.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 4 members
+  Deleted[DELETE]: 2 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.collections4.bloomfilter
+Class: public class LayeredBloomFilterTest extends AbstractBloomFilterTest
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 0
+  Total Methods: 16
+    - Public: 10
+    - Private: 1
+    - Protected: 4
+    - Package: 1
+
+FIELDS:
+  private static List dbgInstrument [DELETE]
+  private Predicate dbg [DELETE]
+
+PUBLIC METHODS:
+  [public void testCardinalityAndIsEmpty()]
+  [public final void testEstimateUnionCrossTypes()]
+  [public void testExpiration()]
+  [public void testFindBitMapProducer()]
+  [public void testFindBloomFilter()]
+  [public void testFindIndexProducer()]
+  [public final void testGetLayer()]
+  [public void testMultipleFilters()]
+  [public final void testNext()]
+  [public void testCleanup()]
+
+PROTECTED METHODS:
+  [protected LayeredBloomFilter createEmptyFilter(Shape shape)]
+  [protected BloomFilter makeFilter(Hasher h)]
+  [protected BloomFilter makeFilter(IndexProducer p)]
+  [protected BloomFilter makeFilter(int values)]
+
+PACKAGE METHODS:
+  [package static LayeredBloomFilter createTimedLayeredFilter(Shape shape, long duration, TimeUnit dUnit, long quanta, TimeUnit qUnit)]
+
+PRIVATE METHODS:
+  [private LayeredBloomFilter setupFindTest()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.apache.commons.collections4.bloomfilter
+Class: public class LayeredBloomFilterTest extends AbstractBloomFilterTest
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 0
+  Total Methods: 18
+    - Public: 12
+    - Private: 1
+    - Protected: 4
+    - Package: 1
+
+FIELDS:
+  private static final List dbgInstrument [ADD]
+  private final Predicate dbg [ADD]
+
+PUBLIC METHODS:
+  [public static LayeredBloomFilter fixed(Shape shape, int maxDepth)] [ADD]
+  [public static LayeredBloomFilter fixed(Shape shape, int maxDepth, Supplier supplier)] [ADD]
+  [public void testCardinalityAndIsEmpty()]
+  [public final void testEstimateUnionCrossTypes()]
+  [public void testExpiration()]
+  [public void testFindBitMapProducer()]
+  [public void testFindBloomFilter()]
+  [public void testFindIndexProducer()]
+  [public final void testGetLayer()]
+  [public void testMultipleFilters()]
+  [public final void testNext()]
+  [public void testCleanup()]
+
+PROTECTED METHODS:
+  [protected LayeredBloomFilter createEmptyFilter(Shape shape)]
+  [protected BloomFilter makeFilter(Hasher h)]
+  [protected BloomFilter makeFilter(IndexProducer p)]
+  [protected BloomFilter makeFilter(int values)]
+
+PACKAGE METHODS:
+  [package static LayeredBloomFilter createTimedLayeredFilter(Shape shape, long duration, TimeUnit dUnit, long quanta, TimeUnit qUnit)]
+
+PRIVATE METHODS:
+  [private LayeredBloomFilter setupFindTest()]
+

@@ -1,0 +1,28 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,23 +1,16 @@
+-    public String nodeKey(ConfigurationNode node, String parentKey)
++    public <T> String nodeKey(T node, String parentKey, NodeHandler<T> handler)
+     {
+         if (parentKey == null)
+         {
+             // this is the root node
+             return StringUtils.EMPTY;
+         }
+ 
+         else
+         {
+             DefaultConfigurationKey key = new DefaultConfigurationKey(this,
+                     parentKey);
+-            if (node.isAttribute())
+-            {
+-                key.appendAttribute(node.getName());
+-            }
+-            else
+-            {
+-                key.append(node.getName(), true);
+-            }
++                key.append(handler.nodeName(node), true);
+             return key.toString();
+         }
+     }

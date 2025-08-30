@@ -1,0 +1,38 @@
+diff --git a/server/mailet/mailets/src/main/java/org/apache/james/transport/mailets/remote/delivery/DelaysAndMaxRetry.java b/server/mailet/mailets/src/main/java/org/apache/james/transport/mailets/remote/delivery/DelaysAndMaxRetry.java
+index 7936f3d04ad..8279b580581 100644
+--- a/server/mailet/mailets/src/main/java/org/apache/james/transport/mailets/remote/delivery/DelaysAndMaxRetry.java
++++ b/server/mailet/mailets/src/main/java/org/apache/james/transport/mailets/remote/delivery/DelaysAndMaxRetry.java
+@@ -19,6 +19,7 @@
+ 
+ package org.apache.james.transport.mailets.remote.delivery;
+ 
++import java.time.Duration;
+ import java.util.List;
+ 
+ import javax.mail.MessagingException;
+@@ -63,12 +64,12 @@ private static DelaysAndMaxRetry getDelaysAndMaxRetry(int intendedMaxRetries, in
+     private static DelaysAndMaxRetry addExtraAttemptToLastDelay(int intendedMaxRetries, int extra, List<Delay> delayTimesList) throws MessagingException {
+         if (delayTimesList.size() != 0) {
+             Delay lastDelay = delayTimesList.get(delayTimesList.size() - 1);
+-            LOGGER.warn("Delay of {} msecs is now attempted: {} times", lastDelay.getDelayTimeInMs(), lastDelay.getAttempts());
++            LOGGER.warn("Delay of {} msecs is now attempted: {} times", lastDelay.getDelayTime(), lastDelay.getAttempts());
+             return new DelaysAndMaxRetry(intendedMaxRetries,
+                 ImmutableList.copyOf(
+                     Iterables.concat(
+                         Iterables.limit(delayTimesList, delayTimesList.size() - 1),
+-                        ImmutableList.of(new Delay(lastDelay.getAttempts() + extra, lastDelay.getDelayTimeInMs())))));
++                        ImmutableList.of(new Delay(lastDelay.getAttempts() + extra, lastDelay.getDelayTime())))));
+         } else {
+             throw new MessagingException("No delaytimes, cannot continue");
+         }
+@@ -135,8 +136,8 @@ public int getMaxRetries() {
+      * @param list the list to expand
+      * @return the expanded list
+      */
+-    public List<Long> getExpandedDelays() {
+-        ImmutableList.Builder<Long> builder = ImmutableList.builder();
++    public ImmutableList<Duration> getExpandedDelays() {
++        ImmutableList.Builder<Duration> builder = ImmutableList.builder();
+         for (Delay delay: delays) {
+             builder.addAll(delay.getExpendendDelays());
+         }

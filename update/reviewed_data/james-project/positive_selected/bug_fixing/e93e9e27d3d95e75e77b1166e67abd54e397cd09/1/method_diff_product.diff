@@ -1,0 +1,16 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,9 +1,8 @@
+-    public CompletableFuture<Optional<BlobId>> save(byte[] data) {
+-        if (data == null) {
+-            return CompletableFuture.completedFuture(Optional.empty());
+-        }
++    public CompletableFuture<BlobId> save(byte[] data) {
++        Preconditions.checkNotNull(data);
++
+         BlobId blobId = BlobId.forPayload(data);
+         return saveBlobParts(data, blobId)
+             .thenCompose(numberOfChunk-> saveBlobPartsReferences(blobId, numberOfChunk))
+-            .thenApply(any -> Optional.of(blobId));
++            .thenApply(any -> blobId);
+     }

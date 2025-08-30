@@ -1,0 +1,74 @@
+--- a/old_product.java
++++ b/new_product.java
+@@ -1,59 +1,48 @@
+ 	public boolean acknowledgeTask(
+-			ExecutionAttemptID attemptID,
+-			SerializedValue<StateHandle<?>> state,
+-			long stateSize,
+-			Map<Integer, SerializedValue<StateHandle<?>>> kvState) {
++		ExecutionAttemptID attemptID,
++		ChainedStateHandle<StreamStateHandle> state,
++		List<KeyGroupsStateHandle> keyGroupsState) {
+ 
+ 		synchronized (lock) {
+ 			if (discarded) {
+ 				return false;
+ 			}
+ 			
+ 			ExecutionVertex vertex = notYetAcknowledgedTasks.remove(attemptID);
+ 			if (vertex != null) {
+-				if (state != null || kvState != null) {
++				if (state != null || keyGroupsState != null) {
+ 
+ 					JobVertexID jobVertexID = vertex.getJobvertexId();
+ 
+ 					TaskState taskState;
+ 
+ 					if (taskStates.containsKey(jobVertexID)) {
+ 						taskState = taskStates.get(jobVertexID);
+ 					} else {
+-						taskState = new TaskState(jobVertexID, vertex.getTotalNumberOfParallelSubtasks());
++						taskState = new TaskState(jobVertexID, vertex.getTotalNumberOfParallelSubtasks(), vertex.getMaxParallelism());
+ 						taskStates.put(jobVertexID, taskState);
+ 					}
+ 
+-					long timestamp = System.currentTimeMillis() - checkpointTimestamp;
++					long duration = System.currentTimeMillis() - checkpointTimestamp;
+ 
+ 					if (state != null) {
+ 						taskState.putState(
+ 							vertex.getParallelSubtaskIndex(),
+-							new SubtaskState(
+-								state,
+-								stateSize,
+-								timestamp
+-							)
+-						);
++							new SubtaskState(state, duration));
+ 					}
+ 
+-					if (kvState != null) {
+-						for (Map.Entry<Integer, SerializedValue<StateHandle<?>>> entry : kvState.entrySet()) {
+-							taskState.putKvState(
+-								entry.getKey(),
+-								new KeyGroupState(
+-									entry.getValue(),
+-									0L,
+-									timestamp
+-								));
+-						}
++					// currently a checkpoint can only contain keyed state
++					// for the head operator
++					if (keyGroupsState != null && !keyGroupsState.isEmpty()) {
++						KeyGroupsStateHandle keyGroupsStateHandle = keyGroupsState.get(0);
++						taskState.putKeyedState(vertex.getParallelSubtaskIndex(), keyGroupsStateHandle);
+ 					}
+ 				}
+ 				numAcknowledgedTasks++;
+ 				return true;
+ 			}
+ 			else {
+ 				return false;
+ 			}
+ 		}
+ 	}

@@ -1,0 +1,88 @@
+------------------------------------------------------------
+Block 1: (dependency : eu.stratosphere.nephele.taskmanager.bytebuffered.ByteBufferedChannelManager)
+Path: File: nephele/nephele-server/src/main/java/eu/stratosphere/nephele/taskmanager/bytebuffered/ByteBufferedChannelManager.java
+Content:
+Status: Modified file
+Package: eu.stratosphere.nephele.taskmanager.bytebuffered
+Class: ByteBufferedChannelManager
+
+Changed AST nodes:
+  FIELDS:
+    private static final int DEFAULT_NUMBER_OF_OUTGOING_CONNECTION_THREADS [DELETE]
+    private final Deque emptyWriteBuffers [DELETE]
+    private final boolean isSpillingAllowed [DELETE]
+    private final int maximumQueueLengthForThrottling [DELETE]
+    private final Map outgoingConnections [DELETE]
+    private static final boolean DEFAULT_ALLOW_SPILLING [DELETE]
+    private final Set registeredOutOfWriteBuffersListeners [DELETE]
+    private final NetworkConnectionManager networkConnectionManager [ADD]
+    private static final int DEFAULT_NUMBER_OF_CONNECTION_RETRIES [DELETE]
+    private final int numberOfConnectionRetries [DELETE]
+    private final Map connectionAddresses [DELETE]
+    private final FileBufferManager fileBufferManager [DELETE]
+    private final int numberOfReadBuffers [DELETE]
+    private static final int DEFAULT_NUMBER_OF_WRITE_BUFFERS [DELETE]
+    private final int numberOfWriteBuffers [DELETE]
+    private static final int DEFAULT_NUMBER_OF_INCOMING_CONNECTION_THREADS [DELETE]
+    private static final int DEFAULT_NUMBER_OF_READ_BUFFERS [DELETE]
+    private final int minimumQueueLengthForThrottling [DELETE]
+    private final Map incomingConnections [DELETE]
+    private final List incomingConnectionThreads [DELETE]
+    private final Deque emptyReadBuffers [DELETE]
+    private final BufferProvider bufferProvider [ADD]
+    private final int bufferSizeInBytes [DELETE]
+    private final Map queuedIncomingTransferEnvelopes [DELETE]
+    private static final int DEFAULT_BUFFER_SIZE_IN_BYTES [DELETE]
+    private final List outgoingConnectionThreads [DELETE]
+  CONSTRUCTORS:
+    public ByteBufferedChannelManager(ChannelLookupProtocol channelLookupService, InstanceConnectionInfo localInstanceConnectionInfo, String tmpDir) [DELETE]
+    public ByteBufferedChannelManager(ChannelLookupProtocol channelLookupService, InstanceConnectionInfo localInstanceConnectionInfo) [ADD]
+  METHODS:
+    private IncomingConnectionThread getIncomingConnectionThread() [DELETE]
+    public void unregisterIncomingConnection(IncomingConnectionID incomingConnectionID, ReadableByteChannel readableByteChannel) [DELETE]
+    public void registerOutOfWriterBuffersListener(OutOfByteBuffersListener listener) [DELETE]
+    public BufferProvider getBufferProvider() [ADD]
+    public FileBufferManager getFileBufferManager() [DELETE]
+    private OutgoingConnection createOutgoingConnection(InetSocketAddress connectionAddress) [DELETE]
+    public NetworkConnectionManager getNetworkConnectionManager() [ADD]
+    public void processEnvelope(TransferEnvelope transferEnvelope) [ADD]
+    private OutgoingConnectionThread getOutgoingConnectionThread() [DELETE]
+    public void unregisterOutOfWriterBuffersLister(OutOfByteBuffersListener listener) [DELETE]
+    private InetSocketAddress getPeerConnectionAddress(ChannelID sourceChannelID) [DELETE]
+    package void queueOutgoingTransferEnvelope(TransferEnvelope transferEnvelope) [DELETE]
+    public IncomingConnection registerIncomingConnection(IncomingConnectionID incomingConnectionID, ReadableByteChannel readableByteChannel) [DELETE]
+    public int getNumberOfQueuedOutgoingEnvelopes(ChannelID sourceChannelID) [DELETE]
+    package BufferPairResponse requestEmptyWriteBuffers(BufferPairRequest bufferPairRequest) [DELETE]
+    package BufferPairResponse requestEmptyReadBuffers(BufferPairRequest bufferPairRequest) [DELETE]
+    public void dumpMemoryReadBuffersToDisk() [DELETE]
+    public Buffer requestEmptyReadBuffer(int minimumSizeOfBuffer, ChannelID sourceChannelID) [DELETE]
+    public int getMaximumBufferSize() [DELETE]
+------------------------------------------------------------
+Block 2: (dependency : eu.stratosphere.nephele.taskmanager.bytebuffered.IncomingConnection)
+Path: File: nephele/nephele-server/src/main/java/eu/stratosphere/nephele/taskmanager/bytebuffered/IncomingConnection.java
+Content:
+Status: Modified file
+Package: eu.stratosphere.nephele.taskmanager.bytebuffered
+Class: IncomingConnection
+
+Changed AST nodes:
+  FIELDS:
+    private final NetworkConnectionManager networkConnectionManager [ADD]
+    private final ByteBufferedChannelManager byteBufferedChannelManager [DELETE]
+    private final TransferEnvelopeDispatcher transferEnvelopeDispatcher [ADD]
+  CONSTRUCTORS:
+    public IncomingConnection(IncomingConnectionID incomingConnectionID, NetworkConnectionManager networkConnectionManager, TransferEnvelopeDispatcher transferEnvelopeDispatcher, ReadBufferProvider readBufferProvider, ReadableByteChannel readableByteChannel) [ADD]
+    public IncomingConnection(IncomingConnectionID incomingConnectionID, ByteBufferedChannelManager byteBufferedChannelManager, ReadableByteChannel readableByteChannel) [DELETE]
+------------------------------------------------------------
+Block 3: (dependency : eu.stratosphere.nephele.taskmanager.checkpointing.ChannelCheckpoint)
+Path: File: nephele/nephele-server/src/main/java/eu/stratosphere/nephele/taskmanager/checkpointing/ChannelCheckpoint.java
+Content:
+Status: Modified file
+Package: eu.stratosphere.nephele.taskmanager.checkpointing
+Class: ChannelCheckpoint
+
+Changed AST nodes:
+  METHODS:
+    public synchronized void recover(ByteBufferedChannelManager byteBufferedChannelManager) [DELETE]
+    public synchronized void recover(NetworkConnectionManager networkConnectionManager, FileBufferManager fileBufferManager) [ADD]
+------------------------------------------------------------

@@ -1,0 +1,10 @@
+    public void shouldFindPreviousInOrder() throws Exception {
+        Invocation previous = InvocationsFinder.findPreviousVerifiedInOrder(invocations, context);
+        assertNull(previous);
+        
+        context.markVerified(simpleMethodInvocation);
+        context.markVerified(simpleMethodInvocationTwo);
+        
+        previous = InvocationsFinder.findPreviousVerifiedInOrder(invocations, context);
+        assertSame(simpleMethodInvocationTwo, previous);
+    }

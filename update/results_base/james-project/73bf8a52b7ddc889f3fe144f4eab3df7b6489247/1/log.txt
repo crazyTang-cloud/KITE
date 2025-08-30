@@ -1,0 +1,54 @@
+
+============================================================
+Round 0 - outdated test method
+============================================================
+    void archiveShouldWriteSizeMetadata() throws Exception {
+        testee.archive(ImmutableList.of(MESSAGE_1), new FileOutputStream(destination));
+
+        try (ZipFile zipFile = new ZipFile(destination)) {
+            assertThatZip(zipFile)
+                .containsOnlyEntriesMatching(
+                    hasName(MESSAGE_ID_1.serialize())
+                        .containsExtraFields(new SizeExtraField(SIZE_1)));
+        }
+    }
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+void archiveShouldWriteSizeMetadata() throws Exception {
+    testee.archive(Stream.of(MESSAGE_1), new FileOutputStream(destination));
+
+    try (ZipFile zipFile = new ZipFile(destination)) {
+        assertThatZip(zipFile)
+            .containsOnlyEntriesMatching(
+                hasName(MESSAGE_ID_1.serialize())
+                    .containsExtraFields(new SizeExtraField(SIZE_1)));
+    }
+}
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+1. Identified main change points:
+   - The production function's parameter type for `messages` changed from `List<MailboxMessage>` to `Stream<MailboxMessage>`.
+   - The iteration over messages in the production function now uses `forEach` with a lambda expression instead of a `for` loop.
+
+2. Corresponding test update strategy:
+   - Update the test function to use `Stream.of()` for creating a stream of `MailboxMessage` objects instead of using `ImmutableList.of()`.
+   - Ensure the test function still verifies the correct behavior of the `archive` method by maintaining the original assertions.
+
+3. Specific content description of updates:
+   - Changed the creation of the `messages` parameter from `ImmutableList.of(MESSAGE_1)` to `Stream.of(MESSAGE_1)` to match the updated parameter type in the production function.
+   - Retained the rest of the test function structure, including the assertions, to ensure the test still checks the expected behavior of writing size metadata to the archive.
+============================================================
+
