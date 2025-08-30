@@ -1254,7 +1254,7 @@ if __name__ == "__main__":
 
     GITHUB_TOKENS = [
         os.getenv("GITHUB_TOKEN"),
-        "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",  # 黄
+        os.getenv("GITHUB_TOKEN_HUANG"),  # 黄
     ]
 
 

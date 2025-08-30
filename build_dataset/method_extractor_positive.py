@@ -1692,8 +1692,8 @@ class EnhancedJavalangMethodPairExtractor(JavalangMethodPairExtractor):
 if __name__ == "__main__":
 
     GITHUB_TOKENS = [
-        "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", # 路
-        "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",  # 刘
+        os.getenv("GITHUB_TOKEN_LU"), # 路
+        os.getenv("GITHUB_TOKEN_LIU"),  # 刘
     ]
 
 
