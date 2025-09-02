@@ -3,6 +3,9 @@ import os
 from typing import Dict, List, Set, Tuple, Optional
 from dataclasses import dataclass
 
+from update.main import sample_base_info
+from update.sample_config.sample_base_info import SAMPLE_BASE_INFO
+
 
 @dataclass
 class VariableInfo:
@@ -16,13 +19,14 @@ class FixedJavaLangASTAnalyzer:
     """Fixed version of javalang AST analyzer"""
 
     def __init__(self):
-        self.PROJECT_NAME = "cactoos"
-        self.COMMIT_ID = "90ed098ade4108d70e6067f0bbc583452a5e1105"
-        self.SAMPLE_ID = "1"
+        sample_base_info = SAMPLE_BASE_INFO()
+        self.PROJECT_NAME = sample_base_info.project_name
+        self.COMMIT_ID = sample_base_info.commit_id
+        self.SAMPLE_ID = sample_base_info.sample_id
         self.BASE_DIR = f"D:\\identification_update\\update\\repository\\{self.PROJECT_NAME}"
-        self.TARGET_FILE_PATH = "src/test/java/org/cactoos/list/ImmutableTest.java"
-        self.TARGET_METHOD_NAME = "testToString"
-        self.ERROR_LINES = [468]
+        self.TARGET_FILE_PATH = sample_base_info.test_file_path
+        self.TARGET_METHOD_NAME = sample_base_info.test_method_name
+        self.ERROR_LINES = [468]    #!!!!!!!!!!need to change!!!!!!!!!!!!!!!!!!!
         self.OUTPUT_FILE = rf"D:\identification_update\update\processed_data\{self.PROJECT_NAME}\{self.COMMIT_ID}\{self.SAMPLE_ID}\ErrorLineDependency.txt"
 
         self.source_lines = []

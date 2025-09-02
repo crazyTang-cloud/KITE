@@ -1,5 +1,6 @@
 import re
 from typing import List, Dict
+from update.sample_config.sample_base_info import SAMPLE_BASE_INFO
 
 
 def extract_class_dependencies(text: str) -> List[str]:
@@ -107,9 +108,10 @@ def filter_blocks_by_dependencies(text: str, dependency_list: List[str]) -> str:
 def main():
     """主函数"""
     # 配置参数
-    project_name = "cactoos"
-    commit_id = "90ed098ade4108d70e6067f0bbc583452a5e1105"
-    sample_id = "1"
+    sample_base_info = SAMPLE_BASE_INFO()
+    project_name = sample_base_info.project_name
+    commit_id = sample_base_info.commit_id
+    sample_id = sample_base_info.sample_id
 
     # 文件路径
     ast_changes_path = f"./commit_AST_changes/{project_name}/{commit_id}/AST_changes_only.txt"

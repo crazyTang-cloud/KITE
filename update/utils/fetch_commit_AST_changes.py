@@ -5,6 +5,9 @@ from typing import Dict, Any, List, Optional, Set
 from pathlib import Path
 from datetime import datetime
 
+from update.main import sample_base_info
+from update.sample_config.sample_base_info import SAMPLE_BASE_INFO
+
 
 class SimplifiedJavaCommitAnalyzer:
     """Simplified Java commit difference analyzer - Uses only ADD/DELETE markers, maintains text output"""
@@ -814,10 +817,11 @@ def analyze_java_commit_diff_simple(basedir: str, old_commit_id: str, new_commit
 # Usage example
 if __name__ == "__main__":
     # Example usage
-    project_name = "commons-compress"
+    sample_base_info = SAMPLE_BASE_INFO()
+    project_name =  sample_base_info.project_name
     basedir = rf"D:\identification_update\update\repository\{project_name}"
-    old_commit = "d488baff7190700fd8d27be8162b5307000696d8"
-    new_commit = "df1d2a4bb0525244cfeeefe90992f2f96f88f577"
+    old_commit = sample_base_info.parent_commit_id
+    new_commit = sample_base_info.commit_id
 
     # Can specify output directory, or set to None to use current directory
     output_directory =  f"./commit_AST_changes/{project_name}/{new_commit}"  # Or set to None to use current directory

@@ -8,6 +8,7 @@ from utils.environment import Environment
 from utils.diff_generator import generate_function_diff
 from llm.test_updater import TestFunctionUpdater
 from llm.test_updater_v2 import TestFunctionUpdaterV2
+from sample_config.sample_base_info import SAMPLE_BASE_INFO
 
 
 
@@ -15,9 +16,10 @@ SAMPLE_BASE_DIR = "./reviewed_data"
 INFO_BASE_DIR = "./identification_results"
 REPO_BASE_DIR = "./repository"
 LOG_BASE_DIR = "./results"
-project_name = "cactoos"
-commitID = "90ed098ade4108d70e6067f0bbc583452a5e1105"
-sampleID = "1"
+sample_base_info = SAMPLE_BASE_INFO()
+project_name = sample_base_info.project_name
+commitID = sample_base_info.commit_id
+sampleID = sample_base_info.sample_id
 
 if __name__ == "__main__":
     sample = Sample(SAMPLE_BASE_DIR, REPO_BASE_DIR, project_name, commitID, sampleID)

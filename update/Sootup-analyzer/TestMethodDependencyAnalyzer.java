@@ -30,22 +30,22 @@ import java.io.PrintWriter;
 public class TestMethodDependencyAnalyzer {
 
     // ==================== Configuration Parameters ====================
-    private static final String PROJECT_NAME = "cactoos";
-    private static final String COMMIT_ID = "90ed098ade4108d70e6067f0bbc583452a5e1105";
-    private static final String SAMPLE_ID = "1";
+    private static final String PROJECT_NAME = "cactoos";        // !!!!!!!!! all need to be modified !!!!!!!!!
+    private static final String COMMIT_ID = "90ed098ade4108d70e6067f0bbc583452a5e1105";   // !!!!!!!!! all need to be modified !!!!!!!!!
+    private static final String SAMPLE_ID = "1";   // !!!!!!!!! all need to be modified !!!!!!!!!
 
     /** Git repository root directory path */
     private static final String BASE_DIR = String.format("D:\\identification_update\\update\\repository\\%s", PROJECT_NAME);
 
     /** Compiled class files directory */
-    private static final String CLASSES_DIR = "./target/classes";
-    private static final String TEST_CLASSES_DIR = "./target/test-classes";
+    private static final String CLASSES_DIR = "./target/classes";   // !!!!!!!!! all need to be modified !!!!!!!!!
+    private static final String TEST_CLASSES_DIR = "./target/test-classes";   // !!!!!!!!! all need to be modified !!!!!!!!!
 
     /** Target test class path format (slash format) - will be automatically converted to dot format */
-    private static final String TARGET_CLASS_PATH = "org/cactoos/list/ImmutableTest";
+    private static final String TARGET_CLASS_PATH = "org/cactoos/list/ImmutableTest";   // !!!!!!!!! all need to be modified !!!!!!!!!
 
     /** Target test method name */
-    private static final String TARGET_METHOD_NAME = "testToString";
+    private static final String TARGET_METHOD_NAME = "testToString";   // !!!!!!!!! all need to be modified !!!!!!!!!
 
     /** Target test method parameter types */
     private static final String[] TARGET_METHOD_PARAM_TYPES = {};

@@ -12,6 +12,7 @@ from utils.diff_generator import generate_function_diff
 from utils.logger import Logger
 from llm.test_updater import TestFunctionUpdater
 from llm.test_updater_v2 import TestFunctionUpdaterV2
+from sample_config.sample_base_info import SAMPLE_BASE_INFO
 
 
 
@@ -377,10 +378,11 @@ INFO_BASE_DIR = "./identification_results"
 SAMPLE_INFO_BASE_DIR = "./processed_data"
 REPO_BASE_DIR = "./repository"
 LOG_BASE_DIR = "./ablation_results/result_ablation_changes"
-project_name = "commons-lang"
-commitID = "fd54d42f78ae17a96fc005d2fcd080807343aad7"
-testcommitID = "fd54d42f78ae17a96fc005d2fcd080807343aad7"
-sampleID = "1"
+sample_base_info = SAMPLE_BASE_INFO()
+project_name = sample_base_info.project_name
+commitID = sample_base_info.commit_id
+testcommitID = sample_base_info.test_commit_id
+sampleID = sample_base_info.sample_id
 
 if __name__ == "__main__":
     orchestrator = TestUpdateOrchestrator(

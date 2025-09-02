@@ -10,6 +10,7 @@ from utils.diff_generator import generate_function_diff
 from utils.logger import Logger
 from llm.test_updater import TestFunctionUpdater
 from llm.rag_for_reaccept.chroma_retriever import LangChainMethodDiffRetriever
+from sample_config.sample_base_info import SAMPLE_BASE_INFO
 
 
 class BaseTestUpdateOrchestrator:
@@ -391,10 +392,11 @@ INFO_BASE_DIR = "./identification_results"
 ERROR_INFO_BASE_DIR = "./processed_data"
 REPO_BASE_DIR = "./repository"
 LOG_BASE_DIR = "./results_base"
-project_name = "cactoos"
-commitID = "90ed098ade4108d70e6067f0bbc583452a5e1105"
-testcommitID = "90ed098ade4108d70e6067f0bbc583452a5e1105"
-sampleID = "1"
+sample_base_info = SAMPLE_BASE_INFO()
+project_name = sample_base_info.project_name
+commitID = sample_base_info.commit_id
+testcommitID = sample_base_info.test_commit_id
+sampleID = sample_base_info.sample_id
 
 if __name__ == "__main__":
     orchestrator = BaseTestUpdateOrchestrator(

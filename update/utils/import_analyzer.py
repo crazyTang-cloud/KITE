@@ -5,6 +5,9 @@ from typing import Dict, Any, List, Optional, Set
 from pathlib import Path
 from datetime import datetime
 
+from update.main import sample_base_info
+from update.sample_config.sample_base_info import SAMPLE_BASE_INFO
+
 
 class SingleFileJavaImportAnalyzer:
     """Single-file Java commit import difference analyzer - Analyzes import statement changes for specified file"""
@@ -437,13 +440,14 @@ def analyze_single_java_file_import_diff(basedir: str, file_path: str, old_commi
 # Usage example
 if __name__ == "__main__":
     # Example usage
-    project_name = "cactoos"
+    sample_base_info = SAMPLE_BASE_INFO()
+    project_name = sample_base_info.project_name
     basedir = rf"D:\identification_update\update\repository\{project_name}"
-    file_path = "src/test/java/org/cactoos/list/ImmutableTest.java"  # Test path
-    old_commit = "506a5749c7583499a3fca0867cb7c2a7a4f4f64e"  # Old test commit ID
-    new_commit = "90ed098ade4108d70e6067f0bbc583452a5e1105"  # New test commit ID
-    sample_commit = "90ed098ade4108d70e6067f0bbc583452a5e1105" # Sample commit ID for output directory
-    sample_id = "1"
+    file_path = sample_base_info.test_file_path  # Test path
+    old_commit = sample_base_info.parent_test_commit_id  # Old test commit ID
+    new_commit = sample_base_info.test_commit_id  # New test commit ID
+    sample_commit = sample_base_info.commit_id # Sample commit ID for output directory
+    sample_id = sample_base_info.sample_id
 
     # Can specify output directory, or set to None to use current directory
     output_directory = f"./file_import_changes/{project_name}/{sample_commit}/{sample_id}"

@@ -2,6 +2,9 @@ import re
 import os
 from typing import List, Dict, Optional
 
+from update.main import sample_base_info
+from update.sample_config.sample_base_info import SAMPLE_BASE_INFO
+
 
 class DependencyAnalyzer:
     """依赖分析工具类"""
@@ -195,11 +198,12 @@ class FileManager:
 
 
 def main():
-    target_package = "org/cactoos/list"  # 会转换为 org.apache.commons.compress.archivers.cpio
-    target_class = "ImmutableTest"  # 新增：指定要排除的类名
-    project_name = "cactoos"  # 项目名称
-    commit_id = "90ed098ade4108d70e6067f0bbc583452a5e1105"
-    sample_id = "1"
+    sample_base_info = SAMPLE_BASE_INFO()
+    target_package = sample_base_info.test_package  # 会转换为 org.apache.commons.compress.archivers.cpio这样以点分隔的格式
+    target_class = sample_base_info.test_classname  # 新增：指定要排除的类名
+    project_name = sample_base_info.project_name
+    commit_id = sample_base_info.commit_id
+    sample_id = sample_base_info.sample_id
 
     # 文件路径
     ast_changes_path = f"./commit_AST_changes/{project_name}/{commit_id}/AST_changes_only.txt"
