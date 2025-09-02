@@ -238,7 +238,7 @@ class TestUpdateOrchestrator:
             print(error_info)
             print("=" * 50)
 
-            self.logger.write_log(error_info, title="error message")
+            self.logger.write_log(error_info, title="feedback information")
 
         return error_info.strip(), False
 
@@ -290,18 +290,27 @@ class TestUpdateOrchestrator:
             print(error_info)
             print("=" * 50)
 
-            self.logger.write_log(error_info, title="error message")
+            self.logger.write_log(error_info, title="feedback information")
 
         return error_info.strip(), False
 
-    def _perform_refinement(self, error_info):
+    def _perform_refinement(self, error_info, situation_description):
         """Perform refinement based on error information"""
         self.logger.round_increase()
 
-        result = self.updater.continue_refinement(
-            f"The modified test function has triggered the following error message: {error_info}\n"
-            f"Based on this information, please retry updating the test function following the required format. Learn from the error message to ensure the updated test function can pass the test and will not repeat the mistakes that have occurred in the historical conversation records.\n"
-        )
+        if situation_description == "Compilation error":
+            prompt = f"The modified test function encountered compilation errors: {error_info}\n" \
+                     f"Please re-attempt updating the test function according to the feedback compilation errors, ensuring it can pass the test\n"
+        elif situation_description == "Test Runtime failure":
+            prompt = f"The modified test function encountered runtime errors: {error_info}\n" \
+                     f"Please re-attempt updating the test function according to the feedback failure information, ensuring it can pass the test\n"
+        elif situation_description == "Coverage insufficient":
+            prompt = f"The modified test function has insufficient coverage: {error_info}\n" \
+                     f"Please refine the test function better to make coverage score higher, while ensuring it can still pass the test\n"
+        else:
+            exit("Invalid situation feedback ?, exiting program")
+
+        result = self.updater.continue_refinement(prompt)
 
         return result
 
@@ -333,6 +342,17 @@ class TestUpdateOrchestrator:
             if not error_info:
                 print("No error information provided, process ended")
                 return
+            else:
+                situation  = input("\nSelect the situation that best describes the error:\n"
+                         "1. Compilation error\n"
+                         "2. Test Runtime failure\n"
+                         "3. Coverage insufficient\n"
+                         "Please choose a number then press Enter to continue...").strip()
+                if situation in SITUATION_DICT:
+                    situation_description = SITUATION_DICT[situation]
+                    self.logger.write_log(situation_description, title="feedback_catagory")
+                else:
+                    exit("Invalid situation feedback, exiting program")
 
             # Subsequent rounds: manual replacement
             iteration = 2
@@ -341,7 +361,7 @@ class TestUpdateOrchestrator:
                 print(f"\nStarting round {iteration} refinement...")
 
                 # Perform refinement based on error information
-                result = self._perform_refinement(error_info)
+                result = self._perform_refinement(error_info, situation_description)
 
                 # Display update result
                 self._display_update_result(result, iteration)
@@ -355,7 +375,18 @@ class TestUpdateOrchestrator:
 
                 if not error_info:
                     print("No error information provided, process ended")
-                    break
+                    return
+                else:
+                    situation = input("\nSelect the situation that best describes the error:\n"
+                                      "1. Compilation error\n"
+                                      "2. Test Runtime failure\n"
+                                      "3. Coverage insufficient\n"
+                                      "Please choose a number then press Enter to continue...").strip()
+                    if situation in SITUATION_DICT:
+                        situation_description = SITUATION_DICT[situation]
+                        self.logger.write_log(situation_description, title="feedback catagory")
+                    else:
+                        exit("Invalid situation feedback, exiting program")
 
                 iteration += 1
 
@@ -380,7 +411,11 @@ INFO_BASE_DIR = "./identification_results"
 SAMPLE_INFO_BASE_DIR = "./processed_data"
 REPO_BASE_DIR = "./repository"
 LOG_BASE_DIR = "./ablation_results/result_ablation_error"
-
+SITUATION_DICT = {
+    "1": "Compilation error",
+    "2": "Test Runtime failure",
+    "3": "Coverage insufficient"
+}
 sample_base_info = SAMPLE_BASE_INFO()
 project_name = sample_base_info.project_name
 commitID = sample_base_info.commit_id
