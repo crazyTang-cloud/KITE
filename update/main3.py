@@ -43,8 +43,8 @@ class BaseTestUpdateOrchestrator:
             exclude_coordinates=(self.project_name, self.commit_id, self.sample_id)
         )[0]
         print("RAG retrieval completed, selected sample:", result)
-        data_dir = r"D:\identification_update\update\reviewed_data"
-        rag_info_dir = os.path.join(data_dir, result[0], "positive_selected/bug_fixing",result[1], result[2])
+        data_dir = r"D:\identification_update\update\llm\rag_for_reaccept\Reaccept_train"
+        rag_info_dir = os.path.join(data_dir, result[0],result[1], result[2])
         rag_info_production_diff_path = os.path.join(rag_info_dir, "method_diff_product.diff")
         rag_info_old_test_path = os.path.join(rag_info_dir, "old_test.java")
         rag_info_new_test_path = os.path.join(rag_info_dir, "new_test.java")

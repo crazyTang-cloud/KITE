@@ -5,7 +5,7 @@ from typing import List, Tuple, Optional
 
 class LangChainMethodDiffRetriever:
     def __init__(self,
-                 persist_directory: str = r"D:\identification_update\update\llm\rag_for_reaccept\langchain_chroma_db",
+                 persist_directory: str = r"D:\identification_update\update\llm\rag_for_reaccept\chroma_db",
                  openai_api_key: str = None):
         """
         Initialize LangChain-based retriever (using OpenAI embedding)

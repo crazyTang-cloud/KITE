@@ -58,12 +58,32 @@ class LangChainMethodDiffIndexer:
 
     def index_all_samples(self, base_dir: str, batch_size: int = 50):
 
-        project_list = [
-            "biojava", "cactoos", "commons-collections", "commons-compress",
-            "commons-configuration", "commons-lang", "commons-math", "dubbo",
-            "flink", "geode", "httpcomponents-client", "james-project",
-            "kafka", "mockito", "ta4j"
-        ]
+        project_list =  ['accumulo', 'acs-aem-commons', 'activemq-artemis', 'Activiti', 'alluxio',
+                         'AmazeFileManager', 'ambari', 'ambry', 'androidplot', 'apex-core', 'apiman',
+                         'armeria', 'atlasdb', 'atomix', 'audiveris', 'autopsy', 'aws-sdk-java', 'azkaban',
+                         'azure-sdk-for-java', 'ballerina-lang', 'basex', 'bazel', 'beam', 'biojava', 'bisq',
+                         'bitcoinj', 'bonecp', 'BoofCV', 'bookkeeper', 'brave', 'buck', 'Bukkit', 'cache2k',
+                         'cactoos', 'calcite', 'californium', 'camel', 'cas', 'cascading', 'cassandra', 'cdap',
+                         'che', 'checkstyle', 'Chronicle-Engine', 'Chronicle-Map', 'Chronicle-Queue', 'cloudstack',
+                         'cogcomp-nlp', 'commons-collections', 'commons-io', 'commons-lang', 'core', 'CorfuDB',
+                         'couchbase-lite-android', 'crawljax', 'cron-utils', 'cucumber-jvm', 'curator',
+                         'cyclops-integration', 'dataverse', 'datumbox-framework', 'dddlib', 'DependencyCheck',
+                         'disconf', 'drill', 'drools', 'DSpace', 'eclim', 'eclipse.jdt.ls', 'ehcache3', 'EhViewer',
+                         'elassandra', 'elki', 'epublib', 'error-prone', 'ExoPlayer', 'feilong-core', 'ff4j', 'flink',
+                         'floodlight', 'flume', 'flyway', 'focus-android', 'freedomotic', 'fresco', 'gatk', 'genie',
+                         'geode', 'GeoGig', 'geoserver', 'GeoSpark', 'geotools', 'gephi', 'giraph', 'gitblit', 'glassfish',
+                         'graal', 'grakn', 'graylog2-server', 'gridgain', 'grpc-java', 'guacamole-client', 'guava', 'h-store',
+                         'h2o-2', 'h2o-3', 'hapi-fhir', 'hazelcast', 'hbase-indexer', 'hector', 'hibernate-search',
+                         'hibernate-validator', 'hive', 'Hive2Hive', 'hppc', 'htm.java', 'httpcomponents-client',
+                         'HugeCollections-OLD', 'ignite', 'igv', 'imagej', 'incubator-druid', 'incubator-dubbo',
+                         'incubator-heron', 'incubator-pinot', 'influxdb-java', 'isis', 'jacoco', 'janusgraph',
+                         'java-docs-samples', 'java-sdk', 'java-tron', 'javaewah', 'javamelody', 'jclouds', 'jdom',
+                         'jena', 'jenkins', 'jersey', 'jetcd', 'jetty.project', 'jfreechart', 'jib', 'jmeter-plugins',
+                         'jnativehook', 'jolokia', 'JSAT', 'kaa', 'kafka', 'killbill', 'knowledge', 'kylo', 'latke',
+                         'lenskit', 'librec', 'litho', 'logging-log4j2', 'lucene-solr', 'mahout', 'Mapper', 'memcached-session-manager',
+                         'metasfresh', 'metron', 'mina', 'mockito', 'mssql-jdbc', 'mucommander', 'mule', 'mybatis-plus', 'nd4j', 'neo4j',
+                         'netty', 'neuroph', 'ngrinder', 'nifi', 'nomulus', 'nuls', 'nutch', 'nutz', 'objectify', 'okhttp', 'onebusaway-android', 'onos', 'oozie', 'open-liberty', 'opencensus-java', 'opengrok', 'OpenID-Connect-Java-Spring-Server', 'openj9', 'openjdk', 'openmrs-core', 'opennlp', 'OpenTripPlanner', 'oshi', 'osmdroid', 'osmosis', 'pdfbox', 'Peergos', 'pentaho-platform', 'picard', 'pig', 'pinpoint', 'platform_dalvik', 'platform_frameworks_support', 'pmd', 'poi', 'powermock', 'pravega', 'Priam', 'psi-probe', 'pulsar', 'quill', 'realm-java', 'rest.li', 'Resteasy', 'restfb', 'restheart', 'RoaringBitmap', 'robolectric', 'rome', 'rsocket-java', 'RxJava', 'RxNetty', 'sakai', 'SecurityShepherd', 'selenium', 'servo', 'shiro', 'smarthome', 'smile', 'solo', 'speedment', 'sphinx4', 'SpongeAPI', 'Spout', 'spring', 'spring-cloud-sleuth', 'spring-data-jpa', 'spring-data-redis', 'spring-data-solr', 'spring-framework', 'spring-integration', 'spring-security-saml', 'springside4', 'sqoop', 'stag-java', 'storm', 'Strata', 'strimzi-kafka-operator', 'symphony', 'tablesaw', 'teammates', 'teavm', 'Terasology', 'testng', 'threetenbp', 'thumbnailator', 'tika', 'tink', 'tlaplus', 'TLS-Attacker', 'TomP2P', 'twilio-java', 'Universal-G-Code-Sender', 'UniversalMediaServer', 'usergrid', 'vespa', 'voldemort', 'voltdb', 'waffle', 'wicket', 'wildfly', 'XChange', 'xwiki-platform', 'yago3', 'YCSB', 'zipkin', 'zookeeper', 'zxing']
+
 
         documents = []
         total_samples = 0
@@ -72,7 +92,7 @@ class LangChainMethodDiffIndexer:
         print("Starting to traverse all samples...")
 
         for project in project_list:
-            dir_path = os.path.join(base_dir, project, "positive_selected/bug_fixing")
+            dir_path = os.path.join(base_dir, project)
             if not os.path.exists(dir_path):
                 print(f"Directory does not exist: {dir_path}")
                 continue
@@ -295,14 +315,14 @@ class LangChainMethodDiffIndexer:
 
 
 def main():
-    base_dir = r"D:\identification_update\update\reviewed_data"
+    base_dir = r"D:\identification_update\update\llm\rag_for_reaccept\Reaccept_train"
 
     api_key = os.getenv('OPENAI_API_KEY')
     if not api_key:
         api_key = input("Please enter OpenAI API key: ").strip()
 
     indexer = LangChainMethodDiffIndexer(
-        persist_directory=r"D:\identification_update\update\llm\rag_for_reaccept\langchain_chroma_db",
+        persist_directory=r"D:\identification_update\update\llm\rag_for_reaccept\chroma_db",
         openai_api_key=api_key
     )
 

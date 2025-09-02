@@ -6,8 +6,8 @@ import re
 
 @dataclass
 class SAMPLE_BASE_INFO:
-    project_name: str = "geode"
-    commit_id: str = "5eca6f0393c1a05804a4c4b7f97203ee2ec226a2"
+    project_name: str = "ta4j"
+    commit_id: str = "0def98dcb779917965c26384cbbc64835fb9c71a"
     sample_id: str = "1"
     json_path: Optional[Path] = None
     json_data: Optional[Dict[str, Any]] = field(default=None, init=False, repr=False)
