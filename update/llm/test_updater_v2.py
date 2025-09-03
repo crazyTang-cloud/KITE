@@ -7,6 +7,7 @@ import json
 import re
 import logging
 from typing import List, Dict, Any
+import tiktoken
 
 
 class TestUpdateResponse:
@@ -83,6 +84,8 @@ class TestFunctionUpdaterV2:
 
         logging.basicConfig(level=logging.INFO)
         self.logger = logging.getLogger(__name__)
+        self.encoding = tiktoken.encoding_for_model("gpt-4o")
+        self.tokens = 0
 
     def _create_system_message(self) -> str:
         """创建系统消息"""
@@ -254,10 +257,13 @@ Please provide updated test function, focusing on solving current errors while a
 
             # 构建包含历史的消息
             messages = self._build_messages_with_history(current_user_message)
+            input_tokens = self._count_tokens(messages)
 
             # 调用 LLM
             ai_response = self.llm.invoke(messages)
             ai_response_content = ai_response.content
+            output_tokens = len(self.encoding.encode(ai_response_content))
+            self.tokens += input_tokens + output_tokens
 
             # 解析响应
             parsed_response = self.output_parser.parse(ai_response_content)
@@ -279,6 +285,15 @@ Please provide updated test function, focusing on solving current errors while a
                 explanation=f"Error occurred while updating test function: {str(e)}"
             )
 
+    def _count_tokens(self, messages: List) -> int:
+        token_count = 0
+        for message in messages:
+            # 每条消息有一些固定的 token 开销
+            token_count += 4  # 消息格式的固定开销
+            if hasattr(message, 'content'):
+                token_count += len(self.encoding.encode(message.content))
+        return token_count
+
     def continue_refinement(self, refinement_request: str) -> TestUpdateResponse:
         """基于历史进行进一步的优化"""
         try:
@@ -289,13 +304,17 @@ Please provide updated test function, focusing on solving current errors while a
 
             # 构建包含历史的消息
             messages = self._build_messages_with_history(refinement_request)
+            input_tokens = self._count_tokens(messages)
 
             # 调用 LLM
             ai_response = self.llm.invoke(messages)
             ai_response_content = ai_response.content
+            output_tokens = len(self.encoding.encode(ai_response_content))
+            total_tokens = input_tokens + output_tokens
 
             # 解析响应
             parsed_response = self.output_parser.parse(ai_response_content)
+            self.tokens += total_tokens
 
             # 保存到历史
             self.conversation_history.append({
@@ -361,4 +380,8 @@ Please provide updated test function, focusing on solving current errors while a
         if not self.conversation_history:
             return ""
         return self.conversation_history[-1]['parsed_response'].explanation
+
+    def get_total_tokens(self) -> int:
+        """获取累计使用的token数量"""
+        return self.tokens
 

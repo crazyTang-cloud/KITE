@@ -348,6 +348,7 @@ class BaseTestUpdateOrchestrator:
 
             if should_exit:
                 print("User chose to exit")
+                print(f"token consumption summary:{self.updater.get_total_tokens()}")
                 return
 
             if not error_info:
@@ -410,6 +411,7 @@ class BaseTestUpdateOrchestrator:
                 )
 
             print("Test update process completed")
+            print(f"token consumption summary:{self.updater.get_total_tokens()}")
 
 
         except Exception as e:

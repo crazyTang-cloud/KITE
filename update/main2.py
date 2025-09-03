@@ -306,7 +306,7 @@ class TestUpdateOrchestrator:
             prompt = f"The modified test function has insufficient coverage: {error_info}\n" \
                      f"Please refine the test function better to make coverage score higher, while ensuring it can still pass the test\n"
         else:
-            exit("Invalid situation feedback ?, exiting program")
+            exit("Invalid situation feedback?, exiting program")
 
         result = self.updater.continue_refinement(prompt)
 
@@ -335,6 +335,7 @@ class TestUpdateOrchestrator:
 
             if should_exit:
                 print("User chose to exit")
+                print(f"token consumption summary:{self.updater.get_total_tokens()}")
                 return
 
             if not error_info:
@@ -396,6 +397,7 @@ class TestUpdateOrchestrator:
                 )
 
             print("Test update process completed")
+            print(f"token consumption summary:{self.updater.get_total_tokens()}")
 
         except Exception as e:
             print(f"Exception occurred during program execution: {e}")
