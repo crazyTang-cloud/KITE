@@ -54,6 +54,13 @@ if __name__ == "__main__":
     environment.checkout(sample.parent_commit_id)
     _ = input("已还原生产代码变更前的仓库状态，请前往执行测试用例。\n任务1：执行测试函数，检查生产函数变更前的环境\n任务2：对于产生的.class做Sootup依赖分析\n按任意字符+回车继续...")
 
+
+    environment.reset()
+    environment.status()
+    environment.checkout(sample.test_commit_id)
+    _ = input("已还原测试代码变更后的仓库状态，请前往执行测试用例。\n任务1：检查测试函数变更后的环境")
+
+    
     environment.reset()
     environment.status()
     environment.checkout(sample.commit_id)
