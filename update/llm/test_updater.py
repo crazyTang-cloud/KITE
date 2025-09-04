@@ -142,13 +142,30 @@ class TestFunctionUpdater:
 
 Based on the production function changes, please update the test function to ensure it can thoroughly verify the new production function. Note to maintain the original style and structure of the test function, only update necessary parts.
 
-## Here is a useful reference for you to learn how to update the test function. The changes it makes to the test function may serve as inspiration for this case.
+## Here is some useful references for you to learn how to update the test function. The changes it makes to the test function may serve as inspiration for this case.
+Reference 1:
 ### Diff of production function changes:
-{rag_sample_product_diff}
+{rag_sample_product_diff[0]}
 ### Old test function:
-{rag_sample_old_test}
+{rag_sample_old_test[0]}
 ### New test function(after update):
-{rag_sample_new_test}
+{rag_sample_new_test[0]}
+
+Reference 2:
+### Diff of production function changes:
+{rag_sample_product_diff[1]}
+### Old test function:
+{rag_sample_old_test[1]}
+### New test function(after update):
+{rag_sample_new_test[1]}
+
+Reference 3:
+### Diff of production function changes:
+{rag_sample_product_diff[2]}
+### Old test function:
+{rag_sample_old_test[2]}
+### New test function(after update):
+{rag_sample_new_test[2]}
 """
 
         if additional_request:
@@ -174,9 +191,9 @@ Based on the production function changes, please update the test function to ens
     def update_test_function(self,
                              method_diff_product: str,
                              original_test: str,
-                             rag_sample_product_diff: str ,
-                             rag_sample_old_test: str,
-                             rag_sample_new_test: str,
+                             rag_sample_product_diff: List[str] ,
+                             rag_sample_old_test: List[str],
+                             rag_sample_new_test: List[str],
                              additional_request: str = "") -> TestUpdateResponse:
         """进行测试函数更新推理"""
         try:

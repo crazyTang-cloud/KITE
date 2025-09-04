@@ -37,23 +37,35 @@ class BaseTestUpdateOrchestrator:
             openai_api_key=os.getenv('OPENAI_API_KEY')
         )
         print("Starting RAG retrieval...")
-        result = retriever.retrieve_from_content(
+        results = retriever.retrieve_from_content(
             self.sample.method_diff_product,
             n_results=3,
             exclude_coordinates=(self.project_name, self.commit_id, self.sample_id)
-        )[0]
-        print("RAG retrieval completed, selected sample:", result)
+        )
+        print("RAG retrieval completed, samples ranked top:")
+        for result in results:
+            print(result)
+
+        rag_info_production_diffs = []
+        rag_info_old_tests = []
+        rag_info_new_tests = []
         data_dir = r"D:\identification_update\update\llm\rag_for_reaccept\Reaccept_train"
-        rag_info_dir = os.path.join(data_dir, result[0],result[1], result[2])
-        rag_info_production_diff_path = os.path.join(rag_info_dir, "method_diff_product.diff")
-        rag_info_old_test_path = os.path.join(rag_info_dir, "old_test.java")
-        rag_info_new_test_path = os.path.join(rag_info_dir, "new_test.java")
 
-        rag_info_production_diff = open(rag_info_production_diff_path, 'r', encoding='utf-8').read()
-        rag_info_old_test = open(rag_info_old_test_path, 'r', encoding='utf-8').read()
-        rag_info_new_test = open(rag_info_new_test_path, 'r', encoding='utf-8').read()
+        for result in results:
+            rag_info_dir = os.path.join(data_dir, result[0],result[1], result[2])
+            rag_info_production_diff_path = os.path.join(rag_info_dir, "method_diff_product.diff")
+            rag_info_old_test_path = os.path.join(rag_info_dir, "old_test.java")
+            rag_info_new_test_path = os.path.join(rag_info_dir, "new_test.java")
 
-        return rag_info_production_diff, rag_info_old_test, rag_info_new_test
+            rag_info_production_diff = open(rag_info_production_diff_path, 'r', encoding='utf-8').read()
+            rag_info_old_test = open(rag_info_old_test_path, 'r', encoding='utf-8').read()
+            rag_info_new_test = open(rag_info_new_test_path, 'r', encoding='utf-8').read()
+
+            rag_info_production_diffs.append(rag_info_production_diff)
+            rag_info_old_tests.append(rag_info_old_test)
+            rag_info_new_tests.append(rag_info_new_test)
+
+        return rag_info_production_diffs, rag_info_old_tests, rag_info_new_tests
 
     def _initialize_components(self):
         """Initialize all necessary components"""

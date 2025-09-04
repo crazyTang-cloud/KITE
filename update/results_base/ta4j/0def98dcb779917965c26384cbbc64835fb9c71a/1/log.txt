@@ -836,3 +836,338 @@ Round 3 - update summary
 Failed to update in 3 turns, exit
 ============================================================
 
+
+============================================================
+Round 0 - outdated test method
+============================================================
+    public void convertBarSeriesTest() {
+
+        final Function<Number, Num> decimalNumFunction = DecimalNum::valueOf;
+        final Function<Number, Num> doubleNumFunction = DoubleNum::valueOf;
+        final Function<Number, Num> nanNumFunction = NaN::valueOf;
+
+        final List<Bar> bars = new ArrayList<>();
+        time = ZonedDateTime.of(2019, 6, 1, 1, 1, 0, 0, ZoneId.systemDefault());
+        bars.add(new MockBar(time, 1d, 2d, 3d, 4d, 5d, 0d, 7, decimalNumFunction));
+        bars.add(new MockBar(time.plusDays(1), 1d, 1d, 1d, 1d, 1d, 1d, 1, decimalNumFunction));
+        bars.add(new MockBar(time.plusDays(2), 2d, 2d, 2d, 2d, 2d, 2d, 2, decimalNumFunction));
+
+        final BarSeries decimalBarSeries = new BaseBarSeriesBuilder().withBars(bars)
+                .withMaxBarCount(100)
+                .withNumTypeOf(DecimalNum.class)
+                .withName("useDecimalNum")
+                .build();
+
+        // convert barSeries with DecimalNum to barSeries with DoubleNum
+        final BarSeries decimalToDoubleSeries = BarSeriesUtils.convertBarSeries(decimalBarSeries, doubleNumFunction);
+
+        // convert barSeries with DoubleNum to barSeries with DecimalNum
+        final BarSeries doubleToDecimalSeries = BarSeriesUtils.convertBarSeries(decimalToDoubleSeries,
+                decimalNumFunction);
+
+        // convert barSeries with DoubleNum to barSeries with NaNNum
+        final BarSeries doubleToNaNSeries = BarSeriesUtils.convertBarSeries(decimalToDoubleSeries, nanNumFunction);
+
+        assertEquals(decimalBarSeries.getFirstBar().getClosePrice().getClass(), DecimalNum.class);
+        assertEquals(decimalToDoubleSeries.getFirstBar().getClosePrice().getClass(), DoubleNum.class);
+        assertEquals(doubleToDecimalSeries.getFirstBar().getClosePrice().getClass(), DecimalNum.class);
+        assertEquals(doubleToNaNSeries.getFirstBar().getClosePrice().getClass(), NaN.class);
+    }
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+public void convertBarSeriesTest() {
+
+    final Num decimalNum = DecimalNum.valueOf(0);
+    final Num doubleNum = DoubleNum.valueOf(0);
+    final Num nanNum = NaN.valueOf(0);
+
+    final List<Bar> bars = new ArrayList<>();
+    time = ZonedDateTime.of(2019, 6, 1, 1, 1, 0, 0, ZoneId.systemDefault());
+    bars.add(new MockBar(time, 1d, 2d, 3d, 4d, 5d, 0d, 7, decimalNum.function()));
+    bars.add(new MockBar(time.plusDays(1), 1d, 1d, 1d, 1d, 1d, 1d, 1, decimalNum.function()));
+    bars.add(new MockBar(time.plusDays(2), 2d, 2d, 2d, 2d, 2d, 2d, 2, decimalNum.function()));
+
+    final BarSeries decimalBarSeries = new BaseBarSeriesBuilder().withBars(bars)
+            .withMaxBarCount(100)
+            .withNumTypeOf(DecimalNum.class)
+            .withName("useDecimalNum")
+            .build();
+
+    // convert barSeries with DecimalNum to barSeries with DoubleNum
+    final BarSeries decimalToDoubleSeries = BarSeriesUtils.convertBarSeries(decimalBarSeries, doubleNum);
+
+    // convert barSeries with DoubleNum to barSeries with DecimalNum
+    final BarSeries doubleToDecimalSeries = BarSeriesUtils.convertBarSeries(decimalToDoubleSeries, decimalNum);
+
+    // convert barSeries with DoubleNum to barSeries with NaNNum
+    final BarSeries doubleToNaNSeries = BarSeriesUtils.convertBarSeries(decimalToDoubleSeries, nanNum);
+
+    assertEquals(decimalBarSeries.getFirstBar().getClosePrice().getClass(), DecimalNum.class);
+    assertEquals(decimalToDoubleSeries.getFirstBar().getClosePrice().getClass(), DoubleNum.class);
+    assertEquals(doubleToDecimalSeries.getFirstBar().getClosePrice().getClass(), DecimalNum.class);
+    assertEquals(doubleToNaNSeries.getFirstBar().getClosePrice().getClass(), NaN.class);
+}
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+1. Identified main change points:
+   - The production function `convertBarSeries` now takes a `Num` object instead of a `Function<Number, Num>` as the second parameter.
+   - The `Num` object provides the `Function<Number, Num>` through its `function()` method.
+
+2. Corresponding test update strategy:
+   - Replace the direct use of `Function<Number, Num>` with `Num` objects in the test function.
+   - Update the test data and calls to the `convertBarSeries` method to align with the new parameter type.
+   - Ensure that the `Num` objects are used to retrieve the `Function<Number, Num>` where necessary.
+
+3. Specific content description of updates:
+   - Replaced the `Function<Number, Num>` variables (`decimalNumFunction`, `doubleNumFunction`, `nanNumFunction`) with `Num` objects (`decimalNum`, `doubleNum`, `nanNum`).
+   - Updated the `MockBar` creation to use `Num.function()` to retrieve the conversion function.
+   - Updated the calls to `convertBarSeries` to pass `Num` objects directly instead of conversion functions.
+   - Retained the original structure and assertions to ensure the test logic remains consistent with the updated production function.
+============================================================
+
+
+============================================================
+Round 1 - feedback information
+============================================================
+coverage not enough
+============================================================
+
+
+============================================================
+Round 1 - feedback_catagory
+============================================================
+Coverage insufficient
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 2 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 2 - updated test method
+============================================================
+public void convertBarSeriesTest() {
+
+    final Num decimalNum = DecimalNum.valueOf(0);
+    final Num doubleNum = DoubleNum.valueOf(0);
+    final Num nanNum = NaN.valueOf(0);
+
+    final List<Bar> bars = new ArrayList<>();
+    time = ZonedDateTime.of(2019, 6, 1, 1, 1, 0, 0, ZoneId.systemDefault());
+    bars.add(new MockBar(time, 1d, 2d, 3d, 4d, 5d, 0d, 7, decimalNum.function()));
+    bars.add(new MockBar(time.plusDays(1), 1d, 1d, 1d, 1d, 1d, 1d, 1, decimalNum.function()));
+    bars.add(new MockBar(time.plusDays(2), 2d, 2d, 2d, 2d, 2d, 2d, 2, decimalNum.function()));
+
+    final BarSeries decimalBarSeries = new BaseBarSeriesBuilder().withBars(bars)
+            .withMaxBarCount(100)
+            .withNumTypeOf(DecimalNum.class)
+            .withName("useDecimalNum")
+            .build();
+
+    // Test conversion with DecimalNum to DoubleNum
+    final BarSeries decimalToDoubleSeries = BarSeriesUtils.convertBarSeries(decimalBarSeries, doubleNum);
+    assertEquals(decimalToDoubleSeries.getFirstBar().getClosePrice().getClass(), DoubleNum.class);
+    assertEquals(decimalToDoubleSeries.getBarCount(), decimalBarSeries.getBarCount());
+    assertEquals(decimalToDoubleSeries.getName(), decimalBarSeries.getName());
+
+    // Test conversion with DoubleNum to DecimalNum
+    final BarSeries doubleToDecimalSeries = BarSeriesUtils.convertBarSeries(decimalToDoubleSeries, decimalNum);
+    assertEquals(doubleToDecimalSeries.getFirstBar().getClosePrice().getClass(), DecimalNum.class);
+    assertEquals(doubleToDecimalSeries.getBarCount(), decimalToDoubleSeries.getBarCount());
+    assertEquals(doubleToDecimalSeries.getName(), decimalToDoubleSeries.getName());
+
+    // Test conversion with DoubleNum to NaNNum
+    final BarSeries doubleToNaNSeries = BarSeriesUtils.convertBarSeries(decimalToDoubleSeries, nanNum);
+    assertEquals(doubleToNaNSeries.getFirstBar().getClosePrice().getClass(), NaN.class);
+    assertEquals(doubleToNaNSeries.getBarCount(), decimalToDoubleSeries.getBarCount());
+    assertEquals(doubleToNaNSeries.getName(), decimalToDoubleSeries.getName());
+
+    // Test empty BarSeries
+    final BarSeries emptyBarSeries = new BaseBarSeriesBuilder().withBars(new ArrayList<>())
+            .withName("emptySeries")
+            .build();
+    final BarSeries convertedEmptySeries = BarSeriesUtils.convertBarSeries(emptyBarSeries, decimalNum);
+    assertEquals(convertedEmptySeries.getBarCount(), 0);
+    assertEquals(convertedEmptySeries.getName(), "emptySeries");
+
+    // Test BarSeries with maximum bar count
+    decimalBarSeries.setMaximumBarCount(2);
+    final BarSeries limitedBarSeries = BarSeriesUtils.convertBarSeries(decimalBarSeries, doubleNum);
+    assertEquals(limitedBarSeries.getMaximumBarCount(), 2);
+    assertEquals(limitedBarSeries.getBarCount(), 2);
+}
+============================================================
+
+
+============================================================
+Round 2 - explanation of update
+============================================================
+1. Identified main change points:
+   - The production function now uses a `Num` object instead of a `Function<Number, Num>`.
+   - The test function previously lacked coverage for edge cases such as empty `BarSeries` and `BarSeries` with a maximum bar count.
+
+2. Corresponding test update strategy:
+   - Add test cases to cover edge scenarios, such as an empty `BarSeries` and a `BarSeries` with a maximum bar count.
+   - Verify additional properties of the converted `BarSeries`, such as the bar count and name, to ensure comprehensive validation.
+   - Retain the original structure and assertions while expanding the test coverage.
+
+3. Specific content description of updates:
+   - Added assertions to verify the bar count and name of the converted `BarSeries` in all test cases.
+   - Added a test case for an empty `BarSeries` to ensure the function handles it correctly.
+   - Added a test case for a `BarSeries` with a maximum bar count to verify that the maximum bar count is preserved during conversion.
+   - Ensured that all test cases validate the class of the `closePrice` in the converted `BarSeries` to confirm the correct conversion logic.
+============================================================
+
+
+============================================================
+Round 2 - feedback information
+============================================================
+coverage not enough
+============================================================
+
+
+============================================================
+Round 2 - feedback catagory
+============================================================
+Coverage insufficient
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 3 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 3 - updated test method
+============================================================
+public void convertBarSeriesTest() {
+
+    final Num decimalNum = DecimalNum.valueOf(0);
+    final Num doubleNum = DoubleNum.valueOf(0);
+    final Num nanNum = NaN.valueOf(0);
+
+    final List<Bar> bars = new ArrayList<>();
+    time = ZonedDateTime.of(2019, 6, 1, 1, 1, 0, 0, ZoneId.systemDefault());
+    bars.add(new MockBar(time, 1d, 2d, 3d, 4d, 5d, 0d, 7, decimalNum.function()));
+    bars.add(new MockBar(time.plusDays(1), 1d, 1d, 1d, 1d, 1d, 1d, 1, decimalNum.function()));
+    bars.add(new MockBar(time.plusDays(2), 2d, 2d, 2d, 2d, 2d, 2d, 2, decimalNum.function()));
+
+    final BarSeries decimalBarSeries = new BaseBarSeriesBuilder().withBars(bars)
+            .withMaxBarCount(100)
+            .withNumTypeOf(DecimalNum.class)
+            .withName("useDecimalNum")
+            .build();
+
+    // Test conversion with DecimalNum to DoubleNum
+    final BarSeries decimalToDoubleSeries = BarSeriesUtils.convertBarSeries(decimalBarSeries, doubleNum);
+    assertEquals(decimalToDoubleSeries.getFirstBar().getClosePrice().getClass(), DoubleNum.class);
+    assertEquals(decimalToDoubleSeries.getBarCount(), decimalBarSeries.getBarCount());
+    assertEquals(decimalToDoubleSeries.getName(), decimalBarSeries.getName());
+    assertEquals(decimalToDoubleSeries.getMaximumBarCount(), decimalBarSeries.getMaximumBarCount());
+
+    // Test conversion with DoubleNum to DecimalNum
+    final BarSeries doubleToDecimalSeries = BarSeriesUtils.convertBarSeries(decimalToDoubleSeries, decimalNum);
+    assertEquals(doubleToDecimalSeries.getFirstBar().getClosePrice().getClass(), DecimalNum.class);
+    assertEquals(doubleToDecimalSeries.getBarCount(), decimalToDoubleSeries.getBarCount());
+    assertEquals(doubleToDecimalSeries.getName(), decimalToDoubleSeries.getName());
+    assertEquals(doubleToDecimalSeries.getMaximumBarCount(), decimalToDoubleSeries.getMaximumBarCount());
+
+    // Test conversion with DoubleNum to NaNNum
+    final BarSeries doubleToNaNSeries = BarSeriesUtils.convertBarSeries(decimalToDoubleSeries, nanNum);
+    assertEquals(doubleToNaNSeries.getFirstBar().getClosePrice().getClass(), NaN.class);
+    assertEquals(doubleToNaNSeries.getBarCount(), decimalToDoubleSeries.getBarCount());
+    assertEquals(doubleToNaNSeries.getName(), decimalToDoubleSeries.getName());
+    assertEquals(doubleToNaNSeries.getMaximumBarCount(), decimalToDoubleSeries.getMaximumBarCount());
+
+    // Test empty BarSeries
+    final BarSeries emptyBarSeries = new BaseBarSeriesBuilder().withBars(new ArrayList<>())
+            .withName("emptySeries")
+            .build();
+    final BarSeries convertedEmptySeries = BarSeriesUtils.convertBarSeries(emptyBarSeries, decimalNum);
+    assertEquals(convertedEmptySeries.getBarCount(), 0);
+    assertEquals(convertedEmptySeries.getName(), "emptySeries");
+
+    // Test BarSeries with maximum bar count
+    decimalBarSeries.setMaximumBarCount(2);
+    final BarSeries limitedBarSeries = BarSeriesUtils.convertBarSeries(decimalBarSeries, doubleNum);
+    assertEquals(limitedBarSeries.getMaximumBarCount(), 2);
+    assertEquals(limitedBarSeries.getBarCount(), 2);
+
+    // Test BarSeries with null bars
+    final BarSeries nullBarsSeries = new BaseBarSeriesBuilder().withBars(null)
+            .withName("nullBarsSeries")
+            .build();
+    final BarSeries convertedNullBarsSeries = BarSeriesUtils.convertBarSeries(nullBarsSeries, decimalNum);
+    assertEquals(convertedNullBarsSeries.getBarCount(), 0);
+    assertEquals(convertedNullBarsSeries.getName(), "nullBarsSeries");
+
+    // Test BarSeries with a single bar
+    final List<Bar> singleBarList = new ArrayList<>();
+    singleBarList.add(new MockBar(time, 1d, 1d, 1d, 1d, 1d, 1d, 1, decimalNum.function()));
+    final BarSeries singleBarSeries = new BaseBarSeriesBuilder().withBars(singleBarList)
+            .withName("singleBarSeries")
+            .build();
+    final BarSeries convertedSingleBarSeries = BarSeriesUtils.convertBarSeries(singleBarSeries, doubleNum);
+    assertEquals(convertedSingleBarSeries.getBarCount(), 1);
+    assertEquals(convertedSingleBarSeries.getFirstBar().getClosePrice().getClass(), DoubleNum.class);
+    assertEquals(convertedSingleBarSeries.getName(), "singleBarSeries");
+}
+============================================================
+
+
+============================================================
+Round 3 - explanation of update
+============================================================
+1. Identified main change points:
+   - The production function now uses a `Num` object instead of a `Function<Number, Num>`.
+   - The test function previously lacked coverage for edge cases such as null bars, single-bar series, and additional properties like maximum bar count.
+
+2. Corresponding test update strategy:
+   - Add test cases to cover edge scenarios, such as null bars, a single-bar series, and verifying maximum bar count preservation.
+   - Ensure that all test cases validate the class of the `closePrice` in the converted `BarSeries` to confirm the correct conversion logic.
+   - Retain the original structure and assertions while expanding the test coverage.
+
+3. Specific content description of updates:
+   - Added a test case for a `BarSeries` with null bars to ensure the function handles it correctly.
+   - Added a test case for a `BarSeries` with a single bar to verify the conversion logic for minimal data.
+   - Added assertions to verify the maximum bar count is preserved during conversion.
+   - Retained and expanded existing test cases to validate bar count, name, and `closePrice` class for all scenarios.
+============================================================
+
+
+============================================================
+Round 3 - feedback information
+============================================================
+coverage not enough
+============================================================
+
+
+============================================================
+Round 3 - feedback catagory
+============================================================
+Coverage insufficient
+============================================================
+
+
+============================================================
+Round 3 - update summary
+============================================================
+Failed to update in 3 turns, exit
+============================================================
+
