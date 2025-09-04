@@ -340,6 +340,11 @@ Please provide updated test function, focusing on solving current errors while a
             return ""
         return self.conversation_history[-1]['parsed_response'].updated_test_code
 
+    def get_test_code_to_be_covered(self) -> str:
+        if not self.conversation_history:
+            return ""
+        return self.conversation_history[-2]['parsed_response'].updated_test_code
+
     def get_latest_explanation(self) -> str:
         """获取最新的解释"""
         if not self.conversation_history:

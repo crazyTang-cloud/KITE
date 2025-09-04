@@ -122,6 +122,23 @@ class TestUpdateOrchestrator:
         print("Automatic replacement completed!")
         return True
 
+    def _perform_subsequent_replacement(self, result):
+        print("\nStarting automatic test function replacement...")
+
+        original_function = self.updater.get_test_code_to_be_covered()
+        flag = replace_test_function_regex(
+            original_function_text=original_function,
+            updated_function_text=result.updated_test_code,
+            test_file_path=self.sample.test_file_path,
+            repo_root=self.repo_base_dir + "/" + self.project_name
+        )
+        if not flag:
+            print("Test function replacement failed!")
+            return False
+
+        print("Automatic replacement completed!")
+        return True
+
     def _get_multiline_input_with_separator(self, prompt, end_marker="END"):
         """Use specific separator to end multiline input, won't close standard input stream"""
         print(prompt)
@@ -243,7 +260,7 @@ class TestUpdateOrchestrator:
 
     def _get_user_feedback_subsequent_rounds(self, result):
         """Get user feedback for subsequent rounds"""
-        print(f"\nPlease manually copy the test code above and replace it in the test file, then run the test.")
+
         print("The updated test code is displayed above.")
 
         try:
@@ -364,6 +381,16 @@ class TestUpdateOrchestrator:
 
                 # Display update result
                 self._display_update_result(result, iteration)
+
+                try:
+                    _ = input(
+                        "LLM output completed\nPress any character + Enter to execute automatic replacement operation...")
+                except EOFError:
+                    print("Input stream closed, program exiting")
+                    return
+
+                if not self._perform_subsequent_replacement(result):
+                    return
 
                 # Get user feedback (manual mode)
                 error_info, should_exit = self._get_user_feedback_subsequent_rounds(result)

@@ -306,6 +306,11 @@ Reference 3:
             return ""
         return self.conversation_history[-1]['parsed_response'].explanation
 
+    def get_test_code_to_be_covered(self) -> str:
+        if not self.conversation_history:
+            return ""
+        return self.conversation_history[-2]['parsed_response'].updated_test_code
+
     def get_total_tokens(self) -> int:
         """获取累计使用的token数量"""
         return self.tokens
