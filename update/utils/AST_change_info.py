@@ -23,9 +23,9 @@ class ASTChangeAnalysis:
         else:
             self.change_analysis_path = self.sample_path / "dependency_analysis.txt"
         self.change_analysis = self.read_content(self.change_analysis_path)
-        self.imports_analysis_path = Path(rf"{SAMPLE_BASE_INFO.project_base}\update\utils\file_import_changes") / project_name / commit_id / sample_id / "TEST_IMPORT_CHANGES_full.txt"
-        # self.imports_analysis = self.extract_old_version_imports(self.read_content(self.imports_analysis_path))
-        self.imports_analysis = self.read_content(self.imports_analysis_path)
+        # self.imports_analysis_path = Path(rf"{SAMPLE_BASE_INFO.project_base}\update\utils\file_import_changes") / project_name / commit_id / sample_id / "TEST_IMPORT_CHANGES_full.txt"
+        self.imports_analysis = self.extract_old_version_imports(self.read_content(self.imports_analysis_path))
+        # self.imports_analysis = self.read_content(self.imports_analysis_path)
 
     def read_content(self, file_path: Path, encoding='utf-8') -> str:
         try:
