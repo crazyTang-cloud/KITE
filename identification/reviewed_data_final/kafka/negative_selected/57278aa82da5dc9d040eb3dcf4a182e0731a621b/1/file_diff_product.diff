@@ -1,0 +1,67 @@
+diff --git a/streams/src/main/java/org/apache/kafka/streams/processor/internals/StateRestorer.java b/streams/src/main/java/org/apache/kafka/streams/processor/internals/StateRestorer.java
+index 4edd71c6998f2..79bfd1d0f49d7 100644
+--- a/streams/src/main/java/org/apache/kafka/streams/processor/internals/StateRestorer.java
++++ b/streams/src/main/java/org/apache/kafka/streams/processor/internals/StateRestorer.java
+@@ -21,12 +21,15 @@
+ 
+ public class StateRestorer {
+     static final int NO_CHECKPOINT = -1;
+-    private final TopicPartition partition;
+-    private final StateRestoreCallback stateRestoreCallback;
++
+     private final Long checkpoint;
+     private final long offsetLimit;
+     private final boolean persistent;
++    private final TopicPartition partition;
++    private final StateRestoreCallback stateRestoreCallback;
++
+     private long restoredOffset;
++    private long startingOffset;
+ 
+     StateRestorer(final TopicPartition partition,
+                   final StateRestoreCallback stateRestoreCallback,
+@@ -44,15 +47,15 @@ public TopicPartition partition() {
+         return partition;
+     }
+ 
+-    public long checkpoint() {
++    long checkpoint() {
+         return checkpoint == null ? NO_CHECKPOINT : checkpoint;
+     }
+ 
+-    public void restore(final byte[] key, final byte[] value) {
++    void restore(final byte[] key, final byte[] value) {
+         stateRestoreCallback.restore(key, value);
+     }
+ 
+-    public boolean isPersistent() {
++    boolean isPersistent() {
+         return persistent;
+     }
+ 
+@@ -60,6 +63,14 @@ void setRestoredOffset(final long restoredOffset) {
+         this.restoredOffset = Math.min(offsetLimit, restoredOffset);
+     }
+ 
++    void setStartingOffset(final long startingOffset) {
++        this.startingOffset = Math.min(offsetLimit, startingOffset);
++    }
++
++    long startingOffset() {
++        return startingOffset;
++    }
++
+     boolean hasCompleted(final long recordOffset, final long endOffset) {
+         return endOffset == 0 || recordOffset >= readTo(endOffset);
+     }
+@@ -68,6 +79,10 @@ Long restoredOffset() {
+         return restoredOffset;
+     }
+ 
++    long restoredNumRecords() {
++        return restoredOffset - startingOffset;
++    }
++
+     long offsetLimit() {
+         return offsetLimit;
+     }

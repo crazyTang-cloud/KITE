@@ -1,6 +1,15 @@
 from pathlib import Path
 import logging
 import re
+import sys
+
+
+BASE_SEARCH_DIR = str(Path(__file__).resolve().parents[2])
+print(BASE_SEARCH_DIR)
+if BASE_SEARCH_DIR not in sys.path:
+    sys.path.insert(0, BASE_SEARCH_DIR)
+
+from update.sample_config.sample_base_info import SAMPLE_BASE_INFO
 
 logger = logging.getLogger(__name__)
 class ASTChangeAnalysis:
@@ -14,7 +23,7 @@ class ASTChangeAnalysis:
         else:
             self.change_analysis_path = self.sample_path / "dependency_analysis.txt"
         self.change_analysis = self.read_content(self.change_analysis_path)
-        self.imports_analysis_path = Path(r"D:\identification_update\update\utils\file_import_changes") / project_name / commit_id / sample_id / "TEST_IMPORT_CHANGES_full.txt"
+        self.imports_analysis_path = Path(rf"{SAMPLE_BASE_INFO.project_base}\update\utils\file_import_changes") / project_name / commit_id / sample_id / "TEST_IMPORT_CHANGES_full.txt"
         # self.imports_analysis = self.extract_old_version_imports(self.read_content(self.imports_analysis_path))
         self.imports_analysis = self.read_content(self.imports_analysis_path)
 

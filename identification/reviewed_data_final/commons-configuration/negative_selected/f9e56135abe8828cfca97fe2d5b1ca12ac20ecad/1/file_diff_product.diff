@@ -1,0 +1,52 @@
+diff --git a/src/main/java/org/apache/commons/configuration/builder/BasicConfigurationBuilder.java b/src/main/java/org/apache/commons/configuration/builder/BasicConfigurationBuilder.java
+index cd7bcd50ed..95d004d8ad 100644
+--- a/src/main/java/org/apache/commons/configuration/builder/BasicConfigurationBuilder.java
++++ b/src/main/java/org/apache/commons/configuration/builder/BasicConfigurationBuilder.java
+@@ -329,7 +329,7 @@ public synchronized BasicConfigurationBuilder<T> removeConfigurationListener(
+      * @param l the listener to be registered
+      * @return a reference to this builder for method chaining
+      */
+-    public BasicConfigurationBuilder<T> addErrorListener(
++    public synchronized BasicConfigurationBuilder<T> addErrorListener(
+             ConfigurationErrorListener l)
+     {
+         errorListeners.add(l);
+@@ -345,7 +345,7 @@ public BasicConfigurationBuilder<T> addErrorListener(
+      * @param l the listener to be removed
+      * @return a reference to this builder for method chaining
+      */
+-    public BasicConfigurationBuilder<T> removeErrorListener(
++    public synchronized BasicConfigurationBuilder<T> removeErrorListener(
+             ConfigurationErrorListener l)
+     {
+         errorListeners.remove(l);
+@@ -598,6 +598,29 @@ public String getBeanClassName()
+         };
+     }
+ 
++    /**
++     * Copies all {@code ConfigurationListener} and
++     * {@code ConfigurationErrorListener} objects to the specified target
++     * configuration builder. This method is intended to be used by derived
++     * classes which support inheritance of their properties to other builder
++     * objects.
++     *
++     * @param target the target configuration builder (must not be <b>null</b>)
++     * @throws NullPointerException if the target builder is <b>null</b>
++     */
++    protected synchronized void copyEventListeners(
++            BasicConfigurationBuilder<?> target)
++    {
++        for (ConfigurationListener l : configListeners)
++        {
++            target.addConfigurationListener(l);
++        }
++        for (ConfigurationErrorListener l : errorListeners)
++        {
++            target.addErrorListener(l);
++        }
++    }
++
+     /**
+      * Replaces the current map with parameters by a new one.
+      *

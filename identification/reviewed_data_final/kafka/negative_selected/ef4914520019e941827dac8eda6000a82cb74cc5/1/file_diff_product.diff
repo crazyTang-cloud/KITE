@@ -1,0 +1,34 @@
+diff --git a/streams/src/main/java/org/apache/kafka/streams/KafkaStreams.java b/streams/src/main/java/org/apache/kafka/streams/KafkaStreams.java
+index f5eb0a0f997c0..ae4ef34ddbe2f 100644
+--- a/streams/src/main/java/org/apache/kafka/streams/KafkaStreams.java
++++ b/streams/src/main/java/org/apache/kafka/streams/KafkaStreams.java
+@@ -336,7 +336,8 @@ public void setStateListener(final KafkaStreams.StateListener listener) {
+         if (state == State.CREATED) {
+             stateListener = listener;
+         } else {
+-            throw new IllegalStateException("Can only set StateListener in CREATED state.");
++            throw new IllegalStateException("Can only set StateListener in CREATED state. " +
++                    "Current state is: " + state);
+         }
+     }
+ 
+@@ -357,7 +358,8 @@ public void setUncaughtExceptionHandler(final Thread.UncaughtExceptionHandler eh
+                 globalStreamThread.setUncaughtExceptionHandler(eh);
+             }
+         } else {
+-            throw new IllegalStateException("Can only set UncaughtExceptionHandler in CREATED state.");
++            throw new IllegalStateException("Can only set UncaughtExceptionHandler in CREATED state. " +
++                    "Current state is: " + state);
+         }
+     }
+ 
+@@ -372,7 +374,8 @@ public void setGlobalStateRestoreListener(final StateRestoreListener globalState
+         if (state == State.CREATED) {
+             this.globalStateRestoreListener = globalStateRestoreListener;
+         } else {
+-            throw new IllegalStateException("Can only set the GlobalRestoreListener in the CREATED state");
++            throw new IllegalStateException("Can only set GlobalStateRestoreListener in CREATED state. " +
++                    "Current state is: " + state);
+         }
+     }
+ 

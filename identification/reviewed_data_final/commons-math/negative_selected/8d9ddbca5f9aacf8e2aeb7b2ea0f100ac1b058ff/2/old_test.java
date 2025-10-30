@@ -1,0 +1,3 @@
+    public void testQuasiSigmoidDecayPrecondition1() {
+        NeighbourhoodSizeFunctionFactory.quasiSigmoidDecay(0d, -1d, 2);
+    }

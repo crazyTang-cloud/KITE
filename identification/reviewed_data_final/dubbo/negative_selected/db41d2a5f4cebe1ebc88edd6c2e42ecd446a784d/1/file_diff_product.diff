@@ -1,0 +1,26 @@
+diff --git a/dubbo-registry/dubbo-registry-zookeeper/src/main/java/org/apache/dubbo/registry/zookeeper/ZookeeperServiceDiscovery.java b/dubbo-registry/dubbo-registry-zookeeper/src/main/java/org/apache/dubbo/registry/zookeeper/ZookeeperServiceDiscovery.java
+index 14ff81cbdb7e..723a7ad835e9 100644
+--- a/dubbo-registry/dubbo-registry-zookeeper/src/main/java/org/apache/dubbo/registry/zookeeper/ZookeeperServiceDiscovery.java
++++ b/dubbo-registry/dubbo-registry-zookeeper/src/main/java/org/apache/dubbo/registry/zookeeper/ZookeeperServiceDiscovery.java
+@@ -110,9 +110,7 @@ public void update(ServiceInstance serviceInstance) throws RuntimeException {
+     }
+ 
+     public void unregister(ServiceInstance serviceInstance) throws RuntimeException {
+-        doInServiceRegistry(serviceDiscovery -> {
+-            serviceDiscovery.unregisterService(build(serviceInstance));
+-        });
++        doInServiceRegistry(serviceDiscovery -> serviceDiscovery.unregisterService(build(serviceInstance)));
+     }
+ 
+     @Override
+@@ -188,9 +186,7 @@ public void removeServiceInstancesChangedListener(ServiceInstancesChangedListene
+     }
+ 
+     private void doInServiceRegistry(ThrowableConsumer<org.apache.curator.x.discovery.ServiceDiscovery> consumer) {
+-        ThrowableConsumer.execute(serviceDiscovery, s -> {
+-            consumer.accept(s);
+-        });
++        ThrowableConsumer.execute(serviceDiscovery, s -> consumer.accept(s));
+     }
+ 
+     private <R> R doInServiceDiscovery(ThrowableFunction<org.apache.curator.x.discovery.ServiceDiscovery, R> function) {

@@ -1,0 +1,58 @@
+diff --git a/basex-core/src/test/java/org/basex/query/expr/PackageAPITest.java b/basex-core/src/test/java/org/basex/query/expr/PackageAPITest.java
+index 0000000..1111111 100644
+--- a/basex-core/src/test/java/org/basex/query/expr/PackageAPITest.java
++++ b/basex-core/src/test/java/org/basex/query/expr/PackageAPITest.java
+     assertEquals(pkgDict.size(), 2);
+     assertTrue(pkgDict.containsKey(PKG1ID));
+     assertTrue(pkgDict.containsKey(PKG2ID));
+-    assertEquals("pkg1", pkgDict.get(PKG1ID).dir());
+-    assertEquals("pkg2", pkgDict.get(PKG2ID).dir());
++    assertEquals("pkg1", pkgDict.get(PKG1ID).path());
++    assertEquals("pkg2", pkgDict.get(PKG2ID).path());
+   }
+ 
+   /** Test for missing mandatory attributes. */
+@@ -247,13 +247,41 @@
+   }
+ 
+   /**
+-   * Tests installing of a package containing a jar file.
++   * Tests installation of a XAR file.
+    * @throws Exception exception
+    */
++  @Test
++  public void installXar() throws Exception {
++    // install package
++    execute(new RepoInstall(REPO + "testJar.xar", null));
++
++    // ensure package was properly installed
++    final String dir = normalize("jarPkg-1.0.0");
++    assertTrue(isDir(dir));
++    assertTrue(isFile(dir + "/expath-pkg.xml"));
++    assertTrue(isFile(dir + "/basex.xml"));
++    assertTrue(isDir(dir + "/jar"));
++    assertTrue(isFile(dir + "/jar/test.jar"));
++    assertTrue(isFile(dir + "/jar/wrapper.xq"));
++
++    // use package
++    try(QueryProcessor qp = new QueryProcessor(
++        "import module namespace j='jar'; j:print('test')", context)) {
++      assertEquals(qp.value().serialize().toString(), "test");
++    }
++
++    // delete package
++    assertTrue("Repo directory could not be deleted.", new IOFile(REPO, dir).delete());
++    assertFalse(new IOFile(REPO, dir).exists());
++  }
++
++  /**
++   * Tests installation of a JAR file.
++   */
+   
+ 
+   /**
+-   * Tests installing of a package containing a jar file with packaged dependencies.
++   * Tests installation of a package containing a jar file with packaged dependencies.
+    * @throws Exception exception
+    */
+   @Test

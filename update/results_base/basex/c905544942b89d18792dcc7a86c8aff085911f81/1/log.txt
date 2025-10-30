@@ -1,0 +1,147 @@
+
+============================================================
+Round 0 - outdated test method
+============================================================
+@Test
+  public void delete() throws BaseXException {
+    // try to delete a package which is not installed
+    try {
+      new RepoManager(context).delete("xyz");
+      fail("Not installed package not detected.");
+    } catch(final QueryException ex) {
+      check(ex, Err.PKGNOTEXIST);
+    }
+    // install a package without dependencies (pkg3)
+    new RepoInstall(REPO + "pkg3.xar", null).execute(context);
+
+    // check if pkg3 is registered in the repo
+    assertTrue(context.repo.pkgDict().contains(token(PKG3ID)));
+
+    // check if pkg3 was correctly unzipped
+    final String pkg3Dir = normalize(PKG3ID);
+    assertTrue(dir(pkg3Dir));
+    assertTrue(file(pkg3Dir + "/expath-pkg.xml"));
+    assertTrue(dir(pkg3Dir + "/pkg3"));
+    assertTrue(dir(pkg3Dir + "/pkg3/mod"));
+    assertTrue(file(pkg3Dir + "/pkg3/mod/pkg3mod1.xql"));
+
+    // install another package (pkg4) with a dependency to pkg3
+    new RepoInstall(REPO + "pkg4.xar", null).execute(context);
+    // check if pkg4 is registered in the repo
+    assertTrue(context.repo.pkgDict().contains(token(PKG4ID)));
+    // check if pkg4 was correctly unzipped
+    final String pkg4Dir = normalize(PKG4ID);
+    assertTrue(dir(pkg4Dir));
+    assertTrue(file(pkg4Dir + "/expath-pkg.xml"));
+    assertTrue(dir(pkg4Dir + "/pkg4"));
+    assertTrue(dir(pkg4Dir + "/pkg4/mod"));
+    assertTrue(file(pkg4Dir + "/pkg4/mod/pkg4mod1.xql"));
+
+    // try to delete pkg3
+    try {
+      new RepoManager(context).delete(PKG3ID);
+      fail("Package involved in a dependency was deleted.");
+    } catch(final QueryException ex) {
+      check(ex, Err.PKGDEP);
+    }
+    // try to delete pkg4 (use package name)
+    new RepoDelete(PKG4, null).execute(context);
+    // check if pkg4 is unregistered from the repo
+    assertFalse(context.repo.pkgDict().contains(token(PKG4ID)));
+
+    // check if pkg4 directory was deleted
+    assertTrue(!dir(pkg4Dir));
+    // try to delete pkg3 (use package dir)
+    new RepoDelete(PKG3ID, null).execute(context);
+    // check if pkg3 is unregistered from the repo
+    assertFalse(context.repo.pkgDict().contains(token(PKG3ID)));
+    // check if pkg3 directory was deleted
+    assertTrue(!dir(pkg3Dir));
+  }
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+@Test
+  public void delete() throws BaseXException {
+    // try to delete a package which is not installed
+    try {
+      new RepoManager(context).delete(token("xyz"));
+      fail("Not installed package not detected.");
+    } catch(final QueryException ex) {
+      check(ex, Err.PKGNOTEXIST);
+    }
+    // install a package without dependencies (pkg3)
+    new RepoInstall(REPO + "pkg3.xar", null).execute(context);
+
+    // check if pkg3 is registered in the repo
+    assertTrue(context.repo.pkgDict().contains(token(PKG3ID)));
+
+    // check if pkg3 was correctly unzipped
+    final String pkg3Dir = normalize(PKG3ID);
+    assertTrue(dir(pkg3Dir));
+    assertTrue(file(pkg3Dir + "/expath-pkg.xml"));
+    assertTrue(dir(pkg3Dir + "/pkg3"));
+    assertTrue(dir(pkg3Dir + "/pkg3/mod"));
+    assertTrue(file(pkg3Dir + "/pkg3/mod/pkg3mod1.xql"));
+
+    // install another package (pkg4) with a dependency to pkg3
+    new RepoInstall(REPO + "pkg4.xar", null).execute(context);
+    // check if pkg4 is registered in the repo
+    assertTrue(context.repo.pkgDict().contains(token(PKG4ID)));
+    // check if pkg4 was correctly unzipped
+    final String pkg4Dir = normalize(PKG4ID);
+    assertTrue(dir(pkg4Dir));
+    assertTrue(file(pkg4Dir + "/expath-pkg.xml"));
+    assertTrue(dir(pkg4Dir + "/pkg4"));
+    assertTrue(dir(pkg4Dir + "/pkg4/mod"));
+    assertTrue(file(pkg4Dir + "/pkg4/mod/pkg4mod1.xql"));
+
+    // try to delete pkg3
+    try {
+      new RepoManager(context).delete(token(PKG3ID));
+      fail("Package involved in a dependency was deleted.");
+    } catch(final QueryException ex) {
+      check(ex, Err.PKGDEP);
+    }
+    // try to delete pkg4 (use package name)
+    new RepoDelete(PKG4, null).execute(context);
+    // check if pkg4 is unregistered from the repo
+    assertFalse(context.repo.pkgDict().contains(token(PKG4ID)));
+
+    // check if pkg4 directory was deleted
+    assertFalse(dir(pkg4Dir));
+    // try to delete pkg3 (use package dir)
+    new RepoDelete(PKG3ID, null).execute(context);
+    // check if pkg3 is unregistered from the repo
+    assertFalse(context.repo.pkgDict().contains(token(PKG3ID)));
+    // check if pkg3 directory was deleted
+    assertFalse(dir(pkg3Dir));
+  }
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+1. Identified main change points:
+   - The 'delete' method parameter type changed from 'String' to 'byte[]'.
+   - Matching conditions in 'delete' method replaced 'pk' with 'pkg'.
+   - Parameter conversion using 'token(pkg)' is no longer in the production function.
+
+2. Corresponding test update strategy:
+   - Ensure that test function correctly calls 'delete' with 'byte[]' parameter type where necessary.
+   - Update matching parameter type conversions in test function that were driven by the production function's conversion logic from 'String' to 'byte[]'.
+
+3. Specific content description of updates:
+   - Updated instances where 'delete' function is called in the test code to pass 'byte[]' parameter instead of 'String'.
+   - Added `token(...)` around "xyz" and 'PKG3ID' parameters when calling `delete` method to adapt to byte[] parameter requirements.
+============================================================
+

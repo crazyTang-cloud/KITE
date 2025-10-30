@@ -1,0 +1,3 @@
+    WriteAliasName getWriteAliasMailboxName() {
+        return writeAliasMailboxName;
+    }

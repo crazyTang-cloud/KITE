@@ -1,0 +1,2194 @@
+================================================================================
+JAVA FILE COMMIT DIFFERENCE ANALYSIS REPORT
+================================================================================
+Old commit: e742118f7304d67a926b9d506a55313c49afdae0
+New commit: 01263733de032973fbb79cb340a19d62eff5b110
+Scanned file count: 24
+Files with AST changes: 18
+
+============================================================
+File: basex-core/src/main/java/org/basex/core/Context.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.basex.core
+Class: public final class Context
+
+OVERVIEW:
+  Total Fields: 17
+  Total Constructors: 5
+  Total Methods: 17
+    - Public: 16
+    - Private: 1
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  public final ClientBlocker blocker
+  public final MainOptions options
+  public final StaticOptions soptions
+  public final Sessions sessions
+  public final Datas datas
+  public final Users users
+  public final Repo repo [DELETE]
+  public final Databases databases
+  public final Log log
+  public ClientListener listener
+  private DBNodes current
+  private final Locking locks
+  private User user
+  private Data data
+  public DBNodes marked
+  public DBNodes copied
+  public int focused
+
+CONSTRUCTORS:
+  [public Context()]
+  [public Context(boolean file)]
+  [public Context(Context ctx)]
+  [public Context(Context ctx, ClientListener listener)]
+  [private Context(StaticOptions soptions)]
+
+PUBLIC METHODS:
+  [public User user()]
+  [public void user(User us)]
+  [public synchronized void close()]
+  [public boolean root()]
+  [public Data data()]
+  [public DBNodes current()]
+  [public void current(DBNodes curr)]
+  [public void openDB(Data dt)]
+  [public void closeDB()]
+  [public void set(DBNodes curr, DBNodes mark)]
+  [public void invalidate()]
+  [public boolean pinned(String db)]
+  [public boolean perm(Perm perm, String db)]
+  [public StringList filter(Perm perm, StringList dbs)]
+  [public void register(Proc pr)]
+  [public void unregister(Proc pr)]
+
+PRIVATE METHODS:
+  [private StringList prepareLock(StringList sl, boolean all)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.basex.core
+Class: public final class Context
+
+OVERVIEW:
+  Total Fields: 17
+  Total Constructors: 5
+  Total Methods: 17
+    - Public: 16
+    - Private: 1
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  public final ClientBlocker blocker
+  public final MainOptions options
+  public final StaticOptions soptions
+  public final Sessions sessions
+  public final Datas datas
+  public final Users users
+  public final EXPathRepo repo [ADD]
+  public final Databases databases
+  public final Log log
+  public ClientListener listener
+  private DBNodes current
+  private final Locking locks
+  private User user
+  private Data data
+  public DBNodes marked
+  public DBNodes copied
+  public int focused
+
+CONSTRUCTORS:
+  [public Context()]
+  [public Context(boolean file)]
+  [public Context(Context ctx)]
+  [public Context(Context ctx, ClientListener listener)]
+  [private Context(StaticOptions soptions)]
+
+PUBLIC METHODS:
+  [public User user()]
+  [public void user(User us)]
+  [public synchronized void close()]
+  [public boolean root()]
+  [public Data data()]
+  [public DBNodes current()]
+  [public void current(DBNodes curr)]
+  [public void openDB(Data dt)]
+  [public void closeDB()]
+  [public void set(DBNodes curr, DBNodes mark)]
+  [public void invalidate()]
+  [public boolean pinned(String db)]
+  [public boolean perm(Perm perm, String db)]
+  [public StringList filter(Perm perm, StringList dbs)]
+  [public void register(Proc pr)]
+  [public void unregister(Proc pr)]
+
+PRIVATE METHODS:
+  [private StringList prepareLock(StringList sl, boolean all)]
+
+
+============================================================
+File: basex-core/src/main/java/org/basex/query/QueryParser.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 8 members
+  Deleted[DELETE]: 16 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.basex.query
+Class: public class QueryParser extends InputParser
+
+OVERVIEW:
+  Total Fields: 20
+  Total Constructors: 1
+  Total Methods: 168
+    - Public: 3
+    - Private: 160
+    - Protected: 0
+    - Package: 5
+
+FIELDS:
+  private static final byte URICHECK
+  private static final byte SKIPCHECK
+  private static final TokenSet KEYWORDS30 [DELETE]
+  public final TokenSet modules
+  public final ArrayList mods
+  public final ArrayList vars
+  public final ArrayList funcs
+  public final TokenMap namespaces
+  private final QueryContext qc [DELETE]
+  private final StaticContext sc [DELETE]
+  private final TokenBuilder tok
+  private final StringBuilder currDoc
+  private String moduleDoc
+  private QNm module [DELETE]
+  private QueryError alter
+  private QNm alterFunc
+  private int alterPos
+  private final HashSet decl
+  private final ArrayList names [DELETE]
+  private final ArrayList localVars [DELETE]
+
+CONSTRUCTORS:
+  [public QueryParser(String query, String path, QueryContext qc, StaticContext sc)]
+
+PUBLIC METHODS:
+  [public final MainModule parseMain()]
+  [public final LibraryModule parseLibrary(boolean check)]
+  [public void module(byte path, byte uri)] [DELETE]
+
+PACKAGE METHODS:
+  [package void checkInit()]
+  [package void checkAxis(Axis axis)]
+  [package void checkTest(Test test, boolean attr)]
+  [package void checkPred(boolean open)]
+  [package QueryException error(QueryError err, Object arg)] [DELETE]
+
+PRIVATE METHODS:
+  [private void init()]
+  [private void finish(MainModule mm, boolean check)]
+  [private void versionDecl()]
+  [private void prolog1()]
+  [private void prolog2()]
+  [private AnnList annotations(boolean updating)]
+  [private void namespaceDecl()]
+  [private void revalidationDecl()]
+  [private void boundarySpaceDecl()]
+  [private boolean defaultNamespaceDecl()]
+  [private void optionDecl()]
+  [private void orderingModeDecl()]
+  [private boolean emptyOrderDecl()]
+  [private void copyNamespacesDecl()]
+  [private boolean decimalFormatDecl(boolean def)]
+  [private boolean defaultCollationDecl()]
+  [private void baseURIDecl()]
+  [private void schemaImport()]
+  [private void moduleImport()]
+  [private void importModules()]
+  [private void importModule(ModInfo mi)]
+  [private void contextItemDecl()]
+  [private void varDecl(AnnList anns)]
+  [private SeqType optAsType()]
+  [private void constructionDecl()]
+  [private void functionDecl(AnnList anns)]
+  [private static boolean keyword(QNm name)]
+  [private Var paramList()]
+  [private Expr enclosed(QueryError err)]
+  [private Expr expr()]
+  [private Expr single()]
+  [private Expr flwor()]
+  [private LinkedList initialClause(LinkedList clauses)]
+  [private void forClause(LinkedList cls)]
+  [private void letClause(LinkedList cls)]
+  [private Window windowClause(boolean slide)]
+  [private Condition windowCond(boolean start)]
+  [private Key orderSpec()]
+  [private Spec groupSpecs(LinkedList cl)]
+  [private Expr quantified()]
+  [private Expr switchh()]
+  [private Expr typeswitch()]
+  [private Expr iff()]
+  [private Expr or()]
+  [private Expr and()]
+  [private Expr update()]
+  [private Expr comparison()]
+  [private Expr ftContains()]
+  [private Expr stringConcat()]
+  [private Expr range()]
+  [private Expr additive()]
+  [private Expr multiplicative()]
+  [private Expr union()]
+  [private boolean isUnion()]
+  [private Expr intersect()]
+  [private Expr instanceoff()]
+  [private Expr treat()]
+  [private Expr castable()]
+  [private Expr cast()]
+  [private Expr arrow()]
+  [private Expr unary()]
+  [private Expr value()]
+  [private void validate()]
+  [private Expr extension()]
+  [private Pragma pragma()]
+  [private Expr map()]
+  [private Expr path()]
+  [private void relativePath(ExprList el)]
+  [private Expr step(boolean error)]
+  [private Step axisStep(boolean error)]
+  [private Test nodeTest(boolean att, boolean all)]
+  [private Expr postfix()]
+  [private Expr primary()]
+  [private Expr keySpecifier()]
+  [private Expr keyValues()]
+  [private Expr values()]
+  [private Expr functionItem()]
+  [private Closure unknownLit(QNm name, int card, InputInfo ii)]
+  [private Expr literal()]
+  [private Expr numericLiteral(boolean itr)]
+  [private Dbl checkDbl()]
+  [private byte stringLiteral()]
+  [private byte bracedURILiteral()]
+  [private QNm varName()]
+  [private Expr parenthesized()]
+  [private Expr functionCall()]
+  [private Expr function(QNm name, Expr exprs)]
+  [private int argumentList(ExprList args, Object name)]
+  [private Expr constructor()]
+  [private Expr dirElement()]
+  [private Expr dirElemContent(byte name)]
+  [private Str text(TokenBuilder tb, boolean strip)]
+  [private Expr dirComment()]
+  [private Expr dirPI()]
+  [private byte cDataSection()]
+  [private Expr compConstructor()]
+  [private Expr consume(Expr expr, int p)]
+  [private Expr compDoc()]
+  [private Expr compElement()]
+  [private Expr compAttribute()]
+  [private Expr compNamespace()]
+  [private Expr compText()]
+  [private Expr compComment()]
+  [private Expr compPI()]
+  [private SeqType simpleType()]
+  [private SeqType sequenceType()]
+  [private SeqType itemType()]
+  [private Type functionTest(AnnList anns, Type t)]
+  [private Test kindTest(NodeType t)]
+  [private Test documentTest()]
+  [private NodeTest elementTest()]
+  [private NodeTest schemaTest()]
+  [private Test attributeTest()]
+  [private Test piTest()]
+  [private Expr tryCatch()]
+  [private FTExpr ftSelection(boolean prg)]
+  [private FTExpr ftOr(boolean prg)]
+  [private FTExpr ftAnd(boolean prg)]
+  [private FTExpr ftMildNot(boolean prg)]
+  [private FTExpr ftUnaryNot(boolean prg)]
+  [private FTExpr ftPrimaryWithOptions(boolean prg)]
+  [private FTExpr ftPrimary(boolean prg)]
+  [private Expr ftRange(boolean i)]
+  [private Expr ftAdditive(boolean i)]
+  [private FTUnit ftUnit()]
+  [private boolean ftMatchOption(FTOpt opt)]
+  [private void ftThesaurusID(ThesQuery thes)]
+  [private Expr insert()]
+  [private Expr deletee()]
+  [private Expr rename()]
+  [private Expr replace()]
+  [private Expr transform()]
+  [private Expr updatingFunctionCall()]
+  [private byte ncName(QueryError err)]
+  [private QNm eQName(QueryError err, byte def)]
+  [private byte qName(QueryError err)]
+  [private boolean ncName()]
+  [private boolean entity(TokenBuilder tb)]
+  [private void entityError(int start, QueryError code)]
+  [private E check(E expr, QueryError err)]
+  [private void check(int ch)]
+  [private void wsCheck(String s)]
+  [private Var addVar(QNm name, SeqType tp, boolean prm)] [DELETE]
+  [private VarRef resolveLocalVar(QNm name, InputInfo ii)] [DELETE]
+  [private Expr resolveVar(QNm name, InputInfo ii)] [DELETE]
+  [private void pushVarContext(HashMap nonLocal)] [DELETE]
+  [private VarScope popVarContext()] [DELETE]
+  [private int openSubScope()] [DELETE]
+  [private void closeSubScope(int marker)] [DELETE]
+  [private char consumeContent()]
+  [private boolean wsConsumeWs(String t)]
+  [private boolean wsConsumeWs(String s1, String s2, QueryError expr)]
+  [private boolean wsConsume(String str)]
+  [private boolean skipWs()]
+  [private void comment()]
+  [private void comment(boolean nested, boolean doc)]
+  [private boolean consumeWS()]
+  [private QueryException error()]
+  [private void add(ExprList ar, Expr ex)]
+  [private void assignURI(int npos)] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.basex.query
+Class: public class QueryParser extends InputParser
+
+OVERVIEW:
+  Total Fields: 20
+  Total Constructors: 1
+  Total Methods: 160
+    - Public: 4
+    - Private: 152
+    - Protected: 0
+    - Package: 4
+
+FIELDS:
+  private static final byte URICHECK
+  private static final byte SKIPCHECK
+  private static final TokenSet KEYWORDS [ADD]
+  public final TokenSet modules
+  public final ArrayList mods
+  public QNm module [ADD]
+  public final ArrayList vars
+  public final ArrayList funcs
+  public final TokenMap namespaces
+  public final QueryContext qc [ADD]
+  public final StaticContext sc [ADD]
+  private final TokenBuilder tok
+  private final StringBuilder currDoc
+  private String moduleDoc
+  private QueryError alter
+  private QNm alterFunc
+  private int alterPos
+  private final HashSet decl
+  private final QNmCache qnames [ADD]
+  private final LocalVars localVars [ADD]
+
+CONSTRUCTORS:
+  [public QueryParser(String query, String path, QueryContext qc, StaticContext sc)]
+
+PUBLIC METHODS:
+  [public final MainModule parseMain()]
+  [public final LibraryModule parseLibrary(boolean check)]
+  [public void module(String path, String uri)] [ADD]
+  [public QueryException error(QueryError err, Object arg)] [ADD]
+
+PACKAGE METHODS:
+  [package void checkInit()]
+  [package void checkAxis(Axis axis)]
+  [package void checkTest(Test test, boolean attr)]
+  [package void checkPred(boolean open)]
+
+PRIVATE METHODS:
+  [private void init()]
+  [private void finish(MainModule mm, boolean check)]
+  [private void versionDecl()]
+  [private void prolog1()]
+  [private void prolog2()]
+  [private AnnList annotations(boolean updating)]
+  [private void namespaceDecl()]
+  [private void revalidationDecl()]
+  [private void boundarySpaceDecl()]
+  [private boolean defaultNamespaceDecl()]
+  [private void optionDecl()]
+  [private void orderingModeDecl()]
+  [private boolean emptyOrderDecl()]
+  [private void copyNamespacesDecl()]
+  [private boolean decimalFormatDecl(boolean def)]
+  [private boolean defaultCollationDecl()]
+  [private void baseURIDecl()]
+  [private void schemaImport()]
+  [private void moduleImport()]
+  [private void importModules()]
+  [private void importModule(ModInfo mi)]
+  [private void contextItemDecl()]
+  [private void varDecl(AnnList anns)]
+  [private SeqType optAsType()]
+  [private void constructionDecl()]
+  [private void functionDecl(AnnList anns)]
+  [private static boolean keyword(QNm name)]
+  [private Var paramList()]
+  [private Expr enclosed(QueryError err)]
+  [private Expr expr()]
+  [private Expr single()]
+  [private Expr flwor()]
+  [private LinkedList initialClause(LinkedList clauses)]
+  [private void forClause(LinkedList cls)]
+  [private void letClause(LinkedList cls)]
+  [private Window windowClause(boolean slide)]
+  [private Condition windowCond(boolean start)]
+  [private Key orderSpec()]
+  [private Spec groupSpecs(LinkedList cl)]
+  [private Expr quantified()]
+  [private Expr switchh()]
+  [private Expr typeswitch()]
+  [private Expr iff()]
+  [private Expr or()]
+  [private Expr and()]
+  [private Expr update()]
+  [private Expr comparison()]
+  [private Expr ftContains()]
+  [private Expr stringConcat()]
+  [private Expr range()]
+  [private Expr additive()]
+  [private Expr multiplicative()]
+  [private Expr union()]
+  [private boolean isUnion()]
+  [private Expr intersect()]
+  [private Expr instanceoff()]
+  [private Expr treat()]
+  [private Expr castable()]
+  [private Expr cast()]
+  [private Expr arrow()]
+  [private Expr unary()]
+  [private Expr value()]
+  [private void validate()]
+  [private Expr extension()]
+  [private Pragma pragma()]
+  [private Expr map()]
+  [private Expr path()]
+  [private void relativePath(ExprList el)]
+  [private Expr step(boolean error)]
+  [private Step axisStep(boolean error)]
+  [private Test nodeTest(boolean att, boolean all)]
+  [private Expr postfix()]
+  [private Expr primary()]
+  [private Expr keySpecifier()]
+  [private Expr keyValues()]
+  [private Expr values()]
+  [private Expr functionItem()]
+  [private Closure unknownLit(QNm name, int card, InputInfo ii)]
+  [private Expr literal()]
+  [private Expr numericLiteral(boolean itr)]
+  [private Dbl checkDbl()]
+  [private byte stringLiteral()]
+  [private byte bracedURILiteral()]
+  [private QNm varName()]
+  [private Expr parenthesized()]
+  [private Expr functionCall()]
+  [private Expr function(QNm name, Expr exprs)]
+  [private int argumentList(ExprList args, Object name)]
+  [private Expr constructor()]
+  [private Expr dirElement()]
+  [private Expr dirElemContent(byte name)]
+  [private Str text(TokenBuilder tb, boolean strip)]
+  [private Expr dirComment()]
+  [private Expr dirPI()]
+  [private byte cDataSection()]
+  [private Expr compConstructor()]
+  [private Expr consume(Expr expr, int p)]
+  [private Expr compDoc()]
+  [private Expr compElement()]
+  [private Expr compAttribute()]
+  [private Expr compNamespace()]
+  [private Expr compText()]
+  [private Expr compComment()]
+  [private Expr compPI()]
+  [private SeqType simpleType()]
+  [private SeqType sequenceType()]
+  [private SeqType itemType()]
+  [private Type functionTest(AnnList anns, Type t)]
+  [private Test kindTest(NodeType t)]
+  [private Test documentTest()]
+  [private NodeTest elementTest()]
+  [private NodeTest schemaTest()]
+  [private Test attributeTest()]
+  [private Test piTest()]
+  [private Expr tryCatch()]
+  [private FTExpr ftSelection(boolean prg)]
+  [private FTExpr ftOr(boolean prg)]
+  [private FTExpr ftAnd(boolean prg)]
+  [private FTExpr ftMildNot(boolean prg)]
+  [private FTExpr ftUnaryNot(boolean prg)]
+  [private FTExpr ftPrimaryWithOptions(boolean prg)]
+  [private FTExpr ftPrimary(boolean prg)]
+  [private Expr ftRange(boolean i)]
+  [private Expr ftAdditive(boolean i)]
+  [private FTUnit ftUnit()]
+  [private boolean ftMatchOption(FTOpt opt)]
+  [private void ftThesaurusID(ThesQuery thes)]
+  [private Expr insert()]
+  [private Expr deletee()]
+  [private Expr rename()]
+  [private Expr replace()]
+  [private Expr transform()]
+  [private Expr updatingFunctionCall()]
+  [private byte ncName(QueryError err)]
+  [private QNm eQName(QueryError err, byte def)]
+  [private byte qName(QueryError err)]
+  [private boolean ncName()]
+  [private boolean entity(TokenBuilder tb)]
+  [private void entityError(int start, QueryError code)]
+  [private E check(E expr, QueryError err)]
+  [private void check(int ch)]
+  [private void wsCheck(String s)]
+  [private char consumeContent()]
+  [private boolean wsConsumeWs(String t)]
+  [private boolean wsConsumeWs(String s1, String s2, QueryError expr)]
+  [private boolean wsConsume(String str)]
+  [private boolean skipWs()]
+  [private void comment()]
+  [private void comment(boolean nested, boolean doc)]
+  [private boolean consumeWS()]
+  [private QueryException error()]
+  [private void add(ExprList ar, Expr ex)]
+
+
+============================================================
+File: basex-core/src/main/java/org/basex/query/QueryText.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.basex.query
+Class: public interface QueryText
+
+OVERVIEW:
+  Total Fields: 394
+  Total Constructors: 0
+  Total Methods: 0
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  package String AFTER
+  package String ALL
+  package String ALLOWING
+  package String AND
+  package String ANY
+  package String ARRAYSTR
+  package String AS
+  package String ASCENDING
+  package String AT
+  package String ATTRIBUTE
+  package String BASE_URI
+  package String BEFORE
+  package String BOUNDARY_SPACE
+  package String BY
+  package String CASE
+  package String CAST
+  package String CASTABLE
+  package String CATCH
+  package String COLLATION
+  package String COMMENT
+  package String CONSTRUCTION
+  package String CONTAINS
+  package String CONTENT
+  package String CONTEXT
+  package String COPY
+  package String COPY_NAMESPACES
+  package String COUNT
+  package String DECIMAL_FORMAT
+  package String DECLARE
+  package String DEFAULT
+  package String DELETE
+  package String DESCENDING
+  package String DIACRITICS
+  package String DIFFERENT
+  package String DISTANCE
+  package String DIV
+  package String DOCUMENT
+  package String ELEMENT
+  package String EMPTY_SEQUENCE
+  package String ELSE
+  package String EMPTYORD
+  package String ENCODING
+  package String END
+  package String ENTIRE
+  package String EVERY
+  package String EXACTLY
+  package String EXCEPT
+  package String EXTERNAL
+  package String FIRST
+  package String FOR
+  package String FROM
+  package String FT_OPTION
+  package String FTAND
+  package String FTNOT
+  package String FTOR
+  package String FUZZY
+  package String FUNCTION
+  package String GREATEST
+  package String IDIV
+  package String IF
+  package String IMPORT
+  package String IN
+  package String INHERIT
+  package String INSENSITIVE
+  package String INSERT
+  package String INSTANCE
+  package String INTERSECT
+  package String INTO
+  package String ITEMM
+  package String LANGUAGE
+  package String LAST
+  package String LAX
+  package String LEAST
+  package String LET
+  package String LEVELS
+  package String LOWERCASE
+  package String MAPSTR
+  package String MOD
+  package String MODIFY
+  package String MODULE
+  package String MOST
+  package String NEXT
+  package String NSPACE
+  package String NO_INHERIT
+  package String NO_PRESERVE
+  package String NODE
+  package String NODES
+  package String NO
+  package String NOT
+  package String OCCURS
+  package String OF
+  package String ONLY
+  package String OPTION
+  package String OR
+  package String ORDER
+  package String ORDERED
+  package String ORDERING
+  package String PARAGRAPH
+  package String PARAGRAPHS
+  package String PHRASE
+  package String PRESERVE
+  package String PREVIOUS
+  package String PI
+  package String RELATIONSHIP
+  package String RENAME
+  package String REPLACE
+  package String RETURN
+  package String REVALIDATION
+  package String SAME
+  package String SATISFIES
+  package String SCHEMA
+  package String SCHEMA_ATTRIBUTE
+  package String SCHEMA_ELEMENT
+  package String SCORE
+  package String SENSITIVE
+  package String SENTENCE
+  package String SENTENCES
+  package String SEQUENCE
+  package String SKIP
+  package String SLIDING
+  package String SOME
+  package String STABLE
+  package String START
+  package String STEMMING
+  package String STOP
+  package String STRICT
+  package String STRIP
+  package String SWITCH
+  package String THEN
+  package String TIMES
+  package String TEXT
+  package String THESAURUS
+  package String TO
+  package String TREAT
+  package String TRY
+  package String TUMBLING
+  package String TYPE
+  package String TYPESWITCH
+  package String UNION
+  package String UNORDERED
+  package String UPDATE
+  package String UPDATING
+  package String UPPERCASE
+  package String USING
+  package String VALIDATE
+  package String VALUEE
+  package String VARIABLE
+  package String VERSION
+  package String WEIGHT
+  package String WHERE
+  package String GROUP
+  package String WILDCARDS
+  package String WHEN
+  package String WINDOW
+  package String WITH
+  package String WITHOUT
+  package String WORD
+  package String WORDS
+  package String XQUERY
+  package String DF_DEC
+  package String DF_DIG
+  package String DF_GRP
+  package String DF_EXP
+  package String DF_INF
+  package String DF_MIN
+  package String DF_NAN
+  package String DF_PAT
+  package String DF_PC
+  package String DF_PM
+  package String DF_ZG
+  package String READ_LOCK
+  package String WRITE_LOCK
+  package String NON_DETERMNISTIC
+  package String IGNORE
+  package byte DECFORMATS
+  package String CONCAT
+  package String ASSIGN
+  package String SQUARE1
+  package String SQUARE2
+  package String EQNAME
+  package String CURLY1
+  package String CURLY2
+  package String CDATA
+  package String COL
+  package String COLS
+  package String COMMA
+  package String DOLLAR
+  package String DOT2
+  package String IS
+  package String EXCL
+  package String XQ10
+  package String XQ11
+  package String XQ30
+  package String XQ31
+  package String PAREN1
+  package String PAREN2
+  package String PIPE
+  package String PRAGMA
+  package String PRAGMA2
+  package String QUESTION
+  package String ASTERISK
+  package String ARROW
+  package byte BASE
+  package byte ID
+  package byte IDREF
+  package byte E_CODE
+  package byte E_DESCRIPTION
+  package byte E_VALUE
+  package byte E_MODULE
+  package byte E_LINE_NUMBER
+  package byte E_COLUM_NUMBER
+  package byte E_ADDITIONAL
+  package byte SERIALIZATION_PARAMETERS
+  package byte ARRAY
+  package byte MAP
+  package byte ERR_PREFIX
+  package byte FN_PREFIX
+  package byte ANN_PREFIX
+  package byte MATH_PREFIX
+  package byte OUTPUT_PREFIX
+  package byte BASEX_PREFIX
+  package byte BXERR_PREFIX
+  package byte ADMIN_PREFIX
+  package byte CLIENT_PREFIX
+  package byte CONVERT_PREFIX
+  package byte CSV_PREFIX
+  package byte DB_PREFIX
+  package byte QUERY_PREFIX
+  package byte INDEX_PREFIX
+  package byte INPUT_PREFIX
+  package byte FETCH_PREFIX
+  package byte FT_PREFIX
+  package byte XS_PREFIX
+  package byte XSI_PREFIX
+  package byte LOCAL_PREFIX
+  package byte ARCHIVE_PREFIX
+  package byte FILE_PREFIX
+  package byte HTTP_PREFIX
+  package byte OUT_PREFIX
+  package byte PROF_PREFIX
+  package byte HASH_PREFIX
+  package byte XSLT_PREFIX
+  package byte ZIP_PREFIX
+  package byte HOF_PREFIX
+  package byte HTML_PREFIX
+  package byte JSON_PREFIX
+  package byte MAP_PREFIX
+  package byte ARRAY_PREFIX
+  package byte PKG_PREFIX
+  package byte PROC_PREFIX
+  package byte SQL_PREFIX
+  package byte STREAM_PREFIX
+  package byte STRINGS_PREFIX
+  package byte BIN_PREFIX
+  package byte CRYPTO_PREFIX
+  package byte RANDOM_PREFIX
+  package byte REPO_PREFIX
+  package byte USER_PREFIX
+  package byte VALIDATE_PREFIX
+  package byte WEB_PREFIX
+  package byte INSPECT_PREFIX
+  package byte XQUERY_PREFIX
+  package byte UNIT_PREFIX
+  package byte REST_PREFIX
+  package byte RESTXQ_PREFIX
+  package byte EXPERR_PREFIX
+  package byte LANG
+  package String W3_URI
+  package byte XML_URI
+  package byte FN_URI
+  package byte MATH_URI
+  package byte XMLNS_URI
+  package byte LOCAL_URI
+  package byte XS_URI
+  package byte XSI_URI
+  package byte OUTPUT_URI
+  package byte ERROR_URI
+  package byte MAP_URI
+  package byte ARRAY_URI
+  package byte XQ_URI
+  package String EXQUERY
+  package byte REST_URI
+  package String EXPATH
+  package byte BIN_URI
+  package byte CRYPTO_URI
+  package byte FILE_URI
+  package byte HTTP_URI
+  package byte PKG_URI
+  package byte ZIP_URI
+  package byte EXPERROR_URI
+  package byte BASEX_URI
+  package String BXMODULES_URI
+  package byte BXERRORS_URI
+  package byte ADMIN_URI
+  package byte ARCHIVE_URI
+  package byte CLIENT_URI
+  package byte CONVERT_URI
+  package byte CSV_URI
+  package byte DB_URI
+  package byte FETCH_URI
+  package byte FT_URI
+  package byte HASH_URI
+  package byte HOF_URI
+  package byte HTML_URI
+  package byte INDEX_URI
+  package byte INPUT_URI
+  package byte INSPECT_URI
+  package byte JSON_URI
+  package byte OUT_URI
+  package byte PROC_URI
+  package byte PROF_URI
+  package byte QUERY_URI
+  package byte RANDOM_URI
+  package byte REPO_URI
+  package byte SQL_URI
+  package byte STREAM_URI
+  package byte STRINGS_URI
+  package byte UNIT_URI
+  package byte USER_URI
+  package byte VALIDATE_URI
+  package byte WEB_URI
+  package byte XQUERY_URI
+  package byte XSLT_URI
+  package byte JAVAPREF [DELETE]
+  package byte COLLATION_URI
+  package byte DOC_TAGS
+  package byte DOC_DESCRIPTION
+  package byte DOC_PARAM
+  package byte DOC_RETURN
+  package String SEP
+  package String DOTS
+  package String ARG
+  package String FUNC
+  package String VARBL
+  package byte PLAN
+  package byte COMPILED
+  package byte OP
+  package byte OFFSET
+  package byte POS
+  package byte VAR
+  package byte DATA
+  package byte TYP
+  package byte NAM
+  package byte WHR
+  package byte RET
+  package byte DIR
+  package byte PRE
+  package byte VAL
+  package byte SIZE
+  package byte AXIS
+  package byte TEST
+  package byte MIN
+  package byte MAX
+  package byte INF
+  package byte TCL
+  package String XDATE
+  package String XTIME
+  package String XDTM
+  package String XDTD
+  package String XYMD
+  package String XDURR
+  package String XYMO
+  package String XYEA
+  package String XMDA
+  package String XDAY
+  package String XMON
+  package String OPTDESC
+  package String OPTATOMIC
+  package String OPTPRE
+  package String OPTREWRITE
+  package String OPTFLAT
+  package String OPTREMOVE
+  package String OPTTCE
+  package String OPTFORLET
+  package String OPTFORTOLET
+  package String OPTSWAP
+  package String OPTFLWOR
+  package String OPTINLINE
+  package String OPTWHERE2
+  package String OPTPRED
+  package String OPTCAST
+  package String OPTVAR
+  package String OPTNAME
+  package String OPTPATH
+  package String OPTTXTINDEX
+  package String OPTATVINDEX
+  package String OPTFTXINDEX
+  package String OPTRNGINDEX
+  package String OPTSRNGINDEX
+  package String OPTNOINDEX
+  package String OPTCHILD
+  package String OPTUNROLL
+  package String DEBUGLOCAL
+  package String DEBUGGLOBAL
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.basex.query
+Class: public interface QueryText
+
+OVERVIEW:
+  Total Fields: 394
+  Total Constructors: 0
+  Total Methods: 0
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  package String AFTER
+  package String ALL
+  package String ALLOWING
+  package String AND
+  package String ANY
+  package String ARRAYSTR
+  package String AS
+  package String ASCENDING
+  package String AT
+  package String ATTRIBUTE
+  package String BASE_URI
+  package String BEFORE
+  package String BOUNDARY_SPACE
+  package String BY
+  package String CASE
+  package String CAST
+  package String CASTABLE
+  package String CATCH
+  package String COLLATION
+  package String COMMENT
+  package String CONSTRUCTION
+  package String CONTAINS
+  package String CONTENT
+  package String CONTEXT
+  package String COPY
+  package String COPY_NAMESPACES
+  package String COUNT
+  package String DECIMAL_FORMAT
+  package String DECLARE
+  package String DEFAULT
+  package String DELETE
+  package String DESCENDING
+  package String DIACRITICS
+  package String DIFFERENT
+  package String DISTANCE
+  package String DIV
+  package String DOCUMENT
+  package String ELEMENT
+  package String EMPTY_SEQUENCE
+  package String ELSE
+  package String EMPTYORD
+  package String ENCODING
+  package String END
+  package String ENTIRE
+  package String EVERY
+  package String EXACTLY
+  package String EXCEPT
+  package String EXTERNAL
+  package String FIRST
+  package String FOR
+  package String FROM
+  package String FT_OPTION
+  package String FTAND
+  package String FTNOT
+  package String FTOR
+  package String FUZZY
+  package String FUNCTION
+  package String GREATEST
+  package String IDIV
+  package String IF
+  package String IMPORT
+  package String IN
+  package String INHERIT
+  package String INSENSITIVE
+  package String INSERT
+  package String INSTANCE
+  package String INTERSECT
+  package String INTO
+  package String ITEMM
+  package String LANGUAGE
+  package String LAST
+  package String LAX
+  package String LEAST
+  package String LET
+  package String LEVELS
+  package String LOWERCASE
+  package String MAPSTR
+  package String MOD
+  package String MODIFY
+  package String MODULE
+  package String MOST
+  package String NEXT
+  package String NSPACE
+  package String NO_INHERIT
+  package String NO_PRESERVE
+  package String NODE
+  package String NODES
+  package String NO
+  package String NOT
+  package String OCCURS
+  package String OF
+  package String ONLY
+  package String OPTION
+  package String OR
+  package String ORDER
+  package String ORDERED
+  package String ORDERING
+  package String PARAGRAPH
+  package String PARAGRAPHS
+  package String PHRASE
+  package String PRESERVE
+  package String PREVIOUS
+  package String PI
+  package String RELATIONSHIP
+  package String RENAME
+  package String REPLACE
+  package String RETURN
+  package String REVALIDATION
+  package String SAME
+  package String SATISFIES
+  package String SCHEMA
+  package String SCHEMA_ATTRIBUTE
+  package String SCHEMA_ELEMENT
+  package String SCORE
+  package String SENSITIVE
+  package String SENTENCE
+  package String SENTENCES
+  package String SEQUENCE
+  package String SKIP
+  package String SLIDING
+  package String SOME
+  package String STABLE
+  package String START
+  package String STEMMING
+  package String STOP
+  package String STRICT
+  package String STRIP
+  package String SWITCH
+  package String THEN
+  package String TIMES
+  package String TEXT
+  package String THESAURUS
+  package String TO
+  package String TREAT
+  package String TRY
+  package String TUMBLING
+  package String TYPE
+  package String TYPESWITCH
+  package String UNION
+  package String UNORDERED
+  package String UPDATE
+  package String UPDATING
+  package String UPPERCASE
+  package String USING
+  package String VALIDATE
+  package String VALUEE
+  package String VARIABLE
+  package String VERSION
+  package String WEIGHT
+  package String WHERE
+  package String GROUP
+  package String WILDCARDS
+  package String WHEN
+  package String WINDOW
+  package String WITH
+  package String WITHOUT
+  package String WORD
+  package String WORDS
+  package String XQUERY
+  package String DF_DEC
+  package String DF_DIG
+  package String DF_GRP
+  package String DF_EXP
+  package String DF_INF
+  package String DF_MIN
+  package String DF_NAN
+  package String DF_PAT
+  package String DF_PC
+  package String DF_PM
+  package String DF_ZG
+  package String READ_LOCK
+  package String WRITE_LOCK
+  package String NON_DETERMNISTIC
+  package String IGNORE
+  package byte DECFORMATS
+  package String CONCAT
+  package String ASSIGN
+  package String SQUARE1
+  package String SQUARE2
+  package String EQNAME
+  package String CURLY1
+  package String CURLY2
+  package String CDATA
+  package String COL
+  package String COLS
+  package String COMMA
+  package String DOLLAR
+  package String DOT2
+  package String IS
+  package String EXCL
+  package String XQ10
+  package String XQ11
+  package String XQ30
+  package String XQ31
+  package String PAREN1
+  package String PAREN2
+  package String PIPE
+  package String PRAGMA
+  package String PRAGMA2
+  package String QUESTION
+  package String ASTERISK
+  package String ARROW
+  package String JAVAPREF [ADD]
+  package byte BASE
+  package byte ID
+  package byte IDREF
+  package byte E_CODE
+  package byte E_DESCRIPTION
+  package byte E_VALUE
+  package byte E_MODULE
+  package byte E_LINE_NUMBER
+  package byte E_COLUM_NUMBER
+  package byte E_ADDITIONAL
+  package byte SERIALIZATION_PARAMETERS
+  package byte ARRAY
+  package byte MAP
+  package byte ERR_PREFIX
+  package byte FN_PREFIX
+  package byte ANN_PREFIX
+  package byte MATH_PREFIX
+  package byte OUTPUT_PREFIX
+  package byte BASEX_PREFIX
+  package byte BXERR_PREFIX
+  package byte ADMIN_PREFIX
+  package byte CLIENT_PREFIX
+  package byte CONVERT_PREFIX
+  package byte CSV_PREFIX
+  package byte DB_PREFIX
+  package byte QUERY_PREFIX
+  package byte INDEX_PREFIX
+  package byte INPUT_PREFIX
+  package byte FETCH_PREFIX
+  package byte FT_PREFIX
+  package byte XS_PREFIX
+  package byte XSI_PREFIX
+  package byte LOCAL_PREFIX
+  package byte ARCHIVE_PREFIX
+  package byte FILE_PREFIX
+  package byte HTTP_PREFIX
+  package byte OUT_PREFIX
+  package byte PROF_PREFIX
+  package byte HASH_PREFIX
+  package byte XSLT_PREFIX
+  package byte ZIP_PREFIX
+  package byte HOF_PREFIX
+  package byte HTML_PREFIX
+  package byte JSON_PREFIX
+  package byte MAP_PREFIX
+  package byte ARRAY_PREFIX
+  package byte PKG_PREFIX
+  package byte PROC_PREFIX
+  package byte SQL_PREFIX
+  package byte STREAM_PREFIX
+  package byte STRINGS_PREFIX
+  package byte BIN_PREFIX
+  package byte CRYPTO_PREFIX
+  package byte RANDOM_PREFIX
+  package byte REPO_PREFIX
+  package byte USER_PREFIX
+  package byte VALIDATE_PREFIX
+  package byte WEB_PREFIX
+  package byte INSPECT_PREFIX
+  package byte XQUERY_PREFIX
+  package byte UNIT_PREFIX
+  package byte REST_PREFIX
+  package byte RESTXQ_PREFIX
+  package byte EXPERR_PREFIX
+  package byte LANG
+  package String W3_URI
+  package byte XML_URI
+  package byte FN_URI
+  package byte MATH_URI
+  package byte XMLNS_URI
+  package byte LOCAL_URI
+  package byte XS_URI
+  package byte XSI_URI
+  package byte OUTPUT_URI
+  package byte ERROR_URI
+  package byte MAP_URI
+  package byte ARRAY_URI
+  package byte XQ_URI
+  package String EXQUERY
+  package byte REST_URI
+  package String EXPATH
+  package byte BIN_URI
+  package byte CRYPTO_URI
+  package byte FILE_URI
+  package byte HTTP_URI
+  package byte PKG_URI
+  package byte ZIP_URI
+  package byte EXPERROR_URI
+  package byte BASEX_URI
+  package String BXMODULES_URI
+  package byte BXERRORS_URI
+  package byte ADMIN_URI
+  package byte ARCHIVE_URI
+  package byte CLIENT_URI
+  package byte CONVERT_URI
+  package byte CSV_URI
+  package byte DB_URI
+  package byte FETCH_URI
+  package byte FT_URI
+  package byte HASH_URI
+  package byte HOF_URI
+  package byte HTML_URI
+  package byte INDEX_URI
+  package byte INPUT_URI
+  package byte INSPECT_URI
+  package byte JSON_URI
+  package byte OUT_URI
+  package byte PROC_URI
+  package byte PROF_URI
+  package byte QUERY_URI
+  package byte RANDOM_URI
+  package byte REPO_URI
+  package byte SQL_URI
+  package byte STREAM_URI
+  package byte STRINGS_URI
+  package byte UNIT_URI
+  package byte USER_URI
+  package byte VALIDATE_URI
+  package byte WEB_URI
+  package byte XQUERY_URI
+  package byte XSLT_URI
+  package byte COLLATION_URI
+  package byte DOC_TAGS
+  package byte DOC_DESCRIPTION
+  package byte DOC_PARAM
+  package byte DOC_RETURN
+  package String SEP
+  package String DOTS
+  package String ARG
+  package String FUNC
+  package String VARBL
+  package byte PLAN
+  package byte COMPILED
+  package byte OP
+  package byte OFFSET
+  package byte POS
+  package byte VAR
+  package byte DATA
+  package byte TYP
+  package byte NAM
+  package byte WHR
+  package byte RET
+  package byte DIR
+  package byte PRE
+  package byte VAL
+  package byte SIZE
+  package byte AXIS
+  package byte TEST
+  package byte MIN
+  package byte MAX
+  package byte INF
+  package byte TCL
+  package String XDATE
+  package String XTIME
+  package String XDTM
+  package String XDTD
+  package String XYMD
+  package String XDURR
+  package String XYMO
+  package String XYEA
+  package String XMDA
+  package String XDAY
+  package String XMON
+  package String OPTDESC
+  package String OPTATOMIC
+  package String OPTPRE
+  package String OPTREWRITE
+  package String OPTFLAT
+  package String OPTREMOVE
+  package String OPTTCE
+  package String OPTFORLET
+  package String OPTFORTOLET
+  package String OPTSWAP
+  package String OPTFLWOR
+  package String OPTINLINE
+  package String OPTWHERE2
+  package String OPTPRED
+  package String OPTCAST
+  package String OPTVAR
+  package String OPTNAME
+  package String OPTPATH
+  package String OPTTXTINDEX
+  package String OPTATVINDEX
+  package String OPTFTXINDEX
+  package String OPTRNGINDEX
+  package String OPTSRNGINDEX
+  package String OPTNOINDEX
+  package String OPTCHILD
+  package String OPTUNROLL
+  package String DEBUGLOCAL
+  package String DEBUGGLOBAL
+
+
+============================================================
+File: basex-core/src/main/java/org/basex/query/func/JavaMapping.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.basex.query.func
+Class: public abstract class JavaMapping extends Arr
+
+OVERVIEW:
+  Total Fields: 4
+  Total Constructors: 1
+  Total Methods: 11
+    - Public: 4
+    - Private: 3
+    - Protected: 1
+    - Package: 3
+
+FIELDS:
+  package static final String NEW
+  private static final Class JAVA
+  private static final Type XQUERY
+  package final StaticContext sc
+
+CONSTRUCTORS:
+  [package JavaMapping(StaticContext sc, InputInfo info, Expr args)]
+
+PUBLIC METHODS:
+  [public final Iter iter(QueryContext qc)]
+  [public final Value value(QueryContext qc)]
+  [public static Value toValue(Object obj, QueryContext qc, StaticContext sc)]
+  [public boolean has(Flag flag)]
+
+PROTECTED METHODS:
+  [protected abstract Object eval(Value args, QueryContext qc)]
+
+PACKAGE METHODS:
+  [package static JavaMapping get(QNm name, Expr args, QueryContext qc, StaticContext sc, InputInfo ii)]
+  [package static Type type(Class type)]
+  [package static String foundArgs(Value args)]
+
+PRIVATE METHODS:
+  [private static Method getModMethod(Object mod, String path, String name, long arity, QueryContext qc, InputInfo ii)]
+  [private static String toPath(byte uri)] [DELETE]
+  [private static Type type(Object o)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.basex.query.func
+Class: public abstract class JavaMapping extends Arr
+
+OVERVIEW:
+  Total Fields: 4
+  Total Constructors: 1
+  Total Methods: 11
+    - Public: 4
+    - Private: 3
+    - Protected: 1
+    - Package: 3
+
+FIELDS:
+  package static final String NEW
+  private static final Class JAVA
+  private static final Type XQUERY
+  package final StaticContext sc
+
+CONSTRUCTORS:
+  [package JavaMapping(StaticContext sc, InputInfo info, Expr args)]
+
+PUBLIC METHODS:
+  [public final Iter iter(QueryContext qc)]
+  [public final Value value(QueryContext qc)]
+  [public static Value toValue(Object obj, QueryContext qc, StaticContext sc)]
+  [public boolean has(Flag flag)]
+
+PROTECTED METHODS:
+  [protected abstract Object eval(Value args, QueryContext qc)]
+
+PACKAGE METHODS:
+  [package static JavaMapping get(QNm name, Expr args, QueryContext qc, StaticContext sc, InputInfo ii)]
+  [package static Type type(Class type)]
+  [package static String foundArgs(Value args)]
+
+PRIVATE METHODS:
+  [private static Method getModMethod(Object mod, String path, String name, long arity, QueryContext qc, InputInfo ii)]
+  [private static String toPath(String uri)] [ADD]
+  [private static Type type(Object o)]
+
+
+============================================================
+File: basex-core/src/main/java/org/basex/query/util/parse/LocalVars.java
+============================================================
+Status: New file
+
+Change statistics:
+  Added[ADD]: 10 members
+  Deleted[DELETE]: 0 members
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.basex.query.util.parse
+Class: public final class LocalVars
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 1
+  Total Methods: 7
+    - Public: 7
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final ArrayList vars [ADD]
+  private final QueryParser qp [ADD]
+
+CONSTRUCTORS:
+  [public LocalVars(QueryParser qp)] [ADD]
+
+PUBLIC METHODS:
+  [public Var add(QNm name, SeqType tp, boolean prm)] [ADD]
+  [public VarRef resolveLocal(QNm name, InputInfo ii)] [ADD]
+  [public Expr resolve(QNm name, InputInfo ii)] [ADD]
+  [public void pushContext(HashMap nonLocal)] [ADD]
+  [public VarScope popContext()] [ADD]
+  [public int openScope()] [ADD]
+  [public void closeScope(int marker)] [ADD]
+
+
+============================================================
+File: basex-core/src/main/java/org/basex/query/util/parse/ModInfo.java
+============================================================
+Status: New file
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 0 members
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.basex.query.util.parse
+Class: public final class ModInfo
+
+OVERVIEW:
+  Total Fields: 3
+  Total Constructors: 0
+  Total Methods: 0
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  public final TokenList paths [ADD]
+  public byte uri [ADD]
+  public InputInfo info [ADD]
+
+
+============================================================
+File: basex-core/src/main/java/org/basex/query/util/parse/QNmCache.java
+============================================================
+Status: New file
+
+Change statistics:
+  Added[ADD]: 5 members
+  Deleted[DELETE]: 0 members
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.basex.query.util.parse
+Class: public final class QNmCache
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 0
+  Total Methods: 4
+    - Public: 4
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final ArrayList names [ADD]
+
+PUBLIC METHODS:
+  [public void add(QNm name)] [ADD]
+  [public void add(QNm name, boolean nsElem)] [ADD]
+  [public void assignURI(QueryParser qp, int npos)] [ADD]
+  [public int size()] [ADD]
+
+
+============================================================
+File: basex-core/src/main/java/org/basex/query/util/parse/QNmCheck.java
+============================================================
+Status: New file
+
+Change statistics:
+  Added[ADD]: 5 members
+  Deleted[DELETE]: 0 members
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.basex.query.util.parse
+Class: final class QNmCheck
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 2
+  Total Methods: 1
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 1
+
+FIELDS:
+  private final QNm name [ADD]
+  private final boolean nsElem [ADD]
+
+CONSTRUCTORS:
+  [package QNmCheck(QNm nm)] [ADD]
+  [package QNmCheck(QNm name, boolean nsElem)] [ADD]
+
+PACKAGE METHODS:
+  [package boolean assign(QueryParser parser, boolean check)] [ADD]
+
+
+============================================================
+File: basex-core/src/main/java/org/basex/query/util/parse/VarContext.java
+============================================================
+Status: New file
+
+Change statistics:
+  Added[ADD]: 6 members
+  Deleted[DELETE]: 0 members
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.basex.query.util.parse
+Class: public final class VarContext
+
+OVERVIEW:
+  Total Fields: 4
+  Total Constructors: 1
+  Total Methods: 1
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 1
+
+FIELDS:
+  private final QueryParser parser [ADD]
+  package final VarStack stack [ADD]
+  package final HashMap bindings [ADD]
+  package final VarScope scope [ADD]
+
+CONSTRUCTORS:
+  [package VarContext(QueryParser queryParser, HashMap bindings)] [ADD]
+
+PACKAGE METHODS:
+  [package Var add(QNm name, SeqType tp, boolean prm)] [ADD]
+
+
+============================================================
+File: basex-core/src/main/java/org/basex/query/util/pkg/EXPathRepo.java
+============================================================
+Status: New file
+
+Change statistics:
+  Added[ADD]: 15 members
+  Deleted[DELETE]: 0 members
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.basex.query.util.pkg
+Class: public final class EXPathRepo
+
+OVERVIEW:
+  Total Fields: 4
+  Total Constructors: 1
+  Total Methods: 10
+    - Public: 4
+    - Private: 3
+    - Protected: 0
+    - Package: 3
+
+FIELDS:
+  private final HashMap nsDict [ADD]
+  private final HashMap pkgDict [ADD]
+  private final StaticOptions sopts [ADD]
+  private IOFile path [ADD]
+
+CONSTRUCTORS:
+  [public EXPathRepo(StaticOptions sopts)] [ADD]
+
+PUBLIC METHODS:
+  [public EXPathRepo reset()] [ADD]
+  [public IOFile path()] [ADD]
+  [public HashMap nsDict()] [ADD]
+  [public HashMap pkgDict()] [ADD]
+
+PACKAGE METHODS:
+  [package IOFile path(String pkg)] [ADD]
+  [package void add(Pkg pkg)] [ADD]
+  [package void delete(Pkg pkg)] [ADD]
+
+PRIVATE METHODS:
+  [private synchronized EXPathRepo init()] [ADD]
+  [private void readPkg(IOFile dir)] [ADD]
+  [private void addPkg(Pkg pkg)] [ADD]
+
+
+============================================================
+File: basex-core/src/main/java/org/basex/query/util/pkg/ModuleLoader.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 2 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.basex.query.util.pkg
+Class: public final class ModuleLoader
+
+OVERVIEW:
+  Total Fields: 5
+  Total Constructors: 1
+  Total Methods: 8
+    - Public: 6
+    - Private: 2
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private static final ClassLoader LOADER
+  private final Context context
+  private final ArrayList urls
+  private ClassLoader loader
+  private HashSet javaModules
+
+CONSTRUCTORS:
+  [public ModuleLoader(Context context)]
+
+PUBLIC METHODS:
+  [public void close()]
+  [public boolean addImport(byte uri, InputInfo ii, QueryParser qp)] [DELETE]
+  [public Class findClass(String name)]
+  [public Object findImport(String clz)]
+  [public static String uri2path(String uri)]
+  [public static String capitalize(String path)]
+
+PRIVATE METHODS:
+  [private void addRepo(byte name, TokenSet toLoad, TokenSet loaded, InputInfo ii, QueryParser qp)] [DELETE]
+  [private void addURL(IOFile jar)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.basex.query.util.pkg
+Class: public final class ModuleLoader
+
+OVERVIEW:
+  Total Fields: 5
+  Total Constructors: 1
+  Total Methods: 8
+    - Public: 6
+    - Private: 2
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private static final ClassLoader LOADER
+  private final Context context
+  private final ArrayList urls
+  private ClassLoader loader
+  private HashSet javaModules
+
+CONSTRUCTORS:
+  [public ModuleLoader(Context context)]
+
+PUBLIC METHODS:
+  [public void close()]
+  [public boolean addImport(String uri, InputInfo ii, QueryParser qp)] [ADD]
+  [public Class findClass(String name)]
+  [public Object findImport(String clz)]
+  [public static String uri2path(String uri)]
+  [public static String capitalize(String path)]
+
+PRIVATE METHODS:
+  [private void addRepo(String id, HashSet toLoad, HashSet loaded, InputInfo ii, QueryParser qp)] [ADD]
+  [private void addURL(IOFile jar)]
+
+
+============================================================
+File: basex-core/src/main/java/org/basex/query/util/pkg/Package.java
+============================================================
+Status: Deleted file
+
+Change statistics:
+  Added[ADD]: 0 members
+  Deleted[DELETE]: 9 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.basex.query.util.pkg
+Class: public final class Package
+
+OVERVIEW:
+  Total Fields: 6
+  Total Constructors: 0
+  Total Methods: 3
+    - Public: 2
+    - Private: 0
+    - Protected: 0
+    - Package: 1
+
+FIELDS:
+  package final ArrayList dep [DELETE]
+  package final ArrayList comps [DELETE]
+  package byte abbrev [DELETE]
+  package byte name [DELETE]
+  package byte version [DELETE]
+  package byte spec [DELETE]
+
+PUBLIC METHODS:
+  [public static byte name(byte pkg)] [DELETE]
+  [public static byte version(byte pkg)] [DELETE]
+
+PACKAGE METHODS:
+  [package byte uniqueName()] [DELETE]
+
+
+
+============================================================
+File: basex-core/src/main/java/org/basex/query/util/pkg/Pkg.java
+============================================================
+Status: New file
+
+Change statistics:
+  Added[ADD]: 16 members
+  Deleted[DELETE]: 0 members
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.basex.query.util.pkg
+Class: public final class Pkg
+
+OVERVIEW:
+  Total Fields: 7
+  Total Constructors: 0
+  Total Methods: 9
+    - Public: 7
+    - Private: 0
+    - Protected: 0
+    - Package: 2
+
+FIELDS:
+  package final ArrayList dep [ADD]
+  package final ArrayList comps [ADD]
+  package String abbrev [ADD]
+  package String name [ADD]
+  package String version [ADD]
+  package String spec [ADD]
+  package String dir [ADD]
+
+PUBLIC METHODS:
+  [public String name()] [ADD]
+  [public String abbrev()] [ADD]
+  [public String spec()] [ADD]
+  [public String dir()] [ADD]
+  [public String version()] [ADD]
+  [public static String name(String pkg)] [ADD]
+  [public static String version(String pkg)] [ADD]
+
+PACKAGE METHODS:
+  [package String id()] [ADD]
+  [package Pkg dir(String d)] [ADD]
+
+
+============================================================
+File: basex-core/src/main/java/org/basex/query/util/pkg/PkgComponent.java
+============================================================
+Status: New file
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 0 members
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.basex.query.util.pkg
+Class: final class PkgComponent
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 0
+  Total Methods: 1
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 1
+
+FIELDS:
+  package String uri [ADD]
+  package String file [ADD]
+
+PACKAGE METHODS:
+  [package String name()] [ADD]
+
+
+============================================================
+File: basex-core/src/main/java/org/basex/query/util/pkg/PkgDep.java
+============================================================
+Status: New file
+
+Change statistics:
+  Added[ADD]: 7 members
+  Deleted[DELETE]: 0 members
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.basex.query.util.pkg
+Class: final class PkgDep
+
+OVERVIEW:
+  Total Fields: 6
+  Total Constructors: 0
+  Total Methods: 1
+    - Public: 0
+    - Private: 0
+    - Protected: 0
+    - Package: 1
+
+FIELDS:
+  package String name [ADD]
+  package String processor [ADD]
+  package String versions [ADD]
+  package String semver [ADD]
+  package String semverMin [ADD]
+  package String semverMax [ADD]
+
+PACKAGE METHODS:
+  [package String id(String version)] [ADD]
+
+
+============================================================
+File: basex-core/src/main/java/org/basex/query/util/pkg/PkgParser.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 5 members
+  Deleted[DELETE]: 5 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.basex.query.util.pkg
+Class: public final class PkgParser
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 1
+  Total Methods: 7
+    - Public: 1
+    - Private: 6
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final InputInfo info
+
+CONSTRUCTORS:
+  [public PkgParser(InputInfo info)]
+
+PUBLIC METHODS:
+  [public Package parse(IO io)] [DELETE]
+
+PRIVATE METHODS:
+  [private void parseAttributes(ANode node, Package p, byte root)] [DELETE]
+  [private void parseChildren(ANode node, Package p)] [DELETE]
+  [private Dependency parseDependency(ANode node)] [DELETE]
+  [private Component parseComp(ANode node)] [DELETE]
+  [private static BasicNodeIter childElements(ANode node)]
+  [private static boolean eqNS(byte cmp, QNm name)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.basex.query.util.pkg
+Class: public final class PkgParser
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 1
+  Total Methods: 7
+    - Public: 1
+    - Private: 6
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final InputInfo info
+
+CONSTRUCTORS:
+  [public PkgParser(InputInfo info)]
+
+PUBLIC METHODS:
+  [public Pkg parse(IO io)] [ADD]
+
+PRIVATE METHODS:
+  [private void parseAttributes(ANode node, Pkg p, byte root)] [ADD]
+  [private void parseChildren(ANode node, Pkg p)] [ADD]
+  [private PkgDep parseDependency(ANode node)] [ADD]
+  [private PkgComponent parseComp(ANode node)] [ADD]
+  [private static BasicNodeIter childElements(ANode node)]
+  [private static boolean eqNS(byte cmp, QNm name)]
+
+
+============================================================
+File: basex-core/src/main/java/org/basex/query/util/pkg/PkgValidator.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 8 members
+  Deleted[DELETE]: 8 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.basex.query.util.pkg
+Class: public final class PkgValidator
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 1
+  Total Methods: 7
+    - Public: 1
+    - Private: 5
+    - Protected: 0
+    - Package: 1
+
+FIELDS:
+  private final Repo repo [DELETE]
+  private final InputInfo info
+
+CONSTRUCTORS:
+  [public PkgValidator(Repo repo, InputInfo info)] [DELETE]
+
+PUBLIC METHODS:
+  [public void check(Package pkg)] [DELETE]
+
+PACKAGE METHODS:
+  [package byte depPkg(Dependency dep)] [DELETE]
+
+PRIVATE METHODS:
+  [private void checkDepends(Package pkg)] [DELETE]
+  [private void checkProcs(ArrayList procs)]
+  [private static byte availVersion(Dependency dep, TokenSet versions)] [DELETE]
+  [private void checkComps(Package pkg)] [DELETE]
+  [private boolean isInstalled(Component comp, byte name)] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.basex.query.util.pkg
+Class: public final class PkgValidator
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 1
+  Total Methods: 7
+    - Public: 1
+    - Private: 5
+    - Protected: 0
+    - Package: 1
+
+FIELDS:
+  private final EXPathRepo repo [ADD]
+  private final InputInfo info
+
+CONSTRUCTORS:
+  [public PkgValidator(EXPathRepo repo, InputInfo info)] [ADD]
+
+PUBLIC METHODS:
+  [public void check(Pkg pkg)] [ADD]
+
+PACKAGE METHODS:
+  [package String depPkg(PkgDep dep)] [ADD]
+
+PRIVATE METHODS:
+  [private void checkDepends(Pkg pkg)] [ADD]
+  [private void checkProcs(ArrayList procs)]
+  [private static String availVersion(PkgDep dep, HashSet versions)] [ADD]
+  [private void checkComps(Pkg pkg)] [ADD]
+  [private boolean isInstalled(PkgComponent comp, String name)] [ADD]
+
+
+============================================================
+File: basex-core/src/main/java/org/basex/query/util/pkg/RepoManager.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 6 members
+  Deleted[DELETE]: 5 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.basex.query.util.pkg
+Class: public final class RepoManager
+
+OVERVIEW:
+  Total Fields: 3
+  Total Constructors: 2
+  Total Methods: 12
+    - Public: 5
+    - Private: 7
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private static final Pattern MAIN_CLASS
+  private final Context context
+  private InputInfo info [DELETE]
+
+CONSTRUCTORS:
+  [public RepoManager(Context context)]
+  [public RepoManager(Context context, InputInfo info)]
+
+PUBLIC METHODS:
+  [public boolean install(String path)]
+  [public Table table()]
+  [public StringList list()]
+  [public void delete(String pkg)] [DELETE]
+  [public static IOFile file(String name, Repo repo)] [DELETE]
+
+PRIVATE METHODS:
+  [private static TokenList entry(String name, String version, String type, String path)] [DELETE]
+  [private boolean installXQ(byte content, String path)]
+  [private boolean installJAR(byte content)]
+  [private boolean write(String path, byte content)]
+  [private boolean installXAR(byte content)]
+  [private IOFile uniqueDir(String name)]
+  [private byte primary(byte pkgName)] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.basex.query.util.pkg
+Class: public final class RepoManager
+
+OVERVIEW:
+  Total Fields: 3
+  Total Constructors: 2
+  Total Methods: 13
+    - Public: 6
+    - Private: 7
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private static final Pattern MAIN_CLASS
+  private final Context context
+  private final InputInfo info [ADD]
+
+CONSTRUCTORS:
+  [public RepoManager(Context context)]
+  [public RepoManager(Context context, InputInfo info)]
+
+PUBLIC METHODS:
+  [public boolean install(String path)]
+  [public Table table()]
+  [public StringList list()]
+  [public void delete(String name)] [ADD]
+  [public IOFile find(String name)] [ADD]
+  [public ArrayList all()] [ADD]
+
+PRIVATE METHODS:
+  [private void add(String name, String dir, TreeMap map)] [ADD]
+  [private boolean installXQ(byte content, String path)]
+  [private boolean installJAR(byte content)]
+  [private boolean write(String path, byte content)]
+  [private boolean installXAR(byte content)]
+  [private IOFile uniqueDir(String name)]
+  [private String primary(Pkg p)] [ADD]
+

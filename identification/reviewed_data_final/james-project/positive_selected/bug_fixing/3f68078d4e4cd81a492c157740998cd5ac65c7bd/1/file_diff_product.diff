@@ -1,0 +1,21 @@
+diff --git a/protocols/smtp/src/main/java/org/apache/james/protocols/smtp/core/fastfail/SpamTrapHandler.java b/protocols/smtp/src/main/java/org/apache/james/protocols/smtp/core/fastfail/SpamTrapHandler.java
+index 77324ce5cee..75919287629 100644
+--- a/protocols/smtp/src/main/java/org/apache/james/protocols/smtp/core/fastfail/SpamTrapHandler.java
++++ b/protocols/smtp/src/main/java/org/apache/james/protocols/smtp/core/fastfail/SpamTrapHandler.java
+@@ -29,6 +29,7 @@
+ import org.apache.commons.configuration.Configuration;
+ import org.apache.commons.configuration.ConfigurationException;
+ import org.apache.james.core.MailAddress;
++import org.apache.james.core.MaybeSender;
+ import org.apache.james.protocols.smtp.SMTPSession;
+ import org.apache.james.protocols.smtp.hook.HookResult;
+ import org.apache.james.protocols.smtp.hook.RcptHook;
+@@ -69,7 +70,7 @@ public void setBlockTime(long blockTime) {
+     }
+     
+     @Override
+-    public HookResult doRcpt(SMTPSession session, MailAddress sender, MailAddress rcpt) {
++    public HookResult doRcpt(SMTPSession session, MaybeSender sender, MailAddress rcpt) {
+         String address = session.getRemoteAddress().getAddress().getHostAddress();
+         if (isBlocked(address, session)) {
+             return HookResult.DENY;

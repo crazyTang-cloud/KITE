@@ -1,0 +1,17 @@
+diff --git a/clients/src/test/java/org/apache/kafka/clients/producer/internals/TransactionManagerTest.java b/clients/src/test/java/org/apache/kafka/clients/producer/internals/TransactionManagerTest.java
+index 0000000..1111111 100644
+--- a/clients/src/test/java/org/apache/kafka/clients/producer/internals/TransactionManagerTest.java
++++ b/clients/src/test/java/org/apache/kafka/clients/producer/internals/TransactionManagerTest.java
+                                                                   final short epoch, final long producerId) {
+         return body -> {
+             AddPartitionsToTxnRequest addPartitionsToTxnRequest = (AddPartitionsToTxnRequest) body;
+-            assertEquals(producerId, addPartitionsToTxnRequest.producerId());
+-            assertEquals(epoch, addPartitionsToTxnRequest.producerEpoch());
++            assertEquals(producerId, addPartitionsToTxnRequest.data.producerId());
++            assertEquals(epoch, addPartitionsToTxnRequest.data.producerEpoch());
+             assertEquals(singletonList(topicPartition), addPartitionsToTxnRequest.partitions());
+-            assertEquals(transactionalId, addPartitionsToTxnRequest.transactionalId());
++            assertEquals(transactionalId, addPartitionsToTxnRequest.data.transactionalId());
+             return true;
+         };
+     }

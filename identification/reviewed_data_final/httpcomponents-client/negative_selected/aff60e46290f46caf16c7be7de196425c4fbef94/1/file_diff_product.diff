@@ -1,0 +1,48 @@
+diff --git a/module-client/src/main/java/org/apache/http/conn/routing/HttpRoute.java b/module-client/src/main/java/org/apache/http/conn/routing/HttpRoute.java
+index e23de45684..c1f6d9ad10 100644
+--- a/module-client/src/main/java/org/apache/http/conn/routing/HttpRoute.java
++++ b/module-client/src/main/java/org/apache/http/conn/routing/HttpRoute.java
+@@ -239,10 +239,10 @@ private static HttpHost[] toChain(HttpHost[] proxies) {
+         if ((proxies == null) || (proxies.length < 1))
+             return null;
+ 
+-        for (int i=0; i<proxies.length; i++) {
+-            if (proxies[i] == null)
++        for (HttpHost proxy : proxies) {
++            if (proxy == null)
+                 throw new IllegalArgumentException
+-                    ("Proxy chain may not contain null elements.");
++                        ("Proxy chain may not contain null elements.");
+         }
+ 
+         // copy the proxy chain, the traditional way
+@@ -281,7 +281,7 @@ public final HttpHost getHopTarget(int hop) {
+         if (hop >= hopcount)
+             throw new IllegalArgumentException
+                 ("Hop index " + hop +
+-                 " exceeds route length " + hopcount +".");
++                 " exceeds route length " + hopcount);
+ 
+         HttpHost result = null;
+         if (hop < hopcount-1)
+@@ -385,8 +385,7 @@ public final int hashCode() {
+             hc ^= localAddress.hashCode();
+         if (this.proxyChain != null) {
+             hc ^= proxyChain.length;
+-            for (int i=0; i<proxyChain.length; i++)
+-                hc ^= proxyChain[i].hashCode();
++            for (HttpHost aProxyChain : proxyChain) hc ^= aProxyChain.hashCode();
+         }
+ 
+         if (this.secure)
+@@ -422,8 +421,8 @@ public final String toString() {
+             cab.append('s');
+         cab.append("}->");
+         if (this.proxyChain != null) {
+-            for (int i=0; i<this.proxyChain.length; i++) {
+-                cab.append(this.proxyChain[i]);
++            for (HttpHost aProxyChain : this.proxyChain) {
++                cab.append(aProxyChain);
+                 cab.append("->");
+             }
+         }

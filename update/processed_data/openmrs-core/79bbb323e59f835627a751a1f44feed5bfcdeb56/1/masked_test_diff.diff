@@ -1,0 +1,31 @@
+diff --git a/api/src/test/java/org/openmrs/api/PersonServiceTest.java b/api/src/test/java/org/openmrs/api/PersonServiceTest.java
+index 0000000..1111111 100644
+--- a/api/src/test/java/org/openmrs/api/PersonServiceTest.java
++++ b/api/src/test/java/org/openmrs/api/PersonServiceTest.java
+ 	 */
+ 	@Test
+ 	public void parsePersonName_shouldNotFailWhenEndingWithWhitespace() throws Exception {
+-		Context.getPersonService().parsePersonName("John ");
++		PersonName pname = Context.getPersonService().parsePersonName("John ");
++		assertEquals("John", pname.getGivenName());
+ 	}
+ 
+ 	/**
+@@ -1286,4 +1287,17 @@
+ 		
+ 	}
+ 
++	/**
++	 * @see PersonService#parsePersonName(String)
++	 * @verifies parse four person name
++	 */
++	@Test
++	public void parsePersonName_shouldParseFourPersonName() throws Exception {
++		PersonName pname = Context.getPersonService().parsePersonName("John David Alex Smith");
++		assertEquals("John", pname.getGivenName());
++		assertEquals("David", pname.getMiddleName());
++		assertEquals("Alex", pname.getFamilyName());
++		assertEquals("Smith", pname.getFamilyName2());
++	}
++
+ }

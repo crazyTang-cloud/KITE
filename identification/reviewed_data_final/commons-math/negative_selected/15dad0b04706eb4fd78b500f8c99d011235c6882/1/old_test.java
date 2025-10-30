@@ -1,0 +1,20 @@
+    public void testDeleteNeuron() {
+        final FeatureInitializer[] initArray = { init };
+        final Network net = new NeuronSquareMesh2D(2, false,
+                                                   2, false,
+                                                   SquareNeighbourhood.VON_NEUMANN,
+                                                   initArray).getNetwork();
+
+        Assert.assertEquals(2, net.getNeighbours(net.getNeuron(0)).size());
+        Assert.assertEquals(2, net.getNeighbours(net.getNeuron(3)).size());
+
+        // Delete neuron 1.
+        net.deleteNeuron(net.getNeuron(1));
+
+        try {
+            net.getNeuron(1);
+        } catch (NoSuchElementException expected) {}
+
+        Assert.assertEquals(1, net.getNeighbours(net.getNeuron(0)).size());
+        Assert.assertEquals(1, net.getNeighbours(net.getNeuron(3)).size());
+    }

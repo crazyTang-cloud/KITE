@@ -1,0 +1,19 @@
+    public static FileLocator fullyInitializedLocator(FileLocator locator)
+    {
+        if (!isLocationDefined(locator))
+        {
+            return null;
+        }
+
+        if (isFullyInitialized(locator))
+        {
+            // already fully initialized
+            return locator;
+        }
+
+        if (locator.getSourceURL() != null)
+        {
+            return fullyInitializedLocatorFromURL(locator);
+        }
+        return fullyInitializedLocatorFromPathAndName(locator);
+    }

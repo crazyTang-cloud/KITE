@@ -1,0 +1,24 @@
+diff --git a/flink-runtime/src/test/java/org/apache/flink/runtime/clusterframework/types/ResourceProfileTest.java b/flink-runtime/src/test/java/org/apache/flink/runtime/clusterframework/types/ResourceProfileTest.java
+index 0000000..1111111 100644
+--- a/flink-runtime/src/test/java/org/apache/flink/runtime/clusterframework/types/ResourceProfileTest.java
++++ b/flink-runtime/src/test/java/org/apache/flink/runtime/clusterframework/types/ResourceProfileTest.java
+ 
+ import org.apache.flink.api.common.operators.ResourceSpec;
+ import org.apache.flink.api.common.resources.GPUResource;
++import org.apache.flink.core.testutils.CommonTestUtils;
+ 
+ import org.junit.Test;
+ 
+@@ -211,4 +212,12 @@
+ 
+ 		assertEquals(rp1, rp1.subtract(rp2));
+ 	}
++
++	@Test
++	public void testFromSpecWithSerializationCopy() throws Exception {
++		final ResourceSpec copiedSpec = CommonTestUtils.createCopySerializable(ResourceSpec.UNKNOWN);
++		final ResourceProfile profile = ResourceProfile.fromResourceSpec(copiedSpec, 0);
++
++		assertEquals(ResourceProfile.fromResourceSpec(ResourceSpec.UNKNOWN, 0), profile);
++	}
+ }

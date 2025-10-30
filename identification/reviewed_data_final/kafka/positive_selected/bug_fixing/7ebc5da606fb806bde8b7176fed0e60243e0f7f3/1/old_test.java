@@ -1,0 +1,18 @@
+    public void shouldPeekAndIterateOverRange() throws Exception {
+        final ThreadCache cache = new ThreadCache("testCache", 10000L, new MockStreamsMetrics(new Metrics()));
+        final byte[][] bytes = {{0}, {1}, {2}, {3}, {4}, {5}, {6}, {7}, {8}, {9}, {10}};
+        final String namespace = "streams";
+        for (final byte[] aByte : bytes) {
+            cache.put(namespace, aByte, dirtyEntry(aByte));
+        }
+        final ThreadCache.MemoryLRUCacheBytesIterator iterator = cache.range(namespace, new byte[]{1}, new byte[]{4});
+        int bytesIndex = 1;
+        while (iterator.hasNext()) {
+            Bytes peekedKey = iterator.peekNextKey();
+            final KeyValue<Bytes, LRUCacheEntry> next = iterator.next();
+            assertArrayEquals(bytes[bytesIndex], peekedKey.get());
+            assertArrayEquals(bytes[bytesIndex], next.key.get());
+            bytesIndex++;
+        }
+        assertEquals(5, bytesIndex);
+    }

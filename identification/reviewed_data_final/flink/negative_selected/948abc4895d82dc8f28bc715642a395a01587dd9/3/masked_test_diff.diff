@@ -1,0 +1,29 @@
+diff --git a/pact/pact-runtime/src/test/java/eu/stratosphere/pact/runtime/sort/NormalizedKeySorterTest.java b/pact/pact-runtime/src/test/java/eu/stratosphere/pact/runtime/sort/NormalizedKeySorterTest.java
+index 0000000..1111111 100644
+--- a/pact/pact-runtime/src/test/java/eu/stratosphere/pact/runtime/sort/NormalizedKeySorterTest.java
++++ b/pact/pact-runtime/src/test/java/eu/stratosphere/pact/runtime/sort/NormalizedKeySorterTest.java
+ 	@Test
+ 	public void testSort() throws Exception
+ 	{
++		final int NUM_RECORDS = 559273;
++		
+ 		final int numSegments = MEMORY_SIZE / MEMORY_PAGE_SIZE;
+ 		final List<MemorySegment> memory = this.memoryManager.allocatePages(new DummyInvokable(), numSegments);
+ 		
+@@ -281,10 +283,12 @@
+ 		
+ 		// write the records
+ 		PactRecord record = new PactRecord();
+-		do {
+-			generator.next(record);
+-		}
+-		while (sorter.write(record));
++		int num = 0;
++		do {
++			generator.next(record);
++			num++;
++		}
++		while (sorter.write(record) && num < NUM_RECORDS);
+ 		
+ 		QuickSort qs = new QuickSort();
+ 		qs.sort(sorter);

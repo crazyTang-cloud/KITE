@@ -1,0 +1,39 @@
+diff --git a/streams/src/main/java/org/apache/kafka/streams/kstream/internals/InternalStreamsBuilder.java b/streams/src/main/java/org/apache/kafka/streams/kstream/internals/InternalStreamsBuilder.java
+index b502153bb52fe..2e55e9f964c88 100644
+--- a/streams/src/main/java/org/apache/kafka/streams/kstream/internals/InternalStreamsBuilder.java
++++ b/streams/src/main/java/org/apache/kafka/streams/kstream/internals/InternalStreamsBuilder.java
+@@ -204,14 +204,14 @@ public synchronized void addGlobalStore(final StoreBuilder<KeyValueStore> storeB
+                        stateUpdateSupplier);
+     }
+ 
+-    void addGraphNode(StreamsGraphNode parent, StreamsGraphNode child) {
++    void addGraphNode(final StreamsGraphNode parent, final StreamsGraphNode child) {
+         Objects.requireNonNull(parent, "parent node can't be null");
+         Objects.requireNonNull(child, "child node can't be null");
+         parent.addChildNode(child);
+         maybeAddNodeForOptimizationMetadata(child);
+     }
+ 
+-    void addGraphNode(Collection<StreamsGraphNode> parents, StreamsGraphNode child) {
++    void addGraphNode(final Collection<StreamsGraphNode> parents, final StreamsGraphNode child) {
+         Objects.requireNonNull(parents, "parent node can't be null");
+         Objects.requireNonNull(child, "child node can't be null");
+ 
+@@ -219,7 +219,7 @@ void addGraphNode(Collection<StreamsGraphNode> parents, StreamsGraphNode child)
+             throw new StreamsException("Parent node collection can't be empty");
+         }
+ 
+-        for (StreamsGraphNode parent : parents) {
++        for (final StreamsGraphNode parent : parents) {
+             addGraphNode(parent, child);
+         }
+     }
+@@ -246,7 +246,7 @@ public void buildAndOptimizeTopology() {
+                 streamGraphNode.setHasWrittenToTopology(true);
+             }
+ 
+-            for (StreamsGraphNode graphNode : streamGraphNode.children()) {
++            for (final StreamsGraphNode graphNode : streamGraphNode.children()) {
+                 graphNodePriorityQueue.offer(graphNode);
+             }
+         }

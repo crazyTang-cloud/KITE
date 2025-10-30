@@ -1,0 +1,23 @@
+diff --git a/mailet/icalendar/src/main/java/org/apache/james/transport/mailets/model/ICAL.java b/mailet/icalendar/src/main/java/org/apache/james/transport/mailets/model/ICAL.java
+index b873a93cbac..80f15553607 100644
+--- a/mailet/icalendar/src/main/java/org/apache/james/transport/mailets/model/ICAL.java
++++ b/mailet/icalendar/src/main/java/org/apache/james/transport/mailets/model/ICAL.java
+@@ -25,6 +25,7 @@
+ import org.apache.mailet.MailAddress;
+ 
+ import com.fasterxml.jackson.annotation.JsonProperty;
++import com.google.common.base.Charsets;
+ import com.google.common.base.Preconditions;
+ 
+ import net.fortuna.ical4j.model.Calendar;
+@@ -45,8 +46,8 @@ public static class Builder {
+         private Optional<String> method = Optional.empty();
+         private Optional<String> recurrenceId = Optional.empty();
+ 
+-        public Builder from(Calendar calendar) {
+-            this.ical = calendar.toString();
++        public Builder from(Calendar calendar, byte[] originalEvent) {
++            this.ical = new String(originalEvent, Charsets.UTF_8);
+             VEvent vevent = (VEvent) calendar.getComponent("VEVENT");
+             this.uid = optionalOf(vevent.getUid());
+             this.method = optionalOf(calendar.getMethod());

@@ -1,0 +1,37 @@
+diff --git a/httpclient5-cache/src/test/java/org/apache/hc/client5/http/impl/cache/TestBasicHttpCache.java b/httpclient5-cache/src/test/java/org/apache/hc/client5/http/impl/cache/TestBasicHttpCache.java
+index 0000000..1111111 100644
+--- a/httpclient5-cache/src/test/java/org/apache/hc/client5/http/impl/cache/TestBasicHttpCache.java
++++ b/httpclient5-cache/src/test/java/org/apache/hc/client5/http/impl/cache/TestBasicHttpCache.java
+ import static org.junit.Assert.assertSame;
+ 
+ import java.util.Date;
+-import java.util.HashMap;
+ import java.util.Map;
+ 
+ import org.apache.hc.client5.http.cache.HeaderConstants;
+@@ -171,25 +170,6 @@
+     }
+ 
+     @Test
+-    public void testCacheUpdateAddsVariantURIToParentEntry() throws Exception {
+-        final String parentCacheKey = "parentCacheKey";
+-        final String variantCacheKey = "variantCacheKey";
+-        final String existingVariantKey = "existingVariantKey";
+-        final String newVariantCacheKey = "newVariantCacheKey";
+-        final String newVariantKey = "newVariantKey";
+-        final Map<String,String> existingVariants = new HashMap<>();
+-        existingVariants.put(existingVariantKey, variantCacheKey);
+-        final HttpCacheEntry parent = HttpTestUtils.makeCacheEntry(existingVariants);
+-        final HttpCacheEntry variant = HttpTestUtils.makeCacheEntry();
+-
+-        final HttpCacheEntry result = impl.doGetUpdatedParentEntry(parentCacheKey, parent, variant, newVariantKey, newVariantCacheKey);
+-        final Map<String,String> resultMap = result.getVariantMap();
+-        assertEquals(2, resultMap.size());
+-        assertEquals(variantCacheKey, resultMap.get(existingVariantKey));
+-        assertEquals(newVariantCacheKey, resultMap.get(newVariantKey));
+-    }
+-
+-    @Test
+     public void testStoreInCachePutsNonVariantEntryInPlace() throws Exception {
+         final HttpCacheEntry entry = HttpTestUtils.makeCacheEntry();
+         assertFalse(entry.hasVariants());

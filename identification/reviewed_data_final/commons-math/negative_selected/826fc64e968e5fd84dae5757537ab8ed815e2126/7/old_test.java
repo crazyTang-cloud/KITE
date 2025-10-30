@@ -1,0 +1,13 @@
+    public void testAdd() {
+        BlockRealMatrix m = new BlockRealMatrix(testData);
+        BlockRealMatrix mInv = new BlockRealMatrix(testDataInv);
+        RealMatrix mPlusMInv = m.add(mInv);
+        double[][] sumEntries = mPlusMInv.getData();
+        for (int row = 0; row < m.getRowDimension(); row++) {
+            for (int col = 0; col < m.getColumnDimension(); col++) {
+                assertEquals("sum entry entry",
+                    testDataPlusInv[row][col],sumEntries[row][col],
+                        entryTolerance);
+            }
+        }
+    }

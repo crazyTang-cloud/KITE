@@ -1,0 +1,36 @@
+diff --git a/src/test/java/org/apache/commons/lang3/ClassUtilsTest.java b/src/test/java/org/apache/commons/lang3/ClassUtilsTest.java
+index 0000000..1111111 100644
+--- a/src/test/java/org/apache/commons/lang3/ClassUtilsTest.java
++++ b/src/test/java/org/apache/commons/lang3/ClassUtilsTest.java
+ import java.util.List;
+ import java.util.Map;
+ import java.util.Set;
++import java.util.TreeMap;
+ 
+ import org.apache.commons.lang3.ClassUtils.Interfaces;
+ import org.apache.commons.lang3.reflect.testbed.GenericConsumer;
+@@ -1096,6 +1097,24 @@
+     }
+ 
+     @Test
++    public void testComparable() {
++        final TreeMap<Class<?>, String> map = new TreeMap<>(ClassUtils.comparator());
++        map.put(String.class, "lastEntry");
++        map.toString();
++        map.put(Character.class, "firstEntry");
++        map.toString();
++        assertEquals("firstEntry", map.firstEntry().getValue());
++        assertEquals(Character.class, map.firstEntry().getKey());
++        //
++        assertEquals("lastEntry", map.lastEntry().getValue());
++        assertEquals(String.class, map.lastEntry().getKey());
++        //
++        map.put(null, "null");
++        map.toString();
++        assertEquals("null", map.get(null));
++    }
++
++    @Test
+     public void testConstructor() {
+         assertNotNull(new ClassUtils());
+         final Constructor<?>[] cons = ClassUtils.class.getDeclaredConstructors();

@@ -1,0 +1,36 @@
+diff --git a/server/protocols/jmap/src/test/java/org/apache/james/jmap/send/MailFactoryTest.java b/server/protocols/jmap/src/test/java/org/apache/james/jmap/send/MailFactoryTest.java
+index 0000000..1111111 100644
+--- a/server/protocols/jmap/src/test/java/org/apache/james/jmap/send/MailFactoryTest.java
++++ b/server/protocols/jmap/src/test/java/org/apache/james/jmap/send/MailFactoryTest.java
+ import javax.mail.util.SharedByteArrayInputStream;
+ 
+ import org.apache.james.core.MailAddress;
++import org.apache.james.jmap.model.Envelope;
+ import org.apache.james.jmap.model.Keyword;
+ import org.apache.james.jmap.model.Keywords;
+ import org.apache.james.jmap.model.Message;
+@@ -57,6 +58,7 @@
+     private MailFactory testee;
+     private MetaDataWithContent message;
+     private Message jmapMessage;
++    private Envelope envelope;
+ 
+     @Before
+     public void init() throws MailboxException {
+@@ -88,6 +90,7 @@
+         when(blobManager.toBlobId(any(MessageId.class))).thenReturn(BlobId.fromString("fake"));
+         MessageFactory messageFactory = new MessageFactory(blobManager, messagePreview, messageContentExtractor, htmlTextExtractor);
+         jmapMessage = messageFactory.fromMetaDataWithContent(message);
++        envelope = Envelope.fromMessage(jmapMessage);
+     }
+ 
+     @Test(expected=NullPointerException.class)
+@@ -108,7 +111,7 @@
+                 new MailAddress("2@example.com"),
+                 new MailAddress("4@example.com"));
+         
+-        Mail actual = testee.build(message, jmapMessage);
++        Mail actual = testee.build(message, envelope);
+         
+         assertThat(actual.getName()).isEqualTo(expectedName);
+         assertThat(actual.getSender()).isEqualTo(expectedSender);

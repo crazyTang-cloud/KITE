@@ -1,0 +1,39 @@
+diff --git a/server/protocols/jmap/src/test/java/org/apache/james/jmap/model/MessageIdTest.java b/server/protocols/jmap/src/test/java/org/apache/james/jmap/model/MessageIdTest.java
+index 0000000..1111111 100644
+--- a/server/protocols/jmap/src/test/java/org/apache/james/jmap/model/MessageIdTest.java
++++ b/server/protocols/jmap/src/test/java/org/apache/james/jmap/model/MessageIdTest.java
+ 
+ import static org.assertj.core.api.Assertions.assertThat;
+ 
++import org.apache.james.mailbox.MessageUid;
+ import org.junit.Test;
+ 
+ public class MessageIdTest {
+@@ -52,8 +53,8 @@
+ 
+     @Test
+     public void ofShouldWorkWhenMessageIdIsWellFormated() {
++        MessageId expected = new MessageId("username", "mailboxpath", MessageUid.of(321));
+         String messageId = "username|mailboxpath|321";
+-        MessageId expected = new MessageId("username", "mailboxpath", 321);
+         
+         MessageId actual = MessageId.of(messageId);
+         
+@@ -63,7 +64,7 @@
+     @Test
+     public void ofShouldWorkWhenOnePartContainsAHyphen() {
+         String messageId = "user-name|mailboxpath|321";
+-        MessageId expected = new MessageId("user-name", "mailboxpath", 321);
++        MessageId expected = new MessageId("user-name", "mailboxpath", MessageUid.of(321));
+         
+         MessageId actual = MessageId.of(messageId);
+         
+@@ -73,7 +74,7 @@
+     @Test
+     public void ofShouldWorkWhenSecondPartContainsAHyphen() {
+         String messageId = "username|mailbox-path|321";
+-        MessageId expected = new MessageId("username", "mailbox-path", 321);
++        MessageId expected = new MessageId("username", "mailbox-path", MessageUid.of(321));
+         
+         MessageId actual = MessageId.of(messageId);
+         

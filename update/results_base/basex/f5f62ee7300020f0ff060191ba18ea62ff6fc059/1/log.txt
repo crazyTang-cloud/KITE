@@ -1,0 +1,62 @@
+
+============================================================
+Round 0 - outdated test method
+============================================================
+@Test
+  public void drop() {
+    // non-existing DB name
+    final String dbname = NAME + "DBCreate";
+
+    // drop existing DB
+    query(_DB_CREATE.args(dbname, "<dummy/>", "doc.xml"));
+    query(_DB_DROP.args(dbname));
+    query(_DB_EXISTS.args(dbname), "false");
+
+    // try to drop non-existing DB
+    error(_DB_DROP.args(dbname), Err.BXDB_OPEN);
+  }
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+@Test
+  public void drop() {
+    // non-existing DB name
+    final String dbname = NAME + "DBCreate";
+
+    // drop existing DB
+    query(_DB_CREATE.args(dbname, "<dummy/>", "doc.xml"));
+    query(_DB_DROP.args(dbname));
+    query(_DB_EXISTS.args(dbname), "false");
+
+    // invalid name
+    error(_DB_DROP.args(" ''"), Err.BXDB_NAME);
+    // try to drop non-existing DB
+    error(_DB_DROP.args(dbname), Err.BXDB_WHICH);
+  }
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+1. Identified main change points:
+   - The new code adds a validity check for the database name and checks if the database exists before adding the drop operation.
+   - The new exceptions BXDB_NAME and BXDB_WHICH are thrown for invalid name and non-existing database respectively.
+
+2. Corresponding test update strategy:
+   - Add a test case for the invalid name to ensure it throws the proper error.
+   - Update test to check for non-existing database after modification to ensure proper error handling.
+
+3. Specific content description of updates:
+   - Added an assertion to test for invalid database name using the `error` method to expect `Err.BXDB_NAME`.
+   - Added an assertion to test for non-existing database using the `error` method to expect `Err.BXDB_WHICH`.
+============================================================
+

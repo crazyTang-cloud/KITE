@@ -1,0 +1,46 @@
+  private static final String[][] TOCSV = {
+    { "<csv/>", "'x':'y'" },
+
+    { "<csv><record><A__>1</A__></record></csv>",
+      "'header':true(),'lax':false()", "A_1" },
+    { "<csv><record><_>1</_></record></csv>",
+      "'header':true(),'lax':false()", "1" },
+    { "<csv><record><A_0020B>1</A_0020B></record></csv>",
+      "'header':'yes','lax':'no'", "A B1" },
+
+    { "<csv><record><A_>1</A_></record></csv>",
+      "'header':true(),'lax':true()", "A 1" },
+    { "<csv><record><_>1</_></record></csv>",
+      "'header':true(),'lax':true()", " 1" },
+    { "<csv><record><A_0020B>1</A_0020B></record></csv>",
+      "'header':'yes','lax':'yes'", "A 0020B1" },
+
+    { "<csv/>", "", "" },
+
+    { "<csv><record/></csv>", "", "" },
+    { "<csv><record/></csv>", "'header':'yes'", "" },
+
+    { "<csv><record><entry>A</entry></record></csv>", "", "A" },
+    { "<csv><record><entry>A</entry></record></csv>", "'header':'yes'", "entryA" },
+    { "<csv><record><entry>A</entry><entry>B</entry></record></csv>", "", "A,B" },
+    { "<csv><record><_>A</_><_>B</_></record></csv>", "'separator':';'", "A;B" },
+    { "<csv><record><_>A</_><_/><_>B</_></record></csv>", "", "A,,B" },
+    { "<csv><record><_>A</_><_><X>X</X></_></record></csv>", "", "A" },
+
+    { "<csv><record><A>1</A></record><record><A>2</A></record></csv>",
+      "'header':'yes'", "A12" },
+
+    { "<csv><record><A_B>1</A_B></record></csv>", "'header':'yes'", "A B1" },
+    { "<csv><record><A__B>1</A__B></record></csv>", "'header':true()", "A  B1" },
+
+    { "<csv><record><A>1\n2</A></record></csv>", "'header':'yes'", "A\"12\"" },
+    { "<csv><record><A>\"</A></record></csv>", "'header':'yes'", "A\"\"\"\"" },
+    { "<csv><record><A>1,2</A></record></csv>", "'header':'yes'", "A\"1,2\"" },
+    { "<csv><record><A>1</A></record></csv>", "'header':'yes'", "A1" },
+    { "<csv><record><A>1</A><B>2</B></record></csv>", "'header':'yes'", "A,B1,2" },
+    { "<csv><record><A/><A>1</A><A>1</A><A/></record></csv>",
+      "'header':'yes','separator':';'", "A1,1" },
+
+    { "<csv><record><A>1</A></record></csv>", "'separator':''" },
+    { "<csv><record><A>1</A></record></csv>", "'separator':'XX'" },
+  };

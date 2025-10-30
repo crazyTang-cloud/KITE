@@ -1,0 +1,78 @@
+diff --git a/sopremo/sopremo-cleansing/src/main/java/eu/stratosphere/sopremo/cleansing/record_linkage/TransitiveClosure.java b/sopremo/sopremo-cleansing/src/main/java/eu/stratosphere/sopremo/cleansing/record_linkage/TransitiveClosure.java
+index 8ccf507c9af29..8d68426b91b2a 100644
+--- a/sopremo/sopremo-cleansing/src/main/java/eu/stratosphere/sopremo/cleansing/record_linkage/TransitiveClosure.java
++++ b/sopremo/sopremo-cleansing/src/main/java/eu/stratosphere/sopremo/cleansing/record_linkage/TransitiveClosure.java
+@@ -65,16 +65,8 @@ public JsonNode evaluate(final JsonNode node, final EvaluationContext context) {
+ 		}
+ 	};
+ 
+-	// private Int2ObjectArrayMap<EvaluationExpression> idProjections = new Int2ObjectArrayMap<EvaluationExpression>();
+-
+ 	private ClosureMode closureMode = ClosureMode.LINKS;
+ 
+-	public TransitiveClosure(final JsonStream input) {
+-		super(input);
+-
+-		// idProjections.defaultReturnValue(DEFAULT_PROJECTION);
+-	}
+-
+ 	public ClosureMode getClosureMode() {
+ 		return this.closureMode;
+ 	}
+@@ -140,8 +132,8 @@ public SopremoModule asElementaryOperators() {
+ 		// new PathExpression(new ArrayAccess(1), this.idProjection)), input);
+ 		// }
+ 
+-		final Grouping groupAll = new Grouping(EvaluationExpression.VALUE, input);
+-		final UnparallelClosure pairs = new UnparallelClosure(this.closureMode, groupAll);
++		final Operator groupAll = new Grouping().withInputs(input);
++		final Operator pairs = new UnparallelClosure().withClosureMode(closureMode).withInputs(groupAll);
+ 
+ 		// Operator output;
+ 		// if (this.closureMode.isCluster())
+@@ -216,10 +208,6 @@ public static class FlattenPairs extends ElementaryOperator {
+ 		 */
+ 		private static final long serialVersionUID = 3704755338323086311L;
+ 
+-		public FlattenPairs(final JsonStream input) {
+-			super(input);
+-		}
+-
+ 		public static class Implementation extends SopremoMap<Key, PactJsonObject, Key, PactJsonObject> {
+ 			@Override
+ 			protected void map(final JsonNode key, final JsonNode value, final JsonCollector out) {
+@@ -235,10 +223,6 @@ public static class RemoveDuplicateEntities extends ElementaryOperator {
+ 		 */
+ 		private static final long serialVersionUID = -4398233623518806826L;
+ 
+-		public RemoveDuplicateEntities(final JsonStream input) {
+-			super(input);
+-		}
+-
+ 		public static class Implementation extends SopremoReduce<Key, PactJsonObject, Key, PactJsonObject> {
+ 			@Override
+ 			protected void reduce(final JsonNode key, final StreamArrayNode values, final JsonCollector out) {
+@@ -253,13 +237,20 @@ public static class UnparallelClosure extends ElementaryOperator {
+ 		 */
+ 		private static final long serialVersionUID = 2445030877785106855L;
+ 
+-		private final ClosureMode closureMode;
++		private ClosureMode closureMode = ClosureMode.LINKS;
++
++		public void setClosureMode(ClosureMode closureMode) {
++			if (closureMode == null)
++				throw new NullPointerException("closureMode must not be null");
+ 
+-		public UnparallelClosure(final ClosureMode closureMode, final JsonStream input) {
+-			super(input);
+ 			this.closureMode = closureMode;
+ 		}
+ 
++		public TransitiveClosure.UnparallelClosure withClosureMode(ClosureMode mode) {
++			setClosureMode(mode);
++			return this;
++		}
++
+ 		public ClosureMode getClosureMode() {
+ 			return this.closureMode;
+ 		}

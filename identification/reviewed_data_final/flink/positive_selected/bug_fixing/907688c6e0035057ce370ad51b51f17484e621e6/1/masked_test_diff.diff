@@ -1,0 +1,39 @@
+diff --git a/sopremo/sopremo-common/src/test/java/eu/stratosphere/sopremo/expressions/TernaryExpressionTest.java b/sopremo/sopremo-common/src/test/java/eu/stratosphere/sopremo/expressions/TernaryExpressionTest.java
+index 0000000..1111111 100644
+--- a/sopremo/sopremo-common/src/test/java/eu/stratosphere/sopremo/expressions/TernaryExpressionTest.java
++++ b/sopremo/sopremo-common/src/test/java/eu/stratosphere/sopremo/expressions/TernaryExpressionTest.java
+ 	public void shouldEvaluateIfExpIfClauseIsTrue() {
+ 		final IJsonNode result = new TernaryExpression(new InputSelection(0),
+ 			new ConstantExpression(IntNode.valueOf(0)), new ConstantExpression(IntNode.valueOf(1))).evaluate(
+-			createArrayNode(BooleanNode.TRUE, BooleanNode.FALSE), this.context);
++			createArrayNode(BooleanNode.TRUE, BooleanNode.FALSE), null, this.context);
+ 
+ 		Assert.assertEquals(IntNode.valueOf(0), result);
+ 	}
+@@ -32,7 +32,7 @@
+ 	public void shouldEvaluateThenExpIfClauseIsTrue() {
+ 		final IJsonNode result = new TernaryExpression(new InputSelection(1),
+ 			new ConstantExpression(IntNode.valueOf(0)), new ConstantExpression(IntNode.valueOf(1))).evaluate(
+-			createArrayNode(BooleanNode.TRUE, BooleanNode.FALSE), this.context);
++			createArrayNode(BooleanNode.TRUE, BooleanNode.FALSE), null, this.context);
+ 
+ 		Assert.assertEquals(IntNode.valueOf(1), result);
+ 	}
+@@ -41,7 +41,7 @@
+ 	public void shouldBeNullIfThenExprIsEmpty() {
+ 		final IJsonNode result = new TernaryExpression(new InputSelection(1),
+ 			new ConstantExpression(IntNode.valueOf(0))).evaluate(
+-			createArrayNode(BooleanNode.TRUE, BooleanNode.FALSE), this.context);
++			createArrayNode(BooleanNode.TRUE, BooleanNode.FALSE), null, this.context);
+ 
+ 		Assert.assertEquals(NullNode.getInstance(), result);
+ 	}
+@@ -52,7 +52,7 @@
+ 	@Test
+ 	public void shouldEvaluateTextNodes() {
+ 		final IJsonNode result = new TernaryExpression(new ConstantExpression(TextNode.valueOf("a")),
+-			new ConstantExpression(IntNode.valueOf(0))).evaluate(IntNode.valueOf(42), this.context);
++			new ConstantExpression(IntNode.valueOf(0))).evaluate(IntNode.valueOf(42), null, this.context);
+ 
+ 		Assert.assertEquals(IntNode.valueOf(0), result);
+ 	}

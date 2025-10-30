@@ -1,0 +1,22 @@
+diff --git a/server/blob/blob-cassandra/src/main/java/org/apache/james/blob/cassandra/CassandraBlobStore.java b/server/blob/blob-cassandra/src/main/java/org/apache/james/blob/cassandra/CassandraBlobStore.java
+index cccee3453a5..b59139acaaa 100644
+--- a/server/blob/blob-cassandra/src/main/java/org/apache/james/blob/cassandra/CassandraBlobStore.java
++++ b/server/blob/blob-cassandra/src/main/java/org/apache/james/blob/cassandra/CassandraBlobStore.java
+@@ -44,7 +44,7 @@
+ 
+ public class CassandraBlobStore implements BlobStore {
+ 
+-    public static final boolean LAZY_RESSOURCE_CLEANUP = false;
++    public static final boolean LAZY_RESOURCE_CLEANUP = false;
+     public static final int FILE_THRESHOLD = 10000;
+     private final HashBlobId.Factory blobIdFactory;
+     private final BucketName defaultBucketName;
+@@ -91,7 +91,7 @@ public Mono<BlobId> save(BucketName bucketName, InputStream data, StoragePolicy
+             () -> new FileBackedOutputStream(FILE_THRESHOLD),
+             fileBackedOutputStream -> saveAndGenerateBlobId(bucketName, hashingInputStream, fileBackedOutputStream),
+             Throwing.consumer(FileBackedOutputStream::reset).sneakyThrow(),
+-            LAZY_RESSOURCE_CLEANUP);
++            LAZY_RESOURCE_CLEANUP);
+     }
+ 
+     private Mono<BlobId> saveAndGenerateBlobId(BucketName bucketName, HashingInputStream hashingInputStream, FileBackedOutputStream fileBackedOutputStream) {

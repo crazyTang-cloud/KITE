@@ -1,0 +1,9 @@
+    public void shouldThrowExceptionSettingUncaughtExceptionHandlerNotInCreateState() {
+        globalStreams.start();
+        try {
+            globalStreams.setUncaughtExceptionHandler(null);
+            fail("Should throw IllegalStateException");
+        } catch (final IllegalStateException e) {
+            // expected
+        }
+    }

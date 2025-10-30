@@ -1,0 +1,35 @@
+    public void testSetElementArbitraryExpansion2() {
+        // Make sure numElements and expansion work correctly for expansion boundary cases
+        da.addElement(2.0);
+        da.addElement(4.0);
+        da.addElement(6.0);
+        Assert.assertEquals(16, ((ResizableDoubleArray) da).getCapacity());
+        Assert.assertEquals(3, da.getNumElements());
+        da.setElement(3, 7.0);
+        Assert.assertEquals(16, ((ResizableDoubleArray) da).getCapacity());
+        Assert.assertEquals(4, da.getNumElements());
+        da.setElement(10, 10.0);
+        Assert.assertEquals(16, ((ResizableDoubleArray) da).getCapacity());
+        Assert.assertEquals(11, da.getNumElements());
+        da.setElement(9, 10.0);
+        Assert.assertEquals(16, ((ResizableDoubleArray) da).getCapacity());
+        Assert.assertEquals(11, da.getNumElements());
+
+        try {
+            da.setElement(-2, 3);
+            Assert.fail("Expecting ArrayIndexOutOfBoundsException for negative index");
+        } catch (ArrayIndexOutOfBoundsException ex) {
+            // expected
+        }
+
+        // ADDITIVE_MODE
+
+        ResizableDoubleArray testDa = new ResizableDoubleArray(2, 2.0, 3.0,
+                                                               ResizableDoubleArray.ExpansionMode.ADDITIVE);
+        Assert.assertEquals(2, testDa.getCapacity());
+        testDa.addElement(1d);
+        testDa.addElement(1d);
+        Assert.assertEquals(2, testDa.getCapacity());
+        testDa.addElement(1d);
+        Assert.assertEquals(4, testDa.getCapacity());
+    }

@@ -1,0 +1,6 @@
+    public void testTransformDouble() throws Exception {
+        double expected = 1.0;
+        Double input = Double.valueOf(expected);
+        DefaultTransformer t = new DefaultTransformer();
+        assertEquals(expected, t.transform(input), 1.0e-4);
+    }

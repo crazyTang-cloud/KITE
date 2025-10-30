@@ -40,15 +40,13 @@ public void testStoreInCachePutsNonVariantEntryInPlace() throws Exception {
 Round 1 - explanation of update
 ============================================================
 1. Identified main change points:
-   - The production function `storeInCache` now requires a `cacheKey` parameter instead of using `target` directly.
-   - The method calls within the function have been updated to use `cacheKey` and `host` appropriately.
+   - The production function `storeInCache` now requires an additional parameter `cacheKey` and the order of parameters has changed. The `storeNonVariantEntry` method call has been replaced with `storeEntry`.
 
 2. Corresponding test update strategy:
-   - Update the test function to pass the `cacheKey` as the first argument to `storeInCache`, aligning with the new parameter order in the production function.
-   - Ensure that the test still verifies the correct placement of non-variant entries in the cache.
+   - Update the test function to match the new parameter list of the `storeInCache` method. Ensure that the `cacheKey` is correctly generated and passed to the method.
 
 3. Specific content description of updates:
-   - The test function's call to `storeInCache` was modified to include `key` as the first argument, followed by `host`, `req`, and `entry`, matching the updated parameter list in the production function.
-   - The rest of the test function remains unchanged, as it continues to verify that the entry is correctly stored in the cache using the generated key.
+   - Added the `cacheKey` parameter to the `storeInCache` method call in the test function. The `cacheKey` is generated using the existing `CacheKeyGenerator` and passed as the first argument to `storeInCache`.
+   - The rest of the test structure remains unchanged to ensure it still verifies that the non-variant entry is stored correctly.
 ============================================================
 

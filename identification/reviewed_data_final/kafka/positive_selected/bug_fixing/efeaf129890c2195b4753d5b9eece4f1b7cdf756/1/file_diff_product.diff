@@ -1,0 +1,46 @@
+diff --git a/clients/src/main/java/org/apache/kafka/clients/consumer/internals/Fetcher.java b/clients/src/main/java/org/apache/kafka/clients/consumer/internals/Fetcher.java
+index 4bfe466269f53..6fb4229f1112c 100644
+--- a/clients/src/main/java/org/apache/kafka/clients/consumer/internals/Fetcher.java
++++ b/clients/src/main/java/org/apache/kafka/clients/consumer/internals/Fetcher.java
+@@ -143,9 +143,11 @@ private boolean matchesRequestedPartitions(FetchRequest request, FetchResponse r
+     /**
+      * Set-up a fetch request for any node that we have assigned partitions for which doesn't already have
+      * an in-flight fetch or pending fetch data.
++     * @return number of fetches sent
+      */
+-    public void sendFetches() {
+-        for (Map.Entry<Node, FetchRequest> fetchEntry : createFetchRequests().entrySet()) {
++    public int sendFetches() {
++        Map<Node, FetchRequest> fetchRequestMap = createFetchRequests();
++        for (Map.Entry<Node, FetchRequest> fetchEntry : fetchRequestMap.entrySet()) {
+             final FetchRequest request = fetchEntry.getValue();
+             final Node fetchTarget = fetchEntry.getKey();
+ 
+@@ -183,6 +185,7 @@ public void onFailure(RuntimeException e) {
+                         }
+                     });
+         }
++        return fetchRequestMap.size();
+     }
+ 
+     /**
+@@ -605,11 +608,15 @@ private void handleListOffsetResponse(Map<TopicPartition, Long> timestampsToSear
+     }
+ 
+     private List<TopicPartition> fetchablePartitions() {
++        Set<TopicPartition> exclude = new HashSet<>();
+         List<TopicPartition> fetchable = subscriptions.fetchablePartitions();
+-        if (nextInLineRecords != null && !nextInLineRecords.isDrained())
+-            fetchable.remove(nextInLineRecords.partition);
+-        for (CompletedFetch completedFetch : completedFetches)
+-            fetchable.remove(completedFetch.partition);
++        if (nextInLineRecords != null && !nextInLineRecords.isDrained()) {
++            exclude.add(nextInLineRecords.partition);
++        }
++        for (CompletedFetch completedFetch : completedFetches) {
++            exclude.add(completedFetch.partition);
++        }
++        fetchable.removeAll(exclude);
+         return fetchable;
+     }
+ 

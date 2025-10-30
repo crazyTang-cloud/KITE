@@ -1,0 +1,100 @@
+diff --git a/streams/src/main/java/org/apache/kafka/streams/state/internals/CachingSessionStore.java b/streams/src/main/java/org/apache/kafka/streams/state/internals/CachingSessionStore.java
+index ccf824c9cd1de..a07f1ce43b7ac 100644
+--- a/streams/src/main/java/org/apache/kafka/streams/state/internals/CachingSessionStore.java
++++ b/streams/src/main/java/org/apache/kafka/streams/state/internals/CachingSessionStore.java
+@@ -18,7 +18,6 @@
+ 
+ import org.apache.kafka.common.serialization.Serde;
+ import org.apache.kafka.common.utils.Bytes;
+-import org.apache.kafka.streams.kstream.Window;
+ import org.apache.kafka.streams.kstream.Windowed;
+ import org.apache.kafka.streams.processor.ProcessorContext;
+ import org.apache.kafka.streams.processor.StateStore;
+@@ -29,10 +28,8 @@
+ import org.apache.kafka.streams.state.SessionStore;
+ import org.apache.kafka.streams.state.StateSerdes;
+ 
+-import java.util.List;
+ import java.util.Objects;
+ 
+-
+ class CachingSessionStore<K, AGG> extends WrappedStateStore.AbstractStateStore implements SessionStore<Bytes, byte[]>, CachedStateStore<Windowed<K>, AGG> {
+ 
+     private final SessionStore<Bytes, byte[]> bytesStore;
+@@ -78,12 +75,9 @@ private void initInternal(final InternalProcessorContext context) {
+ 
+         cacheName = context.taskId() + "-" + bytesStore.name();
+         cache = context.getCache();
+-        cache.addDirtyEntryFlushListener(cacheName, new ThreadCache.DirtyEntryFlushListener() {
+-            @Override
+-            public void apply(final List<ThreadCache.DirtyEntry> entries) {
+-                for (final ThreadCache.DirtyEntry entry : entries) {
+-                    putAndMaybeForward(entry, context);
+-                }
++        cache.addDirtyEntryFlushListener(cacheName, entries -> {
++            for (final ThreadCache.DirtyEntry entry : entries) {
++                putAndMaybeForward(entry, context);
+             }
+         });
+     }
+@@ -138,7 +132,7 @@ public void remove(final Windowed<Bytes> sessionKey) {
+     @Override
+     public void put(final Windowed<Bytes> key, final byte[] value) {
+         validateStoreOpen();
+-        final Bytes binaryKey = Bytes.wrap(SessionKeySchema.toBinary(key));
++        final Bytes binaryKey = SessionKeySchema.toBinary(key);
+         final LRUCacheEntry entry =
+             new LRUCacheEntry(
+                 value,
+@@ -151,6 +145,24 @@ public void put(final Windowed<Bytes> key, final byte[] value) {
+         cache.put(cacheName, cacheFunction.cacheKey(binaryKey), entry);
+     }
+ 
++    @Override
++    public byte[] fetchSession(final Bytes key, final long startTime, final long endTime) {
++        Objects.requireNonNull(key, "key cannot be null");
++        validateStoreOpen();
++        if (cache == null) {
++            return bytesStore.fetchSession(key, startTime, endTime);
++        } else {
++            final Bytes bytesKey = SessionKeySchema.toBinary(key, startTime, endTime);
++            final Bytes cacheKey = cacheFunction.cacheKey(bytesKey);
++            final LRUCacheEntry entry = cache.get(cacheName, cacheKey);
++            if (entry == null) {
++                return bytesStore.fetchSession(key, startTime, endTime);
++            } else {
++                return entry.value();
++            }
++        }
++    }
++
+     @Override
+     public KeyValueIterator<Windowed<Bytes>, byte[]> fetch(final Bytes key) {
+         Objects.requireNonNull(key, "key cannot be null");
+@@ -173,7 +185,9 @@ private void putAndMaybeForward(final ThreadCache.DirtyEntry entry, final Intern
+             final Bytes rawKey = Bytes.wrap(serdes.rawKey(key.key()));
+             if (flushListener != null) {
+                 final AGG newValue = serdes.valueFrom(entry.newValue());
+-                final AGG oldValue = newValue == null || sendOldValues ? fetchPrevious(rawKey, key.window()) : null;
++                final AGG oldValue = newValue == null || sendOldValues ?
++                    serdes.valueFrom(bytesStore.fetchSession(rawKey, key.window().start(), key.window().end())) :
++                    null;
+                 if (!(newValue == null && oldValue == null)) {
+                     flushListener.apply(
+                         key,
+@@ -188,15 +202,6 @@ private void putAndMaybeForward(final ThreadCache.DirtyEntry entry, final Intern
+         }
+     }
+ 
+-    private AGG fetchPrevious(final Bytes rawKey, final Window window) {
+-        try (final KeyValueIterator<Windowed<Bytes>, byte[]> iterator = bytesStore.findSessions(rawKey, window.start(), window.end())) {
+-            if (!iterator.hasNext()) {
+-                return null;
+-            }
+-            return serdes.valueFrom(iterator.next().value);
+-        }
+-    }
+-
+     public void flush() {
+         cache.flush(cacheName);
+         bytesStore.flush();

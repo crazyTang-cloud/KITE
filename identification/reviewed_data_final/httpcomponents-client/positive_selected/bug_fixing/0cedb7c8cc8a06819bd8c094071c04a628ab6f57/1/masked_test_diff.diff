@@ -1,0 +1,114 @@
+diff --git a/httpclient-cache/src/test/java/org/apache/http/impl/client/cache/TestCacheableRequestPolicy.java b/httpclient-cache/src/test/java/org/apache/http/impl/client/cache/TestCacheableRequestPolicy.java
+index 0000000..1111111 100644
+--- a/httpclient-cache/src/test/java/org/apache/http/impl/client/cache/TestCacheableRequestPolicy.java
++++ b/httpclient-cache/src/test/java/org/apache/http/impl/client/cache/TestCacheableRequestPolicy.java
+ 
+     private CacheableRequestPolicy policy;
+ 
+-    private final boolean allowHeadResponseCaching = true;
+-
+     @Before
+     public void setUp() throws Exception {
+         policy = new CacheableRequestPolicy();
+@@ -46,7 +44,7 @@
+     public void testIsGetServableFromCache() {
+         final BasicHttpRequest request = new BasicHttpRequest("GET", "someUri");
+ 
+-        Assert.assertTrue(policy.isServableFromCache(request, !allowHeadResponseCaching));
++        Assert.assertTrue(policy.isServableFromCache(request));
+     }
+ 
+     @Test
+@@ -54,19 +52,19 @@
+         BasicHttpRequest request = new BasicHttpRequest("GET", "someUri");
+         request.addHeader("Cache-Control", "no-cache");
+ 
+-        Assert.assertFalse(policy.isServableFromCache(request, !allowHeadResponseCaching));
++        Assert.assertFalse(policy.isServableFromCache(request));
+ 
+         request = new BasicHttpRequest("GET", "someUri");
+         request.addHeader("Cache-Control", "no-store");
+         request.addHeader("Cache-Control", "max-age=20");
+ 
+-        Assert.assertFalse(policy.isServableFromCache(request, !allowHeadResponseCaching));
++        Assert.assertFalse(policy.isServableFromCache(request));
+ 
+         request = new BasicHttpRequest("GET", "someUri");
+         request.addHeader("Cache-Control", "public");
+         request.addHeader("Cache-Control", "no-store, max-age=20");
+ 
+-        Assert.assertFalse(policy.isServableFromCache(request, !allowHeadResponseCaching));
++        Assert.assertFalse(policy.isServableFromCache(request));
+     }
+ 
+     @Test
+@@ -74,26 +72,26 @@
+         BasicHttpRequest request = new BasicHttpRequest("GET", "someUri");
+         request.addHeader("Pragma", "no-cache");
+ 
+-        Assert.assertFalse(policy.isServableFromCache(request, !allowHeadResponseCaching));
++        Assert.assertFalse(policy.isServableFromCache(request));
+ 
+         request = new BasicHttpRequest("GET", "someUri");
+         request.addHeader("Pragma", "value1");
+         request.addHeader("Pragma", "value2");
+ 
+-        Assert.assertFalse(policy.isServableFromCache(request, !allowHeadResponseCaching));
++        Assert.assertFalse(policy.isServableFromCache(request));
+     }
+ 
+     @Test
+     public void testIsHeadServableFromCache() {
+         BasicHttpRequest request = new BasicHttpRequest("HEAD", "someUri");
+ 
+-        Assert.assertTrue(policy.isServableFromCache(request, allowHeadResponseCaching));
++        Assert.assertTrue(policy.isServableFromCache(request));
+ 
+         request = new BasicHttpRequest("HEAD", "someUri");
+         request.addHeader("Cache-Control", "public");
+         request.addHeader("Cache-Control", "max-age=20");
+ 
+-        Assert.assertTrue(policy.isServableFromCache(request, allowHeadResponseCaching));
++        Assert.assertTrue(policy.isServableFromCache(request));
+     }
+ 
+     @Test
+@@ -101,19 +99,19 @@
+         BasicHttpRequest request = new BasicHttpRequest("HEAD", "someUri");
+         request.addHeader("Cache-Control", "no-cache");
+ 
+-        Assert.assertFalse(policy.isServableFromCache(request, allowHeadResponseCaching));
++        Assert.assertFalse(policy.isServableFromCache(request));
+ 
+         request = new BasicHttpRequest("HEAD", "someUri");
+         request.addHeader("Cache-Control", "no-store");
+         request.addHeader("Cache-Control", "max-age=20");
+ 
+-        Assert.assertFalse(policy.isServableFromCache(request, allowHeadResponseCaching));
++        Assert.assertFalse(policy.isServableFromCache(request));
+ 
+         request = new BasicHttpRequest("HEAD", "someUri");
+         request.addHeader("Cache-Control", "public");
+         request.addHeader("Cache-Control", "no-store, max-age=20");
+ 
+-        Assert.assertFalse(policy.isServableFromCache(request, allowHeadResponseCaching));
++        Assert.assertFalse(policy.isServableFromCache(request));
+     }
+ 
+     @Test
+@@ -121,13 +119,13 @@
+         BasicHttpRequest request = new BasicHttpRequest("HEAD", "someUri");
+         request.addHeader("Pragma", "no-cache");
+ 
+-        Assert.assertFalse(policy.isServableFromCache(request, allowHeadResponseCaching));
++        Assert.assertFalse(policy.isServableFromCache(request));
+ 
+         request = new BasicHttpRequest("HEAD", "someUri");
+         request.addHeader("Pragma", "value1");
+         request.addHeader("Pragma", "value2");
+ 
+-        Assert.assertFalse(policy.isServableFromCache(request, allowHeadResponseCaching));
++        Assert.assertFalse(policy.isServableFromCache(request));
+     }
+ 
+     @Test

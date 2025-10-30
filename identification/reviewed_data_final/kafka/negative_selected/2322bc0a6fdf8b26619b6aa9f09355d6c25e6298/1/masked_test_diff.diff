@@ -1,0 +1,30 @@
+diff --git a/streams/src/test/java/org/apache/kafka/streams/processor/internals/assignment/ClientStateTest.java b/streams/src/test/java/org/apache/kafka/streams/processor/internals/assignment/ClientStateTest.java
+index 0000000..1111111 100644
+--- a/streams/src/test/java/org/apache/kafka/streams/processor/internals/assignment/ClientStateTest.java
++++ b/streams/src/test/java/org/apache/kafka/streams/processor/internals/assignment/ClientStateTest.java
+     public void shouldAddTasksWithLatestOffsetToPrevActiveTasks() {
+         final Map<TaskId, Long> taskOffsetSums = Collections.singletonMap(taskId01, Task.LATEST_OFFSET);
+         client.addPreviousTasksAndOffsetSums(taskOffsetSums);
++        client.initializePrevTasks(Collections.emptyMap());
+         assertThat(client.prevActiveTasks(), equalTo(Collections.singleton(taskId01)));
+         assertThat(client.previousAssignedTasks(), equalTo(Collections.singleton(taskId01)));
+         assertTrue(client.prevStandbyTasks().isEmpty());
+@@ -183,6 +184,7 @@
+             mkEntry(taskId02, 100L)
+         );
+         client.addPreviousTasksAndOffsetSums(taskOffsetSums);
++        client.initializePrevTasks(Collections.emptyMap());
+         assertThat(client.prevStandbyTasks(), equalTo(mkSet(taskId01, taskId02)));
+         assertThat(client.previousAssignedTasks(), equalTo(mkSet(taskId01, taskId02)));
+         assertTrue(client.prevActiveTasks().isEmpty());
+@@ -252,4 +254,10 @@
+     @Test
+     
+ 
+-}+    @Test
++    public void shouldThrowIllegalStateExceptionIfAttemptingToInitializeNonEmptyPrevTaskSets() {
++        client.addPreviousActiveTasks(Collections.singleton(taskId01));
++        assertThrows(IllegalStateException.class, () -> client.initializePrevTasks(Collections.emptyMap()));
++    }
++
++}

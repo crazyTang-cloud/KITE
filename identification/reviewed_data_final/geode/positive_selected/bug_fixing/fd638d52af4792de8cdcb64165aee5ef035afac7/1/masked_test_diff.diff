@@ -1,0 +1,43 @@
+diff --git a/geode-core/src/test/java/org/apache/geode/internal/cache/tier/sockets/command/UnregisterInterestTest.java b/geode-core/src/test/java/org/apache/geode/internal/cache/tier/sockets/command/UnregisterInterestTest.java
+index 0000000..1111111 100644
+--- a/geode-core/src/test/java/org/apache/geode/internal/cache/tier/sockets/command/UnregisterInterestTest.java
++++ b/geode-core/src/test/java/org/apache/geode/internal/cache/tier/sockets/command/UnregisterInterestTest.java
+   public void noSecurityShouldSucceed() throws Exception {
+     when(this.securityService.isClientSecurityRequired()).thenReturn(false);
+ 
+-    this.unregisterInterest.cmdExecute(this.message, this.serverConnection, this.securityService,
+-        0);
++    this.unregisterInterest.cmdExecute(this.message, this.serverConnection, 0);
+     verify(this.replyMessage).send(this.serverConnection);
+   }
+ 
+@@ -160,8 +159,7 @@
+     when(this.securityService.isClientSecurityRequired()).thenReturn(true);
+     when(this.securityService.isIntegratedSecurity()).thenReturn(true);
+ 
+-    this.unregisterInterest.cmdExecute(this.message, this.serverConnection, this.securityService,
+-        0);
++    this.unregisterInterest.cmdExecute(this.message, this.serverConnection, 0);
+ 
+     verify(this.securityService).authorizeRegionRead(eq(REGION_NAME), eq(KEY));
+     verify(this.replyMessage).send(this.serverConnection);
+@@ -174,8 +172,7 @@
+     doThrow(new NotAuthorizedException("")).when(this.securityService)
+         .authorizeRegionRead(eq(REGION_NAME), eq(KEY));
+ 
+-    this.unregisterInterest.cmdExecute(this.message, this.serverConnection, this.securityService,
+-        0);
++    this.unregisterInterest.cmdExecute(this.message, this.serverConnection, 0);
+ 
+     verify(this.securityService).authorizeRegionRead(eq(REGION_NAME), eq(KEY));
+     verify(this.errorResponseMessage).send(eq(this.serverConnection));
+@@ -186,8 +183,7 @@
+     when(this.securityService.isClientSecurityRequired()).thenReturn(true);
+     when(this.securityService.isIntegratedSecurity()).thenReturn(false);
+ 
+-    this.unregisterInterest.cmdExecute(this.message, this.serverConnection, this.securityService,
+-        0);
++    this.unregisterInterest.cmdExecute(this.message, this.serverConnection, 0);
+ 
+     verify(this.authzRequest).unregisterInterestAuthorize(eq(REGION_NAME), eq(KEY), anyInt());
+     verify(this.replyMessage).send(this.serverConnection);

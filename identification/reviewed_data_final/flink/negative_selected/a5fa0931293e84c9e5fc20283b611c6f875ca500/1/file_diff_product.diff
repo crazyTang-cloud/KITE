@@ -1,0 +1,30 @@
+diff --git a/flink-runtime-web/src/main/java/org/apache/flink/runtime/webmonitor/history/HistoryServer.java b/flink-runtime-web/src/main/java/org/apache/flink/runtime/webmonitor/history/HistoryServer.java
+index d361934a84969..aacc935990b75 100644
+--- a/flink-runtime-web/src/main/java/org/apache/flink/runtime/webmonitor/history/HistoryServer.java
++++ b/flink-runtime-web/src/main/java/org/apache/flink/runtime/webmonitor/history/HistoryServer.java
+@@ -28,6 +28,7 @@
+ import org.apache.flink.runtime.history.FsJobArchivist;
+ import org.apache.flink.runtime.net.SSLUtils;
+ import org.apache.flink.runtime.rest.handler.legacy.DashboardConfigHandler;
++import org.apache.flink.runtime.rest.handler.router.Router;
+ import org.apache.flink.runtime.rest.messages.DashboardConfiguration;
+ import org.apache.flink.runtime.security.SecurityConfiguration;
+ import org.apache.flink.runtime.security.SecurityUtils;
+@@ -38,8 +39,6 @@
+ import org.apache.flink.util.Preconditions;
+ import org.apache.flink.util.ShutdownHookUtil;
+ 
+-import org.apache.flink.shaded.netty4.io.netty.handler.codec.http.router.Router;
+-
+ import org.slf4j.Logger;
+ import org.slf4j.LoggerFactory;
+ 
+@@ -216,7 +215,7 @@ void start() throws IOException, InterruptedException {
+ 			LOG.info("Using directory {} as local cache.", webDir);
+ 
+ 			Router router = new Router();
+-			router.GET("/:*", new HistoryServerStaticFileServerHandler(webDir));
++			router.addGet("/:*", new HistoryServerStaticFileServerHandler(webDir));
+ 
+ 			if (!webDir.exists() && !webDir.mkdirs()) {
+ 				throw new IOException("Failed to create local directory " + webDir.getAbsoluteFile() + ".");

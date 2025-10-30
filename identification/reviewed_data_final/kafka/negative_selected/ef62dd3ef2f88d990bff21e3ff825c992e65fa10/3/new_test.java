@@ -1,0 +1,4 @@
+    public void shouldExtractKeyBytesFromBinary() {
+        final Bytes serialized = WindowKeySchema.toStoreKeyBinary(windowedKey, 0, stateSerdes);
+        assertArrayEquals(key.getBytes(), WindowKeySchema.extractStoreKeyBytes(serialized.get()));
+    }

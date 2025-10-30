@@ -1,0 +1,3 @@
+    public void testEbeAddPrecondition() {
+        MathArrays.ebeAdd(new double[3], new double[4]);
+    }

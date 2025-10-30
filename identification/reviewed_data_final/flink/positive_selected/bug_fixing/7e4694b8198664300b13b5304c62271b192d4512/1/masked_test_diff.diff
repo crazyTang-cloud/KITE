@@ -1,0 +1,41 @@
+diff --git a/flink-runtime/src/test/java/org/apache/flink/runtime/executiongraph/ExecutionGraphUtilsTest.java b/flink-runtime/src/test/java/org/apache/flink/runtime/executiongraph/ExecutionGraphUtilsTest.java
+index 0000000..1111111 100644
+--- a/flink-runtime/src/test/java/org/apache/flink/runtime/executiongraph/ExecutionGraphUtilsTest.java
++++ b/flink-runtime/src/test/java/org/apache/flink/runtime/executiongraph/ExecutionGraphUtilsTest.java
+ import org.apache.flink.runtime.clusterframework.types.AllocationID;
+ import org.apache.flink.runtime.clusterframework.types.ResourceID;
+ import org.apache.flink.runtime.clusterframework.types.ResourceProfile;
+-import org.apache.flink.runtime.concurrent.impl.FlinkCompletableFuture;
+ import org.apache.flink.runtime.instance.SimpleSlot;
+ import org.apache.flink.runtime.jobmanager.slots.AllocatedSlot;
+ import org.apache.flink.runtime.jobmanager.slots.SlotOwner;
+@@ -34,6 +33,7 @@
+ import java.net.InetAddress;
+ import java.util.Arrays;
+ import java.util.List;
++import java.util.concurrent.CompletableFuture;
+ 
+ import static org.mockito.Mockito.*;
+ 
+@@ -60,16 +60,16 @@
+ 
+ 		ExecutionAndSlot[] slots1 = new ExecutionAndSlot[] {
+ 				null,
+-				new ExecutionAndSlot(mockExecution, FlinkCompletableFuture.completed(slot1)),
++				new ExecutionAndSlot(mockExecution, CompletableFuture.completedFuture(slot1)),
+ 				null,
+-				new ExecutionAndSlot(mockExecution, FlinkCompletableFuture.completed(slot2)),
++				new ExecutionAndSlot(mockExecution, CompletableFuture.completedFuture(slot2)),
+ 				null
+ 		};
+ 
+ 		ExecutionAndSlot[] slots2 = new ExecutionAndSlot[] {
+-				new ExecutionAndSlot(mockExecution, FlinkCompletableFuture.completed(slot3)),
+-				new ExecutionAndSlot(mockExecution, FlinkCompletableFuture.completed(slot4)),
+-				new ExecutionAndSlot(mockExecution, FlinkCompletableFuture.completed(slot5))
++				new ExecutionAndSlot(mockExecution, CompletableFuture.completedFuture(slot3)),
++				new ExecutionAndSlot(mockExecution, CompletableFuture.completedFuture(slot4)),
++				new ExecutionAndSlot(mockExecution, CompletableFuture.completedFuture(slot5))
+ 		};
+ 
+ 		List<ExecutionAndSlot[]> resources = Arrays.asList(null, slots1, new ExecutionAndSlot[0], null, slots2);

@@ -6,9 +6,13 @@ import re
 
 @dataclass
 class SAMPLE_BASE_INFO:
-    project_name: str = "ta4j"
-    commit_id: str = "0def98dcb779917965c26384cbbc64835fb9c71a"
+    project_name: str = "basex"
+    commit_id: str = "fc1025bf495008bca93cbe046e1a68ed41f2433a"
     sample_id: str = "1"
+    # project_name: str = "basex"
+    # commit_id: str = "0b2ef31462791b3f8266504ae39274f0b3ed6149"
+    # sample_id: str = "1"
+    project_base = "D:\identification_update"
     json_path: Optional[Path] = None
     json_data: Optional[Dict[str, Any]] = field(default=None, init=False, repr=False)
 
@@ -22,8 +26,14 @@ class SAMPLE_BASE_INFO:
     # —— 工具方法 —— #
     @staticmethod
     def build_json_path(project_name: str, commit_id: str, sample_id: str) -> Path:
-        base = Path(r"D:\identification_update\update\reviewed_data")
+        # for our dataset
+        base = Path(rf"{SAMPLE_BASE_INFO.project_base}\update\reviewed_data")
         return base / project_name / "positive_selected" / "bug_fixing" / commit_id / sample_id / "setting.json"
+
+        # for reaccept dataset
+        # base = Path(rf"{SAMPLE_BASE_INFO.project_base}\update\reaccept_test_data")
+        # return base / project_name / commit_id / sample_id / "setting.json"
+
 
     @staticmethod
     def load_json(path: Path) -> Dict[str, Any]:

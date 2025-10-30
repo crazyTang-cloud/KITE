@@ -1,0 +1,60 @@
+diff --git a/streams/src/main/java/org/apache/kafka/streams/StreamsConfig.java b/streams/src/main/java/org/apache/kafka/streams/StreamsConfig.java
+index 66c15b90a02a9..5ba438376f628 100644
+--- a/streams/src/main/java/org/apache/kafka/streams/StreamsConfig.java
++++ b/streams/src/main/java/org/apache/kafka/streams/StreamsConfig.java
+@@ -321,16 +321,19 @@ public StreamsConfig(Map<?, ?> props) {
+      * @throws ConfigException
+      */
+     public Map<String, Object> getConsumerConfigs(StreamThread streamThread, String groupId, String clientId) throws ConfigException {
+-        final Map<String, Object> consumerProps = getClientPropsWithPrefix(CONSUMER_PREFIX, ConsumerConfig.configNames());
++
++        final Map<String, Object> consumerProps = new HashMap<>(CONSUMER_DEFAULT_OVERRIDES);
++
++        final Map<String, Object> clientProvidedProps = getClientPropsWithPrefix(CONSUMER_PREFIX, ConsumerConfig.configNames());
+ 
+         // disable auto commit and throw exception if there is user overridden values,
+         // this is necessary for streams commit semantics
+-        if (consumerProps.containsKey(ConsumerConfig.ENABLE_AUTO_COMMIT_CONFIG)) {
++        if (clientProvidedProps.containsKey(ConsumerConfig.ENABLE_AUTO_COMMIT_CONFIG)) {
+             throw new ConfigException("Unexpected user-specified consumer config " + ConsumerConfig.ENABLE_AUTO_COMMIT_CONFIG
+                     + ", as the streams client will always turn off auto committing.");
+         }
+ 
+-        consumerProps.putAll(CONSUMER_DEFAULT_OVERRIDES);
++        consumerProps.putAll(clientProvidedProps);
+ 
+         // bootstrap.servers should be from StreamsConfig
+         consumerProps.put(ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG, this.originals().get(BOOTSTRAP_SERVERS_CONFIG));
+@@ -362,16 +365,18 @@ public Map<String, Object> getConsumerConfigs(StreamThread streamThread, String
+      * @throws ConfigException
+      */
+     public Map<String, Object> getRestoreConsumerConfigs(String clientId) throws ConfigException {
+-        Map<String, Object> consumerProps = getClientPropsWithPrefix(CONSUMER_PREFIX, ConsumerConfig.configNames());
++        Map<String, Object> consumerProps = new HashMap<>(CONSUMER_DEFAULT_OVERRIDES);
++
++        final Map<String, Object> clientProvidedProps = getClientPropsWithPrefix(CONSUMER_PREFIX, ConsumerConfig.configNames());
+ 
+         // disable auto commit and throw exception if there is user overridden values,
+         // this is necessary for streams commit semantics
+-        if (consumerProps.containsKey(ConsumerConfig.ENABLE_AUTO_COMMIT_CONFIG)) {
++        if (clientProvidedProps.containsKey(ConsumerConfig.ENABLE_AUTO_COMMIT_CONFIG)) {
+             throw new ConfigException("Unexpected user-specified consumer config " + ConsumerConfig.ENABLE_AUTO_COMMIT_CONFIG
+                     + ", as the streams client will always turn off auto committing.");
+         }
+ 
+-        consumerProps.putAll(CONSUMER_DEFAULT_OVERRIDES);
++        consumerProps.putAll(clientProvidedProps);
+ 
+         // bootstrap.servers should be from StreamsConfig
+         consumerProps.put(ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG, this.originals().get(BOOTSTRAP_SERVERS_CONFIG));
+@@ -396,8 +401,8 @@ public Map<String, Object> getRestoreConsumerConfigs(String clientId) throws Con
+      */
+     public Map<String, Object> getProducerConfigs(String clientId) {
+         // generate producer configs from original properties and overridden maps
+-        final Map<String, Object> props = getClientPropsWithPrefix(PRODUCER_PREFIX, ProducerConfig.configNames());
+-        props.putAll(PRODUCER_DEFAULT_OVERRIDES);
++        final Map<String, Object> props = new HashMap<>(PRODUCER_DEFAULT_OVERRIDES);
++        props.putAll(getClientPropsWithPrefix(PRODUCER_PREFIX, ProducerConfig.configNames()));
+ 
+         props.put(ProducerConfig.BOOTSTRAP_SERVERS_CONFIG, this.originals().get(BOOTSTRAP_SERVERS_CONFIG));
+         // add client id with stream client id prefix

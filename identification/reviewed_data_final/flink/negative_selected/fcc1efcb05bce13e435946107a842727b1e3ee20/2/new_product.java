@@ -1,0 +1,3 @@
+	boolean discardOnJobCancelled() {
+		return discardCancelled;
+	}

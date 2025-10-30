@@ -17,6 +17,8 @@ class ErrorMessage:
         try:
             return file_path.read_text(encoding=encoding)
         except Exception as e:
-            logger.error(f"Failed to read file {file_path}: {e}")
+            logger.info(f"Failed to read file {file_path}: {e}")
+            return ""
+
 
 

@@ -1,0 +1,63 @@
+
+============================================================
+Round 0 - outdated test method
+============================================================
+@Test
+  public void readText() {
+    error(_FILE_READ_TEXT.args(PATH1), Err.FILE_NF);
+    error(_FILE_READ_TEXT.args(PATH), Err.FILE_ID);
+    query(_FILE_WRITE.args(PATH1, "a\u00e4"));
+    query(_FILE_READ_TEXT.args(PATH1), "a\u00e4");
+    error(_FILE_READ_TEXT.args(PATH1, "UNKNOWN"), Err.FILE_UE);
+    assertEquals(3, query(_FILE_READ_TEXT.args(PATH1, "CP1252")).length());
+    query(_FILE_WRITE_BINARY.args(PATH1, "xs:hexBinary('00')"));
+    error(_FILE_READ_TEXT.args(PATH1), Err.FILE_IE);
+    query("declare option db:checkstrings 'off';" + _FILE_READ_TEXT.args(PATH1), "&#x0;");
+    query(_FILE_DELETE.args(PATH1));
+  }
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+@Test
+  public void readText() {
+    error(_FILE_READ_TEXT.args(PATH1), Err.FILE_NOT_FOUND);
+    error(_FILE_READ_TEXT.args(PATH), Err.FILE_IS_DIR);
+    query(_FILE_WRITE.args(PATH1, "a\u00e4"));
+    query(_FILE_READ_TEXT.args(PATH1), "a\u00e4");
+    error(_FILE_READ_TEXT.args(PATH1, "UNKNOWN"), Err.FILE_UNKNOWN_ENCODING);
+    assertEquals(3, query(_FILE_READ_TEXT.args(PATH1, "CP1252")).length());
+    query(_FILE_WRITE_BINARY.args(PATH1, "xs:hexBinary('00')"));
+    error(_FILE_READ_TEXT.args(PATH1), Err.FILE_IO_ERROR);
+    query("declare option db:checkstrings 'off';" + _FILE_READ_TEXT.args(PATH1), "&#x0;");
+    query(_FILE_DELETE.args(PATH1));
+  }
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+Detailed explanation of test function updates, including:
+1. Identified the main change points:
+   - The variable `path` changed from `File` to `Path`.
+   - The exceptions for missing files and directories were changed from `FILE_NF` and `FILE_ID` to `FILE_NOT_FOUND` and `FILE_IS_DIR` respectively.
+   - The encoding variable and functions used error identifiers changed from `FILE_UE` to `FILE_UNKNOWN_ENCODING` and `FILE_IE` to `FILE_IO_ERROR`.
+
+2. Corresponding test update strategy:
+   - Replace the old error identifiers with the new ones in the test function.
+
+3. Specific content description of updates:
+   - Updated `Err.FILE_NF` to `Err.FILE_NOT_FOUND`.
+   - Updated `Err.FILE_ID` to `Err.FILE_IS_DIR`.
+   - Updated `Err.FILE_UE` to `Err.FILE_UNKNOWN_ENCODING`.
+   - Updated `Err.FILE_IE` to `Err.FILE_IO_ERROR`.
+============================================================
+

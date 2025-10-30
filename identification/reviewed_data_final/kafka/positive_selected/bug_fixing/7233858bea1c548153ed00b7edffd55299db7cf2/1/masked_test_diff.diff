@@ -1,0 +1,32 @@
+diff --git a/streams/src/test/java/org/apache/kafka/streams/processor/TopologyBuilderTest.java b/streams/src/test/java/org/apache/kafka/streams/processor/TopologyBuilderTest.java
+index 0000000..1111111 100644
+--- a/streams/src/test/java/org/apache/kafka/streams/processor/TopologyBuilderTest.java
++++ b/streams/src/test/java/org/apache/kafka/streams/processor/TopologyBuilderTest.java
+ 
+ import static org.junit.Assert.assertEquals;
+ 
+-import org.apache.kafka.test.MockProcessorDef;
++import org.apache.kafka.test.MockProcessorSupplier;
+ import org.junit.Test;
+ 
+ public class TopologyBuilderTest {
+@@ -45,8 +45,8 @@
+         final TopologyBuilder builder = new TopologyBuilder();
+ 
+         builder.addSource("source", "topic-1");
+-        builder.addProcessor("processor", new MockProcessorDef(), "source");
+-        builder.addProcessor("processor", new MockProcessorDef(), "source");
++        builder.addProcessor("processor", new MockProcessorSupplier(), "source");
++        builder.addProcessor("processor", new MockProcessorSupplier(), "source");
+     }
+ 
+     @Test(expected = TopologyException.class)
+@@ -56,7 +56,7 @@
+     public void testAddProcessorWithSelfParent() {
+         final TopologyBuilder builder = new TopologyBuilder();
+ 
+-        builder.addProcessor("processor", new MockProcessorDef(), "processor");
++        builder.addProcessor("processor", new MockProcessorSupplier(), "processor");
+     }
+ 
+     @Test(expected = TopologyException.class)

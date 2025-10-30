@@ -1,0 +1,36 @@
+diff --git a/clients/src/test/java/org/apache/kafka/clients/ClusterConnectionStatesTest.java b/clients/src/test/java/org/apache/kafka/clients/ClusterConnectionStatesTest.java
+index 0000000..1111111 100644
+--- a/clients/src/test/java/org/apache/kafka/clients/ClusterConnectionStatesTest.java
++++ b/clients/src/test/java/org/apache/kafka/clients/ClusterConnectionStatesTest.java
+ import java.net.UnknownHostException;
+ 
+ import org.apache.kafka.common.errors.AuthenticationException;
++import org.apache.kafka.common.utils.LogContext;
+ import org.apache.kafka.common.utils.MockTime;
+ import org.junit.Before;
+ import org.junit.Test;
+@@ -48,7 +49,7 @@
+ 
+     @Before
+     public void setup() {
+-        this.connectionStates = new ClusterConnectionStates(reconnectBackoffMs, reconnectBackoffMax);
++        this.connectionStates = new ClusterConnectionStates(reconnectBackoffMs, reconnectBackoffMax, new LogContext());
+     }
+ 
+     @Test
+@@ -280,4 +281,15 @@
+ 
+     @Test
+     
++
++    @Test
++    public void testNodeWithNewHostname() throws UnknownHostException {
++        connectionStates.connecting(nodeId1, time.milliseconds(), "localhost", ClientDnsLookup.DEFAULT);
++        InetAddress addr1 = connectionStates.currentAddress(nodeId1);
++
++        connectionStates.connecting(nodeId1, time.milliseconds(), hostTwoIps, ClientDnsLookup.DEFAULT);
++        InetAddress addr2 = connectionStates.currentAddress(nodeId1);
++
++        assertNotSame(addr1, addr2);
++    }
+ }

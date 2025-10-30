@@ -1,0 +1,51 @@
+diff --git a/mailbox/store/src/main/java/org/apache/james/mailbox/store/StoreMailboxManager.java b/mailbox/store/src/main/java/org/apache/james/mailbox/store/StoreMailboxManager.java
+index c96b1de008c..a277d04149e 100644
+--- a/mailbox/store/src/main/java/org/apache/james/mailbox/store/StoreMailboxManager.java
++++ b/mailbox/store/src/main/java/org/apache/james/mailbox/store/StoreMailboxManager.java
+@@ -50,6 +50,7 @@
+ import org.apache.james.mailbox.exception.NotAdminException;
+ import org.apache.james.mailbox.exception.UserDoesNotExistException;
+ import org.apache.james.mailbox.model.MailboxACL;
++import org.apache.james.mailbox.model.MailboxACL.Right;
+ import org.apache.james.mailbox.model.MailboxAnnotation;
+ import org.apache.james.mailbox.model.MailboxAnnotationKey;
+ import org.apache.james.mailbox.model.MailboxConstants;
+@@ -513,8 +514,8 @@ public MessageManager getMailbox(MailboxId mailboxId, MailboxSession session)
+             LOGGER.info("Mailbox '" + mailboxId.serialize() + "' not found.");
+             throw new MailboxNotFoundException(mailboxId.serialize());
+         }
+-        
+-        if (! belongsToCurrentUser(mailboxRow, session)) {
++
++        if (! assertUserHasAccessTo(mailboxRow, session)) {
+             LOGGER.info("Mailbox '" + mailboxId.serialize() + "' does not belong to user '" + session.getUser() + "' but to '" + mailboxRow.getUser());
+             throw new MailboxNotFoundException(mailboxId.serialize());
+         }
+@@ -524,10 +525,18 @@ public MessageManager getMailbox(MailboxId mailboxId, MailboxSession session)
+         return createMessageManager(mailboxRow, session);
+     }
+ 
++    private boolean assertUserHasAccessTo(Mailbox mailbox, MailboxSession session) throws MailboxException {
++        return belongsToCurrentUser(mailbox, session) || userHasReadRightsOn(mailbox, session);
++    }
++
+     private boolean belongsToCurrentUser(Mailbox mailbox, MailboxSession session) {
+         return session.getUser().isSameUser(mailbox.getUser());
+     }
+ 
++    private boolean userHasReadRightsOn(Mailbox mailbox, MailboxSession session) throws MailboxException {
++        return hasRight(mailbox.generateAssociatedPath(), Right.Read, session);
++    }
++
+     @Override
+     public Optional<MailboxId> createMailbox(MailboxPath mailboxPath, final MailboxSession mailboxSession)
+             throws MailboxException {
+@@ -786,7 +795,7 @@ public void removeGlobalListener(MailboxListener listener, MailboxSession sessio
+     }
+ 
+     @Override
+-    public boolean hasRight(MailboxPath mailboxPath, MailboxACL.Right right, MailboxSession session) throws MailboxException {
++    public boolean hasRight(MailboxPath mailboxPath, Right right, MailboxSession session) throws MailboxException {
+         MailboxMapper mapper = mailboxSessionMapperFactory.getMailboxMapper(session);
+         Mailbox mailbox = mapper.findMailboxByPath(mailboxPath);
+         MailboxSession.User user = session.getUser();

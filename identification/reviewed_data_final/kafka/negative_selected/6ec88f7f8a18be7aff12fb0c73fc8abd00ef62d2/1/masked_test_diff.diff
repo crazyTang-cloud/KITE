@@ -1,0 +1,38 @@
+diff --git a/clients/src/test/java/org/apache/kafka/clients/consumer/internals/CoordinatorTest.java b/clients/src/test/java/org/apache/kafka/clients/consumer/internals/CoordinatorTest.java
+index 0000000..1111111 100644
+--- a/clients/src/test/java/org/apache/kafka/clients/consumer/internals/CoordinatorTest.java
++++ b/clients/src/test/java/org/apache/kafka/clients/consumer/internals/CoordinatorTest.java
+ 
+ import org.apache.kafka.clients.Metadata;
+ import org.apache.kafka.clients.MockClient;
++import org.apache.kafka.clients.consumer.ConsumerRebalanceListener;
+ import org.apache.kafka.clients.consumer.OffsetCommitCallback;
+ import org.apache.kafka.clients.consumer.OffsetResetStrategy;
+ import org.apache.kafka.common.Cluster;
+@@ -72,7 +73,7 @@
+     private Metrics metrics;
+     private Map<String, String> metricTags = new LinkedHashMap<String, String>();
+     private ConsumerNetworkClient consumerClient;
+-    private MockSubscriptionListener subscriptionListener;
++    private MockRebalanceListener subscriptionListener;
+     private MockCommitCallback defaultOffsetCommitCallback;
+     private Coordinator coordinator;
+ 
+@@ -84,7 +85,7 @@
+         this.metadata = new Metadata(0, Long.MAX_VALUE);
+         this.consumerClient = new ConsumerNetworkClient(client, metadata, time, 100);
+         this.metrics = new Metrics(time);
+-        this.subscriptionListener = new MockSubscriptionListener();
++        this.subscriptionListener = new MockRebalanceListener();
+         this.defaultOffsetCommitCallback = new MockCommitCallback();
+ 
+         client.setNode(node);
+@@ -516,7 +517,7 @@
+         }
+     }
+ 
+-    private static class MockSubscriptionListener extends SubscriptionState.RebalanceListener {
++    private static class MockRebalanceListener implements ConsumerRebalanceListener {
+         public Collection<TopicPartition> revoked;
+         public Collection<TopicPartition> assigned;
+         public int revokedCount = 0;

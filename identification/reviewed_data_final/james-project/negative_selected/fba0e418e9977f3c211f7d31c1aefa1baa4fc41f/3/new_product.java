@@ -1,0 +1,3 @@
+    IndexAttachments getIndexAttachment() {
+        return indexAttachment;
+    }

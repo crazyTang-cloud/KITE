@@ -1,0 +1,21 @@
+diff --git a/src/test/java/org/apache/commons/configuration/reloading/TestReloadingController.java b/src/test/java/org/apache/commons/configuration/reloading/TestReloadingController.java
+index 0000000..1111111 100644
+--- a/src/test/java/org/apache/commons/configuration/reloading/TestReloadingController.java
++++ b/src/test/java/org/apache/commons/configuration/reloading/TestReloadingController.java
+         ctrl.addReloadingListener(l);
+         ctrl.removeReloadingListener(lRemoved);
+         Object testData = "Some test data";
+-        ctrl.checkForReloading(testData);
++        assertTrue("Wrong result", ctrl.checkForReloading(testData));
+         assertTrue("Not in reloading state", ctrl.isInReloadingState());
+         assertSame("Wrong event source", ctrl, evRef.getValue().getSource());
+         assertSame("Wrong controller", ctrl, evRef.getValue().getController());
+@@ -132,7 +132,7 @@
+         EasyMock.replay(detector, l);
+         ReloadingController ctrl = createController();
+         ctrl.addReloadingListener(l);
+-        ctrl.checkForReloading(null);
++        assertFalse("Wrong result", ctrl.checkForReloading(null));
+         assertFalse("In reloading state", ctrl.isInReloadingState());
+         EasyMock.verify(detector, l);
+     }

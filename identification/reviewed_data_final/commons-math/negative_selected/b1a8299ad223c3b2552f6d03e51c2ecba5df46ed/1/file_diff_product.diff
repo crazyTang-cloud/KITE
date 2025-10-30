@@ -1,0 +1,41 @@
+diff --git a/src/main/java/org/apache/commons/math4/distribution/EmpiricalDistribution.java b/src/main/java/org/apache/commons/math4/distribution/EmpiricalDistribution.java
+index 97f65617e3..82357e9130 100644
+--- a/src/main/java/org/apache/commons/math4/distribution/EmpiricalDistribution.java
++++ b/src/main/java/org/apache/commons/math4/distribution/EmpiricalDistribution.java
+@@ -100,7 +100,8 @@
+  * </ul>
+  *
+  */
+-public class EmpiricalDistribution extends AbstractRealDistribution {
++public class EmpiricalDistribution extends AbstractRealDistribution
++    implements ContinuousDistribution {
+ 
+     /** Default bin count */
+     public static final int DEFAULT_BIN_COUNT = 1000;
+@@ -623,7 +624,7 @@ public double inverseCumulativeProbability(final double p) throws OutOfRangeExce
+      * @since 3.1
+      */
+     @Override
+-    public double getNumericalMean() {
++    public double getMean() {
+        return sampleStats.getMean();
+     }
+ 
+@@ -632,7 +633,7 @@ public double getNumericalMean() {
+      * @since 3.1
+      */
+     @Override
+-    public double getNumericalVariance() {
++    public double getVariance() {
+         return sampleStats.getVariance();
+     }
+ 
+@@ -665,7 +666,7 @@ public boolean isSupportConnected() {
+ 
+     /**{@inheritDoc} */
+     @Override
+-    public RealDistribution.Sampler createSampler(final UniformRandomProvider rng) {
++    public ContinuousDistribution.Sampler createSampler(final UniformRandomProvider rng) {
+         if (!loaded) {
+             throw new MathIllegalStateException(LocalizedFormats.DISTRIBUTION_NOT_LOADED);
+         }

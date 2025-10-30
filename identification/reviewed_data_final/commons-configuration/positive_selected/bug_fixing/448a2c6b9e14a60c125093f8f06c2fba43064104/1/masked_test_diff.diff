@@ -1,0 +1,384 @@
+diff --git a/src/test/java/org/apache/commons/configuration/tree/TestInMemoryNodeModel.java b/src/test/java/org/apache/commons/configuration/tree/TestInMemoryNodeModel.java
+index 0000000..1111111 100644
+--- a/src/test/java/org/apache/commons/configuration/tree/TestInMemoryNodeModel.java
++++ b/src/test/java/org/apache/commons/configuration/tree/TestInMemoryNodeModel.java
+                         "Homer/Ilias"), "location", false,
+                         Collections.singleton("locations"));
+         InMemoryNodeModel model = new InMemoryNodeModel(ROOT_AUTHORS_TREE);
+-        EasyMock.expect(resolver.resolveAddKey(ROOT_AUTHORS_TREE, KEY, model))
++        EasyMock.expect(resolver.resolveAddKey(ROOT_AUTHORS_TREE, KEY, model.getNodeHandler()))
+                 .andReturn(addData);
+         EasyMock.replay(resolver);
+         String[] locations = {
+@@ -151,8 +151,9 @@
+                 new NodeAddData<ImmutableNode>(nodeForKey(ROOT_AUTHORS_TREE,
+                         "Homer"), "work", false, null);
+         InMemoryNodeModel model = new InMemoryNodeModel(ROOT_AUTHORS_TREE);
+-        EasyMock.expect(resolver.resolveAddKey(ROOT_AUTHORS_TREE, KEY, model))
+-                .andReturn(addData);
++        EasyMock.expect(
++                resolver.resolveAddKey(ROOT_AUTHORS_TREE, KEY,
++                        model.getNodeHandler())).andReturn(addData);
+         EasyMock.replay(resolver);
+ 
+         model.addProperty(KEY, Collections.singleton("Odyssee"), resolver);
+@@ -175,8 +176,9 @@
+                         "Homer/Ilias"), "location", false,
+                         Collections.singleton("locations"));
+         InMemoryNodeModel model = new InMemoryNodeModel(ROOT_AUTHORS_TREE);
+-        EasyMock.expect(resolver.resolveAddKey(ROOT_AUTHORS_TREE, KEY, model))
+-                .andReturn(addData);
++        EasyMock.expect(
++                resolver.resolveAddKey(ROOT_AUTHORS_TREE, KEY,
++                        model.getNodeHandler())).andReturn(addData);
+         EasyMock.replay(resolver);
+         String[] locations = {
+                 "Troja", "Beach", "Olympos"
+@@ -202,13 +204,14 @@
+     private static void checkPathToRoot(InMemoryNodeModel model,
+             ImmutableNode node, String... path)
+     {
++        NodeHandler<ImmutableNode> handler = model.getNodeHandler();
+         for (int i = path.length - 1; i >= 0; i--)
+         {
+-            node = model.getParent(node);
++            node = handler.getParent(node);
+             assertEquals("Wrong node name", path[i], node.getNodeName());
+         }
+         assertSame("Wrong root node", model.getRootNode(),
+-                model.getParent(node));
++                handler.getParent(node));
+     }
+ 
+     /**
+@@ -223,8 +226,9 @@
+                         "Homer/Ilias"), "number", true, Arrays.asList("scenes",
+                         "scene"));
+         InMemoryNodeModel model = new InMemoryNodeModel(ROOT_AUTHORS_TREE);
+-        EasyMock.expect(resolver.resolveAddKey(ROOT_AUTHORS_TREE, KEY, model))
+-                .andReturn(addData);
++        EasyMock.expect(
++                resolver.resolveAddKey(ROOT_AUTHORS_TREE, KEY,
++                        model.getNodeHandler())).andReturn(addData);
+         EasyMock.replay(resolver);
+ 
+         model.addProperty(KEY, Collections.singleton(1), resolver);
+@@ -245,8 +249,9 @@
+                         NodeStructureHelper.author(0)), "year", true,
+                         Arrays.asList("dateOfBirth"));
+         InMemoryNodeModel model = new InMemoryNodeModel(ROOT_AUTHORS_TREE);
+-        EasyMock.expect(resolver.resolveAddKey(ROOT_AUTHORS_TREE, KEY, model))
+-                .andReturn(addData);
++        EasyMock.expect(
++                resolver.resolveAddKey(ROOT_AUTHORS_TREE, KEY,
++                        model.getNodeHandler())).andReturn(addData);
+         EasyMock.replay(resolver);
+ 
+         final Integer year = 1564;
+@@ -268,8 +273,9 @@
+                 new NodeAddData<ImmutableNode>(nodeForKey(ROOT_AUTHORS_TREE,
+                         "Shakespeare/The Tempest"), "year", true, null);
+         InMemoryNodeModel model = new InMemoryNodeModel(ROOT_AUTHORS_TREE);
+-        EasyMock.expect(resolver.resolveAddKey(ROOT_AUTHORS_TREE, KEY, model))
+-                .andReturn(addData);
++        EasyMock.expect(
++                resolver.resolveAddKey(ROOT_AUTHORS_TREE, KEY,
++                        model.getNodeHandler())).andReturn(addData);
+         EasyMock.replay(resolver);
+ 
+         model.addProperty(KEY, Collections.singleton(1611), resolver);
+@@ -305,8 +311,10 @@
+         QueryResult<ImmutableNode> result =
+                 QueryResult.createNodeResult(nodeForKey(model,
+                         "Homer/Ilias/Achilles"));
+-        EasyMock.expect(resolver.resolveKey(ROOT_AUTHORS_TREE, KEY, model))
+-                .andReturn(Collections.singletonList(result));
++        EasyMock.expect(
++                resolver.resolveKey(ROOT_AUTHORS_TREE, KEY,
++                        model.getNodeHandler())).andReturn(
++                Collections.singletonList(result));
+         EasyMock.replay(resolver);
+ 
+         model.clearTree(KEY, resolver);
+@@ -333,14 +341,16 @@
+         InMemoryNodeModel model = new InMemoryNodeModel(ROOT_AUTHORS_TREE);
+         QueryResult<ImmutableNode> result =
+                 QueryResult.createNodeResult(nodeForKey(model, pathToRemove));
+-        EasyMock.expect(resolver.resolveKey(ROOT_AUTHORS_TREE, KEY, model))
+-                .andReturn(Collections.singletonList(result));
++        EasyMock.expect(
++                resolver.resolveKey(ROOT_AUTHORS_TREE, KEY,
++                        model.getNodeHandler())).andReturn(
++                Collections.singletonList(result));
+         EasyMock.replay(resolver);
+ 
+         model.clearTree(KEY, resolver);
+         try
+         {
+-            model.getParent(nodeToCheck);
++            model.getNodeHandler().getParent(nodeToCheck);
+             fail("Removed node still in parent mapping!");
+         }
+         catch (IllegalArgumentException iaex)
+@@ -387,8 +397,10 @@
+         QueryResult<ImmutableNode> result =
+                 QueryResult.createNodeResult(nodeForKey(model,
+                         nodePathWithEndNode("Achilles", path)));
+-        EasyMock.expect(resolver.resolveKey(ROOT_AUTHORS_TREE, KEY, model))
+-                .andReturn(Collections.singletonList(result));
++        EasyMock.expect(
++                resolver.resolveKey(ROOT_AUTHORS_TREE, KEY,
++                        model.getNodeHandler())).andReturn(
++                Collections.singletonList(result));
+         EasyMock.replay(resolver);
+ 
+         model.clearTree(KEY, resolver);
+@@ -413,8 +425,9 @@
+         {
+             results.add(QueryResult.createNodeResult(child));
+         }
+-        EasyMock.expect(resolver.resolveKey(ROOT_AUTHORS_TREE, KEY, model))
+-                .andReturn(results);
++        EasyMock.expect(
++                resolver.resolveKey(ROOT_AUTHORS_TREE, KEY,
++                        model.getNodeHandler())).andReturn(results);
+         EasyMock.replay(resolver);
+ 
+         model.clearTree(KEY, resolver);
+@@ -440,13 +453,15 @@
+         ImmutableNode root =
+                 new ImmutableNode.Builder(1).addChild(child).create();
+         InMemoryNodeModel model = new InMemoryNodeModel(root);
+-        EasyMock.expect(resolver.resolveKey(root, KEY, model)).andReturn(
+-                Collections.singletonList(QueryResult.createNodeResult(child)));
++        EasyMock.expect(resolver.resolveKey(root, KEY, model.getNodeHandler()))
++                .andReturn(
++                        Collections.singletonList(QueryResult
++                                .createNodeResult(child)));
+         EasyMock.replay(resolver);
+ 
+         model.clearTree(KEY, resolver);
+         assertFalse("Root node still defined",
+-                model.isDefined(model.getRootNode()));
++                model.getNodeHandler().isDefined(model.getRootNode()));
+     }
+ 
+     /**
+@@ -458,12 +473,12 @@
+         NodeKeyResolver<ImmutableNode> resolver = createResolver();
+         InMemoryNodeModel model = new InMemoryNodeModel(ROOT_PERSONAE_TREE);
+         final String nodeName = "Puck";
+-        EasyMock.expect(resolver.resolveKey(ROOT_PERSONAE_TREE, KEY, model))
+-                .andReturn(
+-                        Collections.singletonList(QueryResult
+-                                .createAttributeResult(
+-                                        nodeForKey(model, nodeName),
+-                                        NodeStructureHelper.ATTR_AUTHOR)));
++        EasyMock.expect(
++                resolver.resolveKey(ROOT_PERSONAE_TREE, KEY,
++                        model.getNodeHandler())).andReturn(
++                Collections.singletonList(QueryResult.createAttributeResult(
++                        nodeForKey(model, nodeName),
++                        NodeStructureHelper.ATTR_AUTHOR)));
+         EasyMock.replay(resolver);
+ 
+         model.clearTree(KEY, resolver);
+@@ -488,8 +503,9 @@
+         results.add(QueryResult.createAttributeResult(orgNode,
+                 NodeStructureHelper.ATTR_AUTHOR));
+         results.add(QueryResult.createNodeResult(orgNode.getChildren().get(0)));
+-        EasyMock.expect(resolver.resolveKey(ROOT_PERSONAE_TREE, KEY, model))
+-                .andReturn(results);
++        EasyMock.expect(
++                resolver.resolveKey(ROOT_PERSONAE_TREE, KEY,
++                        model.getNodeHandler())).andReturn(results);
+         EasyMock.replay(resolver);
+ 
+         model.clearTree(KEY, resolver);
+@@ -512,7 +528,8 @@
+     {
+         InMemoryNodeModel model = new InMemoryNodeModel(ROOT_AUTHORS_TREE);
+         model.clear();
+-        assertFalse("Got still data", model.isDefined(model.getRootNode()));
++        assertFalse("Got still data",
++                model.getNodeHandler().isDefined(model.getRootNode()));
+         assertEquals("Root name was changed", ROOT_AUTHORS_TREE.getNodeName(),
+                 model.getRootNode().getNodeName());
+     }
+@@ -530,12 +547,14 @@
+         results.add(QueryResult.createNodeResult(nodeForKey(model,
+                 NodeStructureHelper.author(0))));
+         results.add(QueryResult.createNodeResult(ROOT_AUTHORS_TREE));
+-        EasyMock.expect(resolver.resolveKey(ROOT_AUTHORS_TREE, KEY, model))
+-                .andReturn(results);
++        EasyMock.expect(
++                resolver.resolveKey(ROOT_AUTHORS_TREE, KEY,
++                        model.getNodeHandler())).andReturn(results);
+         EasyMock.replay(resolver);
+ 
+         model.clearTree(KEY, resolver);
+-        assertFalse("Got still data", model.isDefined(model.getRootNode()));
++        assertFalse("Got still data",
++                model.getNodeHandler().isDefined(model.getRootNode()));
+     }
+ 
+     /**
+@@ -555,12 +574,11 @@
+             EasyMock.expect(
+                     resolver.resolveAddKey(
+                             EasyMock.anyObject(ImmutableNode.class),
+-                            EasyMock.eq(KEY), EasyMock.eq(model))).andAnswer(
+-                    new IAnswer<NodeAddData<ImmutableNode>>()
+-                    {
++                            EasyMock.eq(KEY),
++                            EasyMock.anyObject(TreeData.class))).andAnswer(
++                    new IAnswer<NodeAddData<ImmutableNode>>() {
+                         public NodeAddData<ImmutableNode> answer()
+-                                throws Throwable
+-                        {
++                                throws Throwable {
+                             assertSame("Wrong root node", model.getRootNode(),
+                                     EasyMock.getCurrentArguments()[0]);
+                             ImmutableNode addParent = nodeForKey(model, key);
+@@ -598,7 +616,7 @@
+                 new InMemoryNodeModel(NodeStructureHelper.ROOT_AUTHORS_TREE);
+         EasyMock.expect(
+                 resolver.resolveAddKey(EasyMock.anyObject(ImmutableNode.class),
+-                        EasyMock.eq(KEY), EasyMock.eq(model)))
++                        EasyMock.eq(KEY), EasyMock.anyObject(TreeData.class)))
+                 .andAnswer(new IAnswer<NodeAddData<ImmutableNode>>()
+                 {
+                     public NodeAddData<ImmutableNode> answer() throws Throwable
+@@ -671,10 +689,11 @@
+                 new InMemoryNodeModel(NodeStructureHelper.ROOT_PERSONAE_TREE);
+         final String nodeKey =
+                 "Ariel/The Tempest/" + NodeStructureHelper.ELEM_ORG_VALUE;
+-        EasyMock.expect(resolver.resolveKey(model.getRootNode(), KEY, model))
+-                .andReturn(
+-                        Collections.singletonList(QueryResult
+-                                .createNodeResult(nodeForKey(model, nodeKey))));
++        EasyMock.expect(
++                resolver.resolveKey(model.getRootNode(), KEY,
++                        model.getNodeHandler())).andReturn(
++                Collections.singletonList(QueryResult
++                        .createNodeResult(nodeForKey(model, nodeKey))));
+         EasyMock.replay(resolver);
+ 
+         model.clearProperty(KEY, resolver);
+@@ -693,12 +712,12 @@
+                 new InMemoryNodeModel(NodeStructureHelper.ROOT_PERSONAE_TREE);
+         final String nodeKey =
+                 "Prospero/The Tempest/" + NodeStructureHelper.ELEM_ORG_VALUE;
+-        EasyMock.expect(resolver.resolveKey(model.getRootNode(), KEY, model))
+-                .andReturn(
+-                        Collections.singletonList(QueryResult
+-                                .createAttributeResult(
+-                                        nodeForKey(model, nodeKey),
+-                                        NodeStructureHelper.ATTR_TESTED)));
++        EasyMock.expect(
++                resolver.resolveKey(model.getRootNode(), KEY,
++                        model.getNodeHandler())).andReturn(
++                Collections.singletonList(QueryResult.createAttributeResult(
++                        nodeForKey(model, nodeKey),
++                        NodeStructureHelper.ATTR_TESTED)));
+         EasyMock.replay(resolver);
+ 
+         model.clearProperty(KEY, resolver);
+@@ -721,10 +740,11 @@
+                         Collections.<Object> singleton("Odyssee"), null, KEY);
+         InMemoryNodeModel model = new InMemoryNodeModel(ROOT_AUTHORS_TREE);
+         EasyMock.expect(
+-                resolver.resolveUpdateKey(ROOT_AUTHORS_TREE, KEY, this, model))
+-                .andReturn(updateData);
+-        EasyMock.expect(resolver.resolveAddKey(ROOT_AUTHORS_TREE, KEY, model))
+-                .andReturn(addData);
++                resolver.resolveUpdateKey(ROOT_AUTHORS_TREE, KEY, this,
++                        model.getNodeHandler())).andReturn(updateData);
++        EasyMock.expect(
++                resolver.resolveAddKey(ROOT_AUTHORS_TREE, KEY,
++                        model.getNodeHandler())).andReturn(addData);
+         EasyMock.replay(resolver);
+ 
+         model.setProperty(KEY, this, resolver);
+@@ -753,7 +773,7 @@
+         EasyMock.expect(
+                 resolver.resolveUpdateKey(
+                         NodeStructureHelper.ROOT_PERSONAE_TREE, KEY, this,
+-                        model)).andReturn(updateData);
++                        model.getNodeHandler())).andReturn(updateData);
+         EasyMock.replay(resolver);
+ 
+         model.setProperty(KEY, this, resolver);
+@@ -785,7 +805,7 @@
+         EasyMock.expect(
+                 resolver.resolveUpdateKey(
+                         NodeStructureHelper.ROOT_PERSONAE_TREE, KEY, this,
+-                        model)).andReturn(updateData);
++                        model.getNodeHandler())).andReturn(updateData);
+         EasyMock.replay(resolver);
+ 
+         model.setProperty(KEY, this, resolver);
+@@ -807,7 +827,7 @@
+         EasyMock.expect(
+                 resolver.resolveUpdateKey(
+                         NodeStructureHelper.ROOT_PERSONAE_TREE, KEY, this,
+-                        model)).andReturn(
++                        model.getNodeHandler())).andReturn(
+                 new NodeUpdateData<ImmutableNode>(null, null, null, null));
+         EasyMock.replay(resolver);
+ 
+@@ -833,7 +853,7 @@
+                         .create();
+         EasyMock.expect(
+                 resolver.resolveKey(NodeStructureHelper.ROOT_AUTHORS_TREE, KEY,
+-                        model)).andReturn(
++                        model.getNodeHandler())).andReturn(
+                 Collections.singletonList(QueryResult
+                         .createNodeResult(nodeForKey(model, key))));
+         EasyMock.replay(resolver);
+@@ -861,11 +881,11 @@
+         final String newPersona = "Mephisto";
+         EasyMock.expect(
+                 resolver.resolveKey(NodeStructureHelper.ROOT_AUTHORS_TREE, KEY,
+-                        model)).andReturn(
++                        model.getNodeHandler())).andReturn(
+                 new ArrayList<QueryResult<ImmutableNode>>(0));
+         EasyMock.expect(
+                 resolver.resolveAddKey(NodeStructureHelper.ROOT_AUTHORS_TREE,
+-                        KEY, model)).andReturn(
++                        KEY, model.getNodeHandler())).andReturn(
+                 new NodeAddData<ImmutableNode>(
+                         NodeStructureHelper.ROOT_AUTHORS_TREE, newWork, false,
+                         Arrays.asList(newAuthor)));
+@@ -889,7 +909,7 @@
+                 new InMemoryNodeModel(NodeStructureHelper.ROOT_AUTHORS_TREE);
+         EasyMock.expect(
+                 resolver.resolveKey(NodeStructureHelper.ROOT_AUTHORS_TREE, KEY,
+-                        model)).andReturn(
++                        model.getNodeHandler())).andReturn(
+                 Collections.singletonList(QueryResult.createAttributeResult(
+                         nodeForKey(model, NodeStructureHelper.author(1)),
+                         "test")));
+@@ -911,11 +931,11 @@
+                 new InMemoryNodeModel(NodeStructureHelper.ROOT_AUTHORS_TREE);
+         EasyMock.expect(
+                 resolver.resolveKey(NodeStructureHelper.ROOT_AUTHORS_TREE, KEY,
+-                        model)).andReturn(
++                        model.getNodeHandler())).andReturn(
+                 Collections.<QueryResult<ImmutableNode>> emptyList());
+         EasyMock.expect(
+                 resolver.resolveAddKey(NodeStructureHelper.ROOT_AUTHORS_TREE,
+-                        KEY, model)).andReturn(
++                        KEY, model.getNodeHandler())).andReturn(
+                 new NodeAddData<ImmutableNode>(
+                         NodeStructureHelper.ROOT_AUTHORS_TREE, "test", true,
+                         null));
+@@ -975,7 +995,7 @@
+                 NodeStructureHelper.ROOT_AUTHORS_TREE, model.getRootNode());
+         ImmutableNode node = nodeForKey(model, "Homer/Ilias");
+         assertEquals("Wrong parent mapping", nodeForKey(model, "Homer"),
+-                model.getParent(node));
++                model.getNodeHandler().getParent(node));
+     }
+ 
+     /**

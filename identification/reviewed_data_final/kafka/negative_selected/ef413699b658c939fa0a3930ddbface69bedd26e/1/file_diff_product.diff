@@ -1,0 +1,30 @@
+diff --git a/streams/src/main/java/org/apache/kafka/streams/state/internals/SegmentIterator.java b/streams/src/main/java/org/apache/kafka/streams/state/internals/SegmentIterator.java
+index 099cba17328c8..331ffdb3769bf 100644
+--- a/streams/src/main/java/org/apache/kafka/streams/state/internals/SegmentIterator.java
++++ b/streams/src/main/java/org/apache/kafka/streams/state/internals/SegmentIterator.java
+@@ -66,7 +66,7 @@ public Bytes peekNextKey() {
+     @Override
+     public boolean hasNext() {
+         boolean hasNext = false;
+-        while ((currentIterator == null || !(hasNext = hasNextCondition.hasNext(currentIterator)) || !currentSegment.isOpen())
++        while ((currentIterator == null || !(hasNext = hasNextConditionHasNext()) || !currentSegment.isOpen())
+                 && segments.hasNext()) {
+             close();
+             currentSegment = segments.next();
+@@ -83,6 +83,16 @@ public boolean hasNext() {
+         return currentIterator != null && hasNext;
+     }
+ 
++    private boolean hasNextConditionHasNext() {
++        boolean hasNext = false;
++        try {
++            hasNext = hasNextCondition.hasNext(currentIterator);
++        } catch (InvalidStateStoreException e) {
++            //already closed so ignore
++        }
++        return hasNext;
++    }
++
+     public KeyValue<Bytes, byte[]> next() {
+         if (!hasNext()) {
+             throw new NoSuchElementException();

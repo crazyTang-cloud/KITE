@@ -1,0 +1,43 @@
+diff --git a/streams/src/test/java/org/apache/kafka/streams/state/internals/CachingWindowStoreTest.java b/streams/src/test/java/org/apache/kafka/streams/state/internals/CachingWindowStoreTest.java
+index 0000000..1111111 100644
+--- a/streams/src/test/java/org/apache/kafka/streams/state/internals/CachingWindowStoreTest.java
++++ b/streams/src/test/java/org/apache/kafka/streams/state/internals/CachingWindowStoreTest.java
+ import org.apache.kafka.streams.kstream.internals.TimeWindow;
+ import org.apache.kafka.streams.processor.internals.ProcessorRecordContext;
+ import org.apache.kafka.streams.processor.internals.RecordCollector;
++import org.apache.kafka.streams.state.KeyValueIterator;
+ import org.apache.kafka.streams.state.WindowStoreIterator;
+ import org.apache.kafka.test.MockProcessorContext;
+ import org.apache.kafka.test.TestUtils;
+@@ -44,16 +45,18 @@
+ 
+     private static final int MAX_CACHE_SIZE_BYTES = 150;
+     private static final Long WINDOW_SIZE = 10000L;
+-    private RocksDBWindowStore<Bytes, byte[]> underlying;
++    private RocksDBSegmentedBytesStore underlying;
+     private CachingWindowStore<String, String> cachingStore;
+     private CachingKeyValueStoreTest.CacheFlushListenerStub<Windowed<String>> cacheListener;
+     private ThreadCache cache;
+     private String topic;
+-    private static final Long DEFAULT_TIMESTAMP = 10L;
++    private static final long DEFAULT_TIMESTAMP = 10L;
++    private WindowStoreKeySchema keySchema;
+ 
+     @Before
+     public void setUp() throws Exception {
+-        underlying = new RocksDBWindowStore<>("test", 30000, 3, false, Serdes.Bytes(), Serdes.ByteArray());
++        keySchema = new WindowStoreKeySchema();
++        underlying = new RocksDBSegmentedBytesStore("test", 30000, 3, keySchema);
+         cacheListener = new CachingKeyValueStoreTest.CacheFlushListenerStub<>();
+         cachingStore = new CachingWindowStore<>(underlying,
+                                                 Serdes.String(),
+@@ -134,7 +137,8 @@
+ 
+     @Test
+     public void shouldIterateCacheAndStore() throws Exception {
+-        underlying.put(Bytes.wrap("1".getBytes()), "a".getBytes());
++        final Bytes key = Bytes.wrap("1" .getBytes());
++        underlying.put(Bytes.wrap(WindowStoreUtils.toBinaryKey(key, DEFAULT_TIMESTAMP, 0, WindowStoreUtils.INNER_SERDES)), "a".getBytes());
+         cachingStore.put("1", "b", DEFAULT_TIMESTAMP + WINDOW_SIZE);
+         final WindowStoreIterator<String> fetch = cachingStore.fetch("1", DEFAULT_TIMESTAMP, DEFAULT_TIMESTAMP + WINDOW_SIZE);
+         assertEquals(KeyValue.pair(DEFAULT_TIMESTAMP, "a"), fetch.next());

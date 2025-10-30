@@ -1,0 +1,37 @@
+diff --git a/src/test/java/org/basex/test/server/CmdTest.java b/src/test/java/org/basex/test/server/CmdTest.java
+index 0000000..1111111 100644
+--- a/src/test/java/org/basex/test/server/CmdTest.java
++++ b/src/test/java/org/basex/test/server/CmdTest.java
+ 
+   /** Command test. */
+   @Test
+-  public final void backup() {
++  public final void close() {
++    // close is successful, even if no database is opened
++    ok(new Close());
++    ok(new CreateDB(NAME, FILE));
++    ok(new Close());
++  }
++
++  /** Command test. */
++  @Test
++  public final void createBackup() {
+     no(new CreateBackup(NAME));
+     ok(new CreateDB(NAME));
+     ok(new CreateDB(NAME2));
+@@ -110,15 +119,6 @@
+     ok(new Restore(NAME2));
+     ok(new DropBackup(NAME + "*"));
+     no(new Restore(":"));
+-  }
+-
+-  /** Command test. */
+-  @Test
+-  public final void close() {
+-    // close is successful, even if no database is opened
+-    ok(new Close());
+-    ok(new CreateDB(NAME, FILE));
+-    ok(new Close());
+   }
+ 
+   /** Command test. */

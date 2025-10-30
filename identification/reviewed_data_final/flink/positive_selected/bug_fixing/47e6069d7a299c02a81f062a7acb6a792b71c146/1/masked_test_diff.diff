@@ -1,0 +1,79 @@
+diff --git a/flink-runtime/src/test/java/org/apache/flink/runtime/clusterframework/types/ResourceProfileTest.java b/flink-runtime/src/test/java/org/apache/flink/runtime/clusterframework/types/ResourceProfileTest.java
+index 0000000..1111111 100644
+--- a/flink-runtime/src/test/java/org/apache/flink/runtime/clusterframework/types/ResourceProfileTest.java
++++ b/flink-runtime/src/test/java/org/apache/flink/runtime/clusterframework/types/ResourceProfileTest.java
+ 	public void testEquals() throws Exception {
+ 		ResourceSpec rs1 = ResourceSpec.newBuilder().setCpuCores(1.0).setHeapMemoryInMB(100).build();
+ 		ResourceSpec rs2 = ResourceSpec.newBuilder().setCpuCores(1.0).setHeapMemoryInMB(100).build();
+-		assertTrue(ResourceProfile.fromResourceSpec(rs1).equals(ResourceProfile.fromResourceSpec(rs2)));
++		assertTrue(ResourceProfile.fromResourceSpec(rs1, 0).equals(ResourceProfile.fromResourceSpec(rs2, 0)));
+ 
+ 		ResourceSpec rs3 = ResourceSpec.newBuilder().
+ 				setCpuCores(1.0).
+@@ -53,37 +53,37 @@
+ 				setHeapMemoryInMB(100).
+ 				setGPUResource(1.1).
+ 				build();
+-		assertFalse(ResourceProfile.fromResourceSpec(rs3).equals(ResourceProfile.fromResourceSpec(rs4)));
++		assertFalse(ResourceProfile.fromResourceSpec(rs3, 0).equals(ResourceProfile.fromResourceSpec(rs4, 0)));
+ 
+ 		ResourceSpec rs5 = ResourceSpec.newBuilder().
+ 				setCpuCores(1.0).
+ 				setHeapMemoryInMB(100).
+ 				setGPUResource(2.2).
+ 				build();
+-		assertTrue(ResourceProfile.fromResourceSpec(rs3).equals(ResourceProfile.fromResourceSpec(rs5)));
++		assertTrue(ResourceProfile.fromResourceSpec(rs3, 100).equals(ResourceProfile.fromResourceSpec(rs5, 100)));
+ 	}
+ 
+ 	@Test
+ 	public void testCompareTo() throws Exception {
+ 		ResourceSpec rs1 = ResourceSpec.newBuilder().setCpuCores(1.0).setHeapMemoryInMB(100).build();
+ 		ResourceSpec rs2 = ResourceSpec.newBuilder().setCpuCores(1.0).setHeapMemoryInMB(100).build();
+-		assertEquals(0, ResourceProfile.fromResourceSpec(rs1).compareTo(ResourceProfile.fromResourceSpec(rs2)));
++		assertEquals(0, ResourceProfile.fromResourceSpec(rs1, 0).compareTo(ResourceProfile.fromResourceSpec(rs2, 0)));
+ 
+ 		ResourceSpec rs3 = ResourceSpec.newBuilder().
+ 				setCpuCores(1.0).
+ 				setHeapMemoryInMB(100).
+ 				setGPUResource(2.2).
+ 				build();
+-		assertEquals(-1, ResourceProfile.fromResourceSpec(rs1).compareTo(ResourceProfile.fromResourceSpec(rs3)));
+-		assertEquals(1, ResourceProfile.fromResourceSpec(rs3).compareTo(ResourceProfile.fromResourceSpec(rs1)));
++		assertEquals(-1, ResourceProfile.fromResourceSpec(rs1,  0).compareTo(ResourceProfile.fromResourceSpec(rs3, 0)));
++		assertEquals(1, ResourceProfile.fromResourceSpec(rs3, 0).compareTo(ResourceProfile.fromResourceSpec(rs1, 0)));
+ 
+ 		ResourceSpec rs4 = ResourceSpec.newBuilder().
+ 				setCpuCores(1.0).
+ 				setHeapMemoryInMB(100).
+ 				setGPUResource(1.1).
+ 				build();
+-		assertEquals(1, ResourceProfile.fromResourceSpec(rs3).compareTo(ResourceProfile.fromResourceSpec(rs4)));
+-		assertEquals(-1, ResourceProfile.fromResourceSpec(rs4).compareTo(ResourceProfile.fromResourceSpec(rs3)));
++		assertEquals(1, ResourceProfile.fromResourceSpec(rs3, 0).compareTo(ResourceProfile.fromResourceSpec(rs4, 0)));
++		assertEquals(-1, ResourceProfile.fromResourceSpec(rs4, 0).compareTo(ResourceProfile.fromResourceSpec(rs3, 0)));
+ 
+ 
+ 		ResourceSpec rs5 = ResourceSpec.newBuilder().
+@@ -91,7 +91,7 @@
+ 				setHeapMemoryInMB(100).
+ 				setGPUResource(2.2).
+ 				build();
+-		assertEquals(0, ResourceProfile.fromResourceSpec(rs3).compareTo(ResourceProfile.fromResourceSpec(rs5)));
++		assertEquals(0, ResourceProfile.fromResourceSpec(rs3, 0).compareTo(ResourceProfile.fromResourceSpec(rs5, 0)));
+ 	}
+ 
+ 	@Test
+@@ -101,10 +101,10 @@
+ 				setHeapMemoryInMB(100).
+ 				setGPUResource(1.6).
+ 				build();
+-		ResourceProfile rp = ResourceProfile.fromResourceSpec(rs);
++		ResourceProfile rp = ResourceProfile.fromResourceSpec(rs, 50);
+ 
+ 		assertEquals(1.0, rp.getCpuCores(), 0.000001);
+-		assertEquals(100, rp.getMemoryInMB());
++		assertEquals(150, rp.getMemoryInMB());
+ 		assertEquals(100, rp.getOperatorsMemoryInMB());
+ 		assertEquals(1.6, rp.getExtendedResources().get(ResourceSpec.GPU_NAME).getValue(), 0.000001);
+ 	}

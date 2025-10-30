@@ -1,0 +1,390 @@
+
+============================================================
+Round 0 - outdated test method
+============================================================
+@Test
+    public void testTrainAndValidate() {
+        logger.info("testTrainAndValidate");
+        
+        Configuration conf = Configuration.getConfiguration();
+        
+        Dataframe[] data = Datasets.carsNumeric(conf);
+        Dataframe trainingData = data[0];
+        
+        Dataframe validationData = data[1];
+        
+        
+        String dbName = this.getClass().getSimpleName();
+
+        Modeler.TrainingParameters trainingParameters = new Modeler.TrainingParameters();
+        
+        
+        //Model Configuration
+
+        MultinomialNaiveBayes.TrainingParameters modelTrainingParameters = new MultinomialNaiveBayes.TrainingParameters();
+        modelTrainingParameters.setMultiProbabilityWeighted(true);
+        trainingParameters.setModelerTrainingParameters(modelTrainingParameters);
+
+        //data transfomation configuration
+        DummyXMinMaxNormalizer.TrainingParameters dtParams = new DummyXMinMaxNormalizer.TrainingParameters();
+        trainingParameters.setDataTransformerTrainingParameters(dtParams);
+        
+        //feature selection configuration
+        trainingParameters.setFeatureSelectorTrainingParameters(null);
+
+        Modeler instance = new Modeler(dbName, conf, trainingParameters);
+        instance.fit(trainingData);
+
+        instance.close();
+
+        instance = new Modeler(dbName, conf);
+
+        instance.predict(trainingData);
+
+        ClassificationMetrics vm = new ClassificationMetrics(trainingData);
+
+        double expResult2 = 0.8;
+        assertEquals(expResult2, vm.getMacroF1(), Constants.DOUBLE_ACCURACY_HIGH);
+
+        instance.close();
+        //instance = null;
+
+
+        instance = new Modeler(dbName, conf);
+        
+        instance.predict(validationData);
+        
+        
+        
+        Map<Integer, Object> expResult = new HashMap<>();
+        Map<Integer, Object> result = new HashMap<>();
+        for(Map.Entry<Integer, Record> e : validationData.entries()) {
+            Integer rId = e.getKey();
+            Record r = e.getValue();
+            expResult.put(rId, r.getY());
+            result.put(rId, r.getYPredicted());
+        }
+        assertEquals(expResult, result);
+        
+        instance.delete();
+        
+        trainingData.delete();
+        validationData.delete();
+    }
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+public void testTrainAndValidate() {
+    logger.info("testTrainAndValidate");
+
+    Configuration conf = Configuration.getConfiguration();
+
+    Dataframe[] data = Datasets.carsNumeric(conf);
+    Dataframe trainingData = data[0];
+    Dataframe validationData = data[1];
+
+    String dbName = this.getClass().getSimpleName();
+
+    Modeler.TrainingParameters trainingParameters = new Modeler.TrainingParameters();
+
+    // Model Configuration
+    MultinomialNaiveBayes.TrainingParameters modelTrainingParameters = new MultinomialNaiveBayes.TrainingParameters();
+    modelTrainingParameters.setMultiProbabilityWeighted(true);
+    trainingParameters.setModelerTrainingParameters(modelTrainingParameters);
+
+    // Data transformation configuration
+    DummyXMinMaxNormalizer.TrainingParameters dtParams = new DummyXMinMaxNormalizer.TrainingParameters();
+    trainingParameters.setDataTransformerTrainingParameters(dtParams);
+
+    // Feature selection configuration
+    trainingParameters.setFeatureSelectorTrainingParameters(null);
+
+    Modeler instance = MLBuilder.create(trainingParameters, dbName, conf);
+    instance.fit(trainingData);
+    instance.save(dbName);
+
+    instance.close();
+
+    instance = MLBuilder.load(Modeler.class, dbName, conf);
+    instance.predict(trainingData);
+
+    ClassificationMetrics vm = new ClassificationMetrics(trainingData);
+
+    double expResult2 = 0.8;
+    assertEquals(expResult2, vm.getMacroF1(), Constants.DOUBLE_ACCURACY_HIGH);
+
+    instance.close();
+
+    instance = MLBuilder.load(Modeler.class, dbName, conf);
+    instance.predict(validationData);
+
+    Map<Integer, Object> expResult = new HashMap<>();
+    Map<Integer, Object> result = new HashMap<>();
+    for (Map.Entry<Integer, Record> e : validationData.entries()) {
+        Integer rId = e.getKey();
+        Record r = e.getValue();
+        expResult.put(rId, r.getY());
+        result.put(rId, r.getYPredicted());
+    }
+    assertEquals(expResult, result);
+
+    instance.delete();
+
+    trainingData.delete();
+    validationData.delete();
+}
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+The main changes in the production code were:
+1. Replacing direct instantiation of `TextClassifier` with `MLBuilder.create`.
+2. Changing the method of loading an existing model from direct instantiation to `MLBuilder.load`.
+3. Adding a `save` method after fitting the model using `MLBuilder.create`.
+
+To update the test function accordingly:
+1. Instantiate `Modeler` using `MLBuilder.create` with the new parameters and configurations.
+2. Save the fitted instance to `dbName` using `instance.save(dbName)`.
+3. Load the model using `MLBuilder.load(Modeler.class, dbName, conf)` and perform predictions to maintain consistency with the updated production code.
+
+Specific updates made:
+1. Replaced `new Modeler(dbName, conf, trainingParameters)` with `MLBuilder.create(trainingParameters, dbName, conf)`.
+2. Added `instance.save(dbName)` after fitting the model.
+3. Replaced re-initialization of `instance` using `new Modeler` with `MLBuilder.load(Modeler.class, dbName, conf)` where needed.
+============================================================
+
+
+============================================================
+Round 1 - feedback information
+============================================================
+D:\identification_update\update\repository\datumbox-framework\datumbox-framework-applications\src\test\java\com\datumbox\framework\applications\datamodeling\ModelerTest.java:73:13
+java: 无法将类 com.datumbox.framework.core.machinelearning.common.abstracts.AbstractTrainer<MP,TP>中的方法 save应用到给定类型;
+  需要: 没有参数
+  找到:    java.lang.String
+  原因: 实际参数列表和形式参数列表长度不同
+============================================================
+
+
+============================================================
+Round 1 - feedback_catagory
+============================================================
+Compilation error
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 2 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 2 - updated test method
+============================================================
+@Test
+public void testTrainAndValidate() {
+    logger.info("testTrainAndValidate");
+
+    Configuration conf = Configuration.getConfiguration();
+
+    Dataframe[] data = Datasets.carsNumeric(conf);
+    Dataframe trainingData = data[0];
+    Dataframe validationData = data[1];
+
+    String dbName = this.getClass().getSimpleName();
+
+    Modeler.TrainingParameters trainingParameters = new Modeler.TrainingParameters();
+
+    // Model Configuration
+    MultinomialNaiveBayes.TrainingParameters modelTrainingParameters = new MultinomialNaiveBayes.TrainingParameters();
+    modelTrainingParameters.setMultiProbabilityWeighted(true);
+    trainingParameters.setModelerTrainingParameters(modelTrainingParameters);
+
+    // Data transformation configuration
+    DummyXMinMaxNormalizer.TrainingParameters dtParams = new DummyXMinMaxNormalizer.TrainingParameters();
+    trainingParameters.setDataTransformerTrainingParameters(dtParams);
+
+    // Feature selection configuration
+    trainingParameters.setFeatureSelectorTrainingParameters(null);
+
+    Modeler instance = MLBuilder.create(trainingParameters, dbName, conf);
+    instance.fit(trainingData);
+    instance.save();
+
+    instance.close();
+
+    instance = MLBuilder.load(Modeler.class, conf);
+    instance.predict(trainingData);
+
+    ClassificationMetrics vm = new ClassificationMetrics(trainingData);
+
+    double expResult2 = 0.8;
+    assertEquals(expResult2, vm.getMacroF1(), Constants.DOUBLE_ACCURACY_HIGH);
+
+    instance.close();
+
+    instance = MLBuilder.load(Modeler.class, conf);
+    instance.predict(validationData);
+
+    Map<Integer, Object> expResult = new HashMap<>();
+    Map<Integer, Object> result = new HashMap<>();
+    for (Map.Entry<Integer, Record> e : validationData.entries()) {
+        Integer rId = e.getKey();
+        Record r = e.getValue();
+        expResult.put(rId, r.getY());
+        result.put(rId, r.getYPredicted());
+    }
+    assertEquals(expResult, result);
+
+    instance.delete();
+
+    trainingData.delete();
+    validationData.delete();
+}
+============================================================
+
+
+============================================================
+Round 2 - explanation of update
+============================================================
+The main changes in the production code were:
+1. Replacing direct instantiation of `TextClassifier` with `MLBuilder.create`.
+2. Changing the method of loading an existing model from direct instantiation to `MLBuilder.load`.
+3. Adding a `save` method without parameters after fitting the model using `MLBuilder.create`.
+
+To update the test function accordingly:
+1. Instantiate `Modeler` using `MLBuilder.create` with the new parameters and configurations.
+2. Save the fitted instance using `instance.save()`.
+3. Load the model using `MLBuilder.load(Modeler.class, conf)` and perform predictions to maintain consistency with the updated production code.
+
+Specific updates made:
+1. Replaced `new Modeler(dbName, conf, trainingParameters)` with `MLBuilder.create(trainingParameters, dbName, conf)`.
+2. Added `instance.save()` after fitting the model.
+3. Replaced re-initialization of `instance` using `new Modeler` with `MLBuilder.load(Modeler.class, conf)` where needed.
+============================================================
+
+
+============================================================
+Round 2 - feedback information
+============================================================
+D:\identification_update\update\repository\datumbox-framework\datumbox-framework-applications\src\test\java\com\datumbox\framework\applications\datamodeling\ModelerTest.java:77:25
+java: 无法将类 com.datumbox.framework.core.machinelearning.MLBuilder中的方法 load应用到给定类型;
+  需要: java.lang.Class<T>,java.lang.String,com.datumbox.framework.common.Configuration
+  找到:    java.lang.Class<com.datumbox.framework.applications.datamodeling.Modeler>,com.datumbox.framework.common.Configuration
+  原因: 无法推断类型变量 T
+    (实际参数列表和形式参数列表长度不同)
+D:\identification_update\update\repository\datumbox-framework\datumbox-framework-applications\src\test\java\com\datumbox\framework\applications\datamodeling\ModelerTest.java:87:25
+java: 无法将类 com.datumbox.framework.core.machinelearning.MLBuilder中的方法 load应用到给定类型;
+  需要: java.lang.Class<T>,java.lang.String,com.datumbox.framework.common.Configuration
+  找到:    java.lang.Class<com.datumbox.framework.applications.datamodeling.Modeler>,com.datumbox.framework.common.Configuration
+  原因: 无法推断类型变量 T
+    (实际参数列表和形式参数列表长度不同)
+============================================================
+
+
+============================================================
+Round 2 - feedback catagory
+============================================================
+Compilation error
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 3 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 3 - updated test method
+============================================================
+@Test
+public void testTrainAndValidate() {
+    logger.info("testTrainAndValidate");
+
+    Configuration conf = Configuration.getConfiguration();
+
+    Dataframe[] data = Datasets.carsNumeric(conf);
+    Dataframe trainingData = data[0];
+    Dataframe validationData = data[1];
+
+    String dbName = this.getClass().getSimpleName();
+
+    Modeler.TrainingParameters trainingParameters = new Modeler.TrainingParameters();
+
+    // Model Configuration
+    MultinomialNaiveBayes.TrainingParameters modelTrainingParameters = new MultinomialNaiveBayes.TrainingParameters();
+    modelTrainingParameters.setMultiProbabilityWeighted(true);
+    trainingParameters.setModelerTrainingParameters(modelTrainingParameters);
+
+    // Data transformation configuration
+    DummyXMinMaxNormalizer.TrainingParameters dtParams = new DummyXMinMaxNormalizer.TrainingParameters();
+    trainingParameters.setDataTransformerTrainingParameters(dtParams);
+
+    // Feature selection configuration
+    trainingParameters.setFeatureSelectorTrainingParameters(null);
+
+    Modeler instance = MLBuilder.create(trainingParameters, dbName, conf);
+    instance.fit(trainingData);
+    instance.save();
+
+    instance.close();
+
+    instance = MLBuilder.load(Modeler.class, dbName, conf);
+    instance.predict(trainingData);
+
+    ClassificationMetrics vm = new ClassificationMetrics(trainingData);
+
+    double expResult2 = 0.8;
+    assertEquals(expResult2, vm.getMacroF1(), Constants.DOUBLE_ACCURACY_HIGH);
+
+    instance.close();
+
+    instance = MLBuilder.load(Modeler.class, dbName, conf);
+    instance.predict(validationData);
+
+    Map<Integer, Object> expResult = new HashMap<>();
+    Map<Integer, Object> result = new HashMap<>();
+    for (Map.Entry<Integer, Record> e : validationData.entries()) {
+        Integer rId = e.getKey();
+        Record r = e.getValue();
+        expResult.put(rId, r.getY());
+        result.put(rId, r.getYPredicted());
+    }
+    assertEquals(expResult, result);
+
+    instance.delete();
+
+    trainingData.delete();
+    validationData.delete();
+}
+============================================================
+
+
+============================================================
+Round 3 - explanation of update
+============================================================
+The main changes in the production code were:
+1. Replacing direct instantiation of `TextClassifier` with `MLBuilder.create`.
+2. Changing the method of loading an existing model from direct instantiation to `MLBuilder.load`.
+3. Adding a `save` method without parameters after fitting the model using `MLBuilder.create`.
+
+To update the test function accordingly:
+1. Instantiate `Modeler` using `MLBuilder.create` with the new parameters and configurations.
+2. Save the fitted instance using `instance.save()`.
+3. Load the model using `MLBuilder.load(Modeler.class, dbName, conf)` with the correct parameters and perform predictions to maintain consistency with the updated production code.
+
+Specific updates made:
+1. Replaced `new Modeler(dbName, conf, trainingParameters)` with `MLBuilder.create(trainingParameters, dbName, conf)`.
+2. Added `instance.save()` after fitting the model.
+3. Corrected `MLBuilder.load(Modeler.class, dbName, conf)` to include `dbName` as a parameter for loading the model.
+============================================================
+

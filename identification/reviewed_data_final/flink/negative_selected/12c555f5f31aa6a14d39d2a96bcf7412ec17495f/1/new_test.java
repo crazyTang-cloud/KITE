@@ -1,0 +1,5 @@
+	public void testControlCharacters() {
+		String testString = "\b \t \n \f \r default";
+		String controlString = StringUtils.showControlCharacters(testString);
+		assertEquals("\\b \\t \\n \\f \\r default", controlString);
+	}

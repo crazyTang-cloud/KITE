@@ -1,0 +1,162 @@
+diff --git a/sopremo/sopremo-common/src/test/java/eu/stratosphere/sopremo/function/FunctionRegistryTest.java b/sopremo/sopremo-common/src/test/java/eu/stratosphere/sopremo/function/FunctionRegistryTest.java
+index 0000000..1111111 100644
+--- a/sopremo/sopremo-common/src/test/java/eu/stratosphere/sopremo/function/FunctionRegistryTest.java
++++ b/sopremo/sopremo-common/src/test/java/eu/stratosphere/sopremo/function/FunctionRegistryTest.java
+ 
+ 	private EvaluationContext context;
+ 
++	private static final JsonNode GENERIC_VARARG_NODE = JsonUtil.NODE_FACTORY.textNode("var");
++
++	private static final JsonNode GENERIC_NODE = JsonUtil.NODE_FACTORY.textNode("generic");
++
++	private static final JsonNode ARRAY_NODE = JsonUtil.NODE_FACTORY.textNode("array");
++
++	private static final JsonNode TWO_INT_NODE = JsonUtil.NODE_FACTORY.textNode("2 int");
++
++	private static final JsonNode ONE_INT_VARARG_NODE = JsonUtil.NODE_FACTORY.textNode("1 int + var");
++
++	private static final JsonNode SUM_NODE = JsonUtil.NODE_FACTORY.textNode("sum");
++
+ 	@Before
+ 	public void setup() {
+ 		this.context = new EvaluationContext();
+@@ -29,22 +41,22 @@
+ 		this.registry.register(JavaFunctions.class);
+ 
+ 		Assert.assertEquals("should have been 2 functions", 2, this.registry.getRegisteredFunctions().size());
+-		for (Function function : this.registry.getRegisteredFunctions().values())
++		for (final Function function : this.registry.getRegisteredFunctions().values())
+ 			Assert.assertEquals("should have been a java function", JavaFunction.class, function.getClass());
+ 
+-		Assert.assertEquals("should have been 5 count signatures", 5, ((JavaFunction) this.registry.getFunction("count"))
+-			.getSignatures().size());
++		Assert.assertEquals("should have been 5 count signatures", 5,
++			((JavaFunction) this.registry.getFunction("count"))
++				.getSignatures().size());
+ 		Assert.assertEquals("should have been 1 sum signatures", 1, ((JavaFunction) this.registry.getFunction("sum"))
+ 			.getSignatures().size());
+ 	}
+ 
+-	@Test
+-	public void shouldInvokeExactMatchingJavaFunction() {
++	@Test(expected = EvaluationException.class)
++	public void shouldFailIfNoApproporiateMatchingJavaFunction() {
+ 		this.registry.register(JavaFunctions.class);
+ 
+-		Assert.assertSame(TWO_INT_NODE,
+-			this.registry.evaluate("count", JsonUtil.asArray(JsonUtil.NODE_FACTORY.numberNode(1),
+-				JsonUtil.NODE_FACTORY.numberNode(2)), this.context));
++		this.registry.evaluate("sum", JsonUtil.asArray(JsonUtil.NODE_FACTORY.numberNode(1),
++			JsonUtil.NODE_FACTORY.numberNode(2), JsonUtil.NODE_FACTORY.textNode("3")), this.context);
+ 	}
+ 
+ 	@Test
+@@ -55,14 +67,23 @@
+ 	}
+ 
+ 	@Test
+-	public void shouldInvokeMostSpecificVarargJavaFunction() {
++	public void shouldInvokeDerivedVarargJavaFunction() {
+ 		this.registry.register(JavaFunctions.class);
+ 
+-		Assert.assertSame(ONE_INT_VARARG_NODE,
++		Assert.assertSame(SUM_NODE,
++			this.registry.evaluate("sum", JsonUtil.asArray(JsonUtil.NODE_FACTORY.numberNode(1),
++				JsonUtil.NODE_FACTORY.numberNode(2), JsonUtil.NODE_FACTORY.numberNode(3)), this.context));
++		Assert.assertSame(SUM_NODE,
++			this.registry.evaluate("sum", JsonUtil.asArray(JsonUtil.NODE_FACTORY.numberNode(1)), this.context));
++	}
++
++	@Test
++	public void shouldInvokeExactMatchingJavaFunction() {
++		this.registry.register(JavaFunctions.class);
++
++		Assert.assertSame(TWO_INT_NODE,
+ 			this.registry.evaluate("count", JsonUtil.asArray(JsonUtil.NODE_FACTORY.numberNode(1),
+-				JsonUtil.NODE_FACTORY.numberNode(2), JsonUtil.NODE_FACTORY.numberNode(3)), this.context));
+-		Assert.assertSame(ONE_INT_VARARG_NODE,
+-			this.registry.evaluate("count", JsonUtil.asArray(JsonUtil.NODE_FACTORY.numberNode(1)), this.context));
++				JsonUtil.NODE_FACTORY.numberNode(2)), this.context));
+ 	}
+ 
+ 	@Test
+@@ -78,59 +99,39 @@
+ 	}
+ 
+ 	@Test
+-	public void shouldInvokeDerivedVarargJavaFunction() {
++	public void shouldInvokeMostSpecificVarargJavaFunction() {
+ 		this.registry.register(JavaFunctions.class);
+ 
+-		Assert.assertSame(SUM_NODE,
+-			this.registry.evaluate("sum", JsonUtil.asArray(JsonUtil.NODE_FACTORY.numberNode(1),
++		Assert.assertSame(ONE_INT_VARARG_NODE,
++			this.registry.evaluate("count", JsonUtil.asArray(JsonUtil.NODE_FACTORY.numberNode(1),
+ 				JsonUtil.NODE_FACTORY.numberNode(2), JsonUtil.NODE_FACTORY.numberNode(3)), this.context));
+-		Assert.assertSame(SUM_NODE,
+-			this.registry.evaluate("sum", JsonUtil.asArray(JsonUtil.NODE_FACTORY.numberNode(1)), this.context));
++		Assert.assertSame(ONE_INT_VARARG_NODE,
++			this.registry.evaluate("count", JsonUtil.asArray(JsonUtil.NODE_FACTORY.numberNode(1)), this.context));
+ 	}
+-
+-	@Test(expected = EvaluationException.class)
+-	public void shouldFailIfNoApproporiateMatchingJavaFunction() {
+-		this.registry.register(JavaFunctions.class);
+-
+-		this.registry.evaluate("sum", JsonUtil.asArray(JsonUtil.NODE_FACTORY.numberNode(1),
+-				JsonUtil.NODE_FACTORY.numberNode(2), JsonUtil.NODE_FACTORY.textNode("3")), this.context);
+-	}
+-
+-	private static final JsonNode GENERIC_VARARG_NODE = JsonUtil.NODE_FACTORY.textNode("var");
+-
+-	private static final JsonNode GENERIC_NODE = JsonUtil.NODE_FACTORY.textNode("generic");
+-
+-	private static final JsonNode ARRAY_NODE = JsonUtil.NODE_FACTORY.textNode("array");
+-
+-	private static final JsonNode TWO_INT_NODE = JsonUtil.NODE_FACTORY.textNode("2 int");
+-
+-	private static final JsonNode ONE_INT_VARARG_NODE = JsonUtil.NODE_FACTORY.textNode("1 int + var");
+-
+-	private static final JsonNode SUM_NODE = JsonUtil.NODE_FACTORY.textNode("sum");
+ 
+ 	public static class JavaFunctions {
+ 
+-		public static JsonNode count(JsonNode node) {
++		public static JsonNode count(final ArrayNode node) {
++			return ARRAY_NODE;
++		}
++
++		public static JsonNode count(final IntNode node, final IntNode node2) {
++			return TWO_INT_NODE;
++		}
++
++		public static JsonNode count(final IntNode node, final IntNode... nodes) {
++			return ONE_INT_VARARG_NODE;
++		}
++
++		public static JsonNode count(final JsonNode node) {
+ 			return GENERIC_NODE;
+ 		}
+ 
+-		public static JsonNode count(JsonNode... node) {
++		public static JsonNode count(final JsonNode... node) {
+ 			return GENERIC_VARARG_NODE;
+ 		}
+ 
+-		public static JsonNode count(ArrayNode node) {
+-			return ARRAY_NODE;
+-		}
+-
+-		public static JsonNode count(IntNode node, IntNode node2) {
+-			return TWO_INT_NODE;
+-		}
+-
+-		public static JsonNode count(IntNode node, IntNode... nodes) {
+-			return ONE_INT_VARARG_NODE;
+-		}
+-
+-		public static JsonNode sum(NumericNode... nodes) {
++		public static JsonNode sum(final NumericNode... nodes) {
+ 			return SUM_NODE;
+ 		}
+ 	}

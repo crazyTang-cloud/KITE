@@ -1,0 +1,50 @@
+diff --git a/clients/src/test/java/org/apache/kafka/common/record/FileRecordsTest.java b/clients/src/test/java/org/apache/kafka/common/record/FileRecordsTest.java
+index 0000000..1111111 100644
+--- a/clients/src/test/java/org/apache/kafka/common/record/FileRecordsTest.java
++++ b/clients/src/test/java/org/apache/kafka/common/record/FileRecordsTest.java
+ package org.apache.kafka.common.record;
+ 
+ import org.apache.kafka.common.KafkaException;
++import org.apache.kafka.common.utils.Utils;
+ import org.apache.kafka.test.TestUtils;
+ import org.easymock.EasyMock;
+ import org.junit.Before;
+@@ -26,6 +27,7 @@
+ import java.io.IOException;
+ import java.nio.ByteBuffer;
+ import java.nio.channels.FileChannel;
++import java.util.ArrayList;
+ import java.util.Collections;
+ import java.util.Iterator;
+ import java.util.List;
+@@ -308,7 +310,7 @@
+         int start = fileRecords.searchForOffsetWithSize(1, 0).position;
+         int size = batch.sizeInBytes();
+         FileRecords slice = fileRecords.read(start, size - 1);
+-        Records messageV0 = slice.downConvert(RecordBatch.MAGIC_VALUE_V0);
++        Records messageV0 = slice.downConvert(RecordBatch.MAGIC_VALUE_V0, 0);
+         assertTrue("No message should be there", batches(messageV0).isEmpty());
+         assertEquals("There should be " + (size - 1) + " bytes", size - 1, messageV0.sizeInBytes());
+     }
+@@ -324,6 +326,10 @@
+     }
+ 
+     
++
++    private String utf8(ByteBuffer buffer) {
++        return Utils.utf8(buffer, buffer.remaining());
++    }
+ 
+     private void verifyConvertedRecords(List<SimpleRecord> initialRecords,
+                                         List<Long> initialOffsets,
+@@ -341,8 +347,8 @@
+             for (Record record : batch) {
+                 assertTrue("Inner record should have magic " + magicByte, record.hasMagic(batch.magic()));
+                 assertEquals("Offset should not change", initialOffsets.get(i).longValue(), record.offset());
+-                assertEquals("Key should not change", initialRecords.get(i).key(), record.key());
+-                assertEquals("Value should not change", initialRecords.get(i).value(), record.value());
++                assertEquals("Key should not change", utf8(initialRecords.get(i).key()), utf8(record.key()));
++                assertEquals("Value should not change", utf8(initialRecords.get(i).value()), utf8(record.value()));
+                 assertFalse(record.hasTimestampType(TimestampType.LOG_APPEND_TIME));
+                 if (batch.magic() == RecordBatch.MAGIC_VALUE_V0) {
+                     assertEquals(RecordBatch.NO_TIMESTAMP, record.timestamp());

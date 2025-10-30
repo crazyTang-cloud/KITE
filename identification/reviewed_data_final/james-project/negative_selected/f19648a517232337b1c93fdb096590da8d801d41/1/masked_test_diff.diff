@@ -1,0 +1,44 @@
+diff --git a/mailet/base/src/test/java/org/apache/mailet/base/AutomaticallySentMailDetectorImplTest.java b/mailet/base/src/test/java/org/apache/mailet/base/AutomaticallySentMailDetectorImplTest.java
+index 0000000..1111111 100644
+--- a/mailet/base/src/test/java/org/apache/mailet/base/AutomaticallySentMailDetectorImplTest.java
++++ b/mailet/base/src/test/java/org/apache/mailet/base/AutomaticallySentMailDetectorImplTest.java
+ import static org.assertj.core.api.Assertions.assertThat;
+ 
+ import java.io.ByteArrayInputStream;
++import java.util.Collections;
+ import java.util.Properties;
+ 
+ import javax.activation.DataHandler;
+@@ -33,6 +34,7 @@
+ 
+ import org.apache.mailet.MailAddress;
+ import org.apache.mailet.base.test.FakeMail;
++import org.apache.mailet.base.test.MimeMessageBuilder;
+ import org.junit.Test;
+ 
+ public class AutomaticallySentMailDetectorImplTest {
+@@ -266,4 +268,24 @@
+         assertThat(new AutomaticallySentMailDetectorImpl().isMdnSentAutomatically(fakeMail)).isFalse();
+     }
+ 
++    @Test
++    public void isMdnSentAutomaticallyShouldNotThrowOnBodyPartsWithManyLines() throws Exception {
++        int mime4jDefaultMaxHeaderCount = 1000;
++        int headerCount = mime4jDefaultMaxHeaderCount + 10;
++        MimeMessage message = MimeMessageBuilder.mimeMessageBuilder()
++            .addHeaders()
++            .setMultipartWithBodyParts(MimeMessageBuilder.bodyPartBuilder()
++                .addHeaders(Collections.nCopies(headerCount, new MimeMessageBuilder.Header("name", "value")))
++                .data("The body part have 1010 headers, which overpass MIME4J default limits")
++                .build())
++            .build();
++
++        FakeMail fakeMail = FakeMail.builder()
++            .sender(MailAddressFixture.ANY_AT_JAMES)
++            .mimeMessage(message)
++            .build();
++
++        assertThat(new AutomaticallySentMailDetectorImpl().isMdnSentAutomatically(fakeMail)).isFalse();
++    }
++
+ }

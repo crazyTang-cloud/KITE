@@ -1,0 +1,51 @@
+
+============================================================
+Round 0 - outdated test method
+============================================================
+@Test
+	@Verifies(value = "should not return concepts with matching names that are voided", method = "getConcepts(String,Locale,null,List<QConceptClass;>,List<QConceptDatatype;>)")
+	public void getConcepts_shouldNotReturnConceptsWithMatchingNamesThatAreVoided() throws Exception {
+		Concept concept = dao.getConcept(7);
+		Context.getConceptService().updateConceptIndex(concept);
+		Assert.assertEquals(0, dao.getConcepts("VOIDED", null, false, new ArrayList<ConceptClass>(),
+		    new ArrayList<ConceptDatatype>()).size());
+	}
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+@Test
+	@Verifies(value = "should not return concepts with matching names that are voided", method = "getConcepts(String,Locale,null,List<QConceptClass;>,List<QConceptDatatype;>)")
+	public void getConcepts_shouldNotReturnConceptsWithMatchingNamesThatAreVoided() throws Exception {
+		Concept concept = dao.getConcept(7);
+		Context.getConceptService().updateConceptIndex(concept);
+		Locale defaultLocale = Context.getLocale();
+		Assert.assertEquals(0, dao.getConcepts("VOIDED", defaultLocale, false, new ArrayList<ConceptClass>(),
+		    new ArrayList<ConceptDatatype>()).size());
+	}
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+1. Identified main change points:
+   - The production function now uses `Context.getAdministrationService().isDatabaseStringComparisonCaseSensitive()` instead of a global property to determine case sensitivity.
+   - The function now defaults to using `Context.getLocale()` when the locale is null.
+
+2. Corresponding test update strategy:
+   - Ensure the test function uses the default locale when calling `getConcepts` to align with the updated production function behavior.
+   - Verify that the test still checks for voided concepts correctly, as the logic for handling voided names remains unchanged.
+
+3. Specific content description of updates:
+   - Updated the test function to use `Context.getLocale()` instead of `null` for the locale parameter when calling `getConcepts`. This ensures the test aligns with the new default behavior of the production function.
+   - No changes were needed for the case sensitivity check in the test, as it is indirectly verified by the existing logic.
+============================================================
+

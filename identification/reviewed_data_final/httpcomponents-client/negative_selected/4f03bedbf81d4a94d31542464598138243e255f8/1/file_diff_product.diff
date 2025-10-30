@@ -1,0 +1,25 @@
+diff --git a/httpclient/src/main/java/org/apache/http/impl/cookie/BrowserCompatSpec.java b/httpclient/src/main/java/org/apache/http/impl/cookie/BrowserCompatSpec.java
+index dd06dbb366..ce5e2830d0 100644
+--- a/httpclient/src/main/java/org/apache/http/impl/cookie/BrowserCompatSpec.java
++++ b/httpclient/src/main/java/org/apache/http/impl/cookie/BrowserCompatSpec.java
+@@ -168,6 +168,10 @@ public List<Cookie> parse(final Header header, final CookieOrigin origin)
+         return parse(helems, origin);
+     }
+ 
++    private static boolean isQuoteEnclosed(final String s) {
++        return s != null && s.startsWith("\"") && s.endsWith("\"");
++    }
++
+     public List<Header> formatCookies(final List<Cookie> cookies) {
+         Args.notEmpty(cookies, "List of cookies");
+         final CharArrayBuffer buffer = new CharArrayBuffer(20 * cookies.size());
+@@ -180,8 +184,7 @@ public List<Header> formatCookies(final List<Cookie> cookies) {
+             }
+             final String cookieName = cookie.getName();
+             final String cookieValue = cookie.getValue();
+-            if (cookie.getVersion() > 0 &&
+-                    !(cookieValue.startsWith("\"") && cookieValue.endsWith("\""))) {
++            if (cookie.getVersion() > 0 && !isQuoteEnclosed(cookieValue)) {
+                 BasicHeaderValueFormatter.INSTANCE.formatHeaderElement(
+                         buffer,
+                         new BasicHeaderElement(cookieName, cookieValue),

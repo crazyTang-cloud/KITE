@@ -1,0 +1,39 @@
+diff --git a/flink-runtime/src/test/java/org/apache/flink/runtime/instance/InstanceManagerTest.java b/flink-runtime/src/test/java/org/apache/flink/runtime/instance/InstanceManagerTest.java
+index 0000000..1111111 100644
+--- a/flink-runtime/src/test/java/org/apache/flink/runtime/instance/InstanceManagerTest.java
++++ b/flink-runtime/src/test/java/org/apache/flink/runtime/instance/InstanceManagerTest.java
+ 
+ 
+ import java.net.InetAddress;
++import java.util.Collection;
++import java.util.HashSet;
++import java.util.Iterator;
++import java.util.Set;
+ 
+ import akka.actor.ActorSystem;
+ import akka.testkit.JavaTestKit;
+@@ -86,11 +90,19 @@
+ 			
+ 			assertEquals(3, cm.getNumberOfRegisteredTaskManagers());
+ 			assertEquals(8, cm.getTotalNumberOfSlots());
+-			
+-			assertEquals(ici1, cm.getAllRegisteredInstances().get(i1).getInstanceConnectionInfo());
+-			assertEquals(ici2, cm.getAllRegisteredInstances().get(i2).getInstanceConnectionInfo());
+-			assertEquals(ici3, cm.getAllRegisteredInstances().get(i3).getInstanceConnectionInfo());
+-
++
++			Collection<Instance> instances = cm.getAllRegisteredInstances();
++			Set<InstanceConnectionInfo> instanceConnectionInfos = new
++					HashSet<InstanceConnectionInfo>();
++
++			for(Instance instance: instances){
++				instanceConnectionInfos.add(instance.getInstanceConnectionInfo());
++			}
++
++			assertTrue(instanceConnectionInfos.contains(ici1));
++			assertTrue(instanceConnectionInfos.contains(ici2));
++			assertTrue(instanceConnectionInfos.contains(ici3));
++			
+ 			cm.shutdown();
+ 		}
+ 		catch (Exception e) {

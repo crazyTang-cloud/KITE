@@ -1,0 +1,22 @@
+diff --git a/flink-core/src/main/java/org/apache/flink/api/common/io/FileOutputFormat.java b/flink-core/src/main/java/org/apache/flink/api/common/io/FileOutputFormat.java
+index 168ebedae665e..ad771be4ba6b7 100644
+--- a/flink-core/src/main/java/org/apache/flink/api/common/io/FileOutputFormat.java
++++ b/flink-core/src/main/java/org/apache/flink/api/common/io/FileOutputFormat.java
+@@ -217,7 +217,7 @@ public void open(int taskNumber, int numTasks) throws IOException {
+ 				// prepare local output path. checks for write mode and removes existing files in case of OVERWRITE mode
+ 				if(!fs.initOutPathLocalFS(p, writeMode, false)) {
+ 					// output preparation failed! Cancel task.
+-					throw new IOException("Output path could not be initialized. Canceling task...");
++					throw new IOException("Output path '" + p.toString() + "' could not be initialized. Canceling task...");
+ 				}
+ 			}
+ 			else {
+@@ -225,7 +225,7 @@ public void open(int taskNumber, int numTasks) throws IOException {
+ 				
+ 				if(!fs.initOutPathLocalFS(p, writeMode, true)) {
+ 					// output preparation failed! Cancel task.
+-					throw new IOException("Output directory could not be created. Canceling task...");
++					throw new IOException("Output directory '" + p.toString() + "' could not be created. Canceling task...");
+ 				}
+ 			}
+ 		}

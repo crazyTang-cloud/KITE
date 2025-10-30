@@ -1,0 +1,74 @@
+diff --git a/dubbo-cluster/src/test/java/org/apache/dubbo/rpc/cluster/router/mesh/route/MeshAppRuleListenerTest.java b/dubbo-cluster/src/test/java/org/apache/dubbo/rpc/cluster/router/mesh/route/MeshAppRuleListenerTest.java
+index 0000000..1111111 100644
+--- a/dubbo-cluster/src/test/java/org/apache/dubbo/rpc/cluster/router/mesh/route/MeshAppRuleListenerTest.java
++++ b/dubbo-cluster/src/test/java/org/apache/dubbo/rpc/cluster/router/mesh/route/MeshAppRuleListenerTest.java
+ import org.junit.jupiter.api.Test;
+ import org.mockito.ArgumentCaptor;
+ import org.mockito.Mockito;
++import org.yaml.snakeyaml.LoaderOptions;
+ import org.yaml.snakeyaml.Yaml;
+ import org.yaml.snakeyaml.constructor.SafeConstructor;
+ 
+@@ -132,7 +133,7 @@
+ 
+         List<Map<String, Object>> rulesReceived = ruleCaptor.getValue();
+         assertEquals(2, rulesReceived.size());
+-        Yaml yaml = new Yaml(new SafeConstructor());
++        Yaml yaml = new Yaml(new SafeConstructor(new LoaderOptions()));
+         Assertions.assertTrue(rulesReceived.contains(yaml.load(rule1)));
+         Assertions.assertTrue(rulesReceived.contains(yaml.load(rule2)));
+ 
+@@ -163,7 +164,7 @@
+ 
+         List<Map<String, Object>> rulesReceived = ruleCaptor.getValue();
+         assertEquals(2, rulesReceived.size());
+-        Yaml yaml = new Yaml(new SafeConstructor());
++        Yaml yaml = new Yaml(new SafeConstructor(new LoaderOptions()));
+         Assertions.assertTrue(rulesReceived.contains(yaml.load(rule1)));
+         Assertions.assertTrue(rulesReceived.contains(yaml.load(rule2)));
+ 
+@@ -201,7 +202,7 @@
+ 
+         List<Map<String, Object>> rulesReceived = ruleCaptor.getValue();
+         assertEquals(2, rulesReceived.size());
+-        Yaml yaml = new Yaml(new SafeConstructor());
++        Yaml yaml = new Yaml(new SafeConstructor(new LoaderOptions()));
+         Assertions.assertTrue(rulesReceived.contains(yaml.load(rule1)));
+         Assertions.assertTrue(rulesReceived.contains(yaml.load(rule2)));
+ 
+@@ -240,7 +241,7 @@
+ 
+         List<Map<String, Object>> rulesReceived = ruleCaptor.getValue();
+         assertEquals(1, rulesReceived.size());
+-        Yaml yaml = new Yaml(new SafeConstructor());
++        Yaml yaml = new Yaml(new SafeConstructor(new LoaderOptions()));
+         Assertions.assertTrue(rulesReceived.contains(yaml.load(rule2)));
+ 
+         meshAppRuleListener.receiveConfigInfo(rule1 + "---\n" + rule4);
+@@ -264,7 +265,7 @@
+             @Override
+             public void onRuleChange(String appName, List<Map<String, Object>> rules) {
+                 Assertions.assertEquals("demo-route", appName);
+-                Yaml yaml = new Yaml(new SafeConstructor());
++                Yaml yaml = new Yaml(new SafeConstructor(new LoaderOptions()));
+                 Assertions.assertTrue(rules.contains(yaml.load(rule5)));
+                 Assertions.assertTrue(rules.contains(yaml.load(rule6)));
+                 count.incrementAndGet();
+@@ -285,7 +286,7 @@
+             @Override
+             public void onRuleChange(String appName, List<Map<String, Object>> rules) {
+                 Assertions.assertEquals("demo-route", appName);
+-                Yaml yaml = new Yaml(new SafeConstructor());
++                Yaml yaml = new Yaml(new SafeConstructor(new LoaderOptions()));
+                 Assertions.assertTrue(rules.contains(yaml.load(rule7)));
+                 Assertions.assertTrue(rules.contains(yaml.load(rule8)));
+                 count.incrementAndGet();
+@@ -335,7 +336,7 @@
+ 
+         List<Map<String, Object>> rulesReceived = ruleCaptor.getValue();
+         assertEquals(2, rulesReceived.size());
+-        Yaml yaml = new Yaml(new SafeConstructor());
++        Yaml yaml = new Yaml(new SafeConstructor(new LoaderOptions()));
+         Assertions.assertTrue(rulesReceived.contains(yaml.load(rule1)));
+         Assertions.assertTrue(rulesReceived.contains(yaml.load(rule2)));
+ 

@@ -1,0 +1,44 @@
+diff --git a/server/container/guice/cassandra-rabbitmq-guice/src/test/java/org/apache/james/CassandraRabbitMQJamesConfigurationTest.java b/server/container/guice/cassandra-rabbitmq-guice/src/test/java/org/apache/james/CassandraRabbitMQJamesConfigurationTest.java
+index 0000000..1111111 100644
+--- a/server/container/guice/cassandra-rabbitmq-guice/src/test/java/org/apache/james/CassandraRabbitMQJamesConfigurationTest.java
++++ b/server/container/guice/cassandra-rabbitmq-guice/src/test/java/org/apache/james/CassandraRabbitMQJamesConfigurationTest.java
+ 
+ import org.apache.james.server.core.MissingArgumentException;
+ import org.apache.james.server.core.configuration.Configuration;
++import org.apache.james.server.core.configuration.Configuration.ConfigurationPath;
+ import org.assertj.core.api.SoftAssertions;
+ import org.junit.jupiter.api.Test;
+ 
+@@ -44,12 +45,12 @@
+     void buildShouldReturnConfigurationWithSuppliedValues() {
+         Configuration configuration = CassandraRabbitMQJamesConfiguration.builder()
+             .workingDirectory("/path")
+-            .configurationPath("file://myconf/")
++            .configurationPath(new ConfigurationPath("file://myconf/"))
+             .build();
+ 
+         SoftAssertions.assertSoftly(softly -> {
+             softly.assertThat(configuration.directories().getRootDirectory()).isEqualTo("/path");
+-            softly.assertThat(configuration.configurationPath()).isEqualTo("file://myconf/");
++            softly.assertThat(configuration.configurationPath().asString()).isEqualTo("file://myconf/");
+         });
+     }
+ 
+@@ -62,7 +63,7 @@
+ 
+         SoftAssertions.assertSoftly(softly -> {
+             softly.assertThat(configuration.directories().getRootDirectory()).isEqualTo("/path");
+-            softly.assertThat(configuration.configurationPath()).isEqualTo("classpath:");
++            softly.assertThat(configuration.configurationPath().asString()).isEqualTo("classpath:");
+         });
+     }
+ 
+@@ -74,7 +75,7 @@
+ 
+         SoftAssertions.assertSoftly(softly -> {
+             softly.assertThat(configuration.directories().getRootDirectory()).isEqualTo("/path");
+-            softly.assertThat(configuration.configurationPath()).isEqualTo("file://conf/");
++            softly.assertThat(configuration.configurationPath().asString()).isEqualTo("file://conf/");
+         });
+     }
+ 

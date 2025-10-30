@@ -1,0 +1,15 @@
+diff --git a/mailbox/cassandra/src/main/java/org/apache/james/mailbox/cassandra/mail/CassandraAttachmentDAO.java b/mailbox/cassandra/src/main/java/org/apache/james/mailbox/cassandra/mail/CassandraAttachmentDAO.java
+index fb00ec03c54..de98abb9877 100644
+--- a/mailbox/cassandra/src/main/java/org/apache/james/mailbox/cassandra/mail/CassandraAttachmentDAO.java
++++ b/mailbox/cassandra/src/main/java/org/apache/james/mailbox/cassandra/mail/CassandraAttachmentDAO.java
+@@ -126,8 +126,8 @@ public CompletableFuture<Void> storeAttachment(Attachment attachment) throws IOE
+                 .setBytes(PAYLOAD, ByteBuffer.wrap(attachment.getBytes())));
+     }
+ 
+-    public CompletableFuture<Void> deleteAttachment(AttachmentId attachmentId) {
+-        return cassandraAsyncExecutor.executeVoid(
++    public Mono<Void> deleteAttachment(AttachmentId attachmentId) {
++        return cassandraAsyncExecutor.executeVoidReactor(
+             deleteStatement
+                 .bind()
+                 .setString(ID, attachmentId.getId()));

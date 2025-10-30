@@ -1,0 +1,42 @@
+diff --git a/dubbo-config/dubbo-config-spring/src/main/java/org/apache/dubbo/config/spring/extension/SpringExtensionFactory.java b/dubbo-config/dubbo-config-spring/src/main/java/org/apache/dubbo/config/spring/extension/SpringExtensionFactory.java
+index 7ddc2738077f..e0f360e8cf97 100644
+--- a/dubbo-config/dubbo-config-spring/src/main/java/org/apache/dubbo/config/spring/extension/SpringExtensionFactory.java
++++ b/dubbo-config/dubbo-config-spring/src/main/java/org/apache/dubbo/config/spring/extension/SpringExtensionFactory.java
+@@ -74,12 +74,6 @@ public <T> T getExtension(Class<T> type, String name) {
+         }
+ 
+         for (ApplicationContext context : CONTEXTS) {
+-//            if (context.containsBean(name)) {
+-//                Object bean = context.getBean(name);
+-//                if (type.isInstance(bean)) {
+-//                    return (T) bean;
+-//                }
+-//            }
+             T bean = BeanFactoryUtils.getOptionalBean(context, name, type);
+             if (bean != null) {
+                 return bean;
+@@ -88,24 +82,6 @@ public <T> T getExtension(Class<T> type, String name) {
+ 
+         logger.warn("No spring extension (bean) named:" + name + ", try to find an extension (bean) of type " + type.getName());
+ 
+-        if (Object.class == type) {
+-            return null;
+-        }
+-
+-//        for (ApplicationContext context : CONTEXTS) {
+-//            try {
+-//                return context.getBean(type);
+-//            } catch (NoUniqueBeanDefinitionException multiBeanExe) {
+-//                logger.warn("Find more than 1 spring extensions (beans) of type " + type.getName() + ", will stop auto injection. Please make sure you have specified the concrete parameter type and there's only one extension of that type.");
+-//            } catch (NoSuchBeanDefinitionException noBeanExe) {
+-//                if (logger.isDebugEnabled()) {
+-//                    logger.debug("Error when get spring extension(bean) for type:" + type.getName(), noBeanExe);
+-//                }
+-//            }
+-//        }
+-//
+-//        logger.warn("No spring extension (bean) named:" + name + ", type:" + type.getName() + " found, stop get bean.");
+-
+         return null;
+     }
+ 

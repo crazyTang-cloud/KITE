@@ -1,0 +1,44 @@
+diff --git a/flink-libraries/flink-state-processing-api/src/test/java/org/apache/flink/state/api/BootstrapTransformationTest.java b/flink-libraries/flink-state-processing-api/src/test/java/org/apache/flink/state/api/BootstrapTransformationTest.java
+index 0000000..1111111 100644
+--- a/flink-libraries/flink-state-processing-api/src/test/java/org/apache/flink/state/api/BootstrapTransformationTest.java
++++ b/flink-libraries/flink-state-processing-api/src/test/java/org/apache/flink/state/api/BootstrapTransformationTest.java
+ import org.apache.flink.state.api.functions.StateBootstrapFunction;
+ import org.apache.flink.state.api.output.TaggedOperatorSubtaskState;
+ import org.apache.flink.state.api.runtime.OperatorIDGenerator;
+-import org.apache.flink.state.api.runtime.metadata.SavepointMetadata;
+ import org.apache.flink.test.util.AbstractTestBase;
+ 
+ import org.junit.Assert;
+ import org.junit.Test;
+-
+-import java.util.Collections;
+ 
+ /**
+  * Tests for bootstrap transformations.
+@@ -55,7 +52,7 @@
+ 			.bootstrapWith(input)
+ 			.transform(new ExampleBroadcastStateBootstrapFunction());
+ 
+-		int maxParallelism = transformation.getMaxParallelism(new SavepointMetadata(4, Collections.emptyList()));
++		int maxParallelism = transformation.getMaxParallelism(4);
+ 		DataSet<TaggedOperatorSubtaskState> result = transformation.writeOperatorSubtaskStates(
+ 			OperatorIDGenerator.fromUid("uid"),
+ 			new MemoryStateBackend(),
+@@ -79,7 +76,7 @@
+ 			.bootstrapWith(input)
+ 			.transform(new ExampleStateBootstrapFunction());
+ 
+-		int maxParallelism = transformation.getMaxParallelism(new SavepointMetadata(10, Collections.emptyList()));
++		int maxParallelism = transformation.getMaxParallelism(10);
+ 		DataSet<TaggedOperatorSubtaskState> result = transformation.writeOperatorSubtaskStates(
+ 			OperatorIDGenerator.fromUid("uid"),
+ 			new MemoryStateBackend(),
+@@ -104,7 +101,7 @@
+ 			.bootstrapWith(input)
+ 			.transform(new ExampleStateBootstrapFunction());
+ 
+-		int maxParallelism = transformation.getMaxParallelism(new SavepointMetadata(4, Collections.emptyList()));
++		int maxParallelism = transformation.getMaxParallelism(4);
+ 		DataSet<TaggedOperatorSubtaskState> result = transformation.writeOperatorSubtaskStates(
+ 			OperatorIDGenerator.fromUid("uid"),
+ 			new MemoryStateBackend(),

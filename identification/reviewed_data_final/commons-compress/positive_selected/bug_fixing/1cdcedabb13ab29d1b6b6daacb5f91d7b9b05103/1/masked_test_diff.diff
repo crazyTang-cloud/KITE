@@ -1,0 +1,30 @@
+diff --git a/src/test/java/org/apache/commons/compress/utils/MultiReadOnlySeekableByteChannelTest.java b/src/test/java/org/apache/commons/compress/utils/MultiReadOnlySeekableByteChannelTest.java
+index 0000000..1111111 100644
+--- a/src/test/java/org/apache/commons/compress/utils/MultiReadOnlySeekableByteChannelTest.java
++++ b/src/test/java/org/apache/commons/compress/utils/MultiReadOnlySeekableByteChannelTest.java
+     }
+ 
+     @Test
+-    public void forSeekableByteChannelsReturnsIdentityForSingleElement() {
++    public void forSeekableByteChannelsReturnsIdentityForSingleElement() throws IOException {
+         final SeekableByteChannel e = makeEmpty();
+         final SeekableByteChannel m = MultiReadOnlySeekableByteChannel.forSeekableByteChannels(e);
+         Assert.assertSame(e, m);
+@@ -103,7 +103,7 @@
+     }
+ 
+     @Test
+-    public void closesAllAndThrowsExceptionIfCloseThrows() {
++    public void closesAllAndThrowsExceptionIfCloseThrows() throws IOException {
+         SeekableByteChannel[] ts = new ThrowingSeekableByteChannel[] {
+             new ThrowingSeekableByteChannel(),
+             new ThrowingSeekableByteChannel()
+@@ -147,7 +147,7 @@
+         return new SeekableInMemoryByteChannel(arr);
+     }
+ 
+-    private SeekableByteChannel makeMulti(byte[][] arr) {
++    private SeekableByteChannel makeMulti(byte[][] arr) throws IOException {
+         SeekableByteChannel[] s = new SeekableByteChannel[arr.length];
+         for (int i = 0; i < s.length; i++) {
+             s[i] = makeSingle(arr[i]);

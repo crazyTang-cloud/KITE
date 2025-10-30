@@ -1,0 +1,102 @@
+
+============================================================
+Round 0 - outdated test method
+============================================================
+@Test
+    public void testGetColumns() {
+        TestUtils.log(this.getClass(), "getColumns");
+        RandomSingleton.getInstance().setSeed(TestConfiguration.RANDOM_SEED);
+        DatabaseConfiguration dbConf = TestUtils.getDBConfig();
+        
+        Dataset instance = new Dataset(dbConf);
+        
+        AssociativeArray xData1 = new AssociativeArray();
+        xData1.put("1", true);
+        instance.add(new Record(xData1, null));
+        
+        AssociativeArray xData2 = new AssociativeArray();
+        xData2.put("2", 1.0);
+        instance.add(new Record(xData2, null));
+        
+        AssociativeArray xData3 = new AssociativeArray();
+        xData3.put("3", (short)1);
+        instance.add(new Record(xData3, null));
+        
+        AssociativeArray xData4 = new AssociativeArray();
+        xData4.put("4", "s");
+        instance.add(new Record(xData4, null));
+        
+        Map<Object, Dataset.ColumnType> expResult = new LinkedHashMap<>();
+        expResult.put("1", Dataset.ColumnType.DUMMYVAR);
+        expResult.put("2", Dataset.ColumnType.NUMERICAL);
+        expResult.put("3", Dataset.ColumnType.ORDINAL);
+        expResult.put("4", Dataset.ColumnType.CATEGORICAL);
+        Map<Object, Dataset.ColumnType> result = instance.getColumns();
+        assertEquals(expResult, result);
+    }
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+@Test
+    public void testGetXDataTypes() {
+        TestUtils.log(this.getClass(), "getXDataTypes");
+        RandomSingleton.getInstance().setSeed(TestConfiguration.RANDOM_SEED);
+        DatabaseConfiguration dbConf = TestUtils.getDBConfig();
+        
+        Dataset instance = new Dataset(dbConf);
+        
+        AssociativeArray xData1 = new AssociativeArray();
+        xData1.put("1", true);
+        instance.add(new Record(xData1, null));
+        
+        AssociativeArray xData2 = new AssociativeArray();
+        xData2.put("2", 1.0);
+        instance.add(new Record(xData2, null));
+        
+        AssociativeArray xData3 = new AssociativeArray();
+        xData3.put("3", (short)1);
+        instance.add(new Record(xData3, null));
+        
+        AssociativeArray xData4 = new AssociativeArray();
+        xData4.put("4", "s");
+        instance.add(new Record(xData4, null));
+        
+        Map<Object, TypeInference.DataType> expResult = new LinkedHashMap<>();
+        expResult.put("1", TypeInference.DataType.BOOLEAN);
+        expResult.put("2", TypeInference.DataType.NUMERICAL);
+        expResult.put("3", TypeInference.DataType.ORDINAL);
+        expResult.put("4", TypeInference.DataType.CATEGORICAL);
+        Map<Object, TypeInference.DataType> result = instance.getXDataTypes();
+        assertEquals(expResult, result);
+    }
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+1. Identified main change points:
+   - The production function name changed from `getColumns` to `getXDataTypes`.
+   - The return type of the map changed from `Map<Object, ColumnType>` to `Map<Object, TypeInference.DataType>`.
+   - The map variable name changed from `columns` to `xDataTypes`.
+
+2. Corresponding test update strategy:
+   - Update the test function name to match the new production function name.
+   - Adjust the expected result map to use `TypeInference.DataType` instead of `Dataset.ColumnType`.
+   - Ensure the test logic remains consistent with the new return type and expected values.
+
+3. Specific content description of updates:
+   - The test function name was updated from `testGetColumns` to `testGetXDataTypes`.
+   - The expected result map `expResult` was updated to use `TypeInference.DataType` for the values, reflecting the new data type mapping.
+   - The call to the production function was updated from `instance.getColumns()` to `instance.getXDataTypes()`.
+   - The expected data types in the map were updated to match the new `TypeInference.DataType` enumeration values.
+============================================================
+

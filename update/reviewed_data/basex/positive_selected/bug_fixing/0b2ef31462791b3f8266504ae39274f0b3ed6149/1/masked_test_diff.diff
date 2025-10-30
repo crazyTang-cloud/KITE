@@ -1,0 +1,24 @@
+diff --git a/basex-core/src/test/java/org/basex/query/func/FNDbTest.java b/basex-core/src/test/java/org/basex/query/func/FNDbTest.java
+index 0000000..1111111 100644
+--- a/basex-core/src/test/java/org/basex/query/func/FNDbTest.java
++++ b/basex-core/src/test/java/org/basex/query/func/FNDbTest.java
+         _DB_ADD.args(NAME, "\"<root/>\"", "\"doc\" || $i"));
+     query(COUNT.args(" for $i in 1 to 3 return " +
+         COLLECTION.args('"' + NAME + "/doc\" || $i")), 3);
++
++    // specify parsing options
++    query(_DB_ADD.args(NAME, " '<a> </a>'", "chop.xml", " map { 'chop':true() }"));
++    query(_DB_OPEN.args(NAME, "chop.xml"), "<a/>");
++    query(_DB_ADD.args(NAME, " '<a> </a>'", "nochop.xml", " map { 'chop':false() }"));
++    query(_DB_OPEN.args(NAME, "nochop.xml"), "<a> </a>");
+   }
+ 
+   /** Test method. */
+@@ -440,6 +446,7 @@
+     error(_DB_OPTIMIZE.args(NAME, "false()", " map { 'updindex': 1 }"), Err.BASX_OPTIONS);
+     error(_DB_OPTIMIZE.args(NAME, "false()", " map { 'maxlen': -1 }"), Err.BASX_VALUE);
+     error(_DB_OPTIMIZE.args(NAME, "false()", " map { 'maxlen': 'a' }"), Err.BASX_VALUE);
++    error(_DB_OPTIMIZE.args(NAME, "false()", " map { 'textindex':'nope' }"), Err.BASX_VALUE);
+ 
+     // check if optimize call preserves original options
+     query(_DB_OPTIMIZE.args(NAME));

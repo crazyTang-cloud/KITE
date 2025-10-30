@@ -1,0 +1,62 @@
+diff --git a/streams/src/test/java/org/apache/kafka/streams/processor/internals/StreamTaskTest.java b/streams/src/test/java/org/apache/kafka/streams/processor/internals/StreamTaskTest.java
+index 0000000..1111111 100644
+--- a/streams/src/test/java/org/apache/kafka/streams/processor/internals/StreamTaskTest.java
++++ b/streams/src/test/java/org/apache/kafka/streams/processor/internals/StreamTaskTest.java
+ 
+         task = createOptimizedStatefulTask(createConfig(false, "100"), consumer);
+ 
+-        final Map<TopicPartition, Long> checkpoint = task.prepareCloseClean();
+-        task.closeClean(checkpoint);
++        task.prepareCloseClean();
++        task.closeClean();
+ 
+         assertEquals(Task.State.CLOSED, task.state());
+         assertFalse(source1.initialized);
+@@ -1651,8 +1651,8 @@
+         task = createOptimizedStatefulTask(createConfig(false, "100"), consumer);
+         task.initializeIfNeeded();
+         task.completeRestoration();
+-        final Map<TopicPartition, Long> checkpoint = task.prepareCloseClean();
+-        task.closeClean(checkpoint);
++        task.prepareCloseClean();
++        task.closeClean();
+ 
+         assertEquals(Task.State.CLOSED, task.state());
+ 
+@@ -1679,8 +1679,8 @@
+         task.initializeIfNeeded();
+         task.completeRestoration();
+ 
+-        final Map<TopicPartition, Long> checkpoint = task.prepareCloseClean();
+-        assertThrows(ProcessorStateException.class, () -> task.closeClean(checkpoint));
++        task.prepareCloseClean();
++        assertThrows(ProcessorStateException.class, () -> task.closeClean());
+ 
+         final double expectedCloseTaskMetric = 0.0;
+         verifyCloseTaskMetric(expectedCloseTaskMetric, streamsMetrics, metricName);
+@@ -1743,8 +1743,8 @@
+         task = createOptimizedStatefulTask(createConfig(false, "100"), consumer);
+         task.initializeIfNeeded();
+ 
+-        final Map<TopicPartition, Long> checkpoint = task.prepareCloseClean();
+-        assertThrows(ProcessorStateException.class, () -> task.closeClean(checkpoint));
++        task.prepareCloseClean();
++        assertThrows(ProcessorStateException.class, () -> task.closeClean());
+ 
+         assertEquals(Task.State.RESTORING, task.state());
+ 
+@@ -1778,11 +1778,11 @@
+ 
+         task = createOptimizedStatefulTask(createConfig(false, "100"), consumer);
+ 
+-        final Map<TopicPartition, Long> checkpoint = task.prepareCloseClean();
+-        task.closeClean(checkpoint);
++        task.prepareCloseClean();
++        task.closeClean();
+ 
+         // close calls are idempotent since we are already in closed
+-        task.closeClean(checkpoint);
++        task.closeClean();
+         task.closeDirty();
+ 
+         EasyMock.reset(stateManager);

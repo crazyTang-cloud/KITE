@@ -1,0 +1,23 @@
+diff --git a/mailbox/plugin/deleted-messages-vault/src/main/java/org/apache/james/vault/DeletedMessageZipper.java b/mailbox/plugin/deleted-messages-vault/src/main/java/org/apache/james/vault/DeletedMessageZipper.java
+index e5272af3023..bf7638499aa 100644
+--- a/mailbox/plugin/deleted-messages-vault/src/main/java/org/apache/james/vault/DeletedMessageZipper.java
++++ b/mailbox/plugin/deleted-messages-vault/src/main/java/org/apache/james/vault/DeletedMessageZipper.java
+@@ -43,7 +43,8 @@ public interface DeletedMessageContentLoader {
+         Optional<InputStream> load(DeletedMessage deletedMessage);
+     }
+ 
+-    static final String ZIPPED_FILE_EXTENSION = ".eml";
++    @VisibleForTesting
++    static final String EML_FILE_EXTENSION = ".eml";
+ 
+     public DeletedMessageZipper() {
+         ExtraFieldUtils.register(MessageIdExtraField.class);
+@@ -83,7 +84,7 @@ ZipArchiveEntry createEntry(ZipArchiveOutputStream zipOutputStream, DeletedMessa
+ 
+         ZipArchiveEntry archiveEntry = (ZipArchiveEntry) zipOutputStream.createArchiveEntry(
+             new File(messageId.serialize()),
+-            messageId.serialize() + ZIPPED_FILE_EXTENSION);
++            messageId.serialize() + EML_FILE_EXTENSION);
+ 
+         archiveEntry.addExtraField(new MessageIdExtraField(messageId));
+         archiveEntry.addExtraField(new SizeExtraField(message.getSize()));

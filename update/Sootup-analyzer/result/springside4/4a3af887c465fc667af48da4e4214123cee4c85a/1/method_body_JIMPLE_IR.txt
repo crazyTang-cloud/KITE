@@ -1,0 +1,68 @@
+
+Starting test method dependency analysis...
+Target class: org.springside.examples.showcase.functional.soap.AccountWebServiceWithPredefineClientFT
+Target method: getUser
+Found target class: org.springside.examples.showcase.functional.soap.AccountWebServiceWithPredefineClientFT
+Found target method: <org.springside.examples.showcase.functional.soap.AccountWebServiceWithPredefineClientFT: void getUser()>
+
+=== Analyzing Method Body Structure ===
+Method body contains 8 statements:
+  1. [JIdentityStmt] this := @this: org.springside.examples.showcase.functional.soap.AccountWebServiceWithPredefineClientFT
+  2. [JAssignStmt] $stack2 = this.<org.springside.examples.showcase.functional.soap.AccountWebServiceWithPredefineClientFT: org.springside.examples.showcase.webservice.soap.AccountWebService accountWebServiceClient>
+    → Assignment statement analysis:
+      Left operand: $stack2 (type: JavaLocal)
+      Right operand: this.<org.springside.examples.showcase.functional.soap.AccountWebServiceWithPredefineClientFT: org.springside.examples.showcase.webservice.soap.AccountWebService accountWebServiceClient> (type: JInstanceFieldRef)
+      → Reading field: <org.springside.examples.showcase.functional.soap.AccountWebServiceWithPredefineClientFT: org.springside.examples.showcase.webservice.soap.AccountWebService accountWebServiceClient>
+  3. [JAssignStmt] $stack3 = staticinvoke <java.lang.Long: java.lang.Long valueOf(long)>(1L)
+    → Assignment statement analysis:
+      Left operand: $stack3 (type: JavaLocal)
+      Right operand: staticinvoke <java.lang.Long: java.lang.Long valueOf(long)>(1L) (type: JStaticInvokeExpr)
+      → Calling method: <java.lang.Long: java.lang.Long valueOf(long)>
+        Invocation type: JStaticInvokeExpr
+        Target class: java.lang.Long
+        Method name: valueOf
+        Parameter types: [long]
+        Arguments:
+          1. 1L (type: LongConstant)
+  4. [JAssignStmt] response = interfaceinvoke $stack2.<org.springside.examples.showcase.webservice.soap.AccountWebService: org.springside.examples.showcase.webservice.soap.response.GetUserResponse getUser(java.lang.Long)>($stack3)
+    → Assignment statement analysis:
+      Left operand: response (type: JavaLocal)
+      Right operand: interfaceinvoke $stack2.<org.springside.examples.showcase.webservice.soap.AccountWebService: org.springside.examples.showcase.webservice.soap.response.GetUserResponse getUser(java.lang.Long)>($stack3) (type: JInterfaceInvokeExpr)
+      → Calling method: <org.springside.examples.showcase.webservice.soap.AccountWebService: org.springside.examples.showcase.webservice.soap.response.GetUserResponse getUser(java.lang.Long)>
+        Invocation type: JInterfaceInvokeExpr
+        Target class: org.springside.examples.showcase.webservice.soap.AccountWebService
+        Method name: getUser
+        Parameter types: [java.lang.Long]
+        Arguments:
+          1. $stack3 (type: JavaLocal)
+  5. [JAssignStmt] $stack4 = virtualinvoke response.<org.springside.examples.showcase.webservice.soap.response.GetUserResponse: org.springside.examples.showcase.webservice.soap.response.dto.UserDTO getUser()>()
+    → Assignment statement analysis:
+      Left operand: $stack4 (type: JavaLocal)
+      Right operand: virtualinvoke response.<org.springside.examples.showcase.webservice.soap.response.GetUserResponse: org.springside.examples.showcase.webservice.soap.response.dto.UserDTO getUser()>() (type: JVirtualInvokeExpr)
+      → Calling method: <org.springside.examples.showcase.webservice.soap.response.GetUserResponse: org.springside.examples.showcase.webservice.soap.response.dto.UserDTO getUser()>
+        Invocation type: JVirtualInvokeExpr
+        Target class: org.springside.examples.showcase.webservice.soap.response.GetUserResponse
+        Method name: getUser
+        Parameter types: []
+  6. [JAssignStmt] $stack5 = virtualinvoke $stack4.<org.springside.examples.showcase.webservice.soap.response.dto.UserDTO: java.lang.String getLoginName()>()
+    → Assignment statement analysis:
+      Left operand: $stack5 (type: JavaLocal)
+      Right operand: virtualinvoke $stack4.<org.springside.examples.showcase.webservice.soap.response.dto.UserDTO: java.lang.String getLoginName()>() (type: JVirtualInvokeExpr)
+      → Calling method: <org.springside.examples.showcase.webservice.soap.response.dto.UserDTO: java.lang.String getLoginName()>
+        Invocation type: JVirtualInvokeExpr
+        Target class: org.springside.examples.showcase.webservice.soap.response.dto.UserDTO
+        Method name: getLoginName
+        Parameter types: []
+  7. [JInvokeStmt] staticinvoke <org.junit.Assert: void assertEquals(java.lang.Object,java.lang.Object)>("admin", $stack5)
+    → Method invocation statement analysis:
+      → Calling method: <org.junit.Assert: void assertEquals(java.lang.Object,java.lang.Object)>
+        Invocation type: JStaticInvokeExpr
+        Target class: org.junit.Assert
+        Method name: assertEquals
+        Parameter types: [java.lang.Object, java.lang.Object]
+        Arguments:
+          1. "admin" (type: StringConstant)
+          2. $stack5 (type: JavaLocal)
+        ★ This is a test-related method call!
+  8. [JReturnVoidStmt] return
+Dependency analysis completed!

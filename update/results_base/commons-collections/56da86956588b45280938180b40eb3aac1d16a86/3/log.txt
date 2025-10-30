@@ -1,4 +1,5 @@
 
+
 ============================================================
 Round 0 - outdated test method
 ============================================================
@@ -53,40 +54,39 @@ Round 1 - updated test method
 ============================================================
 public void testRemoveEmptyTarget() {
     Consumer<Deque<BloomFilter>> underTest = LayerManager.Cleanup.removeEmptyTarget();
-    Deque<BloomFilter> list = new LinkedList<>();
+    Deque<BloomFilter> deque = new LinkedList<>();
 
     // removes an empty filter
     BloomFilter bf = new SimpleBloomFilter(shape);
-    list.add(bf);
-    assertEquals(bf, list.getFirst());
-    underTest.accept(list);
-    assertTrue(list.isEmpty());
+    deque.add(bf);
+    assertEquals(bf, deque.getLast());
+    underTest.accept(deque);
+    assertTrue(deque.isEmpty());
 
     // does not remove a populated filter.
     bf.merge(IndexProducer.fromIndexArray(1));
-    list.add(bf);
-    assertEquals(bf, list.getFirst());
-    underTest.accept(list);
-    assertEquals(bf, list.getFirst());
+    deque.add(bf);
+    assertEquals(bf, deque.getLast());
+    underTest.accept(deque);
+    assertEquals(bf, deque.getLast());
 
     // does not remove an empty filter followed by a populated filter.
-    list.clear();
-    list.add(new SimpleBloomFilter(shape));
-    list.add(bf);
-    assertEquals(2, list.size());
-    underTest.accept(list);
-    assertEquals(2, list.size());
+    deque.clear();
+    deque.add(new SimpleBloomFilter(shape));
+    deque.add(bf);
+    assertEquals(2, deque.size());
+    underTest.accept(deque);
+    assertEquals(2, deque.size());
 
-    // does not remove multiple empty filters at the end of the list, just the last
-    // one.
-    list.clear();
-    list.add(bf);
-    list.add(new SimpleBloomFilter(shape));
-    list.add(new SimpleBloomFilter(shape));
-    assertEquals(3, list.size());
-    underTest.accept(list);
-    assertEquals(2, list.size());
-    assertEquals(bf, list.getFirst());
+    // does not remove multiple empty filters at the end of the deque, just the last one.
+    deque.clear();
+    deque.add(bf);
+    deque.add(new SimpleBloomFilter(shape));
+    deque.add(new SimpleBloomFilter(shape));
+    assertEquals(3, deque.size());
+    underTest.accept(deque);
+    assertEquals(2, deque.size());
+    assertEquals(bf, deque.getFirst());
 }
 ============================================================
 
@@ -96,15 +96,15 @@ Round 1 - explanation of update
 ============================================================
 1. Identified main change points:
    - The production function now uses a generic type `<T extends BloomFilter>` and operates on a `Deque<T>` instead of a `LinkedList<BloomFilter>`.
-   - The condition for removing the last element has been updated to check if the deque is not empty before accessing the last element.
+   - The condition for removing the last element has changed to check if the deque is not empty and if the last element is empty.
 
 2. Corresponding test update strategy:
-   - Update the test to use `Deque<BloomFilter>` instead of `LinkedList<BloomFilter>` to match the new method signature.
-   - Ensure that the test logic remains the same, as the functional behavior of removing the last element if it is empty remains unchanged.
+   - Update the test to use `Deque<BloomFilter>` instead of `LinkedList<BloomFilter>`.
+   - Ensure that the test cases cover the new condition for removing the last element.
 
 3. Specific content description of updates:
-   - Changed the type of `underTest` and `list` from `LinkedList<BloomFilter>` to `Deque<BloomFilter>`.
-   - Updated method calls from `list.get(0)` to `list.getFirst()` to reflect the use of `Deque`.
-   - Ensured that the test cases still cover the scenarios of removing an empty filter, not removing a populated filter, and handling multiple empty filters at the end of the deque.
+   - Changed the type of the collection from `LinkedList<BloomFilter>` to `Deque<BloomFilter>` to match the updated production function.
+   - Updated the method calls from `list` to `deque` to reflect the new collection type.
+   - Ensured that the test cases still verify the behavior of removing an empty filter and not removing a populated filter, as well as handling multiple empty filters at the end of the deque.
 ============================================================
 

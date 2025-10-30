@@ -1,0 +1,60 @@
+diff --git a/mailbox/zoo-seq-provider/src/main/java/org/apache/james/mailbox/store/mail/ZooUidProvider.java b/mailbox/zoo-seq-provider/src/main/java/org/apache/james/mailbox/store/mail/ZooUidProvider.java
+index 2ff6d59c7d1..bdabe0547c6 100644
+--- a/mailbox/zoo-seq-provider/src/main/java/org/apache/james/mailbox/store/mail/ZooUidProvider.java
++++ b/mailbox/zoo-seq-provider/src/main/java/org/apache/james/mailbox/store/mail/ZooUidProvider.java
+@@ -18,6 +18,11 @@
+  ****************************************************************/
+ package org.apache.james.mailbox.store.mail;
+ 
++import org.apache.james.mailbox.MailboxSession;
++import org.apache.james.mailbox.exception.MailboxException;
++import org.apache.james.mailbox.store.mail.model.Mailbox;
++import org.apache.james.mailbox.store.mail.model.MailboxId;
++
+ import com.google.common.base.Preconditions;
+ import com.netflix.curator.RetryPolicy;
+ import com.netflix.curator.framework.CuratorFramework;
+@@ -26,15 +31,10 @@
+ import com.netflix.curator.framework.recipes.atomic.DistributedAtomicLong;
+ import com.netflix.curator.retry.RetryOneTime;
+ 
+-import org.apache.james.mailbox.MailboxSession;
+-import org.apache.james.mailbox.exception.MailboxException;
+-import org.apache.james.mailbox.store.mail.model.MailboxId;
+-import org.apache.james.mailbox.store.mail.model.Mailbox;
+-
+ /**
+  * ZooKeeper based implementation of a distributed sequential UID generator.
+  */
+-public class ZooUidProvider<E extends MailboxId> implements UidProvider<E> {
++public class ZooUidProvider implements UidProvider {
+     // TODO: use ZK paths to store uid and modSeq, etc.
+ 
+     public static final String UID_PATH_SUFFIX = "-uid";
+@@ -53,7 +53,7 @@ public ZooUidProvider(CuratorFramework client, RetryPolicy retryPolicy) {
+     }
+ 
+     @Override
+-    public long nextUid(MailboxSession session, Mailbox<E> mailbox) throws MailboxException {
++    public long nextUid(MailboxSession session, Mailbox mailbox) throws MailboxException {
+         if (client.getState() == CuratorFrameworkState.STARTED) {
+             DistributedAtomicLong uid = new DistributedAtomicLong(client, pathForMailbox(mailbox), retryPolicy);
+             try {
+@@ -70,7 +70,7 @@ public long nextUid(MailboxSession session, Mailbox<E> mailbox) throws MailboxEx
+     }
+ 
+     @Override
+-    public long lastUid(MailboxSession session, Mailbox<E> mailbox) throws MailboxException {
++    public long lastUid(MailboxSession session, Mailbox mailbox) throws MailboxException {
+         if (client.getState() == CuratorFrameworkState.STARTED) {
+             DistributedAtomicLong uid = new DistributedAtomicLong(client, pathForMailbox(mailbox), retryPolicy);
+             try {
+@@ -85,7 +85,7 @@ public long lastUid(MailboxSession session, Mailbox<E> mailbox) throws MailboxEx
+         throw new MailboxException("Curator client is closed.");
+     }
+ 
+-    public static <E extends MailboxId> String pathForMailbox(Mailbox<E> mailbox) {
++    public static <E extends MailboxId> String pathForMailbox(Mailbox mailbox) {
+         return mailbox.getMailboxId().serialize() + UID_PATH_SUFFIX;
+     }
+ }

@@ -1,0 +1,58 @@
+diff --git a/flink-streaming-java/src/main/java/org/apache/flink/streaming/api/operators/StreamTaskStateInitializerImpl.java b/flink-streaming-java/src/main/java/org/apache/flink/streaming/api/operators/StreamTaskStateInitializerImpl.java
+index 460a52b4c7bca..578302ba1e5ee 100644
+--- a/flink-streaming-java/src/main/java/org/apache/flink/streaming/api/operators/StreamTaskStateInitializerImpl.java
++++ b/flink-streaming-java/src/main/java/org/apache/flink/streaming/api/operators/StreamTaskStateInitializerImpl.java
+@@ -124,7 +124,7 @@ public StreamOperatorStateContext streamOperatorStateContext(
+ 		OperatorStateBackend operatorStateBackend = null;
+ 		CloseableIterable<KeyGroupStatePartitionStreamProvider> rawKeyedStateInputs = null;
+ 		CloseableIterable<StatePartitionStreamProvider> rawOperatorStateInputs = null;
+-		InternalTimeServiceManager<?, ?> timeServiceManager;
++		InternalTimeServiceManager<?> timeServiceManager;
+ 
+ 		try {
+ 
+@@ -192,7 +192,7 @@ public StreamOperatorStateContext streamOperatorStateContext(
+ 		}
+ 	}
+ 
+-	protected <K> InternalTimeServiceManager<?, K> internalTimeServiceManager(
++	protected <K> InternalTimeServiceManager<K> internalTimeServiceManager(
+ 		AbstractKeyedStateBackend<K> keyedStatedBackend,
+ 		KeyContext keyContext, //the operator
+ 		Iterable<KeyGroupStatePartitionStreamProvider> rawKeyedStates) throws Exception {
+@@ -203,7 +203,7 @@ protected <K> InternalTimeServiceManager<?, K> internalTimeServiceManager(
+ 
+ 		final KeyGroupRange keyGroupRange = keyedStatedBackend.getKeyGroupRange();
+ 
+-		final InternalTimeServiceManager<?, K> timeServiceManager = new InternalTimeServiceManager<>(
++		final InternalTimeServiceManager<K> timeServiceManager = new InternalTimeServiceManager<>(
+ 			keyedStatedBackend.getNumberOfKeyGroups(),
+ 			keyGroupRange,
+ 			keyContext,
+@@ -544,7 +544,7 @@ private static class StreamOperatorStateContextImpl implements StreamOperatorSta
+ 
+ 		private final OperatorStateBackend operatorStateBackend;
+ 		private final AbstractKeyedStateBackend<?> keyedStateBackend;
+-		private final InternalTimeServiceManager<?, ?> internalTimeServiceManager;
++		private final InternalTimeServiceManager<?> internalTimeServiceManager;
+ 
+ 		private final CloseableIterable<StatePartitionStreamProvider> rawOperatorStateInputs;
+ 		private final CloseableIterable<KeyGroupStatePartitionStreamProvider> rawKeyedStateInputs;
+@@ -553,7 +553,7 @@ private static class StreamOperatorStateContextImpl implements StreamOperatorSta
+ 			boolean restored,
+ 			OperatorStateBackend operatorStateBackend,
+ 			AbstractKeyedStateBackend<?> keyedStateBackend,
+-			InternalTimeServiceManager<?, ?> internalTimeServiceManager,
++			InternalTimeServiceManager<?> internalTimeServiceManager,
+ 			CloseableIterable<StatePartitionStreamProvider> rawOperatorStateInputs,
+ 			CloseableIterable<KeyGroupStatePartitionStreamProvider> rawKeyedStateInputs) {
+ 
+@@ -581,7 +581,7 @@ public OperatorStateBackend operatorStateBackend() {
+ 		}
+ 
+ 		@Override
+-		public InternalTimeServiceManager<?, ?> internalTimerServiceManager() {
++		public InternalTimeServiceManager<?> internalTimerServiceManager() {
+ 			return internalTimeServiceManager;
+ 		}
+ 

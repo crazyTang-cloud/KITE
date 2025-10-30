@@ -1,0 +1,72 @@
+diff --git a/httpclient/src/test/java/org/apache/http/client/protocol/TestResponseAuthCache.java b/httpclient/src/test/java/org/apache/http/client/protocol/TestResponseAuthCache.java
+index 0000000..1111111 100644
+--- a/httpclient/src/test/java/org/apache/http/client/protocol/TestResponseAuthCache.java
++++ b/httpclient/src/test/java/org/apache/http/client/protocol/TestResponseAuthCache.java
+ import org.apache.http.HttpResponseInterceptor;
+ import org.apache.http.HttpVersion;
+ import org.apache.http.auth.AUTH;
+-import org.apache.http.auth.AuthChallengeState;
++import org.apache.http.auth.AuthProtocolState;
+ import org.apache.http.auth.AuthState;
+ import org.apache.http.client.AuthCache;
+ import org.apache.http.impl.auth.BasicScheme;
+@@ -86,10 +86,10 @@
+         this.authscheme2.processChallenge(
+                 new BasicHeader(AUTH.PROXY_AUTH, "BASIC realm=auth-realm"));
+ 
+-        this.targetState.setChallengeState(AuthChallengeState.CHALLENGED);
+-        this.targetState.setAuthScheme(this.authscheme1);
+-
+-        this.proxyState.setChallengeState(AuthChallengeState.CHALLENGED);
++        this.targetState.setState(AuthProtocolState.CHALLENGED);
++        this.targetState.setAuthScheme(this.authscheme1);
++
++        this.proxyState.setState(AuthProtocolState.CHALLENGED);
+         this.proxyState.setAuthScheme(this.authscheme2);
+ 
+         HttpContext context = new BasicHttpContext();
+@@ -143,10 +143,10 @@
+     public void testAuthSchemeNotCompleted() throws Exception {
+         HttpResponse response = new BasicHttpResponse(HttpVersion.HTTP_1_1, 200, "OK");
+ 
+-        this.targetState.setChallengeState(AuthChallengeState.CHALLENGED);
+-        this.targetState.setAuthScheme(this.authscheme1);
+-
+-        this.proxyState.setChallengeState(AuthChallengeState.CHALLENGED);
++        this.targetState.setState(AuthProtocolState.CHALLENGED);
++        this.targetState.setAuthScheme(this.authscheme1);
++
++        this.proxyState.setState(AuthProtocolState.CHALLENGED);
+         this.proxyState.setAuthScheme(this.authscheme2);
+ 
+         HttpContext context = new BasicHttpContext();
+@@ -171,10 +171,10 @@
+         this.authscheme2.processChallenge(
+                 new BasicHeader(AUTH.PROXY_AUTH, "BASIC realm=auth-realm"));
+ 
+-        this.targetState.setChallengeState(AuthChallengeState.UNCHALLENGED);
+-        this.targetState.setAuthScheme(this.authscheme1);
+-
+-        this.proxyState.setChallengeState(AuthChallengeState.UNCHALLENGED);
++        this.targetState.setState(AuthProtocolState.UNCHALLENGED);
++        this.targetState.setAuthScheme(this.authscheme1);
++
++        this.proxyState.setState(AuthProtocolState.UNCHALLENGED);
+         this.proxyState.setAuthScheme(this.authscheme2);
+ 
+         HttpContext context = new BasicHttpContext();
+@@ -201,10 +201,10 @@
+         this.authscheme2.processChallenge(
+                 new BasicHeader(AUTH.PROXY_AUTH, "BASIC realm=auth-realm"));
+ 
+-        this.targetState.setChallengeState(AuthChallengeState.FAILURE);
+-        this.targetState.setAuthScheme(this.authscheme1);
+-
+-        this.proxyState.setChallengeState(AuthChallengeState.FAILURE);
++        this.targetState.setState(AuthProtocolState.FAILURE);
++        this.targetState.setAuthScheme(this.authscheme1);
++
++        this.proxyState.setState(AuthProtocolState.FAILURE);
+         this.proxyState.setAuthScheme(this.authscheme2);
+ 
+         HttpContext context = new BasicHttpContext();

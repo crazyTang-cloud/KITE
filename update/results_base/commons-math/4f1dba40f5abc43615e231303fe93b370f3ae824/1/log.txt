@@ -42,11 +42,11 @@ public void testNoError() throws OptimizationException {
     }
 
     double[] fittedParameters = fitter.fit();
-    assertEquals(f.getAmplitude(), fittedParameters[0], 1.0e-13);
-    assertEquals(f.getPulsation(), fittedParameters[1], 1.0e-13);
-    assertEquals(f.getPhase(), MathUtils.normalizeAngle(fittedParameters[2], f.getPhase()), 1.0e-13);
-
     HarmonicFunction fitted = new HarmonicFunction(fittedParameters[0], fittedParameters[1], fittedParameters[2]);
+    assertEquals(f.getAmplitude(), fitted.getAmplitude(), 1.0e-13);
+    assertEquals(f.getPulsation(), fitted.getPulsation(), 1.0e-13);
+    assertEquals(f.getPhase(),     MathUtils.normalizeAngle(fitted.getPhase(), f.getPhase()), 1.0e-13);
+
     for (double x = -1.0; x < 1.0; x += 0.01) {
         assertTrue(FastMath.abs(f.value(x) - fitted.value(x)) < 1.0e-13);
     }
@@ -58,27 +58,34 @@ public void testNoError() throws OptimizationException {
 Round 1 - explanation of update
 ============================================================
 1. Identified main change points:
-   - The production function `fit` now returns a `double[]` array of parameters instead of a `HarmonicFunction` object.
-   - The `fit` method now uses a `ParameterGuesser` to guess initial parameters.
+   - The production function `fit()` now returns a `double[]` instead of a `HarmonicFunction`.
+   - The `fit()` method now uses a `ParameterGuesser` to obtain initial parameters.
 
 2. Corresponding test update strategy:
-   - Update the test to handle the new return type of the `fit` method.
-   - Ensure that the test still verifies the correctness of the fitted parameters against the expected values.
+   - Update the test to handle the new return type of `fit()`.
+   - Ensure the test constructs a `HarmonicFunction` from the returned parameters to maintain the original test logic.
 
 3. Specific content description of updates:
-   - Changed the assignment of the `fitted` variable to store the `double[]` returned by the `fit` method.
-   - Updated assertions to compare the elements of the `fittedParameters` array with the expected amplitude, pulsation, and phase.
-   - Created a new `HarmonicFunction` object using the fitted parameters to verify the function values over a range, maintaining the original test logic.
+   - Changed the call to `fitter.fit()` to store the result in a `double[]` named `fittedParameters`.
+   - Created a new `HarmonicFunction` instance using the `fittedParameters` array to allow the test to continue verifying the amplitude, pulsation, and phase as before.
+   - Kept the rest of the test logic intact to ensure the behavior of the `HarmonicFunction` is still correctly validated.
 ============================================================
 
 
 ============================================================
-Round 1 - error message
+Round 1 - feedback information
 ============================================================
 D:\identification_update\update\repository\commons-math\src\test\java\org\apache\commons\math\optimization\fitting\HarmonicFitterTest.java:34:38
 java: 找不到符号
   符号:   类 OptimizationException
   位置: 类 org.apache.commons.math.optimization.fitting.HarmonicFitterTest
+============================================================
+
+
+============================================================
+Round 1 - feedback_catagory
+============================================================
+Compilation error
 ============================================================
 
 
@@ -100,11 +107,11 @@ public void testNoError() {
     }
 
     double[] fittedParameters = fitter.fit();
-    assertEquals(f.getAmplitude(), fittedParameters[0], 1.0e-13);
-    assertEquals(f.getPulsation(), fittedParameters[1], 1.0e-13);
-    assertEquals(f.getPhase(), MathUtils.normalizeAngle(fittedParameters[2], f.getPhase()), 1.0e-13);
-
     HarmonicFunction fitted = new HarmonicFunction(fittedParameters[0], fittedParameters[1], fittedParameters[2]);
+    assertEquals(f.getAmplitude(), fitted.getAmplitude(), 1.0e-13);
+    assertEquals(f.getPulsation(), fitted.getPulsation(), 1.0e-13);
+    assertEquals(f.getPhase(),     MathUtils.normalizeAngle(fitted.getPhase(), f.getPhase()), 1.0e-13);
+
     for (double x = -1.0; x < 1.0; x += 0.01) {
         assertTrue(FastMath.abs(f.value(x) - fitted.value(x)) < 1.0e-13);
     }
@@ -116,13 +123,13 @@ public void testNoError() {
 Round 2 - explanation of update
 ============================================================
 1. Identified main change points:
-   - The `OptimizationException` is no longer part of the method signature, indicating it is not thrown by the `fit` method anymore.
+   - The `OptimizationException` is no longer thrown by the `fit()` method, so it should be removed from the test method signature.
 
 2. Corresponding test update strategy:
-   - Remove the `throws OptimizationException` clause from the test method signature since it is no longer applicable.
+   - Remove the `throws OptimizationException` clause from the test method signature to resolve the compilation error.
 
 3. Specific content description of updates:
-   - Removed `throws OptimizationException` from the `testNoError` method signature to resolve the compilation error related to the missing `OptimizationException` class.
-   - The rest of the test function remains unchanged as it correctly handles the new return type and verifies the fitted parameters.
+   - Removed `throws OptimizationException` from the `testNoError` method signature since the `fit()` method no longer throws this exception.
+   - The rest of the test function remains unchanged, as it correctly handles the new return type of the `fit()` method and constructs a `HarmonicFunction` for further validation.
 ============================================================
 

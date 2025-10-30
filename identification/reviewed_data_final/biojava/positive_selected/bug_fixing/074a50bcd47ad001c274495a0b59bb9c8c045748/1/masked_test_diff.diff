@@ -1,0 +1,54 @@
+diff --git a/biojava3-sequencing/src/test/java/org/biojava3/sequencing/io/fastq/AbstractFastqReaderTest.java b/biojava3-sequencing/src/test/java/org/biojava3/sequencing/io/fastq/AbstractFastqReaderTest.java
+index 0000000..1111111 100644
+--- a/biojava3-sequencing/src/test/java/org/biojava3/sequencing/io/fastq/AbstractFastqReaderTest.java
++++ b/biojava3-sequencing/src/test/java/org/biojava3/sequencing/io/fastq/AbstractFastqReaderTest.java
+     {
+         FastqReader reader = createFastqReader();
+         final String input = "";
+-        reader.parse(new InputSupplier<StringReader>()
+-                     {
+-                         @Override
+-                         public StringReader getInput() throws IOException {
+-                             return new StringReader(input);
+-                         }
+-                     },
+-                     new ParseListener() {
++        reader.parse(new StringReader(input), new ParseListener() {
+                          @Override
+                          public void description(final String description) throws IOException {
+                              // empty
+@@ -381,13 +374,12 @@
+                      });
+     }
+  
+-    public void testParseNullInputSupplier() throws Exception
+-    {
+-        FastqReader reader = createFastqReader();
+-        try
+-        {
+-            reader.parse((InputSupplier<StringReader>) null,
+-                         new ParseListener() {
++    public void testParseNullReadable() throws Exception
++    {
++        FastqReader reader = createFastqReader();
++        try
++        {
++            reader.parse((Readable) null, new ParseListener() {
+                              @Override
+                              public void description(final String description) throws IOException {
+                                  // empty
+@@ -437,13 +429,7 @@
+         final String input = "";
+         try
+         {
+-            reader.parse(new InputSupplier<StringReader>()
+-                         {
+-                             @Override
+-                             public StringReader getInput() throws IOException {
+-                                 return new StringReader(input);
+-                             }
+-                         }, null);
++            reader.parse(new StringReader(input), null);
+             fail("parse(, null) expected IllegalArgumentException");
+         }
+         catch (IllegalArgumentException e)

@@ -1,0 +1,11 @@
+    public void testNextGeneration() {
+        ElitisticListPopulation pop = new ElitisticListPopulation(100, 0.203);
+
+        for (int i=0; i<pop.getPopulationLimit(); i++) {
+            pop.addChromosome(new DummyChromosome());
+        }
+
+        Population nextGeneration = pop.nextGeneration();
+
+        Assert.assertEquals(20, nextGeneration.getPopulationSize());
+    }

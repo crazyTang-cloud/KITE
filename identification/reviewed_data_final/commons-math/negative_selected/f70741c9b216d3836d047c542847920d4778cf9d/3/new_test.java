@@ -1,0 +1,3 @@
+    public void testEbeDividePrecondition() {
+        MathArrays.ebeDivide(new double[3], new double[4]);
+    }

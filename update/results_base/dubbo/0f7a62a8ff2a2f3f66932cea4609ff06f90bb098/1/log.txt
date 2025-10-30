@@ -27,7 +27,7 @@ Round 0 - outdated test method
 Round 1 - updated test method
 ============================================================
 void test() throws InterruptedException {
-    long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(10); // Set a deadline 10 seconds from now
+    long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(5); // Set a deadline 5 seconds from now
     for (int i = 0; i < 10; i++) {
         executor.execute(()->{throw new RuntimeException("test");});
     }
@@ -36,7 +36,7 @@ void test() throws InterruptedException {
 
     executor.execute(()->{});
 
-    deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(10); // Reset deadline for next waitAndDrain call
+    deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(5); // Reset deadline for next waitAndDrain call
     executor.waitAndDrain(deadline);
 
     executor.shutdown();
@@ -48,28 +48,34 @@ void test() throws InterruptedException {
 Round 1 - explanation of update
 ============================================================
 1. Identified main change points:
-   - The production function `waitAndDrain` now requires a `long deadline` parameter, which specifies the time until which the function should wait for tasks to be drained.
-   - The function uses `LockSupport.parkNanos` to wait for the specified time, and returns if the deadline is reached.
+   - The production function `waitAndDrain` now requires a `long deadline` parameter to determine how long to wait before returning if no runnable is available.
+   - The logic for waiting has changed from indefinite parking to parking for a specified duration based on the deadline.
 
 2. Corresponding test update strategy:
    - Update the test function to pass a deadline parameter to the `waitAndDrain` method.
-   - Ensure the deadline is set appropriately to allow the function to operate within a reasonable time frame for testing.
+   - Ensure the deadline is set appropriately to allow the function to test the waiting behavior effectively.
 
 3. Specific content description of updates:
-   - Added a `deadline` variable to the test function, calculated as 10 seconds from the current time using `System.nanoTime()` and `TimeUnit.SECONDS.toNanos`.
+   - Introduced a `deadline` variable in the test function, calculated as the current time plus a fixed duration (5 seconds) using `System.nanoTime()` and `TimeUnit.SECONDS.toNanos()`.
    - Passed the `deadline` variable to the `waitAndDrain` method calls to match the updated production function signature.
-   - Reset the `deadline` before the second call to `waitAndDrain` to ensure each call has its own deadline.
+   - Reset the `deadline` before the second call to `waitAndDrain` to ensure the test covers the waiting behavior for both calls.
 ============================================================
 
 
 ============================================================
-Round 1 - error message
+Round 1 - feedback information
 ============================================================
 D:\identification_update\update\repository\dubbo\dubbo-common\src\test\java\org\apache\dubbo\common\threadpool\ThreadlessExecutorTest.java:33:49
 java: 程序包TimeUnit不存在
 D:\identification_update\update\repository\dubbo\dubbo-common\src\test\java\org\apache\dubbo\common\threadpool\ThreadlessExecutorTest.java:42:44
 java: 程序包TimeUnit不存在
+============================================================
 
+
+============================================================
+Round 1 - feedback_catagory
+============================================================
+Compilation error
 ============================================================
 
 
@@ -84,7 +90,7 @@ Round 2 - updated test method
 import java.util.concurrent.TimeUnit;
 
 void test() throws InterruptedException {
-    long deadline = System.nanoTime() + java.util.concurrent.TimeUnit.SECONDS.toNanos(10); // Set a deadline 10 seconds from now
+    long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(5); // Set a deadline 5 seconds from now
     for (int i = 0; i < 10; i++) {
         executor.execute(()->{throw new RuntimeException("test");});
     }
@@ -93,7 +99,7 @@ void test() throws InterruptedException {
 
     executor.execute(()->{});
 
-    deadline = System.nanoTime() + java.util.concurrent.TimeUnit.SECONDS.toNanos(10); // Reset deadline for next waitAndDrain call
+    deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(5); // Reset deadline for next waitAndDrain call
     executor.waitAndDrain(deadline);
 
     executor.shutdown();
@@ -105,13 +111,13 @@ void test() throws InterruptedException {
 Round 2 - explanation of update
 ============================================================
 1. Identified main change points:
-   - The error indicates that the `TimeUnit` package was not imported, which is necessary for converting time units in the test function.
+   - The test function was missing the import statement for `TimeUnit`, which caused the compilation error.
 
 2. Corresponding test update strategy:
-   - Import the `java.util.concurrent.TimeUnit` package to resolve the missing package error and allow the use of `TimeUnit.SECONDS.toNanos`.
+   - Add the necessary import statement for `TimeUnit` to resolve the compilation error.
 
 3. Specific content description of updates:
-   - Added an import statement for `java.util.concurrent.TimeUnit` at the beginning of the test code to ensure the `TimeUnit` class is available for use.
-   - Used the fully qualified name `java.util.concurrent.TimeUnit.SECONDS.toNanos` in the test function to ensure clarity and avoid any potential import issues.
+   - Added `import java.util.concurrent.TimeUnit;` at the beginning of the test code to ensure the `TimeUnit` class is recognized and can be used to convert seconds to nanoseconds for the deadline calculation.
+   - The rest of the test function remains unchanged, as it correctly sets and uses the deadline for the `waitAndDrain` method calls.
 ============================================================
 

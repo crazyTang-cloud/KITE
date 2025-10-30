@@ -1,0 +1,7 @@
+    public void testOnOnePoint() throws MathException {
+        double[] xval = {0.5};
+        double[] yval = {0.7};
+        double[] res = new LoessInterpolator().smooth(xval, yval);
+        Assert.assertEquals(1, res.length);
+        Assert.assertEquals(0.7, res[0], 0.0);
+    }

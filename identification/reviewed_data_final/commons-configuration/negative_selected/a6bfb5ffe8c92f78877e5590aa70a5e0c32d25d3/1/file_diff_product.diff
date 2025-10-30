@@ -1,0 +1,71 @@
+diff --git a/src/main/java/org/apache/commons/configuration/DatabaseConfiguration.java b/src/main/java/org/apache/commons/configuration/DatabaseConfiguration.java
+index e19d4349dc..4c1bfd7ce1 100644
+--- a/src/main/java/org/apache/commons/configuration/DatabaseConfiguration.java
++++ b/src/main/java/org/apache/commons/configuration/DatabaseConfiguration.java
+@@ -17,6 +17,7 @@
+ 
+ package org.apache.commons.configuration;
+ 
++import java.sql.Clob;
+ import java.sql.Connection;
+ import java.sql.PreparedStatement;
+ import java.sql.ResultSet;
+@@ -29,6 +30,7 @@
+ 
+ import javax.sql.DataSource;
+ 
++import org.apache.commons.lang3.StringUtils;
+ import org.apache.commons.logging.LogFactory;
+ 
+ /**
+@@ -321,7 +323,7 @@ protected Object performOperation() throws SQLException
+                 List<Object> results = new ArrayList<Object>();
+                 while (rs.next())
+                 {
+-                    Object value = rs.getObject(valueColumn);
++                    Object value = extractPropertyValue(rs);
+                     if (isDelimiterParsingDisabled())
+                     {
+                         results.add(value);
+@@ -623,6 +625,41 @@ protected void close(Connection conn, Statement stmt, ResultSet rs)
+         }
+     }
+ 
++    /**
++     * Extracts the value of a property from the given result set. The passed in
++     * {@code ResultSet} was created by a SELECT statement on the underlying
++     * database table. This implementation reads the value of the column
++     * determined by the {@code valueColumn} property. Normally the contained
++     * value is directly returned. However, if it is of type {@code CLOB}, text
++     * is extracted as string.
++     *
++     * @param rs the current {@code ResultSet}
++     * @return the value of the property column
++     * @throws SQLException if an error occurs
++     */
++    protected Object extractPropertyValue(ResultSet rs) throws SQLException
++    {
++        Object value = rs.getObject(valueColumn);
++        if (value instanceof Clob)
++        {
++            value = convertClob((Clob) value);
++        }
++        return value;
++    }
++
++    /**
++     * Converts a CLOB to a string.
++     *
++     * @param clob the CLOB to be converted
++     * @return the extracted string value
++     * @throws SQLException if an error occurs
++     */
++    private static Object convertClob(Clob clob) throws SQLException
++    {
++        int len = (int) clob.length();
++        return (len > 0) ? clob.getSubString(1, len) : StringUtils.EMPTY;
++    }
++
+     /**
+      * An internally used helper class for simplifying database access through
+      * plain JDBC. This class provides a simple framework for creating and

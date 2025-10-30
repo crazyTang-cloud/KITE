@@ -1,0 +1,39 @@
+	public void testSkipCorruptedRecordWithPunctuatedWatermarks() throws Exception {
+		final String testTopic = "test topic name";
+		Map<KafkaTopicPartition, Long> originalPartitions = new HashMap<>();
+		originalPartitions.put(new KafkaTopicPartition(testTopic, 1), KafkaTopicPartitionStateSentinel.LATEST_OFFSET);
+
+		TestSourceContext<Long> sourceContext = new TestSourceContext<>();
+
+		TestProcessingTimeService processingTimeProvider = new TestProcessingTimeService();
+
+		TestFetcher<Long> fetcher = new TestFetcher<>(
+			sourceContext,
+			originalPartitions,
+			null, /* periodic watermark assigner */
+			new SerializedValue<AssignerWithPunctuatedWatermarks<Long>>(new PunctuatedTestExtractor()), /* punctuated watermark assigner */
+			processingTimeProvider,
+			0);
+
+		final KafkaTopicPartitionState<Object> partitionStateHolder = fetcher.subscribedPartitionStates()[0];
+
+		// elements generate a watermark if the timestamp is a multiple of three
+		fetcher.emitRecord(1L, partitionStateHolder, 1L);
+		fetcher.emitRecord(2L, partitionStateHolder, 2L);
+		fetcher.emitRecord(3L, partitionStateHolder, 3L);
+		assertEquals(3L, sourceContext.getLatestElement().getValue().longValue());
+		assertEquals(3L, sourceContext.getLatestElement().getTimestamp());
+		assertTrue(sourceContext.hasWatermark());
+		assertEquals(3L, sourceContext.getLatestWatermark().getTimestamp());
+		assertEquals(3L, partitionStateHolder.getOffset());
+
+		// emit null record
+		fetcher.emitRecord(null, partitionStateHolder, 4L);
+
+		// no elements or watermarks should have been collected
+		assertEquals(3L, sourceContext.getLatestElement().getValue().longValue());
+		assertEquals(3L, sourceContext.getLatestElement().getTimestamp());
+		assertFalse(sourceContext.hasWatermark());
+		// the offset in state still should have advanced
+		assertEquals(4L, partitionStateHolder.getOffset());
+	}

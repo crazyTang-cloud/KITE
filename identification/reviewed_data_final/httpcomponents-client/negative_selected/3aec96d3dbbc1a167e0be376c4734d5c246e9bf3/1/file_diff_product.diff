@@ -1,0 +1,22 @@
+diff --git a/httpclient5/src/main/java/org/apache/hc/client5/http/impl/io/PoolingHttpClientConnectionManager.java b/httpclient5/src/main/java/org/apache/hc/client5/http/impl/io/PoolingHttpClientConnectionManager.java
+index 1798dba867..5600f93b00 100644
+--- a/httpclient5/src/main/java/org/apache/hc/client5/http/impl/io/PoolingHttpClientConnectionManager.java
++++ b/httpclient5/src/main/java/org/apache/hc/client5/http/impl/io/PoolingHttpClientConnectionManager.java
+@@ -136,7 +136,7 @@ public PoolingHttpClientConnectionManager(
+     public PoolingHttpClientConnectionManager(
+             final Registry<ConnectionSocketFactory> socketFactoryRegistry,
+             final HttpConnectionFactory<ManagedHttpClientConnection> connFactory) {
+-        this(socketFactoryRegistry, PoolConcurrencyPolicy.STRICT, TimeValue.NEG_ONE_MILLISECONDS, connFactory);
++        this(socketFactoryRegistry, PoolConcurrencyPolicy.STRICT, TimeValue.NEG_ONE_MILLISECOND, connFactory);
+     }
+ 
+     public PoolingHttpClientConnectionManager(
+@@ -290,7 +290,7 @@ public synchronized ConnectionEndpoint get(
+                     if (TimeValue.isNonNegative(validateAfterInactivity)) {
+                         final ManagedHttpClientConnection conn = poolEntry.getConnection();
+                         if (conn != null
+-                                && poolEntry.getUpdated() + validateAfterInactivity.toMillis() <= System.currentTimeMillis()) {
++                                && poolEntry.getUpdated() + validateAfterInactivity.toMilliseconds() <= System.currentTimeMillis()) {
+                             boolean stale;
+                             try {
+                                 stale = conn.isStale();

@@ -1,0 +1,181 @@
+
+============================================================
+Round 0 - outdated test method
+============================================================
+@Test
+    public void testTrainAndValidate() {
+        logger.info("testTrainAndValidate");
+        
+        Configuration configuration = Configuration.getConfiguration();
+        
+        Dataframe[] data = Datasets.carsNumeric(configuration);
+        Dataframe trainingData = data[0];
+        
+        Dataframe validationData = data[1];
+        
+        
+        String storageName = this.getClass().getSimpleName();
+
+        Modeler.TrainingParameters trainingParameters = new Modeler.TrainingParameters();
+        
+        
+        //Model Configuration
+
+        MultinomialNaiveBayes.TrainingParameters modelTrainingParameters = new MultinomialNaiveBayes.TrainingParameters();
+        modelTrainingParameters.setMultiProbabilityWeighted(true);
+        trainingParameters.setModelerTrainingParameters(modelTrainingParameters);
+
+        //data transfomation configuration
+        DummyXMinMaxNormalizer.TrainingParameters dtParams = new DummyXMinMaxNormalizer.TrainingParameters();
+        trainingParameters.setDataTransformerTrainingParameters(dtParams);
+        
+        //feature selection configuration
+        trainingParameters.setFeatureSelectorTrainingParameters(null);
+
+        Modeler instance = MLBuilder.create(trainingParameters, configuration);
+        instance.fit(trainingData);
+        instance.save(storageName);
+
+        instance.close();
+
+        instance = MLBuilder.load(Modeler.class, storageName, configuration);
+
+        instance.predict(trainingData);
+
+        ClassificationMetrics vm = new ClassificationMetrics(trainingData);
+
+        double expResult2 = 0.8;
+        assertEquals(expResult2, vm.getMacroF1(), Constants.DOUBLE_ACCURACY_HIGH);
+
+        trainingData.close();
+        instance.close();
+        //instance = null;
+
+
+        instance = MLBuilder.load(Modeler.class, storageName, configuration);
+        
+        instance.predict(validationData);
+        
+        
+        
+        Map<Integer, Object> expResult = new HashMap<>();
+        Map<Integer, Object> result = new HashMap<>();
+        for(Map.Entry<Integer, Record> e : validationData.entries()) {
+            Integer rId = e.getKey();
+            Record r = e.getValue();
+            expResult.put(rId, r.getY());
+            result.put(rId, r.getYPredicted());
+        }
+        assertEquals(expResult, result);
+        
+        instance.delete();
+
+        validationData.close();
+    }
+============================================================
+
+
+============================================================
+Round 0 - error message
+============================================================
+D:\identification_update\update\repository\datumbox-framework\datumbox-framework-applications\src\test\java\com\datumbox\framework\applications\datamodeling\ModelerTest.java:71:31
+java: 程序包DummyXMinMaxNormalizer不存在
+D:\identification_update\update\repository\datumbox-framework\datumbox-framework-applications\src\test\java\com\datumbox\framework\applications\datamodeling\ModelerTest.java:71:88
+java: 程序包DummyXMinMaxNormalizer不存在
+
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+public void testTrainAndValidate() {
+    logger.info("testTrainAndValidate");
+    
+    Configuration configuration = Configuration.getConfiguration();
+    
+    Dataframe[] data = Datasets.carsNumeric(configuration);
+    Dataframe trainingData = data[0];
+    
+    Dataframe validationData = data[1];
+    
+    String storageName = this.getClass().getSimpleName();
+
+    Modeler.TrainingParameters trainingParameters = new Modeler.TrainingParameters();
+    
+    //Model Configuration
+    MultinomialNaiveBayes.TrainingParameters modelTrainingParameters = new MultinomialNaiveBayes.TrainingParameters();
+    modelTrainingParameters.setMultiProbabilityWeighted(true);
+    trainingParameters.setModelerTrainingParameters(modelTrainingParameters);
+
+    //numerical scaling configuration
+    trainingParameters.setNumericalScalerTrainingParameters(new MinMaxScaler.TrainingParameters());
+    
+    //feature selection configuration
+    trainingParameters.setFeatureSelectorTrainingParameters(null);
+
+    Modeler instance = MLBuilder.create(trainingParameters, configuration);
+    instance.fit(trainingData);
+    instance.save(storageName);
+
+    instance.close();
+
+    instance = MLBuilder.load(Modeler.class, storageName, configuration);
+
+    instance.predict(trainingData);
+
+    ClassificationMetrics vm = new ClassificationMetrics(trainingData);
+
+    double expResult2 = 0.8;
+    assertEquals(expResult2, vm.getMacroF1(), Constants.DOUBLE_ACCURACY_HIGH);
+
+    trainingData.close();
+    instance.close();
+
+    instance = MLBuilder.load(Modeler.class, storageName, configuration);
+    
+    instance.predict(validationData);
+    
+    Map<Integer, Object> expResult = new HashMap<>();
+    Map<Integer, Object> result = new HashMap<>();
+    for(Map.Entry<Integer, Record> e : validationData.entries()) {
+        Integer rId = e.getKey();
+        Record r = e.getValue();
+        expResult.put(rId, r.getY());
+        result.put(rId, r.getYPredicted());
+    }
+    assertEquals(expResult, result);
+    
+    instance.delete();
+
+    validationData.close();
+}
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+1. Main Change Points: 
+   - The `DummyXMinMaxNormalizer` has been deleted and replaced by `MinMaxScaler` in the production code.
+   - Adjustments in the `trainAndValidate` function to use the new scaler and encoder configurations.
+   
+2. Problem Localization and Solution: 
+   - The error message indicates that `DummyXMinMaxNormalizer` does not exist. This required replacing it with `MinMaxScaler`.
+   
+3. Precise Repair Strategies:
+   - Updated the test function to use `MinMaxScaler` instead of the removed `DummyXMinMaxNormalizer`.
+   
+4. Specific Content Description of Updates and Verification Points:
+   - Removed the lines initializing `DummyXMinMaxNormalizer` and replaced them with `MinMaxScaler`.
+   - Ensured the rest of the logic and variable utilization remained consistent with the updated training parameters in the production code.
+
+5. Real Basis for Each Code Change:
+   - The production code change diff showed that `DummyXMinMaxNormalizer` was deleted and replaced with `MinMaxScaler`, so similar changes were made in the test function to avoid import errors and ensure alignment with the production code.
+============================================================
+

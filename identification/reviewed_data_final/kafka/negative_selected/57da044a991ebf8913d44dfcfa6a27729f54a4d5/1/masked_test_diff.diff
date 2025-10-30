@@ -1,0 +1,34 @@
+diff --git a/streams/src/test/java/org/apache/kafka/streams/state/internals/RocksDBWindowStoreTest.java b/streams/src/test/java/org/apache/kafka/streams/state/internals/RocksDBWindowStoreTest.java
+index 0000000..1111111 100644
+--- a/streams/src/test/java/org/apache/kafka/streams/state/internals/RocksDBWindowStoreTest.java
++++ b/streams/src/test/java/org/apache/kafka/streams/state/internals/RocksDBWindowStoreTest.java
+ import org.apache.kafka.streams.state.Serdes;
+ import org.apache.kafka.streams.state.WindowStore;
+ import org.apache.kafka.streams.state.WindowStoreIterator;
+-import org.apache.kafka.streams.state.WindowStoreUtil;
++import org.apache.kafka.streams.state.WindowStoreUtils;
+ import org.apache.kafka.test.MockProcessorContext;
+ import org.junit.Test;
+ 
+@@ -58,8 +58,10 @@
+     private final long windowSize = 3;
+     private final Serdes<Integer, String> serdes = Serdes.withBuiltinTypes("", Integer.class, String.class);
+ 
++    @SuppressWarnings("unchecked")
+     protected <K, V> WindowStore<K, V> createWindowStore(ProcessorContext context, Serdes<K, V> serdes) {
+         StateStoreSupplier supplier = new RocksDBWindowStoreSupplier<>("window", retentionPeriod, numSegments, true, serdes, null);
++
+         WindowStore<K, V> store = (WindowStore<K, V>) supplier.get();
+         store.init(context);
+         return store;
+@@ -603,8 +605,8 @@
+         HashMap<Integer, Set<String>> entriesByKey = new HashMap<>();
+ 
+         for (KeyValue<byte[], byte[]> entry : changeLog) {
+-            long timestamp = WindowStoreUtil.timestampFromBinaryKey(entry.key);
+-            Integer key = WindowStoreUtil.keyFromBinaryKey(entry.key, serdes);
++            long timestamp = WindowStoreUtils.timestampFromBinaryKey(entry.key);
++            Integer key = WindowStoreUtils.keyFromBinaryKey(entry.key, serdes);
+             String value = entry.value == null ? null : serdes.valueFrom(entry.value);
+ 
+             Set<String> entries = entriesByKey.get(key);

@@ -1,0 +1,49 @@
+diff --git a/mailbox/store/src/main/java/org/apache/james/mailbox/store/StoreRightManager.java b/mailbox/store/src/main/java/org/apache/james/mailbox/store/StoreRightManager.java
+index 7db8dba21f6..5707f15edae 100644
+--- a/mailbox/store/src/main/java/org/apache/james/mailbox/store/StoreRightManager.java
++++ b/mailbox/store/src/main/java/org/apache/james/mailbox/store/StoreRightManager.java
+@@ -89,7 +89,7 @@ public boolean hasRight(Mailbox mailbox, Right right, MailboxSession session) th
+     @Override
+     public Rfc4314Rights myRights(MailboxPath mailboxPath, MailboxSession session) throws MailboxException {
+         MailboxMapper mapper = mailboxSessionMapperFactory.getMailboxMapper(session);
+-        Mailbox mailbox = mapper.findMailboxByPath(mailboxPath);
++        Mailbox mailbox = mapper.findMailboxByPathBlocking(mailboxPath);
+         return myRights(mailbox, session);
+     }
+ 
+@@ -118,7 +118,7 @@ public Rfc4314Rights myRights(Mailbox mailbox, MailboxSession session) throws Un
+     @Override
+     public Rfc4314Rights[] listRights(MailboxPath mailboxPath, EntryKey key, MailboxSession session) throws MailboxException {
+         MailboxMapper mapper = mailboxSessionMapperFactory.getMailboxMapper(session);
+-        Mailbox mailbox = mapper.findMailboxByPath(mailboxPath);
++        Mailbox mailbox = mapper.findMailboxByPathBlocking(mailboxPath);
+ 
+         return aclResolver.listRights(key,
+             groupMembershipResolver,
+@@ -129,7 +129,7 @@ public Rfc4314Rights[] listRights(MailboxPath mailboxPath, EntryKey key, Mailbox
+     @Override
+     public MailboxACL listRights(MailboxPath mailboxPath, MailboxSession session) throws MailboxException {
+         MailboxMapper mapper = mailboxSessionMapperFactory.getMailboxMapper(session);
+-        Mailbox mailbox = mapper.findMailboxByPath(mailboxPath);
++        Mailbox mailbox = mapper.findMailboxByPathBlocking(mailboxPath);
+         return mailbox.getACL();
+     }
+ 
+@@ -137,7 +137,7 @@ public MailboxACL listRights(MailboxPath mailboxPath, MailboxSession session) th
+     public void applyRightsCommand(MailboxPath mailboxPath, ACLCommand mailboxACLCommand, MailboxSession session) throws MailboxException {
+         assertSharesBelongsToUserDomain(mailboxPath.getUser(), mailboxACLCommand);
+         MailboxMapper mapper = mailboxSessionMapperFactory.getMailboxMapper(session);
+-        Mailbox mailbox = mapper.findMailboxByPath(mailboxPath);
++        Mailbox mailbox = mapper.findMailboxByPathBlocking(mailboxPath);
+         ACLDiff aclDiff = mapper.updateACL(mailbox, mailboxACLCommand);
+ 
+         eventBus.dispatch(EventFactory.aclUpdated()
+@@ -200,7 +200,7 @@ public void setRights(MailboxId mailboxId, MailboxACL mailboxACL, MailboxSession
+     public void setRights(MailboxPath mailboxPath, MailboxACL mailboxACL, MailboxSession session) throws MailboxException {
+         assertSharesBelongsToUserDomain(mailboxPath.getUser(), mailboxACL.getEntries());
+         MailboxMapper mapper = mailboxSessionMapperFactory.getMailboxMapper(session);
+-        Mailbox mailbox = mapper.findMailboxByPath(mailboxPath);
++        Mailbox mailbox = mapper.findMailboxByPathBlocking(mailboxPath);
+ 
+         setRights(mailboxACL, mapper, mailbox, session);
+     }

@@ -1,0 +1,22 @@
+diff --git a/ta4j-core/src/main/java/org/ta4j/core/indicators/statistics/PeriodicalGrowthRateIndicator.java b/ta4j-core/src/main/java/org/ta4j/core/indicators/statistics/PeriodicalGrowthRateIndicator.java
+index b7a3b58e9..c6606b5c7 100644
+--- a/ta4j-core/src/main/java/org/ta4j/core/indicators/statistics/PeriodicalGrowthRateIndicator.java
++++ b/ta4j-core/src/main/java/org/ta4j/core/indicators/statistics/PeriodicalGrowthRateIndicator.java
+@@ -88,7 +88,7 @@ public PeriodicalGrowthRateIndicator(Indicator<Num> indicator, int barCount) {
+     public Num getTotalReturn() {
+ 
+         Num totalProduct = one;
+-        int completeTimeFrames = (getTimeSeries().getBarCount() / barCount);
++        int completeTimeFrames = (getBarSeries().getBarCount() / barCount);
+ 
+         for (int i = 1; i <= completeTimeFrames; i++) {
+             int index = i * barCount;
+@@ -112,7 +112,7 @@ protected Num calculate(int index) {
+         int helpPartialTimeframe = index % barCount;
+         // TODO: implement Num.floor()
+         Num helpFullTimeframes = numOf(
+-                Math.floor(numOf(indicator.getTimeSeries().getBarCount()).dividedBy(numOf(barCount)).doubleValue()));
++                Math.floor(numOf(indicator.getBarSeries().getBarCount()).dividedBy(numOf(barCount)).doubleValue()));
+         Num helpIndexTimeframes = numOf(index).dividedBy(numOf(barCount));
+ 
+         Num helpPartialTimeframeHeld = numOf(helpPartialTimeframe).dividedBy(numOf(barCount));

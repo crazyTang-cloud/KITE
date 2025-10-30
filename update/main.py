@@ -2,7 +2,6 @@ import os
 
 from utils.sample import Sample
 from utils.identification_message import IdentificationMessage
-from utils.AST import JavaStructureAPI
 from utils.replace_method import replace_test_function_regex
 from utils.environment import Environment
 from utils.diff_generator import generate_function_diff
@@ -53,14 +52,18 @@ if __name__ == "__main__":
     environment.status()
     environment.checkout(sample.parent_commit_id)
     _ = input("已还原生产代码变更前的仓库状态，请前往执行测试用例。\n任务1：执行测试函数，检查生产函数变更前的环境\n任务2：对于产生的.class做Sootup依赖分析\n按任意字符+回车继续...")
+    # print(environment.mvn_test_outcome(sample.module_name, sample.test_class, sample.test_method_name))
+    # _ = input("检查自动化效果，按任意字符+回车继续...")
 
 
-    environment.reset()
-    environment.status()
-    environment.checkout(sample.test_commit_id)
-    _ = input("已还原测试代码变更后的仓库状态，请前往执行测试用例。\n任务1：检查测试函数变更后的环境")
+    # environment.reset()
+    # environment.status()
+    # environment.checkout(sample.test_commit_id)
+    # _ = input("已还原测试代码变更后的仓库状态，请前往执行测试用例。\n任务1：检查测试函数变更后的环境")
+    # print(environment.mvn_test_outcome(sample.module_name, sample.test_class, sample.test_method_name))
+    # _ = input("检查自动化效果，按任意字符+回车继续...")
 
-    
+
     environment.reset()
     environment.status()
     environment.checkout(sample.commit_id)
@@ -72,14 +75,15 @@ if __name__ == "__main__":
             test_file_path=sample.test_file_path,
             repo_root=REPO_BASE_DIR + "/" + project_name
         )
-    _ = input("已还原/模拟生产代码变更后且测试代码未变更的仓库状态，请前往执行测试用例，\n任务1：执行测试函数，收集报错信息及报错行号\n按任意字符+回车继续...")
+    _ = input("已还原/模拟生产代码变更后且测试代码未变更的仓库状态，请前往执行测试用例，\n任务1：执行测试函数，收集报错信息(存下来)及报错行号\n按任意字符+回车继续...")
+    # print(environment.mvn_test_outcome(sample.module_name, sample.test_class, sample.test_method_name))
+    # _ = input("检查自动化效果，按任意字符+回车继续...")
 
     environment.reset()
     environment.status()
     environment.checkout(sample.parent_commit_id)
     _ = input("已还原生产代码变更前的仓库状态\n任务1：查看报错行号在此刻的行号映射，并执行报错行上下文依赖分析\n按任意字符+回车继续...")
     _ = input("最后，执行fetch_commit_AST_changes获取接口变更信息，test文件的import分析，filter取两种交集，做实验和消融实验。按任意字符+回车继续...")
-
 
 
     # environment.build_module(sample.module_dir)

@@ -1,0 +1,214 @@
+diff --git a/src/test/java/org/apache/commons/math3/analysis/interpolation/PiecewiseBicubicSplineInterpolatingFunctionTest.java b/src/test/java/org/apache/commons/math3/analysis/interpolation/PiecewiseBicubicSplineInterpolatingFunctionTest.java
+index 0000000..1111111 100644
+--- a/src/test/java/org/apache/commons/math3/analysis/interpolation/PiecewiseBicubicSplineInterpolatingFunctionTest.java
++++ b/src/test/java/org/apache/commons/math3/analysis/interpolation/PiecewiseBicubicSplineInterpolatingFunctionTest.java
+ /**
+  * Test case for the piecewise bicubic function.
+  */
+-public final class PiecewiseBicubicSplineInterpolatingFunctionTest
+-{
++public final class PiecewiseBicubicSplineInterpolatingFunctionTest {
+     /**
+      * Test preconditions.
+      */
+     @Test
+-    public void testPreconditions()
+-    {
++    public void testPreconditions() {
+         double[] xval = new double[] { 3, 4, 5, 6.5, 7.5 };
+         double[] yval = new double[] { -4, -3, -1, 2.5, 3.5 };
+         double[][] zval = new double[xval.length][yval.length];
+@@ -50,112 +48,82 @@
+         @SuppressWarnings("unused")
+         PiecewiseBicubicSplineInterpolatingFunction bcf = new PiecewiseBicubicSplineInterpolatingFunction( xval, yval, zval );
+ 
+-        try
+-        {
++        try {
+             bcf = new PiecewiseBicubicSplineInterpolatingFunction( null, yval, zval );
+             Assert.fail( "Failed to detect x null pointer" );
++        } catch ( NullArgumentException iae ) {
++            // Expected.
+         }
+-        catch ( NullArgumentException iae )
+-        {
+-            // Expected.
+-    }
+ 
+-        try
+-        {
++        try {
+             bcf = new PiecewiseBicubicSplineInterpolatingFunction( xval, null, zval );
+             Assert.fail( "Failed to detect y null pointer" );
++        } catch ( NullArgumentException iae ) {
++            // Expected.
+         }
+-        catch ( NullArgumentException iae )
+-        {
+-            // Expected.
+-    }
+ 
+-        try
+-        {
++        try {
+             bcf = new PiecewiseBicubicSplineInterpolatingFunction( xval, yval, null );
+             Assert.fail( "Failed to detect z null pointer" );
++        } catch ( NullArgumentException iae ) {
++            // Expected.
+         }
+-        catch ( NullArgumentException iae )
+-        {
+-            // Expected.
+-    }
+ 
+-        try
+-        {
++        try {
+             double xval1[] = { 0.0, 1.0, 2.0, 3.0 };
+             bcf = new PiecewiseBicubicSplineInterpolatingFunction( xval1, yval, zval );
+             Assert.fail( "Failed to detect insufficient x data" );
+-            }
+-        catch ( InsufficientDataException iae )
+-        {
++        } catch ( InsufficientDataException iae ) {
+             // Expected.
+         }
+ 
+-        try
+-        {
++        try {
+             double yval1[] = { 0.0, 1.0, 2.0, 3.0 };
+             bcf = new PiecewiseBicubicSplineInterpolatingFunction( xval, yval1, zval );
+             Assert.fail( "Failed to detect insufficient y data" );
+-                }
+-        catch ( InsufficientDataException iae )
+-        {
++        } catch ( InsufficientDataException iae ) {
+             // Expected.
+-                }
++        }
+ 
+-        try
+-        {
++        try {
+             double zval1[][] = new double[4][4];
+             bcf = new PiecewiseBicubicSplineInterpolatingFunction( xval, yval, zval1 );
+             Assert.fail( "Failed to detect insufficient z data" );
+-                }
+-        catch ( InsufficientDataException iae )
+-        {
++        } catch ( InsufficientDataException iae ) {
+             // Expected.
+-                }
++        }
+ 
+-        try
+-        {
++        try {
+             double xval1[] = { 0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0 };
+             bcf = new PiecewiseBicubicSplineInterpolatingFunction( xval1, yval, zval );
+             Assert.fail( "Failed to detect data set array with different sizes." );
+-                }
+-        catch ( DimensionMismatchException iae )
+-        {
++        } catch ( DimensionMismatchException iae ) {
+             // Expected.
+-    }
++        }
+ 
+-        try
+-        {
++        try {
+             double yval1[] = { 0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0 };
+             bcf = new PiecewiseBicubicSplineInterpolatingFunction( xval, yval1, zval );
+             Assert.fail( "Failed to detect data set array with different sizes." );
++        } catch ( DimensionMismatchException iae ) {
++            // Expected.
+         }
+-        catch ( DimensionMismatchException iae )
+-        {
+-            // Expected.
+-                }
+ 
+         // X values not sorted.
+-        try
+-        {
++        try {
+             double xval1[] = { 0.0, 1.0, 0.5, 7.0, 3.5 };
+             bcf = new PiecewiseBicubicSplineInterpolatingFunction( xval1, yval, zval );
+             Assert.fail( "Failed to detect unsorted x arguments." );
+-            }
+-        catch ( NonMonotonicSequenceException iae )
+-        {
++        } catch ( NonMonotonicSequenceException iae ) {
+             // Expected.
+         }
+ 
+         // Y values not sorted.
+-        try
+-        {
++        try {
+             double yval1[] = { 0.0, 1.0, 1.5, 0.0, 3.0 };
+             bcf = new PiecewiseBicubicSplineInterpolatingFunction( xval, yval1, zval );
+             Assert.fail( "Failed to detect unsorted y arguments." );
+-            }
+-        catch ( NonMonotonicSequenceException iae )
+-        {
++        } catch ( NonMonotonicSequenceException iae ) {
+             // Expected.
+         }
+     }
+@@ -166,8 +134,7 @@
+      * z = 2 x - 3 y + 5
+      */
+     @Test
+-    public void testInterpolatePlane()
+-    {
++    public void testInterpolatePlane() {
+         final int numberOfElements = 10;
+         final double minimumX = -10;
+         final double maximumX = 10;
+@@ -178,10 +145,8 @@
+         final double maxTolerance = 6e-14;
+ 
+         // Function values
+-        BivariateFunction f = new BivariateFunction()
+-        {
+-            public double value( double x, double y )
+-            {
++        BivariateFunction f = new BivariateFunction() {
++                public double value( double x, double y ) {
+                     return 2 * x - 3 * y + 5;
+                 }
+             };
+@@ -196,8 +161,7 @@
+      * z = 2 x<sup>2</sup> - 3 y<sup>2</sup> + 4 x y - 5
+      */
+     @Test
+-    public void testInterpolationParabaloid()
+-    {
++    public void testInterpolationParabaloid() {
+         final int numberOfElements = 10;
+         final double minimumX = -10;
+         final double maximumX = 10;
+@@ -208,17 +172,15 @@
+         final double maxTolerance = 6e-14;
+ 
+         // Function values
+-        BivariateFunction f = new BivariateFunction()
+-        {
+-            public double value( double x, double y )
+-            {
++        BivariateFunction f = new BivariateFunction() {
++                public double value( double x, double y ) {
+                     return 2 * x * x - 3 * y * y + 4 * x * y - 5;
+                 }
+             };
+ 
+         testInterpolation( minimumX, maximumX, minimumY, maximumY, numberOfElements, numberOfSamples, f,
+                            interpolationTolerance, maxTolerance );
+-        }
++    }
+ 
+     
+ }

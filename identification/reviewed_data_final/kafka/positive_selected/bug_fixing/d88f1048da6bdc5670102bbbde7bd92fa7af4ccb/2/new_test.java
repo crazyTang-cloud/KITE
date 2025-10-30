@@ -1,0 +1,8 @@
+    public void shouldAddPreviousStandbyTasksToPreviousAssigned() {
+        final TaskId tid1 = new TaskId(0, 1);
+        final TaskId tid2 = new TaskId(0, 2);
+
+        client.addPreviousStandbyTasks(Utils.mkSet(tid1, tid2));
+        assertThat(client.prevActiveTasks().size(), equalTo(0));
+        assertThat(client.previousAssignedTasks(), equalTo(Utils.mkSet(tid1, tid2)));
+    }

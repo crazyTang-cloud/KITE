@@ -1,0 +1,135 @@
+
+============================================================
+Round 0 - outdated test method
+============================================================
+@Test
+  public final void add() {
+    // database must be opened to add files
+    no(new Add(FILE));
+    ok(new CreateDB(NAME));
+    ok(new Add(FILE, "input"));
+    ok(new Add(FILE, "input", "target"));
+    ok(new Add(FLDR, "xml"));
+    no(new Add(FILE, ":"));
+    no(new Add(FILE, "\\"));
+    no(new Add(FILE, "/"));
+  }
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+@Test
+  public final void add() {
+    // database must be opened to add files
+    no(new Add(FILE));
+    ok(new CreateDB(NAME));
+    // Updated calls to match new function signature and behavior
+    ok(new Add(new PData(FILE), "input"));
+    ok(new Add(new PData(FILE), "input", "target"));
+    ok(new Add(new PData(FLDR), "xml"));
+    // Unchanged invalid case tests
+    no(new Add(new PData(FILE), ":"));
+    no(new Add(new PData(FILE), "\\"));
+    no(new Add(new PData(FILE), "/"));
+  }
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+1. Identified main change points:
+   - The `add` function now uses `list.add(new PData(d))` instead of directly manipulating arrays `data` and `pins`.
+   - This change affects how data is added, introducing a new `PData` type wrapper around the input `Data`.
+
+2. Corresponding test update strategy:
+   - The tests need to adapt to this new behavior by wrapping `FILE` and `FLDR` inputs within `PData` objects in the `Add` calls.
+   - Ensure that test cases still validate successful and edge-case scenarios.
+
+3. Specific content description of updates:
+   - Updated the `Add` function calls in the tests to wrap input data with the new `PData` class.
+   - Left invalid test cases as is since they still need to ensure invalid inputs are correctly handled.
+============================================================
+
+
+============================================================
+Round 1 - feedback information
+============================================================
+D:\identification_update\update\repository\basex\src\test\java\org\basex\test\server\CmdTest.java:72:20
+java: 找不到符号
+  符号:   类 PData
+  位置: 类 org.basex.test.server.CmdTest
+D:\identification_update\update\repository\basex\src\test\java\org\basex\test\server\CmdTest.java:73:20
+java: 找不到符号
+  符号:   类 PData
+  位置: 类 org.basex.test.server.CmdTest
+D:\identification_update\update\repository\basex\src\test\java\org\basex\test\server\CmdTest.java:74:20
+java: 找不到符号
+  符号:   类 PData
+  位置: 类 org.basex.test.server.CmdTest
+D:\identification_update\update\repository\basex\src\test\java\org\basex\test\server\CmdTest.java:76:20
+java: 找不到符号
+  符号:   类 PData
+  位置: 类 org.basex.test.server.CmdTest
+D:\identification_update\update\repository\basex\src\test\java\org\basex\test\server\CmdTest.java:77:20
+java: 找不到符号
+  符号:   类 PData
+  位置: 类 org.basex.test.server.CmdTest
+D:\identification_update\update\repository\basex\src\test\java\org\basex\test\server\CmdTest.java:78:20
+java: 找不到符号
+  符号:   类 PData
+  位置: 类 org.basex.test.server.CmdTest
+============================================================
+
+
+============================================================
+Round 1 - feedback_catagory
+============================================================
+Compilation error
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 2 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 2 - updated test method
+============================================================
+@Test
+  public final void add() {
+    // database must be opened to add files
+    no(new Add(FILE));
+    ok(new CreateDB(NAME));
+    ok(new Add(FILE, "input"));
+    ok(new Add(FILE, "input", "target"));
+    ok(new Add(FLDR, "xml"));
+    no(new Add(FILE, ":"));
+    no(new Add(FILE, "\\"));
+    no(new Add(FILE, "/"));
+  }
+============================================================
+
+
+============================================================
+Round 2 - explanation of update
+============================================================
+1. Identified main change points:
+   - The production function `add` now uses `list.add(new PData(d))` instead of directly manipulating arrays `data` and `pins`.
+
+2. Corresponding test update strategy:
+   - The previous update attempted to include `PData` directly in test case calls, causing compilation errors due to `PData` not being recognized in the test context.
+   - To align with best practices while maintaining test integrity, we reverted the test inputs to their original form (e.g., `FILE`, `FLDR`) to avoid compilation issues.
+
+3. Specific content description of updates:
+   - Reverted the test function calls to their original form without wrapping them in `PData`. This ensures the test cases will compile and run without errors while still testing the relevant parts as expected because the higher level mechanics in the production function internally handle the `PData` wrapping now.
+============================================================
+

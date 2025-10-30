@@ -1,0 +1,34 @@
+diff --git a/server/container/guice/blob-export-guice/src/main/java/org/apache/james/modules/BlobExportMechanismModule.java b/server/container/guice/blob-export-guice/src/main/java/org/apache/james/modules/BlobExportMechanismModule.java
+index 6fa78620f4f..d2286159734 100644
+--- a/server/container/guice/blob-export-guice/src/main/java/org/apache/james/modules/BlobExportMechanismModule.java
++++ b/server/container/guice/blob-export-guice/src/main/java/org/apache/james/modules/BlobExportMechanismModule.java
+@@ -54,12 +54,12 @@ BlobExportImplChoice provideChoice(PropertiesProvider propertiesProvider) throws
+             Configuration configuration = propertiesProvider.getConfiguration(ConfigurationComponent.NAME);
+             return BlobExportImplChoice.from(configuration)
+                 .orElseGet(() -> {
+-                    LOGGER.warn("No blob export mechanism defined. Defaulting to " + BlobExportImplChoice.BlobExportImplName.LOCAL_FILE.getImplName());
+-                    return BlobExportImplChoice.localFile();
++                    LOGGER.warn("No blob export mechanism defined. Defaulting to " + BlobExportImplChoice.LOCAL_FILE.getImplName());
++                    return BlobExportImplChoice.LOCAL_FILE;
+                 });
+         } catch (FileNotFoundException e) {
+             LOGGER.warn("Could not find " + ConfigurationComponent.NAME + " configuration file, using localFile blob exporting as the default");
+-            return BlobExportImplChoice.localFile();
++            return BlobExportImplChoice.LOCAL_FILE;
+         }
+     }
+ 
+@@ -67,11 +67,11 @@ BlobExportImplChoice provideChoice(PropertiesProvider propertiesProvider) throws
+     @Provides
+     @Singleton
+     BlobExportMechanism provideMechanism(BlobExportImplChoice implChoice, Provider<LocalFileBlobExportMechanism> localFileMechanismProvider) {
+-        switch (implChoice.getImpl()) {
++        switch (implChoice) {
+             case LOCAL_FILE:
+                 return localFileMechanismProvider.get();
+             default:
+-                throw new RuntimeException("blobExportMechanism '" + implChoice.getImpl().getImplName() + "' is not supported yet");
++                throw new RuntimeException("blobExportMechanism '" + implChoice.getImplName() + "' is not supported yet");
+         }
+     }
+ }

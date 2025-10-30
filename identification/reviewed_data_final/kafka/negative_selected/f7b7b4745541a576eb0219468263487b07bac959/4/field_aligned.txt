@@ -1,0 +1,16 @@
+    private File baseDir;
+    private final StoreChangelogReader changelogReader = new StoreChangelogReader(restoreStateConsumer, Time.SYSTEM, 5000);
+    private final MockConsumer<byte[], byte[]> consumer = new MockConsumer<>(OffsetResetStrategy.EARLIEST);
+        private final AtomicBoolean flushed;
+    private final Set<TopicPartition> partitions = Utils.mkSet(partition1, partition2);
+    private RecordCollectorImpl recordCollector = new RecordCollectorImpl(producer, "taskId");
+    private StateDirectory stateDirectory;
+    private final StreamsMetrics streamsMetrics = new MockStreamsMetrics(metrics);
+    private final TaskId taskId00 = new TaskId(0, 0);
+    private ThreadCache testCache =  new ThreadCache("testCache", 0, streamsMetrics);
+    private final MockTime time = new MockTime();
+    private final ProcessorTopology topology = new ProcessorTopology(
+            Arrays.<ProcessorNode>asList(source1, source2, processor),
+            new HashMap<String, SourceNode>() {
+                {
+                    put(topic1[0], source1);

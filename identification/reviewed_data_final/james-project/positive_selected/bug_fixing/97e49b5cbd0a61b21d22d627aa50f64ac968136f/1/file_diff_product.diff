@@ -1,0 +1,22 @@
+diff --git a/server/protocols/jmap/src/main/java/org/apache/james/jmap/methods/RequestHandler.java b/server/protocols/jmap/src/main/java/org/apache/james/jmap/methods/RequestHandler.java
+index 20af8b142cf..85964661130 100644
+--- a/server/protocols/jmap/src/main/java/org/apache/james/jmap/methods/RequestHandler.java
++++ b/server/protocols/jmap/src/main/java/org/apache/james/jmap/methods/RequestHandler.java
+@@ -26,7 +26,7 @@
+ 
+ import javax.inject.Inject;
+ 
+-import org.apache.james.jmap.model.ProtocolRequest;
++import org.apache.james.jmap.model.AuthenticatedProtocolRequest;
+ import org.apache.james.jmap.model.ProtocolResponse;
+ 
+ public class RequestHandler {
+@@ -39,7 +39,7 @@ public RequestHandler(Set<Method> methods) {
+                 .collect(Collectors.toMap(Method::methodName, method -> method));
+     }
+ 
+-    public ProtocolResponse handle(ProtocolRequest request) {
++    public ProtocolResponse handle(AuthenticatedProtocolRequest request) {
+         return Optional.ofNullable(methods.get(request.getMethod()))
+             .map(method -> method.process(request))
+             .orElseThrow(() -> new IllegalStateException("unknown method"));

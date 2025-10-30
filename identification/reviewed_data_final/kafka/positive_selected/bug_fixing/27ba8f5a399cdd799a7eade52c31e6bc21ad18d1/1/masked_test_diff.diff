@@ -1,0 +1,68 @@
+diff --git a/streams/src/test/java/org/apache/kafka/streams/processor/internals/metrics/ThreadMetricsTest.java b/streams/src/test/java/org/apache/kafka/streams/processor/internals/metrics/ThreadMetricsTest.java
+index 0000000..1111111 100644
+--- a/streams/src/test/java/org/apache/kafka/streams/processor/internals/metrics/ThreadMetricsTest.java
++++ b/streams/src/test/java/org/apache/kafka/streams/processor/internals/metrics/ThreadMetricsTest.java
+ import java.util.Collection;
+ import java.util.Collections;
+ import java.util.Map;
+-import java.util.Optional;
+ 
+ import static org.apache.kafka.streams.processor.internals.metrics.StreamsMetricsImpl.ROLLUP_VALUE;
+ import static org.easymock.EasyMock.expect;
+ import static org.easymock.EasyMock.mock;
+ import static org.hamcrest.CoreMatchers.is;
+ import static org.hamcrest.MatcherAssert.assertThat;
+-import static org.junit.Assert.assertFalse;
+ import static org.powermock.api.easymock.PowerMock.createMock;
+ import static org.powermock.api.easymock.PowerMock.mockStatic;
+ import static org.powermock.api.easymock.PowerMock.replay;
+@@ -265,8 +263,9 @@
+ 
+     @Test
+     public void shouldGetCommitOverTasksSensor() {
++        final String operation = "commit";
++        expect(streamsMetrics.threadLevelSensor(THREAD_ID, operation, RecordingLevel.DEBUG)).andReturn(expectedSensor);
+         if (builtInMetricsVersion == Version.FROM_100_TO_24) {
+-            final String operation = "commit";
+             final String operationLatency = operation + StreamsMetricsImpl.LATENCY_SUFFIX;
+             final String totalDescription =
+                 "The total number of calls to commit over all tasks assigned to one stream thread";
+@@ -276,14 +275,14 @@
+                 "The average commit latency over all tasks assigned to one stream thread";
+             final String maxLatencyDescription =
+                 "The maximum commit latency over all tasks assigned to one stream thread";
+-            expect(streamsMetrics.threadLevelSensor(THREAD_ID, operation, RecordingLevel.DEBUG))
+-                .andReturn(expectedSensor);
+             expect(streamsMetrics.taskLevelTagMap(THREAD_ID, ROLLUP_VALUE)).andReturn(tagMap);
+             StreamsMetricsImpl.addInvocationRateAndCountToSensor(
+-                expectedSensor, TASK_LEVEL_GROUP,
++                expectedSensor,
++                TASK_LEVEL_GROUP,
+                 tagMap,
+                 operation,
+-                rateDescription, totalDescription
++                rateDescription,
++                totalDescription
+             );
+             StreamsMetricsImpl.addAvgAndMaxToSensor(
+                 expectedSensor,
+@@ -296,13 +295,9 @@
+         }
+         replay(StreamsMetricsImpl.class, streamsMetrics);
+ 
+-        final Optional<Sensor> sensor = ThreadMetrics.commitOverTasksSensor(THREAD_ID, streamsMetrics);
+-
+-        verify(StreamsMetricsImpl.class, streamsMetrics);
+-        if (builtInMetricsVersion == Version.FROM_100_TO_24) {
+-            assertThat(sensor.orElse(null), is(expectedSensor));
+-        } else {
+-            assertFalse(sensor.isPresent());
+-        }
+-    }
+-}
++        final Sensor sensor = ThreadMetrics.commitOverTasksSensor(THREAD_ID, streamsMetrics);
++
++        verify(StreamsMetricsImpl.class, streamsMetrics);
++        assertThat(sensor, is(expectedSensor));
++    }
++}

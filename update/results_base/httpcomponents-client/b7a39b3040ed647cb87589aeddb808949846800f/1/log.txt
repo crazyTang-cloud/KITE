@@ -22,6 +22,7 @@ public void testRequestWithWeekETagForPUTOrDELETEIfMatch() throws Exception {
     final HttpRequest req = new BasicHttpRequest("PUT", "http://example.com/");
     req.setHeader("If-Match", "W/\"weak\"");
     assertEquals(1, impl.requestIsFatallyNonCompliant(req, true).size());
+    assertEquals(1, impl.requestIsFatallyNonCompliant(req, false).size());
 }
 ============================================================
 
@@ -31,13 +32,14 @@ Round 1 - explanation of update
 ============================================================
 1. Identified main change points:
    - The production function `requestIsFatallyNonCompliant` now requires an additional boolean parameter `resourceExists`.
-   - The method `requestHasWeekETagForPUTOrDELETEIfMatch` is called with this new parameter.
+   - The method `requestHasWeekETagForPUTOrDELETEIfMatch` is now called with this new parameter.
 
 2. Corresponding test update strategy:
-   - Update the test function to pass the new `resourceExists` parameter to the `requestIsFatallyNonCompliant` method.
-   - Ensure the test function maintains its original structure and style, only modifying the necessary parts to accommodate the new parameter.
+   - Update the test function to include the new parameter in the method call.
+   - Test both scenarios where `resourceExists` is `true` and `false` to ensure comprehensive coverage of the new logic.
 
 3. Specific content description of updates:
-   - Added the boolean parameter `true` to the call `impl.requestIsFatallyNonCompliant(req, true)` within the test function. This ensures the test function correctly reflects the updated method signature and tests the scenario where the resource exists.
+   - Added the `resourceExists` parameter to the `requestIsFatallyNonCompliant` method call in the test.
+   - Included two assertions to test both possible values of the `resourceExists` parameter (`true` and `false`), ensuring that the function behaves correctly in both scenarios.
 ============================================================
 

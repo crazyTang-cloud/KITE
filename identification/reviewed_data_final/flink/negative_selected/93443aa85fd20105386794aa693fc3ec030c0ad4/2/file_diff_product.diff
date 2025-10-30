@@ -1,0 +1,66 @@
+diff --git a/flink-runtime/src/main/java/org/apache/flink/runtime/io/network/api/writer/RecordWriter.java b/flink-runtime/src/main/java/org/apache/flink/runtime/io/network/api/writer/RecordWriter.java
+index 84d81837ddd4b..39f7564a7041e 100644
+--- a/flink-runtime/src/main/java/org/apache/flink/runtime/io/network/api/writer/RecordWriter.java
++++ b/flink-runtime/src/main/java/org/apache/flink/runtime/io/network/api/writer/RecordWriter.java
+@@ -56,7 +56,7 @@ public class RecordWriter<T extends IOReadableWritable> {
+ 
+ 	private final ChannelSelector<T> channelSelector;
+ 
+-	private final int numChannels;
++	private final int numberOfChannels;
+ 
+ 	private final int[] broadcastChannels;
+ 
+@@ -85,20 +85,19 @@ public RecordWriter(ResultPartitionWriter writer, ChannelSelector<T> channelSele
+ 		this.flushAlways = flushAlways;
+ 		this.targetPartition = writer;
+ 		this.channelSelector = channelSelector;
+-
+-		this.numChannels = writer.getNumberOfSubpartitions();
++		this.numberOfChannels = writer.getNumberOfSubpartitions();
+ 
+ 		this.serializer = new SpanningRecordSerializer<T>();
+-		this.bufferBuilders = new Optional[numChannels];
+-		this.broadcastChannels = new int[numChannels];
+-		for (int i = 0; i < numChannels; i++) {
++		this.bufferBuilders = new Optional[numberOfChannels];
++		this.broadcastChannels = new int[numberOfChannels];
++		for (int i = 0; i < numberOfChannels; i++) {
+ 			broadcastChannels[i] = i;
+ 			bufferBuilders[i] = Optional.empty();
+ 		}
+ 	}
+ 
+ 	public void emit(T record) throws IOException, InterruptedException {
+-		emit(record, channelSelector.selectChannels(record, numChannels));
++		emit(record, channelSelector.selectChannels(record, numberOfChannels));
+ 	}
+ 
+ 	/**
+@@ -115,7 +114,7 @@ public void broadcastEmit(T record) throws IOException, InterruptedException {
+ 	public void randomEmit(T record) throws IOException, InterruptedException {
+ 		serializer.serializeRecord(record);
+ 
+-		if (copyFromSerializerToTargetChannel(rng.nextInt(numChannels))) {
++		if (copyFromSerializerToTargetChannel(rng.nextInt(numberOfChannels))) {
+ 			serializer.prune();
+ 		}
+ 	}
+@@ -174,7 +173,7 @@ private boolean copyFromSerializerToTargetChannel(int targetChannel) throws IOEx
+ 
+ 	public void broadcastEvent(AbstractEvent event) throws IOException {
+ 		try (BufferConsumer eventBufferConsumer = EventSerializer.toBufferConsumer(event)) {
+-			for (int targetChannel = 0; targetChannel < numChannels; targetChannel++) {
++			for (int targetChannel = 0; targetChannel < numberOfChannels; targetChannel++) {
+ 				tryFinishCurrentBufferBuilder(targetChannel);
+ 
+ 				// Retain the buffer so that it can be recycled by each channel of targetPartition
+@@ -192,7 +191,7 @@ public void flushAll() {
+ 	}
+ 
+ 	public void clearBuffers() {
+-		for (int targetChannel = 0; targetChannel < numChannels; targetChannel++) {
++		for (int targetChannel = 0; targetChannel < numberOfChannels; targetChannel++) {
+ 			closeBufferBuilder(targetChannel);
+ 		}
+ 	}

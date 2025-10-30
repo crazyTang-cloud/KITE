@@ -1,0 +1,53 @@
+diff --git a/flink-clients/src/main/java/org/apache/flink/client/cli/DefaultCLI.java b/flink-clients/src/main/java/org/apache/flink/client/cli/DefaultCLI.java
+index d34e307624ebe..c29c5b7856aab 100644
+--- a/flink-clients/src/main/java/org/apache/flink/client/cli/DefaultCLI.java
++++ b/flink-clients/src/main/java/org/apache/flink/client/cli/DefaultCLI.java
+@@ -23,6 +23,7 @@
+ import org.apache.flink.client.deployment.StandaloneClusterDescriptor;
+ import org.apache.flink.client.program.StandaloneClusterClient;
+ import org.apache.flink.configuration.Configuration;
++import org.apache.flink.util.FlinkException;
+ 
+ import org.apache.commons.cli.CommandLine;
+ 
+@@ -33,8 +34,12 @@
+  */
+ public class DefaultCLI extends AbstractCustomCommandLine<StandaloneClusterClient> {
+ 
++	public DefaultCLI(Configuration configuration) {
++		super(configuration);
++	}
++
+ 	@Override
+-	public boolean isActive(CommandLine commandLine, Configuration configuration) {
++	public boolean isActive(CommandLine commandLine) {
+ 		// always active because we can try to read a JobManager address from the config
+ 		return true;
+ 	}
+@@ -46,22 +51,20 @@ public String getId() {
+ 
+ 	@Override
+ 	public ClusterDescriptor<StandaloneClusterClient> createClusterDescriptor(
+-			Configuration configuration,
+-			String configurationDirectory,
+-			CommandLine commandLine) {
+-		final Configuration effectiveConfiguration = applyCommandLineOptionsToConfiguration(configuration, commandLine);
++			CommandLine commandLine) throws FlinkException {
++		final Configuration effectiveConfiguration = applyCommandLineOptionsToConfiguration(commandLine);
+ 
+ 		return new StandaloneClusterDescriptor(effectiveConfiguration);
+ 	}
+ 
+ 	@Override
+ 	@Nullable
+-	public String getClusterId(Configuration configuration, CommandLine commandLine) {
++	public String getClusterId(CommandLine commandLine) {
+ 		return "standalone";
+ 	}
+ 
+ 	@Override
+-	public ClusterSpecification getClusterSpecification(Configuration configuration, CommandLine commandLine) {
++	public ClusterSpecification getClusterSpecification(CommandLine commandLine) {
+ 		return new ClusterSpecification.ClusterSpecificationBuilder().createClusterSpecification();
+ 	}
+ }

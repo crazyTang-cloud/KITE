@@ -1,0 +1,30 @@
+diff --git a/httpclient-cache/src/test/java/org/apache/http/impl/client/cache/TestCachingHttpClient.java b/httpclient-cache/src/test/java/org/apache/http/impl/client/cache/TestCachingHttpClient.java
+index 0000000..1111111 100644
+--- a/httpclient-cache/src/test/java/org/apache/http/impl/client/cache/TestCachingHttpClient.java
++++ b/httpclient-cache/src/test/java/org/apache/http/impl/client/cache/TestCachingHttpClient.java
+     @Test
+     public void testNonCompliantRequestWrapsAndReThrowsProtocolException() throws Exception {
+ 
+-        ProtocolException expected = new ProtocolException("ouch");
++        ClientProtocolException expected = new ClientProtocolException("ouch");
+ 
+         requestIsFatallyNonCompliant(null);
+         requestCannotBeMadeCompliantThrows(expected);
+@@ -847,7 +847,7 @@
+         try {
+             impl.execute(host, request, context);
+         } catch (ClientProtocolException ex) {
+-            Assert.assertTrue(ex.getCause().getMessage().equals(expected.getMessage()));
++            Assert.assertSame(expected, ex);
+             gotException = true;
+         }
+         verifyMocks();
+@@ -2008,7 +2008,7 @@
+                         EasyMock.<HttpRequest>anyObject())).andReturn(request);
+     }
+ 
+-    private void requestCannotBeMadeCompliantThrows(ProtocolException exception) throws Exception {
++    private void requestCannotBeMadeCompliantThrows(ClientProtocolException exception) throws Exception {
+         EasyMock.expect(
+                 mockRequestProtocolCompliance.makeRequestCompliant(
+                         EasyMock.<HttpRequest>anyObject())).andThrow(exception);

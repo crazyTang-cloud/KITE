@@ -1,0 +1,21 @@
+diff --git a/src/test/java/org/mockito/internal/creation/bytebuddy/InlineByteBuddyMockMakerTest.java b/src/test/java/org/mockito/internal/creation/bytebuddy/InlineByteBuddyMockMakerTest.java
+index 0000000..1111111 100644
+--- a/src/test/java/org/mockito/internal/creation/bytebuddy/InlineByteBuddyMockMakerTest.java
++++ b/src/test/java/org/mockito/internal/creation/bytebuddy/InlineByteBuddyMockMakerTest.java
+ 
+         Throwable throwable = new Throwable();
+         throwable.setStackTrace(stack);
+-        throwable = MockMethodAdvice.hideRecursiveCall(throwable, 2, SampleInterface.class);
++        throwable = InlineByteBuddyMockMaker.hideRecursiveCall(throwable, 2, SampleInterface.class);
+ 
+         assertThat(throwable.getStackTrace()).isEqualTo(new StackTraceElement[]{
+                 new StackTraceElement("foo", "", "", -1),
+@@ -170,7 +170,7 @@
+     public void should_handle_missing_or_inconsistent_stack_trace() throws Exception {
+         Throwable throwable = new Throwable();
+         throwable.setStackTrace(new StackTraceElement[0]);
+-        assertThat(MockMethodAdvice.hideRecursiveCall(throwable, 0, SampleInterface.class)).isSameAs(throwable);
++        assertThat(InlineByteBuddyMockMaker.hideRecursiveCall(throwable, 0, SampleInterface.class)).isSameAs(throwable);
+     }
+ 
+     @Test

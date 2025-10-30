@@ -1,0 +1,67 @@
+
+============================================================
+Round 0 - outdated test method
+============================================================
+@Test
+    public void testResolveVariable() {
+        final StrBuilder builder = new StrBuilder("Hi ${name}!");
+        Map<String, String> map = new HashMap<String, String>();
+        map.put("name", "commons");
+        StrSubstitutor sub = new StrSubstitutor(map) {
+            @Override
+            protected String resolveVariable(final String variableName, final StrBuilder buf, final int startPos, final int endPos) {
+                assertEquals("name", variableName);
+                assertSame(builder, buf);
+                assertEquals(3, startPos);
+                assertEquals(10, endPos);
+                return "jakarta";
+            }
+        };
+        sub.replaceIn(builder);
+        assertEquals("Hi jakarta!", builder.toString());
+    }
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+@Test
+    public void testResolveVariable() {
+        final StrBuilder builder = new StrBuilder("Hi ${name}!");
+        Map<String, String> map = new HashMap<String, String>();
+        map.put("name", "commons");
+        StrSubstitutor sub = new StrSubstitutor(map) {
+            @Override
+            protected String resolveVariable(final String variableName, final StrBuilder buf, final int startPos, final int endPos) {
+                assertEquals("name", variableName);
+                assertSame(builder, buf);
+                assertEquals(3, startPos);
+                assertEquals(10, endPos);
+                return "jakarta";
+            }
+        };
+        sub.replaceIn(builder);
+        assertEquals("Hi jakarta!", builder.toString());
+    }
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+1. Identified main change points:
+   - The production function change involved adding the `final` keyword to the `resolver` variable declaration. This change does not affect the logic or behavior of the function but enforces immutability for the `resolver` variable within the method.
+
+2. Corresponding test update strategy:
+   - Since the change in the production code is related to the immutability of a local variable and does not alter the method's behavior or output, the existing test logic remains valid. The test function already verifies the behavior of the `resolveVariable` method by checking the variable name, buffer, start and end positions, and the final output after substitution.
+
+3. Specific content description of updates:
+   - No updates were necessary for the test function as the change in the production code did not affect the method's behavior or output. The test function continues to correctly verify the expected behavior of the `resolveVariable` method.
+============================================================
+

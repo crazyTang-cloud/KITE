@@ -1,0 +1,32 @@
+diff --git a/server/blob/blob-objectstorage/src/test/java/org/apache/james/blob/objectstorage/ObjectStorageBlobsDAOTest.java b/server/blob/blob-objectstorage/src/test/java/org/apache/james/blob/objectstorage/ObjectStorageBlobsDAOTest.java
+index 0000000..1111111 100644
+--- a/server/blob/blob-objectstorage/src/test/java/org/apache/james/blob/objectstorage/ObjectStorageBlobsDAOTest.java
++++ b/server/blob/blob-objectstorage/src/test/java/org/apache/james/blob/objectstorage/ObjectStorageBlobsDAOTest.java
+             .blobIdFactory(blobIdFactory);
+         blobStore = daoBuilder.getSupplier().get();
+         objectStorageBlobsDAO = daoBuilder.build();
+-        objectStorageBlobsDAO.createContainer(bucketName).block();
++        objectStorageBlobsDAO.createBucket(bucketName).block();
+         testee = new MetricableBlobStore(metricsTestExtension.getMetricFactory(), objectStorageBlobsDAO);
+     }
+ 
+@@ -120,7 +120,7 @@
+     @Test
+     void createContainerShouldMakeTheContainerToExist() {
+         BucketName bucketName = BucketName.of(UUID.randomUUID().toString());
+-        objectStorageBlobsDAO.createContainer(bucketName).block();
++        objectStorageBlobsDAO.createBucket(bucketName).block();
+         assertThat(blobStore.containerExists(bucketName.asString())).isTrue();
+     }
+ 
+@@ -128,8 +128,8 @@
+     void createContainerShouldNotFailWithRuntimeExceptionWhenCreateContainerTwice() {
+         BucketName bucketName = BucketName.of(UUID.randomUUID().toString());
+ 
+-        objectStorageBlobsDAO.createContainer(bucketName).block();
+-        assertThatCode(() -> objectStorageBlobsDAO.createContainer(bucketName).block())
++        objectStorageBlobsDAO.createBucket(bucketName).block();
++        assertThatCode(() -> objectStorageBlobsDAO.createBucket(bucketName).block())
+             .doesNotThrowAnyException();
+     }
+ 

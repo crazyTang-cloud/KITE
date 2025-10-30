@@ -1,0 +1,23 @@
+diff --git a/api/src/main/java/org/openmrs/Order.java b/api/src/main/java/org/openmrs/Order.java
+index b6464cadb75e..bd5e1fe87171 100644
+--- a/api/src/main/java/org/openmrs/Order.java
++++ b/api/src/main/java/org/openmrs/Order.java
+@@ -535,13 +535,16 @@ public void setCareSetting(CareSetting careSetting) {
+ 	 * note that the discontinuation order needs to be saved for the discontinuation to take effect
+ 	 *
+ 	 * @return the newly created order
++	 * @throws IllegalAccessException
++	 * @throws InstantiationException
+ 	 * @since 1.10
+ 	 * @should set previousOrder on new order
+ 	 * @should set action to discontinue on new order
+ 	 * @should set this care setting to new order
++	 * @should return an instance of the same type
+ 	 */
+-	public Order cloneForDiscontinuing() {
+-		Order newOrder = new Order();
++	public Order cloneForDiscontinuing() throws IllegalAccessException, InstantiationException {
++		Order newOrder = this.getClass().newInstance();
+ 		newOrder.setCareSetting(this.getCareSetting());
+ 		newOrder.setConcept(this.getConcept());
+ 		newOrder.setAction(Action.DISCONTINUE);

@@ -3,7 +3,6 @@ import os
 from utils.sample import Sample
 from utils.identification_message import IdentificationMessage
 from utils.error_message import ErrorMessage
-from utils.AST import JavaStructureAPI
 from utils.replace_method import replace_test_function_regex
 from utils.environment import Environment
 from utils.diff_generator import generate_function_diff
@@ -79,7 +78,7 @@ class BaseTestUpdateOrchestrator:
 
         self.updater = TestFunctionUpdater(
             api_key=os.getenv('OPENAI_API_KEY'),
-            model_name="gpt-4o-ca",
+            model_name="gpt-4o-2024-05-13",
             temperature=0,
         )
 

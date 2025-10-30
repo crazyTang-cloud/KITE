@@ -1,0 +1,169 @@
+diff --git a/flink-runtime/src/test/java/org/apache/flink/runtime/io/network/partition/consumer/RemoteInputChannelTest.java b/flink-runtime/src/test/java/org/apache/flink/runtime/io/network/partition/consumer/RemoteInputChannelTest.java
+index 0000000..1111111 100644
+--- a/flink-runtime/src/test/java/org/apache/flink/runtime/io/network/partition/consumer/RemoteInputChannelTest.java
++++ b/flink-runtime/src/test/java/org/apache/flink/runtime/io/network/partition/consumer/RemoteInputChannelTest.java
+ 
+ package org.apache.flink.runtime.io.network.partition.consumer;
+ 
++import org.apache.flink.core.memory.MemorySegmentProvider;
+ import org.apache.flink.runtime.execution.CancelTaskException;
+ import org.apache.flink.runtime.io.network.ConnectionID;
+ import org.apache.flink.runtime.io.network.ConnectionManager;
+@@ -329,12 +330,12 @@
+ 		final int numFloatingBuffers = 14;
+ 
+ 		final SingleInputGate inputGate = createSingleInputGate(1);
+-		final RemoteInputChannel inputChannel = createRemoteInputChannel(inputGate);
++		final RemoteInputChannel inputChannel = createRemoteInputChannel(inputGate, networkBufferPool);
+ 		Throwable thrown = null;
+ 		try {
+ 			final BufferPool bufferPool = spy(networkBufferPool.createBufferPool(numFloatingBuffers, numFloatingBuffers));
+ 			inputGate.setBufferPool(bufferPool);
+-			inputGate.assignExclusiveSegments(networkBufferPool);
++			inputGate.assignExclusiveSegments();
+ 			inputChannel.requestSubpartition(0);
+ 
+ 			// Prepare the exclusive and floating buffers to verify recycle logic later
+@@ -474,12 +475,12 @@
+ 		final int numFloatingBuffers = 14;
+ 
+ 		final SingleInputGate inputGate = createSingleInputGate(1);
+-		final RemoteInputChannel inputChannel = createRemoteInputChannel(inputGate);
++		final RemoteInputChannel inputChannel = createRemoteInputChannel(inputGate, networkBufferPool);
+ 		Throwable thrown = null;
+ 		try {
+ 			final BufferPool bufferPool = spy(networkBufferPool.createBufferPool(numFloatingBuffers, numFloatingBuffers));
+ 			inputGate.setBufferPool(bufferPool);
+-			inputGate.assignExclusiveSegments(networkBufferPool);
++			inputGate.assignExclusiveSegments();
+ 			inputChannel.requestSubpartition(0);
+ 
+ 			// Prepare the exclusive and floating buffers to verify recycle logic later
+@@ -563,14 +564,14 @@
+ 		final int numFloatingBuffers = 3;
+ 
+ 		final SingleInputGate inputGate = createSingleInputGate(1);
+-		final RemoteInputChannel channel1 = spy(createRemoteInputChannel(inputGate));
+-		final RemoteInputChannel channel2 = spy(createRemoteInputChannel(inputGate));
+-		final RemoteInputChannel channel3 = spy(createRemoteInputChannel(inputGate));
++		final RemoteInputChannel channel1 = spy(createRemoteInputChannel(inputGate, networkBufferPool));
++		final RemoteInputChannel channel2 = spy(createRemoteInputChannel(inputGate, networkBufferPool));
++		final RemoteInputChannel channel3 = spy(createRemoteInputChannel(inputGate, networkBufferPool));
+ 		Throwable thrown = null;
+ 		try {
+ 			final BufferPool bufferPool = spy(networkBufferPool.createBufferPool(numFloatingBuffers, numFloatingBuffers));
+ 			inputGate.setBufferPool(bufferPool);
+-			inputGate.assignExclusiveSegments(networkBufferPool);
++			inputGate.assignExclusiveSegments();
+ 			channel1.requestSubpartition(0);
+ 			channel2.requestSubpartition(0);
+ 			channel3.requestSubpartition(0);
+@@ -693,12 +694,12 @@
+ 		final ExecutorService executor = Executors.newFixedThreadPool(2);
+ 
+ 		final SingleInputGate inputGate = createSingleInputGate(1);
+-		final RemoteInputChannel inputChannel  = createRemoteInputChannel(inputGate);
++		final RemoteInputChannel inputChannel = createRemoteInputChannel(inputGate, networkBufferPool);
+ 		Throwable thrown = null;
+ 		try {
+ 			final BufferPool bufferPool = networkBufferPool.createBufferPool(numFloatingBuffers, numFloatingBuffers);
+ 			inputGate.setBufferPool(bufferPool);
+-			inputGate.assignExclusiveSegments(networkBufferPool);
++			inputGate.assignExclusiveSegments();
+ 			inputChannel.requestSubpartition(0);
+ 
+ 			final Callable<Void> requestBufferTask = new Callable<Void>() {
+@@ -755,12 +756,12 @@
+ 		final ExecutorService executor = Executors.newFixedThreadPool(3);
+ 
+ 		final SingleInputGate inputGate = createSingleInputGate(1);
+-		final RemoteInputChannel inputChannel  = createRemoteInputChannel(inputGate);
++		final RemoteInputChannel inputChannel = createRemoteInputChannel(inputGate, networkBufferPool);
+ 		Throwable thrown = null;
+ 		try {
+ 			final BufferPool bufferPool = networkBufferPool.createBufferPool(numFloatingBuffers, numFloatingBuffers);
+ 			inputGate.setBufferPool(bufferPool);
+-			inputGate.assignExclusiveSegments(networkBufferPool);
++			inputGate.assignExclusiveSegments();
+ 			inputChannel.requestSubpartition(0);
+ 
+ 			final Callable<Void> requestBufferTask = new Callable<Void>() {
+@@ -806,12 +807,12 @@
+ 		final ExecutorService executor = Executors.newFixedThreadPool(3);
+ 
+ 		final SingleInputGate inputGate = createSingleInputGate(1);
+-		final RemoteInputChannel inputChannel  = createRemoteInputChannel(inputGate);
++		final RemoteInputChannel inputChannel = createRemoteInputChannel(inputGate, networkBufferPool);
+ 		Throwable thrown = null;
+ 		try {
+ 			final BufferPool bufferPool = networkBufferPool.createBufferPool(numFloatingBuffers, numFloatingBuffers);
+ 			inputGate.setBufferPool(bufferPool);
+-			inputGate.assignExclusiveSegments(networkBufferPool);
++			inputGate.assignExclusiveSegments();
+ 			inputChannel.requestSubpartition(0);
+ 
+ 			final Callable<Void> releaseTask = new Callable<Void>() {
+@@ -860,12 +861,12 @@
+ 		final ExecutorService executor = Executors.newFixedThreadPool(2);
+ 
+ 		final SingleInputGate inputGate = createSingleInputGate(1);
+-		final RemoteInputChannel inputChannel  = createRemoteInputChannel(inputGate);
++		final RemoteInputChannel inputChannel = createRemoteInputChannel(inputGate, networkBufferPool);
+ 		Throwable thrown = null;
+ 		try {
+ 			final BufferPool bufferPool = networkBufferPool.createBufferPool(numFloatingBuffers, numFloatingBuffers);
+ 			inputGate.setBufferPool(bufferPool);
+-			inputGate.assignExclusiveSegments(networkBufferPool);
++			inputGate.assignExclusiveSegments();
+ 			inputChannel.requestSubpartition(0);
+ 
+ 			final Callable<Void> bufferPoolInteractionsTask = () -> {
+@@ -926,9 +927,18 @@
+ 	// ---------------------------------------------------------------------------------------------
+ 
+ 	private RemoteInputChannel createRemoteInputChannel(SingleInputGate inputGate)
+-			throws IOException, InterruptedException {
+-
+-		return createRemoteInputChannel(inputGate, mock(PartitionRequestClient.class), 0, 0);
++		throws IOException, InterruptedException {
++
++		return createRemoteInputChannel(inputGate, InputChannelTestUtils.StubMemorySegmentProvider.getInstance());
++	}
++
++	private RemoteInputChannel createRemoteInputChannel(
++		SingleInputGate inputGate,
++		MemorySegmentProvider memorySegmentProvider)
++		throws IOException, InterruptedException {
++
++		return createRemoteInputChannel(
++				inputGate, mock(PartitionRequestClient.class), 0, 0, memorySegmentProvider);
+ 	}
+ 
+ 	private RemoteInputChannel createRemoteInputChannel(
+@@ -938,6 +948,18 @@
+ 			int maxBackoff)
+ 			throws IOException, InterruptedException {
+ 
++		return createRemoteInputChannel(inputGate, partitionRequestClient, initialBackoff, maxBackoff,
++			InputChannelTestUtils.StubMemorySegmentProvider.getInstance());
++	}
++
++	private RemoteInputChannel createRemoteInputChannel(
++			SingleInputGate inputGate,
++			PartitionRequestClient partitionRequestClient,
++			int initialBackoff,
++			int maxBackoff,
++			MemorySegmentProvider memorySegmentProvider)
++			throws IOException, InterruptedException {
++
+ 		final ConnectionManager connectionManager = mock(ConnectionManager.class);
+ 		when(connectionManager.createPartitionRequestClient(any(ConnectionID.class)))
+ 				.thenReturn(partitionRequestClient);
+@@ -946,6 +968,7 @@
+ 			.setConnectionManager(connectionManager)
+ 			.setInitialBackoff(initialBackoff)
+ 			.setMaxBackoff(maxBackoff)
++			.setMemorySegmentProvider(memorySegmentProvider)
+ 			.buildRemoteAndSetToGate(inputGate);
+ 	}
+ 

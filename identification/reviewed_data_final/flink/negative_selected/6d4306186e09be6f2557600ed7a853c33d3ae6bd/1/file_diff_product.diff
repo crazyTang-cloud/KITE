@@ -1,0 +1,21 @@
+diff --git a/flink-runtime/src/main/java/org/apache/flink/runtime/checkpoint/CheckpointCoordinator.java b/flink-runtime/src/main/java/org/apache/flink/runtime/checkpoint/CheckpointCoordinator.java
+index e751e08a7dcf6..52f6d9a32b4af 100644
+--- a/flink-runtime/src/main/java/org/apache/flink/runtime/checkpoint/CheckpointCoordinator.java
++++ b/flink-runtime/src/main/java/org/apache/flink/runtime/checkpoint/CheckpointCoordinator.java
+@@ -36,6 +36,7 @@
+ import org.apache.flink.runtime.messages.checkpoint.TriggerCheckpoint;
+ import org.apache.flink.runtime.state.ChainedStateHandle;
+ import org.apache.flink.runtime.state.KeyGroupRange;
++import org.apache.flink.runtime.state.KeyGroupRangeAssignment;
+ import org.apache.flink.runtime.state.KeyGroupsStateHandle;
+ import org.apache.flink.runtime.state.StreamStateHandle;
+ import org.apache.flink.util.Preconditions;
+@@ -886,7 +887,7 @@ public static List<KeyGroupRange> createKeyGroupPartitions(int numberKeyGroups,
+ 		List<KeyGroupRange> result = new ArrayList<>(parallelism);
+ 		int start = 0;
+ 		for (int i = 0; i < parallelism; ++i) {
+-			result.add(KeyGroupRange.computeKeyGroupRangeForOperatorIndex(numberKeyGroups, parallelism, i));
++			result.add(KeyGroupRangeAssignment.computeKeyGroupRangeForOperatorIndex(numberKeyGroups, parallelism, i));
+ 		}
+ 		return result;
+ 	}

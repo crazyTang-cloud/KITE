@@ -1,9 +1,15 @@
 import javalang
 import os
+import sys
+from pathlib import Path
 from typing import Dict, List, Set, Tuple, Optional
 from dataclasses import dataclass
 
-from update.main import sample_base_info
+BASE_SEARCH_DIR = str(Path(__file__).resolve().parents[2])
+print(BASE_SEARCH_DIR)
+if BASE_SEARCH_DIR not in sys.path:
+    sys.path.insert(0, BASE_SEARCH_DIR)
+
 from update.sample_config.sample_base_info import SAMPLE_BASE_INFO
 
 
@@ -23,11 +29,15 @@ class FixedJavaLangASTAnalyzer:
         self.PROJECT_NAME = sample_base_info.project_name
         self.COMMIT_ID = sample_base_info.commit_id
         self.SAMPLE_ID = sample_base_info.sample_id
-        self.BASE_DIR = f"D:\\identification_update\\update\\repository\\{self.PROJECT_NAME}"
+        self.BASE_DIR = rf"{sample_base_info.project_base}\update\repository\{self.PROJECT_NAME}"
         self.TARGET_FILE_PATH = sample_base_info.test_file_path
         self.TARGET_METHOD_NAME = sample_base_info.test_method_name
-        self.ERROR_LINES = [468]    #!!!!!!!!!!need to change!!!!!!!!!!!!!!!!!!!
-        self.OUTPUT_FILE = rf"D:\identification_update\update\processed_data\{self.PROJECT_NAME}\{self.COMMIT_ID}\{self.SAMPLE_ID}\ErrorLineDependency.txt"
+        self.demo_flag = False      #!!!!!!!!!!need to change!!!!!!!!!!!!!!!!!!!
+        self.ERROR_LINES = [414]    #!!!!!!!!!!need to change!!!!!!!!!!!!!!!!!!!
+        if self.demo_flag:
+            self.OUTPUT_FILE = r"D:\identification_update\update\Soot-analyzer\ErrorLineDependency.txt"
+        else:
+            self.OUTPUT_FILE = rf"{sample_base_info.project_base}\update\processed_data\{self.PROJECT_NAME}\{self.COMMIT_ID}\{self.SAMPLE_ID}\ErrorLineDependency.txt"
 
         self.source_lines = []
         self.line_content = {}

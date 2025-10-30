@@ -1,0 +1,22 @@
+diff --git a/flink-runtime/src/main/java/org/apache/flink/runtime/operators/DataSourceTask.java b/flink-runtime/src/main/java/org/apache/flink/runtime/operators/DataSourceTask.java
+index c57f1335af420..68e29b6ff6a7a 100644
+--- a/flink-runtime/src/main/java/org/apache/flink/runtime/operators/DataSourceTask.java
++++ b/flink-runtime/src/main/java/org/apache/flink/runtime/operators/DataSourceTask.java
+@@ -101,7 +101,7 @@ public void invoke() throws Exception {
+ 		LOG.debug(getLogString("Starting data source operator"));
+ 
+ 		RuntimeContext ctx = createRuntimeContext();
+-		Counter splitCounter = ctx.getMetricGroup().counter("numSplitsProcessed");
++		Counter completedSplitsCounter = ctx.getMetricGroup().counter("numSplitsProcessed");
+ 		Counter numRecordsOut = ctx.getMetricGroup().counter("numRecordsOut");
+ 
+ 		if (RichInputFormat.class.isAssignableFrom(this.format.getClass())) {
+@@ -172,7 +172,7 @@ public void invoke() throws Exception {
+ 					// close. We close here such that a regular close throwing an exception marks a task as failed.
+ 					format.close();
+ 				}
+-				splitCounter.inc();
++				completedSplitsCounter.inc();
+ 			} // end for all input splits
+ 
+ 			// close the collector. if it is a chaining task collector, it will close its chained tasks

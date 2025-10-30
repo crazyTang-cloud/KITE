@@ -1,0 +1,28 @@
+diff --git a/src/main/java/org/mockito/internal/invocation/InvocationMatcher.java b/src/main/java/org/mockito/internal/invocation/InvocationMatcher.java
+index e5069cec2b..66ea8f5fbf 100644
+--- a/src/main/java/org/mockito/internal/invocation/InvocationMatcher.java
++++ b/src/main/java/org/mockito/internal/invocation/InvocationMatcher.java
+@@ -12,6 +12,8 @@
+ import org.mockito.invocation.Invocation;
+ import org.mockito.invocation.Location;
+ 
++import static org.mockito.internal.invocation.ArgumentsComparator.argumentsMatch;
++
+ import java.io.Serializable;
+ import java.lang.reflect.Array;
+ import java.lang.reflect.Method;
+@@ -61,12 +63,12 @@ public String toString() {
+     public boolean matches(Invocation actual) {
+         return invocation.getMock().equals(actual.getMock())
+                 && hasSameMethod(actual)
+-                && new ArgumentsComparator().argumentsMatch(this, actual);
++                && argumentsMatch(this, actual);
+     }
+ 
+     private boolean safelyArgumentsMatch(Object[] actualArgs) {
+         try {
+-            return new ArgumentsComparator().argumentsMatch(this, actualArgs);
++            return argumentsMatch(this, actualArgs);
+         } catch (Throwable t) {
+             return false;
+         }

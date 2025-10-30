@@ -1,0 +1,105 @@
+diff --git a/src/main/java/org/apache/commons/collections4/list/AbstractLinkedList.java b/src/main/java/org/apache/commons/collections4/list/AbstractLinkedList.java
+index 68353e82b9..b6b4a99ee1 100644
+--- a/src/main/java/org/apache/commons/collections4/list/AbstractLinkedList.java
++++ b/src/main/java/org/apache/commons/collections4/list/AbstractLinkedList.java
+@@ -293,6 +293,9 @@ public boolean addAll(final int index, final Collection<? extends E> coll) {
+             return true;
+         }
+ 
++        /**
++         * Throws a {@link ConcurrentModificationException} if this instance fails its concurrency check.
++         */
+         protected void checkModCount() {
+             if (parent.modCount != expectedModCount) {
+                 throw new ConcurrentModificationException();
+@@ -329,6 +332,12 @@ public ListIterator<E> listIterator(final int index) {
+             return parent.createSubListListIterator(this, index);
+         }
+ 
++        /**
++         * Throws an {@link IndexOutOfBoundsException} if the given indices are out of bounds.
++         *
++         * @param index lower index.
++         * @param beyond upper index.
++         */
+         protected void rangeCheck(final int index, final int beyond) {
+             if (index < 0 || index >= beyond) {
+                 throw new IndexOutOfBoundsException("Index '" + index + "' out of bounds for size '" + size + "'");
+@@ -583,13 +592,25 @@ public boolean addAll(final int index, final Collection<? extends E> coll) {
+         return true;
+     }
+ 
+-    public boolean addFirst(final E o) {
+-        addNodeAfter(header, o);
++    /**
++     * Adds an element at the beginning.
++     *
++     * @param e the element to beginning.
++     * @return true.
++     */
++    public boolean addFirst(final E e) {
++        addNodeAfter(header, e);
+         return true;
+     }
+ 
+-    public boolean addLast(final E o) {
+-        addNodeBefore(header, o);
++    /**
++     * Adds an element at the end.
++     *
++     * @param e the element to add.
++     * @return true.
++     */
++    public boolean addLast(final E e) {
++        addNodeBefore(header, e);
+         return true;
+     }
+ 
+@@ -771,6 +792,11 @@ public E get(final int index) {
+         return node.getValue();
+     }
+ 
++    /**
++     * Gets the first element.
++     *
++     * @return the first element.
++     */
+     public E getFirst() {
+         final Node<E> node = header.next;
+         if (node == header) {
+@@ -779,6 +805,11 @@ public E getFirst() {
+         return node.getValue();
+     }
+ 
++    /**
++     * Gets the last element.
++     *
++     * @return the last element.
++     */
+     public E getLast() {
+         final Node<E> node = header.previous;
+         if (node == header) {
+@@ -958,6 +989,11 @@ protected void removeAllNodes() {
+         modCount++;
+     }
+ 
++    /**
++     * Removes the first element.
++     *
++     * @return The value removed.
++     */
+     public E removeFirst() {
+         final Node<E> node = header.next;
+         if (node == header) {
+@@ -968,6 +1004,11 @@ public E removeFirst() {
+         return oldValue;
+     }
+ 
++    /**
++     * Removes the last element.
++     *
++     * @return The value removed.
++     */
+     public E removeLast() {
+         final Node<E> node = header.previous;
+         if (node == header) {

@@ -1,0 +1,48 @@
+diff --git a/httpclient/src/main/java/org/apache/http/impl/client/AIMDBackoffManager.java b/httpclient/src/main/java/org/apache/http/impl/client/AIMDBackoffManager.java
+index 3bd1ede456..4b29fd2502 100644
+--- a/httpclient/src/main/java/org/apache/http/impl/client/AIMDBackoffManager.java
++++ b/httpclient/src/main/java/org/apache/http/impl/client/AIMDBackoffManager.java
+@@ -87,14 +87,18 @@ public void backOff(HttpRoute route) {
+             int curr = connPerRoute.getMaxPerRoute(route);
+             Long lastUpdate = getLastUpdate(lastRouteBackoffs, route);
+             long now = clock.getCurrentTime();
+-            if (now - lastUpdate.longValue() < coolDown) return;
++            if (now - lastUpdate.longValue() < coolDown) {
++				return;
++			}
+             connPerRoute.setMaxPerRoute(route, getBackedOffPoolSize(curr));
+             lastRouteBackoffs.put(route, Long.valueOf(now));
+         }
+     }
+ 
+     private int getBackedOffPoolSize(int curr) {
+-        if (curr <= 1) return 1;
++        if (curr <= 1) {
++			return 1;
++		}
+         return (int)(Math.floor(backoffFactor * curr));
+     }
+ 
+@@ -105,8 +109,9 @@ public void probe(HttpRoute route) {
+             Long lastProbe = getLastUpdate(lastRouteProbes, route);
+             Long lastBackoff = getLastUpdate(lastRouteBackoffs, route);
+             long now = clock.getCurrentTime();
+-            if (now - lastProbe.longValue() < coolDown || now - lastBackoff.longValue() < coolDown)
+-                return;
++            if (now - lastProbe.longValue() < coolDown || now - lastBackoff.longValue() < coolDown) {
++				return;
++			}
+             connPerRoute.setMaxPerRoute(route, max);
+             lastRouteProbes.put(route, Long.valueOf(now));
+         }
+@@ -114,7 +119,9 @@ public void probe(HttpRoute route) {
+ 
+     private Long getLastUpdate(Map<HttpRoute,Long> updates, HttpRoute route) {
+         Long lastUpdate = updates.get(route);
+-        if (lastUpdate == null) lastUpdate = Long.valueOf(0L);
++        if (lastUpdate == null) {
++			lastUpdate = Long.valueOf(0L);
++		}
+         return lastUpdate;
+     }
+ 

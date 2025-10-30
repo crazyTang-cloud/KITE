@@ -1,0 +1,79 @@
+diff --git a/streams/src/test/java/org/apache/kafka/streams/processor/internals/ProcessorStateManagerTest.java b/streams/src/test/java/org/apache/kafka/streams/processor/internals/ProcessorStateManagerTest.java
+index 0000000..1111111 100644
+--- a/streams/src/test/java/org/apache/kafka/streams/processor/internals/ProcessorStateManagerTest.java
++++ b/streams/src/test/java/org/apache/kafka/streams/processor/internals/ProcessorStateManagerTest.java
+     }
+ 
+     private final Set<TopicPartition> noPartitions = Collections.emptySet();
+-    private final String jobId = "test-job";
++    private final String applicationId = "test-application";
+     private final String stateDir = "test";
+     private final String persistentStoreName = "persistentStore";
+     private final String nonPersistentStoreName = "nonPersistentStore";
+-    private final String persistentStoreTopicName = ProcessorStateManager.storeChangelogTopic(jobId, persistentStoreName);
+-    private final String nonPersistentStoreTopicName = ProcessorStateManager.storeChangelogTopic(jobId, nonPersistentStoreName);
++    private final String persistentStoreTopicName = ProcessorStateManager.storeChangelogTopic(applicationId, persistentStoreName);
++    private final String nonPersistentStoreTopicName = ProcessorStateManager.storeChangelogTopic(applicationId, nonPersistentStoreName);
+ 
+     @Test
+     public void testLockStateDirectory() throws IOException {
+@@ -197,7 +197,7 @@
+             FileLock lock;
+ 
+             // the state manager locks the directory
+-            ProcessorStateManager stateMgr = new ProcessorStateManager(jobId, 1, noPartitions, baseDir, new MockRestoreConsumer(), false);
++            ProcessorStateManager stateMgr = new ProcessorStateManager(applicationId, 1, noPartitions, baseDir, new MockRestoreConsumer(), false);
+ 
+             try {
+                 // this should not get the lock
+@@ -226,7 +226,7 @@
+         try {
+             MockStateStoreSupplier.MockStateStore mockStateStore = new MockStateStoreSupplier.MockStateStore(nonPersistentStoreName, false);
+ 
+-            ProcessorStateManager stateMgr = new ProcessorStateManager(jobId, 1, noPartitions, baseDir, new MockRestoreConsumer(), false);
++            ProcessorStateManager stateMgr = new ProcessorStateManager(applicationId, 1, noPartitions, baseDir, new MockRestoreConsumer(), false);
+             try {
+                 stateMgr.register(mockStateStore, true, mockStateStore.stateRestoreCallback);
+             } finally {
+@@ -258,7 +258,7 @@
+ 
+             MockStateStoreSupplier.MockStateStore persistentStore = new MockStateStoreSupplier.MockStateStore("persistentStore", true); // persistent store
+ 
+-            ProcessorStateManager stateMgr = new ProcessorStateManager(jobId, 2, noPartitions, baseDir, restoreConsumer, false);
++            ProcessorStateManager stateMgr = new ProcessorStateManager(applicationId, 2, noPartitions, baseDir, restoreConsumer, false);
+             try {
+                 restoreConsumer.reset();
+ 
+@@ -311,7 +311,7 @@
+ 
+             MockStateStoreSupplier.MockStateStore nonPersistentStore = new MockStateStoreSupplier.MockStateStore(nonPersistentStoreName, false); // non persistent store
+ 
+-            ProcessorStateManager stateMgr = new ProcessorStateManager(jobId, 2, noPartitions, baseDir, restoreConsumer, false);
++            ProcessorStateManager stateMgr = new ProcessorStateManager(applicationId, 2, noPartitions, baseDir, restoreConsumer, false);
+             try {
+                 restoreConsumer.reset();
+ 
+@@ -357,7 +357,7 @@
+ 
+             MockStateStoreSupplier.MockStateStore mockStateStore = new MockStateStoreSupplier.MockStateStore(nonPersistentStoreName, false);
+ 
+-            ProcessorStateManager stateMgr = new ProcessorStateManager(jobId, 1, noPartitions, baseDir, restoreConsumer, false);
++            ProcessorStateManager stateMgr = new ProcessorStateManager(applicationId, 1, noPartitions, baseDir, restoreConsumer, false);
+             try {
+                 stateMgr.register(mockStateStore, true, mockStateStore.stateRestoreCallback);
+ 
+@@ -394,12 +394,12 @@
+             HashMap<TopicPartition, Long> ackedOffsets = new HashMap<>();
+             ackedOffsets.put(new TopicPartition(persistentStoreTopicName, 1), 123L);
+             ackedOffsets.put(new TopicPartition(nonPersistentStoreTopicName, 1), 456L);
+-            ackedOffsets.put(new TopicPartition(ProcessorStateManager.storeChangelogTopic(jobId, "otherTopic"), 1), 789L);
++            ackedOffsets.put(new TopicPartition(ProcessorStateManager.storeChangelogTopic(applicationId, "otherTopic"), 1), 789L);
+ 
+             MockStateStoreSupplier.MockStateStore persistentStore = new MockStateStoreSupplier.MockStateStore(persistentStoreName, true);
+             MockStateStoreSupplier.MockStateStore nonPersistentStore = new MockStateStoreSupplier.MockStateStore(nonPersistentStoreName, false);
+ 
+-            ProcessorStateManager stateMgr = new ProcessorStateManager(jobId, 1, noPartitions, baseDir, restoreConsumer, false);
++            ProcessorStateManager stateMgr = new ProcessorStateManager(applicationId, 1, noPartitions, baseDir, restoreConsumer, false);
+             try {
+                 // make sure the checkpoint file is deleted
+                 assertFalse(checkpointFile.exists());

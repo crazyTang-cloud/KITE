@@ -1,0 +1,43 @@
+diff --git a/server/container/guice/blob-export-guice/src/test/java/org/apache/james/modules/BlobExportMechanismModuleTest.java b/server/container/guice/blob-export-guice/src/test/java/org/apache/james/modules/BlobExportMechanismModuleTest.java
+index 0000000..1111111 100644
+--- a/server/container/guice/blob-export-guice/src/test/java/org/apache/james/modules/BlobExportMechanismModuleTest.java
++++ b/server/container/guice/blob-export-guice/src/test/java/org/apache/james/modules/BlobExportMechanismModuleTest.java
+         FakePropertiesProvider noConfigurationFile = FakePropertiesProvider.builder().build();
+ 
+         assertThat(module.provideChoice(noConfigurationFile))
+-            .isEqualTo(BlobExportImplChoice.localFile());
++            .isEqualTo(BlobExportImplChoice.LOCAL_FILE);
+     }
+ 
+     @Test
+@@ -62,26 +62,26 @@
+             .build();
+ 
+         assertThat(module.provideChoice(noConfigurationFile))
+-            .isEqualTo(BlobExportImplChoice.localFile());
++            .isEqualTo(BlobExportImplChoice.LOCAL_FILE);
+     }
+ 
+     @Test
+     
+ 
+     @Test
+-    void provideChoiceShouldThrowWhenConfigurationIsMissing() throws Exception {
++    void provideChoiceShouldReturnDefaultWhenConfigurationIsMissing() throws Exception {
+         PropertiesConfiguration configuration = new PropertiesConfiguration();
+         FakePropertiesProvider noConfigurationFile = FakePropertiesProvider.builder()
+             .register(NAME, configuration)
+             .build();
+ 
+         assertThat(module.provideChoice(noConfigurationFile))
+-            .isEqualTo(BlobExportImplChoice.localFile());
++            .isEqualTo(BlobExportImplChoice.LOCAL_FILE);
+     }
+ 
+     @Test
+     void provideMechanismShouldProvideFileExportWhenPassingLocalFileChoice() {
+-        assertThat(module.provideMechanism(BlobExportImplChoice.localFile(), LOCAL_FILE_EXPORT_PROVIDER))
++        assertThat(module.provideMechanism(BlobExportImplChoice.LOCAL_FILE, LOCAL_FILE_EXPORT_PROVIDER))
+             .isEqualTo(LOCAL_FILE_EXPORT);
+     }
+ }

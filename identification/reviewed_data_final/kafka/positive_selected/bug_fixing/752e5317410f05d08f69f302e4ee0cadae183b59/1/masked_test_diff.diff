@@ -1,0 +1,87 @@
+diff --git a/streams/src/test/java/org/apache/kafka/streams/processor/internals/StreamTaskTest.java b/streams/src/test/java/org/apache/kafka/streams/processor/internals/StreamTaskTest.java
+index 0000000..1111111 100644
+--- a/streams/src/test/java/org/apache/kafka/streams/processor/internals/StreamTaskTest.java
++++ b/streams/src/test/java/org/apache/kafka/streams/processor/internals/StreamTaskTest.java
+     public void cleanup() throws IOException {
+         try {
+             if (task != null) {
+-                task.close(true);
++                task.close(true, false);
+             }
+         } finally {
+             Utils.delete(baseDir);
+@@ -453,7 +453,7 @@
+                                                                  Collections.<String, String>emptyMap(),
+                                                                  Collections.<StateStore>emptyList());
+ 
+-        task.close(true);
++        task.close(true, false);
+ 
+         task = new StreamTask(taskId00, applicationId, partitions, topology, consumer, changelogReader, config,
+             streamsMetrics, stateDirectory, null, time, producer);
+@@ -740,11 +740,11 @@
+ 
+     @Test
+     public void shouldThrowExceptionIfAnyExceptionsRaisedDuringCloseButStillCloseAllProcessorNodesTopology() throws Exception {
+-        task.close(true);
++        task.close(true, false);
+         task = createTaskThatThrowsExceptionOnClose();
+         task.initialize();
+         try {
+-            task.close(true);
++            task.close(true, false);
+             fail("should have thrown runtime exception");
+         } catch (final RuntimeException e) {
+             task = null;
+@@ -879,12 +879,23 @@
+     
+ 
+     @Test
++    public void shouldNotAbortTransactionOnZombieClosedIfEosEnabled() throws Exception {
++        final MockProducer producer = new MockProducer();
++        task = new StreamTask(taskId00, applicationId, partitions, topology, consumer, changelogReader,
++            eosConfig, streamsMetrics, stateDirectory, null, time, producer);
++
++        task.close(false, true);
++        task = null;
++        assertFalse(producer.transactionAborted());
++    }
++
++    @Test
+     public void shouldNotAbortTransactionOnDirtyClosedIfEosDisabled() throws Exception {
+         final MockProducer producer = new MockProducer();
+         task = new StreamTask(taskId00, applicationId, partitions, topology, consumer, changelogReader,
+             config, streamsMetrics, stateDirectory, null, time, producer);
+ 
+-        task.close(false);
++        task.close(false, false);
+         assertFalse(producer.transactionAborted());
+     }
+ 
+@@ -896,7 +907,7 @@
+         task = new StreamTask(taskId00, applicationId, partitions, topology, consumer,
+             changelogReader, eosConfig, streamsMetrics, stateDirectory, null, time, producer);
+ 
+-        task.close(true);
++        task.close(true, false);
+         task = null;
+         assertTrue(producer.closed());
+     }
+@@ -980,7 +991,7 @@
+         };
+ 
+         try {
+-            streamTask.close(true);
++            streamTask.close(true, false);
+             fail("should have thrown an exception");
+         } catch (Exception e) {
+             // all good
+@@ -992,7 +1003,7 @@
+     public void shouldNotCloseTopologyProcessorNodesIfNotInitialized() {
+         final StreamTask task = createTaskThatThrowsExceptionOnClose();
+         try {
+-            task.close(true);
++            task.close(true, false);
+         } catch (Exception e) {
+             fail("should have not closed unitialized topology");
+         }

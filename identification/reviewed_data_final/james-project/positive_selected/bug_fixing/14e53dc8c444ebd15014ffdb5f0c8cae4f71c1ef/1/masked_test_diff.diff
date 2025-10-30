@@ -1,0 +1,100 @@
+diff --git a/server/protocols/jmap/src/test/java/org/apache/james/jmap/model/KeywordsTest.java b/server/protocols/jmap/src/test/java/org/apache/james/jmap/model/KeywordsTest.java
+index 0000000..1111111 100644
+--- a/server/protocols/jmap/src/test/java/org/apache/james/jmap/model/KeywordsTest.java
++++ b/server/protocols/jmap/src/test/java/org/apache/james/jmap/model/KeywordsTest.java
+ import static org.assertj.core.api.Assertions.assertThat;
+ 
+ import java.util.Map;
+-import java.util.Optional;
+ 
+ import javax.mail.Flags;
+ import javax.mail.Flags.Flag;
+@@ -80,7 +79,7 @@
+     @Test
+     public void asFlagsShouldBuildFlagsFromKeywords() throws Exception {
+         assertThat(Keywords.factory()
+-                .fromSet(ImmutableSet.of(Keyword.ANSWERED), Optional.empty())
++                .fromSet(ImmutableSet.of(Keyword.ANSWERED))
+                 .asFlags())
+             .isEqualTo(new Flags(Flags.Flag.ANSWERED));
+     }
+@@ -96,7 +95,7 @@
+             .build();
+ 
+         assertThat(Keywords.factory()
+-                .fromSet(ImmutableSet.of(Keyword.ANSWERED), Optional.empty())
++                .fromSet(ImmutableSet.of(Keyword.ANSWERED))
+                 .asFlagsWithRecentAndDeletedFrom(originFlags))
+             .isEqualTo(expectedFlags);
+     }
+@@ -112,7 +111,7 @@
+             .build();
+ 
+         assertThat(Keywords.factory()
+-                .fromSet(ImmutableSet.of(Keyword.ANSWERED), Optional.empty())
++                .fromSet(ImmutableSet.of(Keyword.ANSWERED))
+                 .asFlagsWithRecentAndDeletedFrom(originFlags))
+             .isEqualTo(expectedFlags);
+     }
+@@ -120,7 +119,7 @@
+     @Test
+     public void asMapShouldReturnEmptyWhenEmptyMapOfStringAndBoolean() throws Exception {
+         assertThat(Keywords.factory()
+-                .fromSet(ImmutableSet.of(), Optional.empty())
++                .fromSet(ImmutableSet.of())
+                 .asMap())
+             .isEmpty();;
+     }
+@@ -129,7 +128,7 @@
+     public void asMapShouldReturnMapOfStringAndBoolean() throws Exception {
+         Map<String, Boolean> expectedMap = ImmutableMap.of("$Answered", Keyword.FLAG_VALUE);
+         assertThat(Keywords.factory()
+-                .fromSet(ImmutableSet.of(Keyword.ANSWERED), Optional.empty())
++                .fromSet(ImmutableSet.of(Keyword.ANSWERED))
+                 .asMap())
+             .isEqualTo(expectedMap);
+     }
+@@ -140,14 +139,14 @@
+ 
+         Keywords.factory()
+             .throwOnImapNonExposedKeywords()
+-            .fromSet(ImmutableSet.of(Keyword.DRAFT, Keyword.DELETED), Optional.empty());
++            .fromSet(ImmutableSet.of(Keyword.DRAFT, Keyword.DELETED));
+     }
+ 
+     @Test
+     public void throwWhenUnsupportedKeywordShouldNotThrowWhenHaveDraft() throws Exception {
+         Keywords keywords = Keywords.factory()
+             .throwOnImapNonExposedKeywords()
+-            .fromSet(ImmutableSet.of(Keyword.ANSWERED, Keyword.DRAFT), Optional.empty());
++            .fromSet(ImmutableSet.of(Keyword.ANSWERED, Keyword.DRAFT));
+ 
+         assertThat(keywords.getKeywords())
+             .containsOnly(Keyword.ANSWERED, Keyword.DRAFT);
+@@ -157,7 +156,7 @@
+     public void filterUnsupportedShouldFilter() throws Exception {
+         Keywords keywords = Keywords.factory()
+             .filterImapNonExposedKeywords()
+-            .fromSet(ImmutableSet.of(Keyword.ANSWERED, Keyword.DELETED, Keyword.RECENT, Keyword.DRAFT), Optional.empty());
++            .fromSet(ImmutableSet.of(Keyword.ANSWERED, Keyword.DELETED, Keyword.RECENT, Keyword.DRAFT));
+ 
+         assertThat(keywords.getKeywords())
+             .containsOnly(Keyword.ANSWERED, Keyword.DRAFT);
+@@ -166,7 +165,7 @@
+     @Test
+     public void containsShouldReturnTrueWhenKeywordsContainKeyword() {
+         Keywords keywords = Keywords.factory()
+-            .fromSet(ImmutableSet.of(Keyword.SEEN), Optional.empty());
++            .fromSet(ImmutableSet.of(Keyword.SEEN));
+ 
+         assertThat(keywords.contains(Keyword.SEEN)).isTrue();
+     }
+@@ -174,7 +173,7 @@
+     @Test
+     public void containsShouldReturnFalseWhenKeywordsDoNotContainKeyword() {
+         Keywords keywords = Keywords.factory()
+-            .fromSet(ImmutableSet.of(), Optional.empty());
++            .fromSet(ImmutableSet.of());
+ 
+         assertThat(keywords.contains(Keyword.SEEN)).isFalse();
+     }

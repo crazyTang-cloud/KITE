@@ -1,0 +1,29 @@
+diff --git a/streams/src/test/java/org/apache/kafka/streams/processor/internals/StreamThreadTest.java b/streams/src/test/java/org/apache/kafka/streams/processor/internals/StreamThreadTest.java
+index 0000000..1111111 100644
+--- a/streams/src/test/java/org/apache/kafka/streams/processor/internals/StreamThreadTest.java
++++ b/streams/src/test/java/org/apache/kafka/streams/processor/internals/StreamThreadTest.java
+ 
+             List<TopicPartition> revokedPartitions;
+             List<TopicPartition> assignedPartitions;
+-            Map<Integer, StreamTask> prevTasks;
++            Map<TaskId, StreamTask> prevTasks;
+ 
+             //
+             // Assign t1p1 and t1p2. This should create task1 & task2
+             //
+             revokedPartitions = Collections.emptyList();
+             assignedPartitions = Arrays.asList(t1p1, t1p2);
+-            prevTasks = new HashMap(thread.tasks());
++            prevTasks = new HashMap<>(thread.tasks());
+ 
+             rebalanceListener.onPartitionsRevoked(revokedPartitions);
+             rebalanceListener.onPartitionsAssigned(assignedPartitions);
+@@ -246,7 +246,7 @@
+             //
+             revokedPartitions = assignedPartitions;
+             assignedPartitions = Collections.emptyList();
+-            prevTasks = new HashMap(thread.tasks());
++            prevTasks = new HashMap<>(thread.tasks());
+ 
+             rebalanceListener.onPartitionsRevoked(revokedPartitions);
+             rebalanceListener.onPartitionsAssigned(assignedPartitions);

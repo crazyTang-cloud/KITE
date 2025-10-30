@@ -1,0 +1,84 @@
+diff --git a/biojava3-alignment/src/main/java/org/biojava3/alignment/SimpleGapPenalty.java b/biojava3-alignment/src/main/java/org/biojava3/alignment/SimpleGapPenalty.java
+index b4a7e5c043..fc3e1b746f 100644
+--- a/biojava3-alignment/src/main/java/org/biojava3/alignment/SimpleGapPenalty.java
++++ b/biojava3-alignment/src/main/java/org/biojava3/alignment/SimpleGapPenalty.java
+@@ -39,14 +39,14 @@ public class SimpleGapPenalty implements GapPenalty {
+      * Creates a new set of gap penalties using the defaults.
+      */
+     public SimpleGapPenalty() {
+-        this(Defaults.getOpenPenalty(), Defaults.getExtensionPenalty());
++        this(Default.getOpenPenalty(), Default.getExtensionPenalty());
+     }
+ 
+     /**
+      * Creates a new set of gap penalties.
+      *
+-     * @param gop the default gap open penalty
+-     * @param gep the default gap extension penalty
++     * @param gop the gap open penalty
++     * @param gep the gap extension penalty
+      */
+     public SimpleGapPenalty(short gop, short gep) {
+         this.gop = gop;
+@@ -89,11 +89,11 @@ private void setType() {
+     }
+ 
+     /**
+-     * Stores the default values for the gap penalties
++     * Stores the default values for the gap penalties.
+      */
+-    public static class Defaults {
+-        
+-        private static short gop, gep;
++    public static class Default {
++
++        private static GapPenalty instance = new SimpleGapPenalty((short) 10, (short) 1);
+ 
+         /**
+          * Returns the default gap extension penalty.
+@@ -101,7 +101,7 @@ public static class Defaults {
+          * @return the default gap extension penalty
+          */
+         public static short getExtensionPenalty() {
+-            return Defaults.gep;
++            return instance.getExtensionPenalty();
+         }
+ 
+         /**
+@@ -110,7 +110,17 @@ public static short getExtensionPenalty() {
+          * @return the default gap open penalty
+          */
+         public static short getOpenPenalty() {
+-            return Defaults.gop;
++            return instance.getOpenPenalty();
++        }
++
++        /**
++         * Sets a new default set of gap penalties.
++         *
++         * @param gop the default gap open penalty
++         * @param gep the default gap extension penalty
++         */
++        public static void set(short gop, short gep) {
++            instance = new SimpleGapPenalty(gop, gep);
+         }
+ 
+         /**
+@@ -119,7 +129,7 @@ public static short getOpenPenalty() {
+          * @param gep the default gap extension penalty
+          */
+         public static void setExtensionPenalty(short gep) {
+-            Defaults.gep = gep;
++            instance.setExtensionPenalty(gep);
+         }
+ 
+         /**
+@@ -128,7 +138,7 @@ public static void setExtensionPenalty(short gep) {
+          * @param gop the default gap open penalty
+          */
+         public static void setOpenPenalty(short gop) {
+-            Defaults.gop = gop;
++            instance.setOpenPenalty(gop);
+         }
+ 
+     }

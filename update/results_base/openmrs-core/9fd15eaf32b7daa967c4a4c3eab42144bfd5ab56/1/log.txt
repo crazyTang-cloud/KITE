@@ -1,0 +1,74 @@
+
+============================================================
+Round 0 - outdated test method
+============================================================
+@Test
+	public void discontinueOrder_shouldSetCorrectAttributesOnTheDiscontinueAndDiscontinuedOrders() throws Exception {
+		executeDataSet("org/openmrs/api/include/OrderServiceTest-discontinueReason.xml");
+		
+		Order order = orderService.getOrderByOrderNumber("111");
+		Encounter encounter = encounterService.getEncounter(3);
+		Provider orderer = providerService.getProvider(1);
+		Date discontinueDate = new Date();
+		Concept concept = Context.getConceptService().getConcept(1);
+		
+		Order discontinueOrder = orderService.discontinueOrder(order, concept, discontinueDate, orderer, encounter);
+		
+		Assert.assertEquals(order.getDateStopped(), discontinueDate);
+		Assert.assertNotNull(discontinueOrder);
+		Assert.assertNotNull(discontinueOrder.getId());
+		Assert.assertEquals(discontinueOrder.getStartDate(), discontinueOrder.getAutoExpireDate());
+		Assert.assertEquals(discontinueOrder.getAction(), Action.DISCONTINUE);
+		Assert.assertEquals(discontinueOrder.getOrderReason(), concept);
+		Assert.assertEquals(discontinueOrder.getPreviousOrder(), order);
+	}
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+@Test
+	public void discontinueOrder_shouldSetCorrectAttributesOnTheDiscontinueAndDiscontinuedOrders() throws Exception {
+		executeDataSet("org/openmrs/api/include/OrderServiceTest-discontinueReason.xml");
+		
+		Order order = orderService.getOrderByOrderNumber("111");
+		Encounter encounter = encounterService.getEncounter(3);
+		Provider orderer = providerService.getProvider(1);
+		Date discontinueDate = new Date();
+		Concept concept = Context.getConceptService().getConcept(1);
+		
+		Order discontinueOrder = orderService.discontinueOrder(order, concept, discontinueDate, orderer, encounter);
+		
+		Assert.assertEquals(order.getDateStopped(), discontinueDate);
+		Assert.assertNotNull(discontinueOrder);
+		Assert.assertNotNull(discontinueOrder.getId());
+		Assert.assertEquals(discontinueOrder.getDateActivated(), discontinueOrder.getAutoExpireDate());
+		Assert.assertEquals(discontinueOrder.getAction(), Action.DISCONTINUE);
+		Assert.assertEquals(discontinueOrder.getOrderReason(), concept);
+		Assert.assertEquals(discontinueOrder.getPreviousOrder(), order);
+	}
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+1. Identified main change points:
+   - In the production function, the method `setStartDate` was replaced with `setDateActivated` for the `newOrder` object.
+   - This change impacts the test function where the attribute `getStartDate` is being asserted.
+
+2. Corresponding test update strategy:
+   - Update the assertion in the test function to reflect the change from `getStartDate` to `getDateActivated`.
+   - Ensure the test verifies the correct behavior of the updated production function without altering the overall structure or logic of the test.
+
+3. Specific content description of updates:
+   - The line `Assert.assertEquals(discontinueOrder.getStartDate(), discontinueOrder.getAutoExpireDate());` was updated to `Assert.assertEquals(discontinueOrder.getDateActivated(), discontinueOrder.getAutoExpireDate());` to align with the production function change.
+   - No other parts of the test function were modified as they remain relevant and correctly test other aspects of the production function.
+============================================================
+

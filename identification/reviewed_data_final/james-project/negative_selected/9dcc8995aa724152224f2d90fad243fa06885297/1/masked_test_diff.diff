@@ -1,0 +1,49 @@
+diff --git a/mailet/standard/src/test/java/org/apache/james/transport/matchers/SenderIsRegexTest.java b/mailet/standard/src/test/java/org/apache/james/transport/matchers/SenderIsRegexTest.java
+index 0000000..1111111 100644
+--- a/mailet/standard/src/test/java/org/apache/james/transport/matchers/SenderIsRegexTest.java
++++ b/mailet/standard/src/test/java/org/apache/james/transport/matchers/SenderIsRegexTest.java
+     }
+ 
+     @Test
+-    void shouldNotMatchWhenNullSender() throws Exception {
++    void shouldNotMatchWhenNoSender() throws Exception {
+         matcher.init(FakeMatcherConfig.builder()
+                 .matcherName("SenderIsRegex")
+                 .condition(".*@.*")
+@@ -73,6 +73,36 @@
+             .build();
+ 
+         assertThat(matcher.match(fakeMail)).isNull();
++    }
++
++    @Test
++    void shouldNotMatchWhenNullSender() throws Exception {
++        matcher.init(FakeMatcherConfig.builder()
++                .matcherName("SenderIsRegex")
++                .condition(".*@.*")
++                .build());
++
++        FakeMail fakeMail = FakeMail.builder()
++            .recipient(recipient)
++            .sender(MailAddress.nullSender())
++            .build();
++
++        assertThat(matcher.match(fakeMail)).isNull();
++    }
++
++    @Test
++    void shouldMatchNullSenderWhenConfigured() throws Exception {
++        matcher.init(FakeMatcherConfig.builder()
++                .matcherName("SenderIsRegex")
++                .condition("<>")
++                .build());
++
++        FakeMail fakeMail = FakeMail.builder()
++            .recipient(recipient)
++            .sender(MailAddress.nullSender())
++            .build();
++
++        assertThat(matcher.match(fakeMail)).containsExactly(recipient);
+     }
+ 
+     @Test

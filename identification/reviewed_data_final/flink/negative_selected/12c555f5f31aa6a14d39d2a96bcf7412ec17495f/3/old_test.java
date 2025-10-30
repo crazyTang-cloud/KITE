@@ -1,0 +1,5 @@
+	public void testArrayToString() {
+		double[] array = {1.0};
+		String controlString = StringUtils.arrayToString(array );
+		assertEquals("[1.0]", controlString);
+	}

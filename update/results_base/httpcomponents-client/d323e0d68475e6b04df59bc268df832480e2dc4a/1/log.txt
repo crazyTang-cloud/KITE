@@ -22,13 +22,13 @@ Round 0 - outdated test method
 Round 1 - updated test method
 ============================================================
 public void testConstructWarnValueWithAscTimeWarnDate() throws Exception {
-        final WarningValue impl = new WarningValue("110 fred \"stale\" \"Sun Nov  6 08:49:37 1994\"");
-        Assertions.assertEquals(110, impl.getWarnCode());
-        Assertions.assertEquals("fred", impl.getWarnAgent());
-        Assertions.assertEquals("\"stale\"", impl.getWarnText());
-        final Instant target = DateUtils.parseStandardDate("Sun Nov  6 08:49:37 1994");
-        Assertions.assertEquals(target, impl.getWarnDate());
-    }
+    final WarningValue impl = new WarningValue("110 fred \"stale\" \"Sun Nov  6 08:49:37 1994\"");
+    Assertions.assertEquals(110, impl.getWarnCode());
+    Assertions.assertEquals("fred", impl.getWarnAgent());
+    Assertions.assertEquals("\"stale\"", impl.getWarnText());
+    final Instant target = DateUtils.parseStandardDate("Sun Nov  6 08:49:37 1994");
+    Assertions.assertEquals(target, impl.getWarnDate());
+}
 ============================================================
 
 
@@ -36,13 +36,12 @@ public void testConstructWarnValueWithAscTimeWarnDate() throws Exception {
 Round 1 - explanation of update
 ============================================================
 1. Identified main change points:
-   - The return type of the `getWarnDate` method in the production code has changed from `Date` to `Instant`.
+   - The return type of the `getWarnDate` method in the production code was changed from `Date` to `Instant`.
 
 2. Corresponding test update strategy:
-   - Since the production function now returns an `Instant` directly, the test function should compare the `Instant` returned by `getWarnDate` directly with the expected `Instant` value.
+   - Since the return type of `getWarnDate` is now `Instant`, the test should directly compare the `Instant` objects without converting the result of `getWarnDate` to `Instant` using `DateUtils.toInstant`.
 
 3. Specific content description of updates:
-   - Removed the conversion of `impl.getWarnDate()` using `DateUtils.toInstant()` because `impl.getWarnDate()` now directly returns an `Instant`.
-   - Updated the assertion to compare the `Instant` returned by `impl.getWarnDate()` directly with the `target` `Instant`.
+   - Removed the conversion of `impl.getWarnDate()` to `Instant` using `DateUtils.toInstant` in the assertion. The test now directly compares the `Instant` returned by `impl.getWarnDate()` with the `target` `Instant`.
 ============================================================
 

@@ -1,0 +1,8 @@
+    public void should_deal_with_junit_assertion_error() {
+        ArgumentsAreDifferent toBeThrown = new ArgumentsAreDifferent("message", "wanted", "actual");
+        exception.expect(is(toBeThrown));
+        exception.expectMessage("message");
+
+        doThrow(toBeThrown).when(delegate).verify(null);
+        impl.verify(null);
+    }

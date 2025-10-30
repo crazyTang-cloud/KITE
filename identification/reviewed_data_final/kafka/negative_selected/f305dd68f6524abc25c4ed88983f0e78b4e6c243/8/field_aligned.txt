@@ -1,0 +1,19 @@
+    private final String applicationId = "applicationId";
+    private final StoreChangelogReader changelogReader = new StoreChangelogReader(restoreStateConsumer, stateRestoreListener);
+    private final MockConsumer<byte[], byte[]> consumer = new MockConsumer<>(OffsetResetStrategy.EARLIEST);
+    private StreamsConfig eosConfig;
+    private final TopicPartition partition1 = new TopicPartition(topic1[0], 1);
+    private final Set<TopicPartition> partitions = Utils.mkSet(partition1, partition2);
+    private final MockProducer<byte[], byte[]> producer = new MockProducer<>(false, bytesSerializer, bytesSerializer);
+    private final byte[] recordKey = intSerializer.serialize(null, 1);
+    private final byte[] recordValue = intSerializer.serialize(null, 10);
+    private StateDirectory stateDirectory;
+    private final StreamsMetrics streamsMetrics = new MockStreamsMetrics(metrics);
+    private StreamTask task;
+    private final TaskId taskId00 = new TaskId(0, 0);
+    private final MockTime time = new MockTime();
+    private final ProcessorTopology topology = new ProcessorTopology(
+            Arrays.<ProcessorNode>asList(source1, source2, processorStreamTime, processorSystemTime),
+            new HashMap<String, SourceNode>() {
+                {
+                    put(topic1[0], source1);

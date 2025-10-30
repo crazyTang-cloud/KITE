@@ -1,0 +1,17 @@
+diff --git a/clients/src/test/java/org/apache/kafka/common/security/ssl/SslFactoryTest.java b/clients/src/test/java/org/apache/kafka/common/security/ssl/SslFactoryTest.java
+index 0000000..1111111 100644
+--- a/clients/src/test/java/org/apache/kafka/common/security/ssl/SslFactoryTest.java
++++ b/clients/src/test/java/org/apache/kafka/common/security/ssl/SslFactoryTest.java
+         assertNotSame("SSL context not recreated", sslContext, sslFactory.sslContext());
+         sslContext = sslFactory.sslContext();
+ 
++        // Verify that context is recreated after validation on reconfigure() if config is not changed, but keystore file was modified
++        keyStoreFile.setLastModified(System.currentTimeMillis() + 15000);
++        sslFactory.validateReconfiguration(sslConfig);
++        sslFactory.reconfigure(sslConfig);
++        assertNotSame("SSL context not recreated", sslContext, sslFactory.sslContext());
++        sslContext = sslFactory.sslContext();
++
+         // Verify that the context is not recreated if modification time cannot be determined
+         keyStoreFile.setLastModified(System.currentTimeMillis() + 20000);
+         Files.delete(keyStoreFile.toPath());

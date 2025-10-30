@@ -51,7 +51,7 @@ public void calculateOnlyWithLossTrades() {
 
     AnalysisCriterion buyAndHold = new VersusBuyAndHoldCriterion(new TotalProfitCriterion());
     Num expectedValue = numFunction.apply(0.95).multipliedBy(numFunction.apply(0.7)).dividedBy(numFunction.apply(0.7));
-    assertTrue(expectedValue.isEqual(buyAndHold.calculate(series, tradingRecord)));
+    assertNumEquals(expectedValue, buyAndHold.calculate(series, tradingRecord));
 }
 ============================================================
 
@@ -61,22 +61,22 @@ Round 1 - explanation of update
 ============================================================
 1. Main change point identification based on diff analysis:
    - The return type of the `calculate` method in the production code changed from `double` to `Num`.
-   - The division operation in the production code was replaced with the `dividedBy` method of the `Num` class.
+   - The division operation in the production code was updated to use the `dividedBy` method of the `Num` class.
 
 2. Problem localization and solutions based on error messages:
-   - The error message indicates a mismatch in the `assertEquals` method due to the change in return type from `double` to `Num`.
-   - The solution involves using the `isEqual` method of the `Num` class to compare the expected and actual values.
+   - The error message indicated a mismatch in the `assertEquals` method, as it was expecting a `double` but received a `Num`.
+   - The solution involved using the `assertNumEquals` method, which is designed to handle `Num` objects.
 
 3. Precise repair strategies based on key code lines:
-   - The expected value calculation was updated to use `Num` operations (`multipliedBy` and `dividedBy`) to match the production code changes.
-   - The assertion was changed from `assertEquals` to `assertTrue` with the `isEqual` method to handle `Num` comparisons.
+   - The expected value calculation was updated to use `Num` operations (`multipliedBy` and `dividedBy`) to match the production code's logic.
+   - The `assertNumEquals` method was used to compare the expected and actual `Num` values.
 
 4. Specific content description of updates and verification points:
-   - The expected value is now calculated using `Num` operations to ensure compatibility with the updated production code.
-   - The assertion checks if the calculated value from the production code is equal to the expected value using `Num.isEqual`.
+   - The expected value is now calculated using `Num` operations to ensure compatibility with the `Num` return type.
+   - The `assertNumEquals` method is used to verify that the calculated value from the production code matches the expected value.
 
-5. Real basis for each code change:
-   - The changes are based on the production code diff, which shows the return type and operation changes.
-   - The error message directly points to the need for handling `Num` type comparisons, leading to the use of `isEqual`.
+5. Real basis for each code change (to suppress hallucinations):
+   - The changes are based on the diff provided, which showed the method signature and internal logic changes in the production code.
+   - The error message guided the switch from `assertEquals` to `assertNumEquals` to handle `Num` objects correctly.
 ============================================================
 

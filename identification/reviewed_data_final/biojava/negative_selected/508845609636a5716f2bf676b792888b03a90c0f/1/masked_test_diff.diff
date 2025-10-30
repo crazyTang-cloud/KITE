@@ -1,0 +1,37 @@
+diff --git a/biojava-core/src/test/java/org/biojava/nbio/core/sequence/GeneSequenceTest.java b/biojava-core/src/test/java/org/biojava/nbio/core/sequence/GeneSequenceTest.java
+index 0000000..1111111 100644
+--- a/biojava-core/src/test/java/org/biojava/nbio/core/sequence/GeneSequenceTest.java
++++ b/biojava-core/src/test/java/org/biojava/nbio/core/sequence/GeneSequenceTest.java
+ import org.junit.jupiter.api.Nested;
+ import org.junit.jupiter.api.Test;
+ 
++import java.util.ArrayList;
+ import java.util.List;
+ 
+ import static org.junit.jupiter.api.Assertions.*;
+@@ -110,12 +111,23 @@
+     }
+ 
+    @Test
+-    void returnedCollectionsAreMutable() throws Exception {
++    void returnedExonCollectionsAreNotMutable() throws Exception {
+        geneSequence = new GeneSequence(chromosomeSequence, new AccessionID("geneId"), 5,150, Strand.POSITIVE);
+        geneSequence.addExon(new AccessionID("a"), 20, 50);
+        List<ExonSequence> exons  =  geneSequence.getExonSequences();
+        // this breaks encapsulation of the collections
+        exons.remove(0);
+-       assertEquals(0, geneSequence.getExonSequences().size());
++       assertEquals(1, geneSequence.getExonSequences().size());
+    }
++    @Test
++    void returnedIntronCollectionsAreNotMutable() throws Exception {
++        geneSequence = SequenceTestUtils.anyGeneSequence();
++        geneSequence.addExon(new AccessionID("a"), 20, 50);
++        geneSequence.addExon(new AccessionID("b"), 80, 100);
++        geneSequence.addIntronsUsingExons();
++        ArrayList<IntronSequence> introns  =  geneSequence.getIntronSequences();
++        assertEquals(1, introns.size());
++        introns.remove(0);
++        assertEquals(1, geneSequence.getIntronSequences().size());
++    }
+ }

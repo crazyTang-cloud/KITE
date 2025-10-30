@@ -1,0 +1,6 @@
+    public void shouldReturnEmptyListIfNoStoresFoundWithName() {
+        mockThread(true);
+        assertEquals(
+            Collections.emptyList(),
+            provider.stores("not-a-store", QueryableStoreTypes.keyValueStore(), false));
+    }

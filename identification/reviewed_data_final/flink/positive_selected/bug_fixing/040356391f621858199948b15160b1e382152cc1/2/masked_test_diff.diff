@@ -1,0 +1,47 @@
+diff --git a/flink-runtime/src/test/java/org/apache/flink/runtime/checkpoint/CompletedCheckpointTest.java b/flink-runtime/src/test/java/org/apache/flink/runtime/checkpoint/CompletedCheckpointTest.java
+index 0000000..1111111 100644
+--- a/flink-runtime/src/test/java/org/apache/flink/runtime/checkpoint/CompletedCheckpointTest.java
++++ b/flink-runtime/src/test/java/org/apache/flink/runtime/checkpoint/CompletedCheckpointTest.java
+ 				null);
+ 
+ 		SharedStateRegistry sharedStateRegistry = new SharedStateRegistry();
+-		checkpoint.registerSharedStates(sharedStateRegistry);
++		checkpoint.registerSharedStatesAfterRestored(sharedStateRegistry);
+ 		verify(state, times(1)).registerSharedStates(sharedStateRegistry);
+ 
+ 		// Subsume
+-		checkpoint.discardOnSubsume(sharedStateRegistry);
++		checkpoint.discardOnSubsume();
+ 
+ 		verify(state, times(1)).discardState();
+ 	}
+@@ -112,9 +112,9 @@
+ 					externalPath);
+ 
+ 			SharedStateRegistry sharedStateRegistry = new SharedStateRegistry();
+-			checkpoint.registerSharedStates(sharedStateRegistry);
++			checkpoint.registerSharedStatesAfterRestored(sharedStateRegistry);
+ 
+-			checkpoint.discardOnShutdown(status, sharedStateRegistry);
++			checkpoint.discardOnShutdown(status);
+ 			verify(state, times(0)).discardState();
+ 			assertEquals(true, file.exists());
+ 
+@@ -128,7 +128,7 @@
+ 					null,
+ 					null);
+ 
+-			checkpoint.discardOnShutdown(status, sharedStateRegistry);
++			checkpoint.discardOnShutdown(status);
+ 			verify(state, times(1)).discardState();
+ 		}
+ 	}
+@@ -156,7 +156,7 @@
+ 		CompletedCheckpointStats.DiscardCallback callback = mock(CompletedCheckpointStats.DiscardCallback.class);
+ 		completed.setDiscardCallback(callback);
+ 
+-		completed.discardOnShutdown(JobStatus.FINISHED, new SharedStateRegistry());
++		completed.discardOnShutdown(JobStatus.FINISHED);
+ 		verify(callback, times(1)).notifyDiscardedCheckpoint();
+ 	}
+ 

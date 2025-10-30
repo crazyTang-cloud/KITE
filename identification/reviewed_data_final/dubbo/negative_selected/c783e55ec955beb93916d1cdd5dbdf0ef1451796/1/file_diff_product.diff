@@ -1,0 +1,46 @@
+diff --git a/dubbo-rpc/dubbo-rpc-api/src/main/java/org/apache/dubbo/rpc/support/RpcUtils.java b/dubbo-rpc/dubbo-rpc-api/src/main/java/org/apache/dubbo/rpc/support/RpcUtils.java
+index 7d4a1ab3cd98..c65562b14b62 100644
+--- a/dubbo-rpc/dubbo-rpc-api/src/main/java/org/apache/dubbo/rpc/support/RpcUtils.java
++++ b/dubbo-rpc/dubbo-rpc-api/src/main/java/org/apache/dubbo/rpc/support/RpcUtils.java
+@@ -28,14 +28,11 @@
+ 
+ import java.lang.reflect.Method;
+ import java.lang.reflect.Type;
+-import java.util.HashMap;
+-import java.util.Map;
+ import java.util.concurrent.CompletableFuture;
+ import java.util.concurrent.atomic.AtomicLong;
+ 
+ import static org.apache.dubbo.common.constants.CommonConstants.$INVOKE;
+ import static org.apache.dubbo.common.constants.CommonConstants.$INVOKE_ASYNC;
+-import static org.apache.dubbo.common.constants.CommonConstants.DUBBO_INVOCATION_PREFIX;
+ import static org.apache.dubbo.rpc.Constants.$ECHO;
+ import static org.apache.dubbo.rpc.Constants.ASYNC_KEY;
+ import static org.apache.dubbo.rpc.Constants.AUTO_ATTACH_INVOCATIONID_KEY;
+@@ -86,7 +83,7 @@ public static Type[] getReturnTypes(Invocation invocation) {
+     }
+ 
+     public static Long getInvocationId(Invocation inv) {
+-        String id = (String)inv.getAttachment(ID_KEY);
++        String id = inv.getAttachment(ID_KEY);
+         return id == null ? null : new Long(id);
+     }
+ 
+@@ -204,17 +201,6 @@ public static boolean isOneway(URL url, Invocation inv) {
+         return isOneway;
+     }
+ 
+-    public static Map<String, Object> sieveUnnecessaryAttachments(Invocation invocation) {
+-        Map<String, Object> attachments = invocation.getAttachments();
+-        Map<String, Object> attachmentsToPass = new HashMap<>(attachments.size());
+-        for (Map.Entry<String, Object> entry : attachments.entrySet()) {
+-            if (!entry.getKey().startsWith(DUBBO_INVOCATION_PREFIX)) {
+-                attachmentsToPass.put(entry.getKey(), entry.getValue());
+-            }
+-        }
+-        return attachmentsToPass;
+-    }
+-
+     private static Method getMethodByService(Invocation invocation, String service) throws NoSuchMethodException {
+         Class<?> invokerInterface = invocation.getInvoker().getInterface();
+         Class<?> cls = invokerInterface != null ? ReflectUtils.forName(invokerInterface.getClassLoader(), service)

@@ -1,0 +1,50 @@
+diff --git a/clients/src/test/java/org/apache/kafka/clients/consumer/internals/ConsumerNetworkClientTest.java b/clients/src/test/java/org/apache/kafka/clients/consumer/internals/ConsumerNetworkClientTest.java
+index 0000000..1111111 100644
+--- a/clients/src/test/java/org/apache/kafka/clients/consumer/internals/ConsumerNetworkClientTest.java
++++ b/clients/src/test/java/org/apache/kafka/clients/consumer/internals/ConsumerNetworkClientTest.java
+ import org.apache.kafka.clients.ClientResponse;
+ import org.apache.kafka.clients.Metadata;
+ import org.apache.kafka.clients.MockClient;
+-import org.apache.kafka.common.errors.WakeupException;
+ import org.apache.kafka.common.Cluster;
+ import org.apache.kafka.common.Node;
++import org.apache.kafka.common.errors.WakeupException;
+ import org.apache.kafka.common.protocol.ApiKeys;
+ import org.apache.kafka.common.protocol.Errors;
+ import org.apache.kafka.common.protocol.types.Struct;
+@@ -76,22 +76,6 @@
+     }
+ 
+     @Test
+-    public void schedule() {
+-        TestDelayedTask task = new TestDelayedTask();
+-        consumerClient.schedule(task, time.milliseconds());
+-        consumerClient.poll(0);
+-        assertEquals(1, task.executions);
+-
+-        consumerClient.schedule(task, time.milliseconds() + 100);
+-        consumerClient.poll(0);
+-        assertEquals(1, task.executions);
+-
+-        time.sleep(100);
+-        consumerClient.poll(0);
+-        assertEquals(2, task.executions);
+-    }
+-
+-    @Test
+     public void wakeup() {
+         RequestFuture<ClientResponse> future = consumerClient.send(node, ApiKeys.METADATA, heartbeatRequest());
+         consumerClient.wakeup();
+@@ -118,12 +102,4 @@
+         return response.toStruct();
+     }
+ 
+-    private static class TestDelayedTask implements DelayedTask {
+-        int executions = 0;
+-        @Override
+-        public void run(long now) {
+-            executions++;
+-        }
+-    }
+-
+ }

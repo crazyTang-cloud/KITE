@@ -1,0 +1,14 @@
+diff --git a/flink-java/src/test/java/org/apache/flink/api/java/utils/ParameterToolTest.java b/flink-java/src/test/java/org/apache/flink/api/java/utils/ParameterToolTest.java
+index 0000000..1111111 100644
+--- a/flink-java/src/test/java/org/apache/flink/api/java/utils/ParameterToolTest.java
++++ b/flink-java/src/test/java/org/apache/flink/api/java/utils/ParameterToolTest.java
+ 			String pathToFile = tmp.newFile().getAbsolutePath();
+ 			parameter.createPropertiesFile(pathToFile);
+ 			Properties defaultProps = new Properties();
+-			defaultProps.load(new FileInputStream(pathToFile));
++			try (FileInputStream fis = new FileInputStream(pathToFile)) {
++				defaultProps.load(fis);
++			}
+ 
+ 			Assert.assertEquals("myDefaultValue", defaultProps.get("output"));
+ 			Assert.assertEquals("-1", defaultProps.get("expectedCount"));

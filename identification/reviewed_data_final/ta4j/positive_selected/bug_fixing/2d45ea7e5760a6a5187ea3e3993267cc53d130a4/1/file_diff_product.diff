@@ -1,0 +1,59 @@
+diff --git a/ta4j/src/main/java/eu/verdelhan/ta4j/TimeSeries.java b/ta4j/src/main/java/eu/verdelhan/ta4j/TimeSeries.java
+index 7d6b086ef..d49a9d6c2 100644
+--- a/ta4j/src/main/java/eu/verdelhan/ta4j/TimeSeries.java
++++ b/ta4j/src/main/java/eu/verdelhan/ta4j/TimeSeries.java
+@@ -398,7 +398,7 @@ public TradingRecord run(Strategy strategy) {
+      * @return the trading record coming from the run
+      */
+     public TradingRecord run(Strategy strategy, OrderType orderType) {
+-        return run(strategy, orderType, Decimal.NaN, false);
++        return run(strategy, orderType, Decimal.NaN);
+ 
+     }
+ 
+@@ -408,17 +408,16 @@ public TradingRecord run(Strategy strategy, OrderType orderType) {
+      * @param strategy the trading strategy
+      * @param orderType the {@link OrderType} used to open the trades
+      * @param amount the amount used to open the trades
+-     * @param withEntryPrice store the entry price in the trade record or not
+      * @return the trading record coming from the run
+      */
+-    public TradingRecord run(Strategy strategy, OrderType orderType, Decimal amount, Boolean withEntryPrice) {
++    public TradingRecord run(Strategy strategy, OrderType orderType, Decimal amount) {
+ 
+         log.trace("Running strategy: {} (starting with {})", strategy, orderType);
+         TradingRecord tradingRecord = new TradingRecord(orderType);
+         for (int i = beginIndex; i <= endIndex; i++) {
+             // For each tick in the sub-series...       
+             if (strategy.shouldOperate(i, tradingRecord)) {
+-                tradingRecord.operate(i, getEntryPrice(i, withEntryPrice), amount);
++                tradingRecord.operate(i, ticks.get(i).getClosePrice(), amount);
+             }
+         }
+ 
+@@ -430,7 +429,7 @@ public TradingRecord run(Strategy strategy, OrderType orderType, Decimal amount,
+                 // --> Trying to close the last trade
+                 
+                 if (strategy.shouldOperate(i, tradingRecord)) {
+-                    tradingRecord.operate(i, getEntryPrice(i, withEntryPrice), amount);
++                    tradingRecord.operate(i, ticks.get(i).getClosePrice(), amount);
+                     break;
+                 }
+             }
+@@ -438,16 +437,6 @@ public TradingRecord run(Strategy strategy, OrderType orderType, Decimal amount,
+         return tradingRecord;
+     }
+ 
+-    /**
+-    * get the entry price if needed
+-    * @param index the tick index
+-    * @param fromTick price from tick or Decimal.Nan
+-    * @return 
+-    */
+-    private Decimal getEntryPrice(int index, Boolean fromTick) {
+-        return(fromTick)? ticks.get(index).getClosePrice():Decimal.NaN;
+-        }
+-
+     /**
+      * Computes the time period of the series.
+      */

@@ -1,0 +1,15 @@
+diff --git a/mailbox/cassandra/src/main/java/org/apache/james/mailbox/cassandra/mail/CassandraMailboxCounterDAO.java b/mailbox/cassandra/src/main/java/org/apache/james/mailbox/cassandra/mail/CassandraMailboxCounterDAO.java
+index 1069bccbf7b..d1c3180be68 100644
+--- a/mailbox/cassandra/src/main/java/org/apache/james/mailbox/cassandra/mail/CassandraMailboxCounterDAO.java
++++ b/mailbox/cassandra/src/main/java/org/apache/james/mailbox/cassandra/mail/CassandraMailboxCounterDAO.java
+@@ -74,9 +74,7 @@ private PreparedStatement updateMailboxStatement(Session session, Assignment ope
+                 .where(eq(CassandraMailboxCountersTable.MAILBOX_ID, bindMarker(CassandraMailboxCountersTable.MAILBOX_ID))));
+     }
+ 
+-    public Mono<MailboxCounters> retrieveMailboxCounters(Mailbox mailbox) throws MailboxException {
+-        CassandraId mailboxId = (CassandraId) mailbox.getMailboxId();
+-
++    public Mono<MailboxCounters> retrieveMailboxCounters(CassandraId mailboxId) {
+         return cassandraAsyncExecutor.executeSingleRow(bindWithMailbox(mailboxId, readStatement))
+             .map(row ->  MailboxCounters.builder()
+                 .count(row.getLong(CassandraMailboxCountersTable.COUNT))

@@ -1,0 +1,107 @@
+diff --git a/flink-runtime/src/test/java/org/apache/flink/runtime/dispatcher/DispatcherTest.java b/flink-runtime/src/test/java/org/apache/flink/runtime/dispatcher/DispatcherTest.java
+index 0000000..1111111 100644
+--- a/flink-runtime/src/test/java/org/apache/flink/runtime/dispatcher/DispatcherTest.java
++++ b/flink-runtime/src/test/java/org/apache/flink/runtime/dispatcher/DispatcherTest.java
+ import org.junit.rules.TestName;
+ import org.mockito.Mockito;
+ 
++import javax.annotation.Nullable;
++
+ import java.util.Collection;
+ import java.util.UUID;
+ import java.util.concurrent.CompletableFuture;
+@@ -329,8 +331,6 @@
+ 	}
+ 
+ 	private static class TestingDispatcher extends Dispatcher {
+-
+-		private final JobID expectedJobId;
+ 
+ 		private final CountDownLatch submitJobLatch = new CountDownLatch(2);
+ 
+@@ -357,19 +357,44 @@
+ 				endpointId,
+ 				configuration,
+ 				highAvailabilityServices,
++				highAvailabilityServices.getSubmittedJobGraphStore(),
+ 				resourceManagerGateway,
+ 				blobServer,
+ 				heartbeatServices,
+ 				metricRegistry,
+ 				archivedExecutionGraphStore,
++				new ExpectedJobIdJobManagerRunnerFactory(expectedJobId),
+ 				fatalErrorHandler,
+ 				null);
+-
++		}
++
++		@Override
++		public CompletableFuture<Acknowledge> submitJob(final JobGraph jobGraph, final Time timeout) {
++			final CompletableFuture<Acknowledge> submitJobFuture = super.submitJob(jobGraph, timeout);
++
++			submitJobFuture.thenAccept(ignored -> submitJobLatch.countDown());
++
++			return submitJobFuture;
++		}
++
++		@Override
++		void recoverJobs() {
++			if (recoverJobsEnabled.get()) {
++				super.recoverJobs();
++			}
++		}
++	}
++
++	private static final class ExpectedJobIdJobManagerRunnerFactory implements Dispatcher.JobManagerRunnerFactory {
++
++		private final JobID expectedJobId;
++
++		private ExpectedJobIdJobManagerRunnerFactory(JobID expectedJobId) {
+ 			this.expectedJobId = expectedJobId;
+ 		}
+ 
+ 		@Override
+-		protected JobManagerRunner createJobManagerRunner(
++		public JobManagerRunner createJobManagerRunner(
+ 				ResourceID resourceId,
+ 				JobGraph jobGraph,
+ 				Configuration configuration,
+@@ -380,10 +405,11 @@
+ 				JobManagerSharedServices jobManagerSharedServices,
+ 				MetricRegistry metricRegistry,
+ 				OnCompletionActions onCompleteActions,
+-				FatalErrorHandler fatalErrorHandler) throws Exception {
++				FatalErrorHandler fatalErrorHandler,
++				@Nullable String restAddress) throws Exception {
+ 			assertEquals(expectedJobId, jobGraph.getJobID());
+ 
+-			return new JobManagerRunner(
++			return Dispatcher.DefaultJobManagerRunnerFactory.INSTANCE.createJobManagerRunner(
+ 				resourceId,
+ 				jobGraph,
+ 				configuration,
+@@ -395,23 +421,7 @@
+ 				metricRegistry,
+ 				onCompleteActions,
+ 				fatalErrorHandler,
+-				null);
+-		}
+-
+-		@Override
+-		public CompletableFuture<Acknowledge> submitJob(final JobGraph jobGraph, final Time timeout) {
+-			final CompletableFuture<Acknowledge> submitJobFuture = super.submitJob(jobGraph, timeout);
+-
+-			submitJobFuture.thenAccept(ignored -> submitJobLatch.countDown());
+-
+-			return submitJobFuture;
+-		}
+-
+-		@Override
+-		void recoverJobs() {
+-			if (recoverJobsEnabled.get()) {
+-				super.recoverJobs();
+-			}
++				restAddress);
+ 		}
+ 	}
+ }

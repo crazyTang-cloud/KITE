@@ -1,0 +1,22 @@
+diff --git a/flink-runtime/src/main/java/org/apache/flink/runtime/operators/DataSourceTask.java b/flink-runtime/src/main/java/org/apache/flink/runtime/operators/DataSourceTask.java
+index 01ab533b4def9..dec2673c6d0d5 100644
+--- a/flink-runtime/src/main/java/org/apache/flink/runtime/operators/DataSourceTask.java
++++ b/flink-runtime/src/main/java/org/apache/flink/runtime/operators/DataSourceTask.java
+@@ -107,14 +107,14 @@ public void invoke() throws Exception {
+ 			ExecutionConfig c = (ExecutionConfig) InstantiationUtil.readObjectFromConfig(
+ 					getJobConfiguration(),
+ 					ExecutionConfig.CONFIG_KEY,
+-					this.getClass().getClassLoader());
++					getUserCodeClassLoader());
+ 			if (c != null) {
+ 				executionConfig = c;
+ 			}
+ 		} catch (IOException e) {
+-			throw new RuntimeException("Could not load ExecutionConfig from Job Configuration: " + e);
++			throw new RuntimeException("Could not load ExecutionConfig from Job Configuration: ", e);
+ 		} catch (ClassNotFoundException e) {
+-			throw new RuntimeException("Could not load ExecutionConfig from Job Configuration: " + e);
++			throw new RuntimeException("Could not load ExecutionConfig from Job Configuration: ", e);
+ 		}
+ 
+ 		boolean objectReuseEnabled = executionConfig.isObjectReuseEnabled();

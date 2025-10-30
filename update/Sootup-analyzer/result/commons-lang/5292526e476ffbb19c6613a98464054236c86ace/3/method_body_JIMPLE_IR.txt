@@ -1,0 +1,49 @@
+
+Starting test method dependency analysis...
+Target class: org.apache.commons.lang3.text.StrBuilderTest
+Target method: testToString
+Found target class: org.apache.commons.lang3.text.StrBuilderTest
+Found target method: <org.apache.commons.lang3.text.StrBuilderTest: void testToString()>
+
+=== Analyzing Method Body Structure ===
+Method body contains 7 statements:
+  1. [JIdentityStmt] this := @this: org.apache.commons.lang3.text.StrBuilderTest
+  2. [JAssignStmt] $stack2 = new org.apache.commons.lang3.text.StrBuilder
+    → Assignment statement analysis:
+      Left operand: $stack2 (type: JavaLocal)
+      Right operand: new org.apache.commons.lang3.text.StrBuilder (type: JNewExpr)
+  3. [JInvokeStmt] specialinvoke $stack2.<org.apache.commons.lang3.text.StrBuilder: void <init>(java.lang.String)>("abc")
+    → Method invocation statement analysis:
+      → Calling method: <org.apache.commons.lang3.text.StrBuilder: void <init>(java.lang.String)>
+        Invocation type: JSpecialInvokeExpr
+        Target class: org.apache.commons.lang3.text.StrBuilder
+        Method name: <init>
+        Parameter types: [java.lang.String]
+        Arguments:
+          1. "abc" (type: StringConstant)
+  4. [JAssignStmt] sb = $stack2
+    → Assignment statement analysis:
+      Left operand: sb (type: JavaLocal)
+      Right operand: $stack2 (type: JavaLocal)
+  5. [JAssignStmt] $stack3 = virtualinvoke $stack2.<org.apache.commons.lang3.text.StrBuilder: java.lang.String toString()>()
+    → Assignment statement analysis:
+      Left operand: $stack3 (type: JavaLocal)
+      Right operand: virtualinvoke $stack2.<org.apache.commons.lang3.text.StrBuilder: java.lang.String toString()>() (type: JVirtualInvokeExpr)
+      → Calling method: <org.apache.commons.lang3.text.StrBuilder: java.lang.String toString()>
+        Invocation type: JVirtualInvokeExpr
+        Target class: org.apache.commons.lang3.text.StrBuilder
+        Method name: toString
+        Parameter types: []
+  6. [JInvokeStmt] staticinvoke <org.junit.Assert: void assertEquals(java.lang.Object,java.lang.Object)>("abc", $stack3)
+    → Method invocation statement analysis:
+      → Calling method: <org.junit.Assert: void assertEquals(java.lang.Object,java.lang.Object)>
+        Invocation type: JStaticInvokeExpr
+        Target class: org.junit.Assert
+        Method name: assertEquals
+        Parameter types: [java.lang.Object, java.lang.Object]
+        Arguments:
+          1. "abc" (type: StringConstant)
+          2. $stack3 (type: JavaLocal)
+        ★ This is a test-related method call!
+  7. [JReturnVoidStmt] return
+Dependency analysis completed!

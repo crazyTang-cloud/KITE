@@ -1,0 +1,178 @@
+diff --git a/geode-lucene/src/test/java/org/apache/geode/cache/lucene/internal/LuceneIndexForPartitionedRegionTest.java b/geode-lucene/src/test/java/org/apache/geode/cache/lucene/internal/LuceneIndexForPartitionedRegionTest.java
+index 0000000..1111111 100644
+--- a/geode-lucene/src/test/java/org/apache/geode/cache/lucene/internal/LuceneIndexForPartitionedRegionTest.java
++++ b/geode-lucene/src/test/java/org/apache/geode/cache/lucene/internal/LuceneIndexForPartitionedRegionTest.java
+   
+ 
+   @Test
+-  public void chunkRegionExistsWhenChunkRegionExistsShouldReturnTrue() {
+-    String name = "indexName";
+-    String regionPath = "regionName";
+-    Cache cache = Fakes.cache();
+-    PartitionedRegion region = mock(PartitionedRegion.class);
+-    LuceneIndexForPartitionedRegion index =
+-        new LuceneIndexForPartitionedRegion(name, regionPath, cache);
+-    String chunkRegionName = index.createChunkRegionName();
+-    when(cache.getRegion(chunkRegionName)).thenReturn(region);
+-
+-    assertTrue(index.chunkRegionExists(chunkRegionName));
+-  }
+-
+-  @Test
+-  public void chunkRegionExistsWhenChunkRegionDoesNotExistShouldReturnFalse() {
+-    String name = "indexName";
+-    String regionPath = "regionName";
+-    Cache cache = Fakes.cache();
+-    LuceneIndexForPartitionedRegion index =
+-        new LuceneIndexForPartitionedRegion(name, regionPath, cache);
+-    String chunkRegionName = index.createChunkRegionName();
+-    when(cache.getRegion(chunkRegionName)).thenReturn(null);
+-
+-    assertFalse(index.chunkRegionExists(chunkRegionName));
+-  }
+-
+-  @Test
+   public void createAEQWithPersistenceCallsCreateOnAEQFactory() {
+     String name = "indexName";
+     String regionPath = "regionName";
+@@ -234,27 +207,10 @@
+       final LuceneIndexForPartitionedRegion index) {
+     index.setSearchableFields(new String[] {"field"});
+     LuceneIndexForPartitionedRegion spy = spy(index);
+-    doReturn(null).when(spy).createFileRegion(any(), any(), any(), any());
+-    doReturn(null).when(spy).createChunkRegion(any(), any(), any(), any(), any(), any());
++    doReturn(null).when(spy).createFileRegion(any(), any(), any(), any(), any());
+     doReturn(null).when(spy).createAEQ(eq(region));
+     spy.initialize();
+     return spy;
+-  }
+-
+-  @Test
+-  public void initializeShouldCreatePartitionChunkRegion() {
+-    boolean withPersistence = false;
+-    String name = "indexName";
+-    String regionPath = "regionName";
+-    Cache cache = Fakes.cache();
+-    Region region = initializeScenario(withPersistence, regionPath, cache);
+-
+-    LuceneIndexForPartitionedRegion index =
+-        new LuceneIndexForPartitionedRegion(name, regionPath, cache);
+-    LuceneIndexForPartitionedRegion spy = setupSpy(region, index);
+-
+-    verify(spy).createChunkRegion(eq(RegionShortcut.PARTITION), eq(index.createFileRegionName()),
+-        any(), eq(index.createChunkRegionName()), any(), any());
+   }
+ 
+   @Test
+@@ -270,7 +226,7 @@
+     LuceneIndexForPartitionedRegion spy = setupSpy(region, index);
+ 
+     verify(spy).createFileRegion(eq(RegionShortcut.PARTITION), eq(index.createFileRegionName()),
+-        any(), any());
++        any(), any(), any());
+   }
+ 
+   @Test
+@@ -286,7 +242,7 @@
+         new LuceneIndexForPartitionedRegion(name, regionPath, cache);
+     LuceneIndexForPartitionedRegion indexSpy = spy(index);
+     indexSpy.createFileRegion(RegionShortcut.PARTITION, index.createFileRegionName(),
+-        partitionAttributes, regionAttributes);
++        partitionAttributes, regionAttributes, null);
+     String fileRegionName = index.createFileRegionName();
+     verify(indexSpy).createRegion(fileRegionName, RegionShortcut.PARTITION, regionPath,
+         partitionAttributes, regionAttributes, null);
+@@ -294,28 +250,7 @@
+   }
+ 
+   @Test
+-  public void createChunkRegionWithPartitionShortcutCreatesRegionUsingCreateVMRegion()
+-      throws Exception {
+-    String name = "indexName";
+-    String regionPath = "regionName";
+-    GemFireCacheImpl cache = Fakes.cache();
+-    PartitionAttributes partitionAttributes = initializeAttributes(cache);
+-    RegionAttributes regionAttributes = mock(RegionAttributes.class);
+-    when(regionAttributes.getDataPolicy()).thenReturn(DataPolicy.PARTITION);
+-    LuceneIndexForPartitionedRegion index =
+-        new LuceneIndexForPartitionedRegion(name, regionPath, cache);
+-    LuceneIndexForPartitionedRegion indexSpy = spy(index);
+-    String chunkRegionName = index.createChunkRegionName();
+-    String fileRegionName = index.createFileRegionName();
+-    indexSpy.createChunkRegion(RegionShortcut.PARTITION, fileRegionName, partitionAttributes,
+-        chunkRegionName, regionAttributes, null);
+-    verify(indexSpy).createRegion(chunkRegionName, RegionShortcut.PARTITION, fileRegionName,
+-        partitionAttributes, regionAttributes, null);
+-    verify(cache).createVMRegion(eq(chunkRegionName), any(), any());
+-  }
+-
+-  @Test
+-  public void initializeShouldCreatePartitionPersistentChunkRegion() {
++  public void initializeShouldCreatePartitionPersistentFileRegion() {
+     boolean withPersistence = true;
+     String name = "indexName";
+     String regionPath = "regionName";
+@@ -326,17 +261,16 @@
+         new LuceneIndexForPartitionedRegion(name, regionPath, cache);
+     index.setSearchableFields(new String[] {"field"});
+     LuceneIndexForPartitionedRegion spy = spy(index);
+-    doReturn(null).when(spy).createFileRegion(any(), any(), any(), any());
+-    doReturn(null).when(spy).createChunkRegion(any(), any(), any(), any(), any(), any());
++    doReturn(null).when(spy).createFileRegion(any(), any(), any(), any(), any());
+     doReturn(null).when(spy).createAEQ(any());
+     spy.initialize();
+ 
+-    verify(spy).createChunkRegion(eq(RegionShortcut.PARTITION_PERSISTENT),
+-        eq(index.createFileRegionName()), any(), eq(index.createChunkRegionName()), any(), any());
+-  }
+-
+-  @Test
+-  public void initializeShouldCreatePartitionPersistentFileRegion() {
++    verify(spy).createFileRegion(eq(RegionShortcut.PARTITION_PERSISTENT),
++        eq(index.createFileRegionName()), any(), any(), any());
++  }
++
++  @Test
++  public void initializeWhenCalledMultipleTimesShouldNotCreateMultipleFileRegions() {
+     boolean withPersistence = true;
+     String name = "indexName";
+     String regionPath = "regionName";
+@@ -347,35 +281,13 @@
+         new LuceneIndexForPartitionedRegion(name, regionPath, cache);
+     index.setSearchableFields(new String[] {"field"});
+     LuceneIndexForPartitionedRegion spy = spy(index);
+-    doReturn(null).when(spy).createFileRegion(any(), any(), any(), any());
+-    doReturn(null).when(spy).createChunkRegion(any(), any(), any(), any(), any(), any());
++    doReturn(null).when(spy).createFileRegion(any(), any(), any(), any(), any());
+     doReturn(null).when(spy).createAEQ(any());
+     spy.initialize();
++    spy.initialize();
+ 
+     verify(spy).createFileRegion(eq(RegionShortcut.PARTITION_PERSISTENT),
+-        eq(index.createFileRegionName()), any(), any());
+-  }
+-
+-  @Test
+-  public void initializeWhenCalledMultipleTimesShouldNotCreateMultipleFileRegions() {
+-    boolean withPersistence = true;
+-    String name = "indexName";
+-    String regionPath = "regionName";
+-    Cache cache = Fakes.cache();
+-    initializeScenario(withPersistence, regionPath, cache);
+-
+-    LuceneIndexForPartitionedRegion index =
+-        new LuceneIndexForPartitionedRegion(name, regionPath, cache);
+-    index.setSearchableFields(new String[] {"field"});
+-    LuceneIndexForPartitionedRegion spy = spy(index);
+-    doReturn(null).when(spy).createFileRegion(any(), any(), any(), any());
+-    doReturn(null).when(spy).createChunkRegion(any(), any(), any(), any(), any(), any());
+-    doReturn(null).when(spy).createAEQ(any());
+-    spy.initialize();
+-    spy.initialize();
+-
+-    verify(spy).createFileRegion(eq(RegionShortcut.PARTITION_PERSISTENT),
+-        eq(index.createFileRegionName()), any(), any());
++        eq(index.createFileRegionName()), any(), any(), any());
+   }
+ 
+   @Test

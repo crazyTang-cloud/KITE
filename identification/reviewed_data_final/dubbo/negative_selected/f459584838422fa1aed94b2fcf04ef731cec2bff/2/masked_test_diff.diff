@@ -1,0 +1,27 @@
+diff --git a/dubbo-common/src/test/java/org/apache/dubbo/common/utils/ConfigUtilsTest.java b/dubbo-common/src/test/java/org/apache/dubbo/common/utils/ConfigUtilsTest.java
+index 0000000..1111111 100644
+--- a/dubbo-common/src/test/java/org/apache/dubbo/common/utils/ConfigUtilsTest.java
++++ b/dubbo-common/src/test/java/org/apache/dubbo/common/utils/ConfigUtilsTest.java
+ import org.junit.jupiter.api.Test;
+ 
+ import java.util.Collections;
++import java.util.HashSet;
+ import java.util.List;
+ import java.util.Properties;
++import java.util.Set;
+ 
+ import static java.util.Arrays.asList;
+ import static org.hamcrest.MatcherAssert.assertThat;
+@@ -264,4 +266,12 @@
+ 
+         assertEquals(expected, p);
+     }
++
++    @Test
++    public void testLoadMigrationRule() {
++        Set<ClassLoader> classLoaderSet = new HashSet<>();
++        classLoaderSet.add(ClassUtils.getClassLoader());
++        String rule = ConfigUtils.loadMigrationRule(classLoaderSet, "dubbo-migration.yaml");
++        Assertions.assertNotNull(rule);
++    }
+ }

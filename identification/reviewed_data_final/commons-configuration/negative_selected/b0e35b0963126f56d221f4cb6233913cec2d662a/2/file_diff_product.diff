@@ -1,0 +1,58 @@
+diff --git a/src/main/java/org/apache/commons/configuration/tree/InMemoryNodeModel.java b/src/main/java/org/apache/commons/configuration/tree/InMemoryNodeModel.java
+index 79fe85143b..cfbd95a92c 100644
+--- a/src/main/java/org/apache/commons/configuration/tree/InMemoryNodeModel.java
++++ b/src/main/java/org/apache/commons/configuration/tree/InMemoryNodeModel.java
+@@ -73,7 +73,7 @@ public InMemoryNodeModel(ImmutableNode root)
+      */
+     public ImmutableNode getRootNode()
+     {
+-        return structure.get().getRoot();
++        return getTreeData().getRoot();
+     }
+ 
+     /**
+@@ -109,7 +109,7 @@ public Object getValue(ImmutableNode node)
+      */
+     public ImmutableNode getParent(ImmutableNode node)
+     {
+-        return structure.get().getParent(node);
++        return getTreeData().getParent(node);
+     }
+ 
+     public List<ImmutableNode> getChildren(ImmutableNode node)
+@@ -195,7 +195,7 @@ public void addProperty(String key, Iterable<?> values,
+     {
+         if (valuesNotEmpty(values))
+         {
+-            TreeData currentStructure = structure.get();
++            TreeData currentStructure = getTreeData();
+             ModelTransaction tx = new ModelTransaction(currentStructure);
+             NodeAddData<ImmutableNode> addData =
+                     resolver.resolveAddKey(currentStructure.getRoot(), key,
+@@ -224,7 +224,7 @@ public void addProperty(String key, Iterable<?> values,
+      */
+     public void clearTree(String key, NodeKeyResolver resolver)
+     {
+-        TreeData currentStructure = structure.get();
++        TreeData currentStructure = getTreeData();
+         ModelTransaction tx = new ModelTransaction(currentStructure);
+         for (QueryResult<ImmutableNode> result : resolver.resolveKey(
+                 currentStructure.getRoot(), key, this))
+@@ -268,6 +268,17 @@ public void clear()
+                 .<ImmutableNode, ImmutableNode> emptyMap()));
+     }
+ 
++    /**
++     * Returns the current {@code TreeData} object. This object contains all
++     * information about the current node structure.
++     *
++     * @return the current {@code TreeData} object
++     */
++    TreeData getTreeData()
++    {
++        return structure.get();
++    }
++
+     /**
+      * Updates the mapping from nodes to their parents for the passed in
+      * hierarchy of nodes. This method traverses all children and grand-children

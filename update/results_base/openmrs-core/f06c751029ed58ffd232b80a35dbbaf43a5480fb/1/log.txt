@@ -1,0 +1,59 @@
+
+============================================================
+Round 0 - outdated test method
+============================================================
+@Test
+	@Verifies(value = "should fail if name is a duplicate", method = "validate(Object,Errors)")
+	public void validate_shouldFailIfNameIsADuplicate() throws Exception {
+		OrderType orderType = new OrderType();
+		orderType.setName("Drug order");
+		Errors errors = new BindException(orderType, "orderType");
+		new OrderTypeValidator().validate(orderType, errors);
+		Assert.assertEquals(true, errors.hasFieldErrors("name"));
+	}
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+@Test
+	@Verifies(value = "should fail if name is a duplicate", method = "validate(Object,Errors)")
+	public void validate_shouldFailIfNameIsADuplicate() throws Exception {
+		OrderType orderType = new OrderType();
+		orderType.setName("Drug order");
+		orderType.setJavaClassName("org.openmrs.DrugOrder");
+		Collection<ConceptClass> conceptClasses = new HashSet<ConceptClass>();
+		conceptClasses.add(Context.getConceptService().getConceptClass(1));
+		orderType.setConceptClasses(conceptClasses);
+		Errors errors = new BindException(orderType, "orderType");
+		new OrderTypeValidator().validate(orderType, errors);
+		Assert.assertEquals(true, errors.hasFieldErrors("name"));
+		Assert.assertEquals(true, errors.hasFieldErrors("javaClassName"));
+		Assert.assertEquals(true, errors.hasFieldErrors("conceptClasses[0]"));
+	}
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+1. Identified main change points:
+   - The production function now includes additional checks for duplicate `javaClassName` and `conceptClasses` with specific error messages.
+   - The validation logic skips the current order type being validated when checking for duplicates.
+
+2. Corresponding test update strategy:
+   - The test function needs to be updated to include checks for `javaClassName` and `conceptClasses` to ensure these new validation rules are tested.
+   - Ensure that the test data includes a `javaClassName` and `conceptClasses` to trigger the new validation logic.
+
+3. Specific content description of updates:
+   - Added `setJavaClassName("org.openmrs.DrugOrder")` to the `OrderType` object to test the `javaClassName` validation.
+   - Added a `Collection<ConceptClass>` with a concept class to the `OrderType` object to test the `conceptClasses` validation.
+   - Added assertions to check for field errors on `javaClassName` and `conceptClasses[0]` to verify that the new validation logic is correctly identifying duplicates.
+============================================================
+

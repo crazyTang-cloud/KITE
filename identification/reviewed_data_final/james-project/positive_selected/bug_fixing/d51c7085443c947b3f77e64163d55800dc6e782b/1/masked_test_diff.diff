@@ -1,0 +1,31 @@
+diff --git a/server/data/data-cassandra/src/test/java/org/apache/james/rrt/cassandra/CassandraRecipientRewriteTableDAOTest.java b/server/data/data-cassandra/src/test/java/org/apache/james/rrt/cassandra/CassandraRecipientRewriteTableDAOTest.java
+index 0000000..1111111 100644
+--- a/server/data/data-cassandra/src/test/java/org/apache/james/rrt/cassandra/CassandraRecipientRewriteTableDAOTest.java
++++ b/server/data/data-cassandra/src/test/java/org/apache/james/rrt/cassandra/CassandraRecipientRewriteTableDAOTest.java
+ 
+     @Test
+     void getAllMappingsShouldReturnEmptyByDefault() {
+-        assertThat(dao.getAllMappings().block()).isEmpty();
++        assertThat(dao.getAllMappings().collectList().block()).isEmpty();
+     }
+ 
+     @Test
+@@ -86,7 +86,7 @@
+ 
+         dao.removeMapping(SOURCE, MAPPING).block();
+ 
+-        assertThat(dao.getAllMappings().block()).isEmpty();
++        assertThat(dao.getAllMappings().collectList().block()).isEmpty();
+     }
+ 
+     @Test
+@@ -103,7 +103,7 @@
+         dao.addMapping(SOURCE, MAPPING).block();
+         dao.addMapping(SOURCE, MAPPING_2).block();
+ 
+-        assertThat(dao.getAllMappings().block())
+-            .contains(Pair.of(SOURCE, MappingsImpl.fromMappings(MAPPING, MAPPING_2)));
++        assertThat(dao.getAllMappings().collectList().block())
++            .contains(Pair.of(SOURCE, MAPPING), Pair.of(SOURCE, MAPPING_2));
+     }
+ }

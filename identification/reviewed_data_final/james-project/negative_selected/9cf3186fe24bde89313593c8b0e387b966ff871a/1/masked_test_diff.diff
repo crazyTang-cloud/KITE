@@ -1,0 +1,94 @@
+diff --git a/mailbox/store/src/test/java/org/apache/james/mailbox/store/event/MessageMoveEventTest.java b/mailbox/store/src/test/java/org/apache/james/mailbox/store/event/MessageMoveEventTest.java
+index 0000000..1111111 100644
+--- a/mailbox/store/src/test/java/org/apache/james/mailbox/store/event/MessageMoveEventTest.java
++++ b/mailbox/store/src/test/java/org/apache/james/mailbox/store/event/MessageMoveEventTest.java
+ 
+ import static org.assertj.core.api.Assertions.assertThat;
+ import static org.assertj.core.api.Assertions.assertThatThrownBy;
+-import static org.mockito.Mockito.mock;
+-
+-import java.util.Map;
+ 
+ import org.apache.james.core.User;
+ import org.apache.james.mailbox.MailboxSession;
+ import org.apache.james.mailbox.MailboxSessionUtil;
+-import org.apache.james.mailbox.MessageUid;
+ import org.apache.james.mailbox.model.MessageMoves;
+ import org.apache.james.mailbox.model.TestId;
+-import org.apache.james.mailbox.store.mail.model.MailboxMessage;
++import org.apache.james.mailbox.model.TestMessageId;
+ import org.assertj.core.api.JUnitSoftAssertions;
+ import org.junit.Rule;
+ import org.junit.Test;
+-
+-import com.google.common.collect.ImmutableMap;
+ 
+ public class MessageMoveEventTest {
+ 
+@@ -72,12 +66,11 @@
+             .targetMailboxIds(TestId.of(2))
+             .previousMailboxIds(TestId.of(1))
+             .build();
+-        Map<MessageUid, MailboxMessage> messages = ImmutableMap.of(MessageUid.of(1), mock(MailboxMessage.class));
+ 
+         MessageMoveEvent event = MessageMoveEvent.builder()
+             .session(session)
+             .messageMoves(messageMoves)
+-            .messages(messages)
++            .messageId(TestMessageId.of(35))
+             .build();
+ 
+         assertThat(event.isNoop()).isFalse();
+@@ -91,17 +84,17 @@
+             .targetMailboxIds(TestId.of(2))
+             .previousMailboxIds(TestId.of(1))
+             .build();
+-        Map<MessageUid, MailboxMessage> messages = ImmutableMap.of(MessageUid.of(1), mock(MailboxMessage.class));
+ 
++        TestMessageId messageId = TestMessageId.of(45);
+         MessageMoveEvent event = MessageMoveEvent.builder()
+             .session(session)
+             .messageMoves(messageMoves)
+-            .messages(messages)
++            .messageId(messageId)
+             .build();
+ 
+         softly.assertThat(event.getUser()).isEqualTo(User.fromUsername(username));
+         softly.assertThat(event.getMessageMoves()).isEqualTo(messageMoves);
+-        softly.assertThat(event.getMessages()).isEqualTo(messages);
++        softly.assertThat(event.getMessageIds()).containsExactly(messageId);
+     }
+ 
+     @Test
+@@ -112,7 +105,6 @@
+                     .previousMailboxIds(TestId.of(1))
+                     .targetMailboxIds(TestId.of(2))
+                     .build())
+-            .messages(ImmutableMap.of(MessageUid.of(1), mock(MailboxMessage.class)))
+             .build();
+ 
+         assertThat(event.isMoveTo(TestId.of(123))).isFalse();
+@@ -127,7 +119,6 @@
+                 .previousMailboxIds(TestId.of(1))
+                 .targetMailboxIds(TestId.of(2), mailboxId)
+                 .build())
+-            .messages(ImmutableMap.of(MessageUid.of(1), mock(MailboxMessage.class)))
+             .build();
+ 
+         assertThat(event.isMoveTo(mailboxId)).isTrue();
+@@ -141,7 +132,6 @@
+                     .previousMailboxIds(TestId.of(1))
+                     .targetMailboxIds(TestId.of(2))
+                     .build())
+-            .messages(ImmutableMap.of(MessageUid.of(1), mock(MailboxMessage.class)))
+             .build();
+ 
+         assertThat(event.isMoveFrom(TestId.of(123))).isFalse();
+@@ -156,7 +146,6 @@
+                 .previousMailboxIds(TestId.of(1), mailboxId)
+                 .targetMailboxIds(TestId.of(2))
+                 .build())
+-            .messages(ImmutableMap.of(MessageUid.of(1), mock(MailboxMessage.class)))
+             .build();
+ 
+         assertThat(event.isMoveFrom(mailboxId)).isTrue();

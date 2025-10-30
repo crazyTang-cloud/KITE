@@ -1,0 +1,66 @@
+diff --git a/src/test/java/org/apache/commons/configuration/TestPropertiesConfiguration.java b/src/test/java/org/apache/commons/configuration/TestPropertiesConfiguration.java
+index 0000000..1111111 100644
+--- a/src/test/java/org/apache/commons/configuration/TestPropertiesConfiguration.java
++++ b/src/test/java/org/apache/commons/configuration/TestPropertiesConfiguration.java
+ import java.util.List;
+ import java.util.Set;
+ 
++import org.apache.commons.configuration.SynchronizerTestImpl.Methods;
+ import org.apache.commons.configuration.builder.FileBasedBuilderParametersImpl;
+ import org.apache.commons.configuration.builder.combined.CombinedConfigurationBuilder;
+ import org.apache.commons.configuration.io.FileHandler;
+@@ -994,6 +995,54 @@
+     }
+ 
+     /**
++     * Tests whether read access to the footer comment is synchronized.
++     */
++    @Test
++    public void testGetFooterSynchronized()
++    {
++        SynchronizerTestImpl sync = new SynchronizerTestImpl();
++        conf.setSynchronizer(sync);
++        assertNotNull("No footer comment", conf.getFooter());
++        sync.verify(Methods.BEGIN_READ, Methods.END_READ);
++    }
++
++    /**
++     * Tests whether write access to the footer comment is synchronized.
++     */
++    @Test
++    public void testSetFooterSynchronized()
++    {
++        SynchronizerTestImpl sync = new SynchronizerTestImpl();
++        conf.setSynchronizer(sync);
++        conf.setFooter("new comment");
++        sync.verify(Methods.BEGIN_WRITE, Methods.END_WRITE);
++    }
++
++    /**
++     * Tests whether read access to the header comment is synchronized.
++     */
++    @Test
++    public void testGetHeaderSynchronized()
++    {
++        SynchronizerTestImpl sync = new SynchronizerTestImpl();
++        conf.setSynchronizer(sync);
++        assertNull("Got a header comment", conf.getHeader());
++        sync.verify(Methods.BEGIN_READ, Methods.END_READ);
++    }
++
++    /**
++     * Tests whether write access to the header comment is synchronized.
++     */
++    @Test
++    public void testSetHeaderSynchronized()
++    {
++        SynchronizerTestImpl sync = new SynchronizerTestImpl();
++        conf.setSynchronizer(sync);
++        conf.setHeader("new comment");
++        sync.verify(Methods.BEGIN_WRITE, Methods.END_WRITE);
++    }
++
++    /**
+      * Tests the escaping of quotation marks in a properties value. This test is
+      * related to CONFIGURATION-516.
+      */

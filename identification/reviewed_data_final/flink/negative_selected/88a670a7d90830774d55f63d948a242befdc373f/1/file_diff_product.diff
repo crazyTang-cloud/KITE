@@ -1,0 +1,42 @@
+diff --git a/pact/pact-runtime/src/main/java/eu/stratosphere/pact/runtime/sort/NormalizedKeySorter.java b/pact/pact-runtime/src/main/java/eu/stratosphere/pact/runtime/sort/NormalizedKeySorter.java
+index 53ebfa3f4ff74..1b41d849ae5dd 100644
+--- a/pact/pact-runtime/src/main/java/eu/stratosphere/pact/runtime/sort/NormalizedKeySorter.java
++++ b/pact/pact-runtime/src/main/java/eu/stratosphere/pact/runtime/sort/NormalizedKeySorter.java
+@@ -187,6 +187,11 @@ public boolean isEmpty()
+ 		return this.numRecords == 0;
+ 	}
+ 	
++	/**
++	 * Collects all memory segments from this sorter.
++	 * 
++	 * @return All memory segments from this sorter.
++	 */
+ 	public List<MemorySegment> dispose() {
+ 		this.freeMemory.addAll(this.sortIndex);
+ 		this.freeMemory.addAll(this.recordBuffers);
+@@ -196,6 +201,16 @@ public List<MemorySegment> dispose() {
+ 		
+ 		return this.freeMemory;
+ 	}
++	
++	/**
++	 * Gets the total capacity of this sorter, in bytes.
++	 * 
++	 * @return The sorter's total capacity.
++	 */
++	public long getCapacity()
++	{
++		return ((long) this.totalNumBuffers) * (this.segmentSizeMask + 1);
++	}
+ 
+ 	// -------------------------------------------------------------------------
+ 	// Retrieving and Writing
+@@ -373,7 +388,7 @@ public int compare(int i, int j)
+ 		
+ 		int val = 0;
+ 		for (int pos = 0, posI = segI.translateOffset(segmentOffsetI + OFFSET_LEN), posJ = segJ.translateOffset(segmentOffsetJ + OFFSET_LEN);
+-			pos < this.numKeyBytes & (val = (bI[posI] & 0xff) - (bJ[posJ] & 0xff)) == 0; pos++, posI++, posJ++);
++			pos < this.numKeyBytes && (val = (bI[posI] & 0xff) - (bJ[posJ] & 0xff)) == 0; pos++, posI++, posJ++);
+ 		
+ 		if (val != 0 || this.normalizedKeyFullyDetermines) {
+ 			return val;

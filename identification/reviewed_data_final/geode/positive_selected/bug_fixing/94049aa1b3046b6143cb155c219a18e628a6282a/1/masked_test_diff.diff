@@ -1,0 +1,36 @@
+diff --git a/geode-core/src/test/java/org/apache/geode/internal/cache/backup/PrepareBackupFactoryTest.java b/geode-core/src/test/java/org/apache/geode/internal/cache/backup/PrepareBackupFactoryTest.java
+index 0000000..1111111 100644
+--- a/geode-core/src/test/java/org/apache/geode/internal/cache/backup/PrepareBackupFactoryTest.java
++++ b/geode-core/src/test/java/org/apache/geode/internal/cache/backup/PrepareBackupFactoryTest.java
+ import static org.mockito.Mockito.mock;
+ import static org.mockito.Mockito.when;
+ 
++import java.io.File;
+ import java.util.HashSet;
+ import java.util.Set;
+ 
+@@ -43,6 +44,7 @@
+   private Set<InternalDistributedMember> recipients;
+   private InternalDistributedMember member;
+   private InternalCache cache;
++  private File targetDir;
+ 
+   @Before
+   public void setUp() throws Exception {
+@@ -51,6 +53,7 @@
+     sender = mock(InternalDistributedMember.class);
+     member = mock(InternalDistributedMember.class);
+     cache = mock(InternalCache.class);
++    targetDir = mock(File.class);
+ 
+     recipients = new HashSet<>();
+ 
+@@ -68,7 +71,7 @@
+ 
+   @Test
+   public void createRequestReturnsPrepareBackupRequest() throws Exception {
+-    assertThat(prepareBackupFactory.createRequest(sender, recipients, 1))
++    assertThat(prepareBackupFactory.createRequest(sender, recipients, 1, targetDir, null))
+         .isInstanceOf(PrepareBackupRequest.class);
+   }
+ 

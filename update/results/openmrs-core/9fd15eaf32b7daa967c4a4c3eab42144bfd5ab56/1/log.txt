@@ -1,0 +1,87 @@
+
+============================================================
+Round 0 - outdated test method
+============================================================
+@Test
+	public void discontinueOrder_shouldSetCorrectAttributesOnTheDiscontinueAndDiscontinuedOrders() throws Exception {
+		executeDataSet("org/openmrs/api/include/OrderServiceTest-discontinueReason.xml");
+		
+		Order order = orderService.getOrderByOrderNumber("111");
+		Encounter encounter = encounterService.getEncounter(3);
+		Provider orderer = providerService.getProvider(1);
+		Date discontinueDate = new Date();
+		Concept concept = Context.getConceptService().getConcept(1);
+		
+		Order discontinueOrder = orderService.discontinueOrder(order, concept, discontinueDate, orderer, encounter);
+		
+		Assert.assertEquals(order.getDateStopped(), discontinueDate);
+		Assert.assertNotNull(discontinueOrder);
+		Assert.assertNotNull(discontinueOrder.getId());
+		Assert.assertEquals(discontinueOrder.getStartDate(), discontinueOrder.getAutoExpireDate());
+		Assert.assertEquals(discontinueOrder.getAction(), Action.DISCONTINUE);
+		Assert.assertEquals(discontinueOrder.getOrderReason(), concept);
+		Assert.assertEquals(discontinueOrder.getPreviousOrder(), order);
+	}
+============================================================
+
+
+============================================================
+Round 0 - error message
+============================================================
+D:\identification_update\update\repository\openmrs-core\api\src\test\java\org\openmrs\api\OrderServiceTest.java:612:45
+java: 找不到符号
+  符号:   方法 getStartDate()
+  位置: 类型为org.openmrs.Order的变量 discontinueOrder
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+public void discontinueOrder_shouldSetCorrectAttributesOnTheDiscontinueAndDiscontinuedOrders() throws Exception {
+    executeDataSet("org/openmrs/api/include/OrderServiceTest-discontinueReason.xml");
+    
+    Order order = orderService.getOrderByOrderNumber("111");
+    Encounter encounter = encounterService.getEncounter(3);
+    Provider orderer = providerService.getProvider(1);
+    Date discontinueDate = new Date();
+    Concept concept = Context.getConceptService().getConcept(1);
+    
+    Order discontinueOrder = orderService.discontinueOrder(order, concept, discontinueDate, orderer, encounter);
+    
+    Assert.assertEquals(order.getDateStopped(), discontinueDate);
+    Assert.assertNotNull(discontinueOrder);
+    Assert.assertNotNull(discontinueOrder.getId());
+    Assert.assertEquals(discontinueOrder.getDateActivated(), discontinueOrder.getAutoExpireDate());
+    Assert.assertEquals(discontinueOrder.getAction(), Action.DISCONTINUE);
+    Assert.assertEquals(discontinueOrder.getOrderReason(), concept);
+    Assert.assertEquals(discontinueOrder.getPreviousOrder(), order);
+}
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+1. Main change point identification based on diff analysis:
+   - The production code changed the method `setStartDate` to `setDateActivated` and similarly `getStartDate` to `getDateActivated`. This change affects how the test function accesses the date attributes of the `Order` object.
+
+2. Problem localization and solutions based on error messages:
+   - The error message indicates that the method `getStartDate()` is no longer available in the `Order` class. This is due to the removal of the `startDate` field and its associated methods in favor of `dateActivated`.
+
+3. Precise repair strategies based on key code lines:
+   - The test function was updated to replace `discontinueOrder.getStartDate()` with `discontinueOrder.getDateActivated()` to align with the changes in the production code.
+
+4. Specific content description of updates and verification points:
+   - The assertion `Assert.assertEquals(discontinueOrder.getStartDate(), discontinueOrder.getAutoExpireDate());` was updated to `Assert.assertEquals(discontinueOrder.getDateActivated(), discontinueOrder.getAutoExpireDate());` to ensure the test checks the correct attribute.
+   - This change ensures that the test verifies the new behavior of the `discontinueOrder` method, which now uses `dateActivated` instead of `startDate`.
+
+5. Real basis for each code change:
+   - The changes are based on the diff provided, which shows the transition from `startDate` to `dateActivated` in the `Order` class. The test function was updated to reflect these changes, ensuring compatibility with the updated production code.
+============================================================
+

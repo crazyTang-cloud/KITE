@@ -1,0 +1,396 @@
+
+============================================================
+Round 0 - outdated test method
+============================================================
+@Test
+	public void saveOrder_shouldFailIfAnActiveOrderForTheSameConceptAndCareSettingExists() throws Exception {
+		final Patient patient = patientService.getPatient(2);
+		final Concept cd4Count = conceptService.getConcept(5497);
+		//sanity check that we have an active order for the same concept
+		TestOrder duplicateOrder = (TestOrder) orderService.getOrder(7);
+		assertTrue(duplicateOrder.isActive());
+		assertEquals(cd4Count, duplicateOrder.getConcept());
+		
+		Order order = new TestOrder();
+		order.setPatient(patient);
+		order.setCareSetting(orderService.getCareSetting(2));
+		order.setConcept(cd4Count);
+		order.setEncounter(encounterService.getEncounter(6));
+		order.setOrderer(providerService.getProvider(1));
+		order.setCareSetting(duplicateOrder.getCareSetting());
+		
+		expectedException.expect(APIException.class);
+		expectedException.expectMessage("Order.cannot.have.more.than.one");
+		orderService.saveOrder(order, null);
+	}
+============================================================
+
+
+============================================================
+Round 0 - error message
+============================================================
+java.lang.AssertionError: Expected test to throw (an instance of org.openmrs.api.APIException and exception with message a string containing "Order.cannot.have.more.than.one")
+
+	at org.junit.Assert.fail(Assert.java:88)
+	at org.junit.rules.ExpectedException.failDueToMissingException(ExpectedException.java:184)
+	at org.junit.rules.ExpectedException.access$100(ExpectedException.java:85)
+	at org.junit.rules.ExpectedException$ExpectedExceptionStatement.evaluate(ExpectedException.java:170)
+	at org.junit.rules.RunRules.evaluate(RunRules.java:20)
+	at org.springframework.test.context.junit4.statements.SpringRepeat.evaluate(SpringRepeat.java:73)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:271)
+	at org.springframework.test.context.junit4.SpringJUnit4ClassRunner.runChild(SpringJUnit4ClassRunner.java:217)
+	at org.springframework.test.context.junit4.SpringJUnit4ClassRunner.runChild(SpringJUnit4ClassRunner.java:83)
+	at org.junit.runners.ParentRunner$3.run(ParentRunner.java:238)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:63)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:236)
+	at org.junit.runners.ParentRunner.access$000(ParentRunner.java:53)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:229)
+	at org.springframework.test.context.junit4.statements.RunBeforeTestClassCallbacks.evaluate(RunBeforeTestClassCallbacks.java:61)
+	at org.junit.internal.runners.statements.RunAfters.evaluate(RunAfters.java:27)
+	at org.springframework.test.context.junit4.statements.RunAfterTestClassCallbacks.evaluate(RunAfterTestClassCallbacks.java:68)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:309)
+	at org.springframework.test.context.junit4.SpringJUnit4ClassRunner.run(SpringJUnit4ClassRunner.java:163)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:160)
+	at com.intellij.junit4.JUnit4IdeaTestRunner.startRunnerWithArgs(JUnit4IdeaTestRunner.java:69)
+	at com.intellij.rt.junit.IdeaTestRunner$Repeater$1.execute(IdeaTestRunner.java:38)
+	at com.intellij.rt.execution.junit.TestsRepeater.repeat(TestsRepeater.java:11)
+	at com.intellij.rt.junit.IdeaTestRunner$Repeater.startRunnerWithArgs(IdeaTestRunner.java:35)
+	at com.intellij.rt.junit.JUnitStarter.prepareStreamsAndStart(JUnitStarter.java:232)
+	at com.intellij.rt.junit.JUnitStarter.main(JUnitStarter.java:55)
+
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+public void saveOrder_shouldFailIfAnActiveOrderForTheSameConceptAndCareSettingExists() throws Exception {
+    final Patient patient = patientService.getPatient(2);
+    final Concept cd4Count = conceptService.getConcept(5497);
+    TestOrder duplicateOrder = (TestOrder) orderService.getOrder(7);
+    assertTrue(duplicateOrder.isActive());
+    assertEquals(cd4Count, duplicateOrder.getConcept());
+
+    Order order = new TestOrder();
+    order.setPatient(patient);
+    order.setCareSetting(orderService.getCareSetting(2));
+    order.setConcept(cd4Count);
+    order.setEncounter(encounterService.getEncounter(6));
+    order.setOrderer(providerService.getProvider(1));
+    order.setCareSetting(duplicateOrder.getCareSetting());
+    order.setOrderType(Context.getOrderService().getOrderTypeByUuid(OrderType.DRUG_ORDER_TYPE_UUID));
+
+    expectedException.expect(APIException.class);
+    expectedException.expectMessage("Order.cannot.have.more.than.one");
+    orderService.saveOrder(order, null);
+}
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+1. Main change point identification based on diff analysis:
+   - The production code introduced a new method `areDrugOrdersOfSameOrderableAndOverlappingSchedule` to check for overlapping schedules specifically for drug orders. This method includes a check for the order type to be `DRUG_ORDER_TYPE_UUID`.
+
+2. Problem localization and solutions based on error messages:
+   - The error message indicates that the expected exception was not thrown. This suggests that the test setup did not meet the conditions for triggering the exception in the updated production code.
+
+3. Precise repair strategies based on key code lines:
+   - The test function was updated to ensure the order type is set to `DRUG_ORDER_TYPE_UUID`, which is a necessary condition for the new logic in the production code to trigger the exception.
+
+4. Specific content description of updates and verification points:
+   - Added `order.setOrderType(Context.getOrderService().getOrderTypeByUuid(OrderType.DRUG_ORDER_TYPE_UUID));` to ensure the order type matches the condition checked in the new method `areDrugOrdersOfSameOrderableAndOverlappingSchedule`.
+
+5. Real basis for each code change:
+   - The change is based on the diff analysis showing the new method `areDrugOrdersOfSameOrderableAndOverlappingSchedule` and its requirement for the order type to be `DRUG_ORDER_TYPE_UUID`. This ensures the test setup aligns with the conditions checked in the production code.
+============================================================
+
+
+============================================================
+Round 1 - feedback information
+============================================================
+java.lang.AssertionError: 
+Expected: (an instance of org.openmrs.api.APIException and exception with message a string containing "Order.cannot.have.more.than.one")
+     but: exception with message a string containing "Order.cannot.have.more.than.one" message was "'Order. orderId: null patient: Patient#2 concept: 5497 care setting: CareSetting[hashCode=95217d32,uuid=6f0c9a92-6f24-11e3-af88-005056821db0]' failed to validate with reason: orderType: Order.error.orderTypeClassMismatchesOrderClass"
+Stacktrace was: org.openmrs.api.ValidationException: 'Order. orderId: null patient: Patient#2 concept: 5497 care setting: CareSetting[hashCode=95217d32,uuid=6f0c9a92-6f24-11e3-af88-005056821db0]' failed to validate with reason: orderType: Order.error.orderTypeClassMismatchesOrderClass
+	at org.openmrs.validator.ValidateUtil.validate(ValidateUtil.java:79)
+	at org.openmrs.aop.RequiredDataAdvice.before(RequiredDataAdvice.java:124)
+	at org.springframework.aop.framework.adapter.MethodBeforeAdviceInterceptor.invoke(MethodBeforeAdviceInterceptor.java:51)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+	at org.springframework.aop.framework.adapter.MethodBeforeAdviceInterceptor.invoke(MethodBeforeAdviceInterceptor.java:52)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:207)
+	at com.sun.proxy.$Proxy70.saveOrder(Unknown Source)
+	at org.openmrs.api.OrderServiceTest.saveOrder_shouldFailIfAnActiveOrderForTheSameConceptAndCareSettingExists(OrderServiceTest.java:1579)
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.lang.reflect.Method.invoke(Method.java:498)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:47)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:44)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.internal.runners.statements.RunBefores.evaluate(RunBefores.java:26)
+	at org.springframework.test.context.junit4.statements.RunBeforeTestMethodCallbacks.evaluate(RunBeforeTestMethodCallbacks.java:73)
+	at org.junit.internal.runners.statements.RunAfters.evaluate(RunAfters.java:27)
+	at org.springframework.test.context.junit4.statements.RunAfterTestMethodCallbacks.evaluate(RunAfterTestMethodCallbacks.java:82)
+	at org.junit.rules.ExpectedException$ExpectedExceptionStatement.evaluate(ExpectedException.java:168)
+	at org.junit.rules.RunRules.evaluate(RunRules.java:20)
+	at org.springframework.test.context.junit4.statements.SpringRepeat.evaluate(SpringRepeat.java:73)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:271)
+	at org.springframework.test.context.junit4.SpringJUnit4ClassRunner.runChild(SpringJUnit4ClassRunner.java:217)
+	at org.springframework.test.context.junit4.SpringJUnit4ClassRunner.runChild(SpringJUnit4ClassRunner.java:83)
+	at org.junit.runners.ParentRunner$3.run(ParentRunner.java:238)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:63)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:236)
+	at org.junit.runners.ParentRunner.access$000(ParentRunner.java:53)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:229)
+	at org.springframework.test.context.junit4.statements.RunBeforeTestClassCallbacks.evaluate(RunBeforeTestClassCallbacks.java:61)
+	at org.junit.internal.runners.statements.RunAfters.evaluate(RunAfters.java:27)
+	at org.springframework.test.context.junit4.statements.RunAfterTestClassCallbacks.evaluate(RunAfterTestClassCallbacks.java:68)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:309)
+	at org.springframework.test.context.junit4.SpringJUnit4ClassRunner.run(SpringJUnit4ClassRunner.java:163)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:160)
+	at com.intellij.junit4.JUnit4IdeaTestRunner.startRunnerWithArgs(JUnit4IdeaTestRunner.java:69)
+	at com.intellij.rt.junit.IdeaTestRunner$Repeater$1.execute(IdeaTestRunner.java:38)
+	at com.intellij.rt.execution.junit.TestsRepeater.repeat(TestsRepeater.java:11)
+	at com.intellij.rt.junit.IdeaTestRunner$Repeater.startRunnerWithArgs(IdeaTestRunner.java:35)
+	at com.intellij.rt.junit.JUnitStarter.prepareStreamsAndStart(JUnitStarter.java:232)
+	at com.intellij.rt.junit.JUnitStarter.main(JUnitStarter.java:55)
+
+
+	at org.hamcrest.MatcherAssert.assertThat(MatcherAssert.java:20)
+	at org.junit.Assert.assertThat(Assert.java:865)
+	at org.junit.Assert.assertThat(Assert.java:832)
+	at org.junit.rules.ExpectedException.handleException(ExpectedException.java:198)
+	at org.junit.rules.ExpectedException.access$500(ExpectedException.java:85)
+	at org.junit.rules.ExpectedException$ExpectedExceptionStatement.evaluate(ExpectedException.java:177)
+	at org.junit.rules.RunRules.evaluate(RunRules.java:20)
+	at org.springframework.test.context.junit4.statements.SpringRepeat.evaluate(SpringRepeat.java:73)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:271)
+	at org.springframework.test.context.junit4.SpringJUnit4ClassRunner.runChild(SpringJUnit4ClassRunner.java:217)
+	at org.springframework.test.context.junit4.SpringJUnit4ClassRunner.runChild(SpringJUnit4ClassRunner.java:83)
+	at org.junit.runners.ParentRunner$3.run(ParentRunner.java:238)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:63)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:236)
+	at org.junit.runners.ParentRunner.access$000(ParentRunner.java:53)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:229)
+	at org.springframework.test.context.junit4.statements.RunBeforeTestClassCallbacks.evaluate(RunBeforeTestClassCallbacks.java:61)
+	at org.junit.internal.runners.statements.RunAfters.evaluate(RunAfters.java:27)
+	at org.springframework.test.context.junit4.statements.RunAfterTestClassCallbacks.evaluate(RunAfterTestClassCallbacks.java:68)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:309)
+	at org.springframework.test.context.junit4.SpringJUnit4ClassRunner.run(SpringJUnit4ClassRunner.java:163)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:160)
+	at com.intellij.junit4.JUnit4IdeaTestRunner.startRunnerWithArgs(JUnit4IdeaTestRunner.java:69)
+	at com.intellij.rt.junit.IdeaTestRunner$Repeater$1.execute(IdeaTestRunner.java:38)
+	at com.intellij.rt.execution.junit.TestsRepeater.repeat(TestsRepeater.java:11)
+	at com.intellij.rt.junit.IdeaTestRunner$Repeater.startRunnerWithArgs(IdeaTestRunner.java:35)
+	at com.intellij.rt.junit.JUnitStarter.prepareStreamsAndStart(JUnitStarter.java:232)
+	at com.intellij.rt.junit.JUnitStarter.main(JUnitStarter.java:55)
+============================================================
+
+
+============================================================
+Round 1 - feedback_catagory
+============================================================
+Test Runtime failure
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 2 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 2 - updated test method
+============================================================
+public void saveOrder_shouldFailIfAnActiveOrderForTheSameConceptAndCareSettingExists() throws Exception {
+    final Patient patient = patientService.getPatient(2);
+    final Concept cd4Count = conceptService.getConcept(5497);
+    TestOrder duplicateOrder = (TestOrder) orderService.getOrder(7);
+    assertTrue(duplicateOrder.isActive());
+    assertEquals(cd4Count, duplicateOrder.getConcept());
+
+    Order order = new TestOrder();
+    order.setPatient(patient);
+    order.setCareSetting(orderService.getCareSetting(2));
+    order.setConcept(cd4Count);
+    order.setEncounter(encounterService.getEncounter(6));
+    order.setOrderer(providerService.getProvider(1));
+    order.setCareSetting(duplicateOrder.getCareSetting());
+    order.setOrderType(duplicateOrder.getOrderType());
+
+    expectedException.expect(APIException.class);
+    expectedException.expectMessage("Order.cannot.have.more.than.one");
+    orderService.saveOrder(order, null);
+}
+============================================================
+
+
+============================================================
+Round 2 - explanation of update
+============================================================
+1. Main change point identification based on diff analysis:
+   - The production code now checks for overlapping schedules specifically for drug orders, and the order type must match the class of the order.
+
+2. Problem localization and solutions based on error messages:
+   - The error message indicates a validation failure due to a mismatch between the order type and the order class. This suggests that the order type set in the test did not match the expected type for a `TestOrder`.
+
+3. Precise repair strategies based on key code lines:
+   - The test function was updated to set the order type to match the `duplicateOrder`'s order type, ensuring consistency with the existing active order and avoiding the validation error.
+
+4. Specific content description of updates and verification points:
+   - Changed `order.setOrderType(Context.getOrderService().getOrderTypeByUuid(OrderType.DRUG_ORDER_TYPE_UUID));` to `order.setOrderType(duplicateOrder.getOrderType());` to ensure the order type is consistent with the existing active order.
+
+5. Real basis for each code change:
+   - The change is based on the error message indicating a mismatch between the order type and the order class. By setting the order type to match the `duplicateOrder`, the test setup aligns with the conditions checked in the production code, allowing the expected exception to be thrown.
+============================================================
+
+
+============================================================
+Round 2 - feedback information
+============================================================
+java.lang.AssertionError: Expected test to throw (an instance of org.openmrs.api.APIException and exception with message a string containing "Order.cannot.have.more.than.one")
+
+	at org.junit.Assert.fail(Assert.java:88)
+	at org.junit.rules.ExpectedException.failDueToMissingException(ExpectedException.java:184)
+	at org.junit.rules.ExpectedException.access$100(ExpectedException.java:85)
+	at org.junit.rules.ExpectedException$ExpectedExceptionStatement.evaluate(ExpectedException.java:170)
+	at org.junit.rules.RunRules.evaluate(RunRules.java:20)
+	at org.springframework.test.context.junit4.statements.SpringRepeat.evaluate(SpringRepeat.java:73)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:271)
+	at org.springframework.test.context.junit4.SpringJUnit4ClassRunner.runChild(SpringJUnit4ClassRunner.java:217)
+	at org.springframework.test.context.junit4.SpringJUnit4ClassRunner.runChild(SpringJUnit4ClassRunner.java:83)
+	at org.junit.runners.ParentRunner$3.run(ParentRunner.java:238)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:63)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:236)
+	at org.junit.runners.ParentRunner.access$000(ParentRunner.java:53)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:229)
+	at org.springframework.test.context.junit4.statements.RunBeforeTestClassCallbacks.evaluate(RunBeforeTestClassCallbacks.java:61)
+	at org.junit.internal.runners.statements.RunAfters.evaluate(RunAfters.java:27)
+	at org.springframework.test.context.junit4.statements.RunAfterTestClassCallbacks.evaluate(RunAfterTestClassCallbacks.java:68)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:309)
+	at org.springframework.test.context.junit4.SpringJUnit4ClassRunner.run(SpringJUnit4ClassRunner.java:163)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:160)
+	at com.intellij.junit4.JUnit4IdeaTestRunner.startRunnerWithArgs(JUnit4IdeaTestRunner.java:69)
+	at com.intellij.rt.junit.IdeaTestRunner$Repeater$1.execute(IdeaTestRunner.java:38)
+	at com.intellij.rt.execution.junit.TestsRepeater.repeat(TestsRepeater.java:11)
+	at com.intellij.rt.junit.IdeaTestRunner$Repeater.startRunnerWithArgs(IdeaTestRunner.java:35)
+	at com.intellij.rt.junit.JUnitStarter.prepareStreamsAndStart(JUnitStarter.java:232)
+	at com.intellij.rt.junit.JUnitStarter.main(JUnitStarter.java:55)
+============================================================
+
+
+============================================================
+Round 2 - feedback_catagory
+============================================================
+Test Runtime failure
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 3 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 3 - updated test method
+============================================================
+public void saveOrder_shouldFailIfAnActiveOrderForTheSameConceptAndCareSettingExists() throws Exception {
+    final Patient patient = patientService.getPatient(2);
+    final Concept cd4Count = conceptService.getConcept(5497);
+    TestOrder duplicateOrder = (TestOrder) orderService.getOrder(7);
+    assertTrue(duplicateOrder.isActive());
+    assertEquals(cd4Count, duplicateOrder.getConcept());
+
+    Order order = new TestOrder();
+    order.setPatient(patient);
+    order.setCareSetting(orderService.getCareSetting(2));
+    order.setConcept(cd4Count);
+    order.setEncounter(encounterService.getEncounter(6));
+    order.setOrderer(providerService.getProvider(1));
+    order.setCareSetting(duplicateOrder.getCareSetting());
+    order.setOrderType(Context.getOrderService().getOrderTypeByUuid(OrderType.TEST_ORDER_TYPE_UUID));
+
+    expectedException.expect(APIException.class);
+    expectedException.expectMessage("Order.cannot.have.more.than.one");
+    orderService.saveOrder(order, null);
+}
+============================================================
+
+
+============================================================
+Round 3 - explanation of update
+============================================================
+1. Main change point identification based on diff analysis:
+   - The production code introduced a stricter validation for overlapping schedules, specifically for drug orders. The validation checks the order type and ensures it matches the expected type for the order class.
+
+2. Problem localization and solutions based on error messages:
+   - The error message indicates that the expected exception was not thrown. This suggests that the test setup did not meet the conditions for triggering the exception in the updated production code. The previous attempt to set the order type to match the `duplicateOrder` failed because the `duplicateOrder`'s order type was not explicitly set to `TEST_ORDER_TYPE_UUID`.
+
+3. Precise repair strategies based on key code lines:
+   - The test function was updated to explicitly set the order type to `TEST_ORDER_TYPE_UUID`, which is the correct type for a `TestOrder`. This ensures the test setup aligns with the conditions checked in the production code.
+
+4. Specific content description of updates and verification points:
+   - Added `order.setOrderType(Context.getOrderService().getOrderTypeByUuid(OrderType.TEST_ORDER_TYPE_UUID));` to ensure the order type matches the expected type for a `TestOrder`.
+
+5. Real basis for each code change:
+   - The change is based on the error message and the diff analysis showing the stricter validation logic in the production code. By explicitly setting the order type to `TEST_ORDER_TYPE_UUID`, the test setup meets the conditions required to trigger the exception.
+============================================================
+
+
+============================================================
+Round 3 - feedback information
+============================================================
+java.lang.AssertionError: Expected test to throw (an instance of org.openmrs.api.APIException and exception with message a string containing "Order.cannot.have.more.than.one")
+
+	at org.junit.Assert.fail(Assert.java:88)
+	at org.junit.rules.ExpectedException.failDueToMissingException(ExpectedException.java:184)
+	at org.junit.rules.ExpectedException.access$100(ExpectedException.java:85)
+	at org.junit.rules.ExpectedException$ExpectedExceptionStatement.evaluate(ExpectedException.java:170)
+	at org.junit.rules.RunRules.evaluate(RunRules.java:20)
+	at org.springframework.test.context.junit4.statements.SpringRepeat.evaluate(SpringRepeat.java:73)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:271)
+	at org.springframework.test.context.junit4.SpringJUnit4ClassRunner.runChild(SpringJUnit4ClassRunner.java:217)
+	at org.springframework.test.context.junit4.SpringJUnit4ClassRunner.runChild(SpringJUnit4ClassRunner.java:83)
+	at org.junit.runners.ParentRunner$3.run(ParentRunner.java:238)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:63)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:236)
+	at org.junit.runners.ParentRunner.access$000(ParentRunner.java:53)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:229)
+	at org.springframework.test.context.junit4.statements.RunBeforeTestClassCallbacks.evaluate(RunBeforeTestClassCallbacks.java:61)
+	at org.junit.internal.runners.statements.RunAfters.evaluate(RunAfters.java:27)
+	at org.springframework.test.context.junit4.statements.RunAfterTestClassCallbacks.evaluate(RunAfterTestClassCallbacks.java:68)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:309)
+	at org.springframework.test.context.junit4.SpringJUnit4ClassRunner.run(SpringJUnit4ClassRunner.java:163)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:160)
+	at com.intellij.junit4.JUnit4IdeaTestRunner.startRunnerWithArgs(JUnit4IdeaTestRunner.java:69)
+	at com.intellij.rt.junit.IdeaTestRunner$Repeater$1.execute(IdeaTestRunner.java:38)
+	at com.intellij.rt.execution.junit.TestsRepeater.repeat(TestsRepeater.java:11)
+	at com.intellij.rt.junit.IdeaTestRunner$Repeater.startRunnerWithArgs(IdeaTestRunner.java:35)
+	at com.intellij.rt.junit.JUnitStarter.prepareStreamsAndStart(JUnitStarter.java:232)
+	at com.intellij.rt.junit.JUnitStarter.main(JUnitStarter.java:55)
+END
+============================================================
+
+
+============================================================
+Round 3 - feedback_catagory
+============================================================
+Test Runtime failure
+============================================================
+
+
+============================================================
+Round 3 - update summary
+============================================================
+Failed to update in 3 turns, exit
+============================================================
+

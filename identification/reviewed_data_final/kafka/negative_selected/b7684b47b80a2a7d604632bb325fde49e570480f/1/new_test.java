@@ -1,0 +1,7 @@
+    public void testGetRestoreConsumerConfigs() throws Exception {
+        final String clientId = "client";
+        final Map<String, Object> returnedProps = streamsConfig.getRestoreConsumerConfigs(clientId);
+        assertEquals(returnedProps.get(ConsumerConfig.CLIENT_ID_CONFIG), clientId + "-restore-consumer");
+        assertNull(returnedProps.get(ConsumerConfig.GROUP_ID_CONFIG));
+        assertNull(returnedProps.get("DUMMY"));
+    }

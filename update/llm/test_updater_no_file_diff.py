@@ -66,7 +66,7 @@ class TestFunctionUpdaterNoFileDiff:
 
     def __init__(self,
                  api_key: str,
-                 model_name: str = "gpt-4o-ca",
+                 model_name: str = "gpt-4o-2024-05-13",
                  temperature: float = 0):
 
         self.llm = ChatOpenAI(
@@ -126,7 +126,7 @@ class TestFunctionUpdaterNoFileDiff:
 - **ValueError**: Input validation logic changes, need to adjust test data
 
 ## Output Requirements:
-- Test code must be complete executable functions
+- Test code must be complete executable functions, without @Test annotations
 - Maintain original indentation and code style
 - Prioritize solving errors, ensure tests can execute normally
 - Code should not contain any comments or explanatory text"""

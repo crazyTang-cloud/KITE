@@ -1,0 +1,110 @@
+diff --git a/streams/src/test/java/org/apache/kafka/streams/StreamsConfigTest.java b/streams/src/test/java/org/apache/kafka/streams/StreamsConfigTest.java
+index 0000000..1111111 100644
+--- a/streams/src/test/java/org/apache/kafka/streams/StreamsConfigTest.java
++++ b/streams/src/test/java/org/apache/kafka/streams/StreamsConfigTest.java
+         assertEquals("10", consumerConfigs.get(ConsumerConfig.MAX_POLL_RECORDS_CONFIG));
+     }
+ 
+-    @Test(expected = ConfigException.class)
+-    public void shouldThrowExceptionIfConsumerAutoCommitIsOverridden() throws Exception {
++    @Test
++    public void shouldResetToDefaultIfConsumerAutoCommitIsOverridden() {
+         props.put(StreamsConfig.consumerPrefix(ConsumerConfig.ENABLE_AUTO_COMMIT_CONFIG), "true");
+         final StreamsConfig streamsConfig = new StreamsConfig(props);
+-        streamsConfig.getConsumerConfigs(null, "a", "b");
+-    }
+-
+-    @Test(expected = ConfigException.class)
+-    public void shouldThrowExceptionIfRestoreConsumerAutoCommitIsOverridden() throws Exception {
++        final Map<String, Object> consumerConfigs = streamsConfig.getConsumerConfigs(null, "a", "b");
++        assertEquals("false", consumerConfigs.get(ConsumerConfig.ENABLE_AUTO_COMMIT_CONFIG));
++    }
++
++    @Test
++    public void shouldResetToDefaultIfRestoreConsumerAutoCommitIsOverridden() {
+         props.put(StreamsConfig.consumerPrefix(ConsumerConfig.ENABLE_AUTO_COMMIT_CONFIG), "true");
+         final StreamsConfig streamsConfig = new StreamsConfig(props);
+-        streamsConfig.getRestoreConsumerConfigs("client");
++        final Map<String, Object> consumerConfigs = streamsConfig.getRestoreConsumerConfigs("client");
++        assertEquals("false", consumerConfigs.get(ConsumerConfig.ENABLE_AUTO_COMMIT_CONFIG));
+     }
+ 
+     @Test
+@@ -304,50 +306,56 @@
+         new StreamsConfig(props);
+     }
+ 
+-    @Test(expected = ConfigException.class)
+-    public void shouldThrowExceptionIfConsumerIsolationLevelIsOverriddenIfEosEnabled() {
++    @Test
++    public void shouldResetToDefaultIfConsumerIsolationLevelIsOverriddenIfEosEnabled() {
+         props.put(StreamsConfig.PROCESSING_GUARANTEE_CONFIG, EXACTLY_ONCE);
+         props.put(ConsumerConfig.ISOLATION_LEVEL_CONFIG, "anyValue");
+         final StreamsConfig streamsConfig = new StreamsConfig(props);
+-        streamsConfig.getConsumerConfigs(null, "groupId", "clientId");
++        final Map<String, Object> consumerConfigs = streamsConfig.getConsumerConfigs(null, "groupId", "clientId");
++        assertThat((String) consumerConfigs.get(ConsumerConfig.ISOLATION_LEVEL_CONFIG), equalTo(READ_COMMITTED.name().toLowerCase(Locale.ROOT)));
+     }
+ 
+     @Test
+     public void shouldAllowSettingConsumerIsolationLevelIfEosDisabled() {
+         props.put(ConsumerConfig.ISOLATION_LEVEL_CONFIG, READ_UNCOMMITTED.name().toLowerCase(Locale.ROOT));
+         final StreamsConfig streamsConfig = new StreamsConfig(props);
+-        streamsConfig.getConsumerConfigs(null, "groupId", "clientId");
+-    }
+-
+-
+-    @Test(expected = ConfigException.class)
+-    public void shouldThrowExceptionIfProducerEnableIdempotenceIsOverriddenIfEosEnabled() {
++        final Map<String, Object> consumerConfigs = streamsConfig.getConsumerConfigs(null, "groupId", "clientrId");
++        assertThat((String) consumerConfigs.get(ConsumerConfig.ISOLATION_LEVEL_CONFIG), equalTo(READ_UNCOMMITTED.name().toLowerCase(Locale.ROOT)));
++    }
++
++
++    @Test
++    public void shouldResetToDefaultIfProducerEnableIdempotenceIsOverriddenIfEosEnabled() {
+         props.put(StreamsConfig.PROCESSING_GUARANTEE_CONFIG, EXACTLY_ONCE);
+         props.put(ProducerConfig.ENABLE_IDEMPOTENCE_CONFIG, "anyValue");
+         final StreamsConfig streamsConfig = new StreamsConfig(props);
+-        streamsConfig.getProducerConfigs("clientId");
++        final Map<String, Object> producerConfigs = streamsConfig.getProducerConfigs("clientId");
++        assertTrue((Boolean) producerConfigs.get(ProducerConfig.ENABLE_IDEMPOTENCE_CONFIG));
+     }
+ 
+     @Test
+     public void shouldAllowSettingProducerEnableIdempotenceIfEosDisabled() {
+-        props.put(ProducerConfig.ENABLE_IDEMPOTENCE_CONFIG, true);
+-        final StreamsConfig streamsConfig = new StreamsConfig(props);
+-        streamsConfig.getProducerConfigs("clientId");
+-    }
+-
+-    @Test(expected = ConfigException.class)
+-    public void shouldThrowExceptionIfProducerMaxInFlightRequestPerConnectionsIsOverriddenIfEosEnabled() {
++        props.put(ProducerConfig.ENABLE_IDEMPOTENCE_CONFIG, false);
++        final StreamsConfig streamsConfig = new StreamsConfig(props);
++        final Map<String, Object> producerConfigs = streamsConfig.getProducerConfigs("clientId");
++        assertThat((Boolean) producerConfigs.get(ProducerConfig.ENABLE_IDEMPOTENCE_CONFIG), equalTo(false));
++    }
++
++    @Test
++    public void shouldResetToDefaultIfProducerMaxInFlightRequestPerConnectionsIsOverriddenIfEosEnabled() {
+         props.put(StreamsConfig.PROCESSING_GUARANTEE_CONFIG, EXACTLY_ONCE);
+         props.put(ProducerConfig.MAX_IN_FLIGHT_REQUESTS_PER_CONNECTION, "anyValue");
+         final StreamsConfig streamsConfig = new StreamsConfig(props);
+-        streamsConfig.getProducerConfigs("clientId");
++        final Map<String, Object> producerConfigs = streamsConfig.getProducerConfigs("clientId");
++        assertThat((Integer) producerConfigs.get(ProducerConfig.MAX_IN_FLIGHT_REQUESTS_PER_CONNECTION), equalTo(1));
+     }
+ 
+     @Test
+     public void shouldAllowSettingProducerMaxInFlightRequestPerConnectionsWhenEosDisabled() {
+-        props.put(ProducerConfig.MAX_IN_FLIGHT_REQUESTS_PER_CONNECTION, "anyValue");
+-        final StreamsConfig streamsConfig = new StreamsConfig(props);
+-        streamsConfig.getProducerConfigs("clientId");
++        props.put(ProducerConfig.MAX_IN_FLIGHT_REQUESTS_PER_CONNECTION, 2);
++        final StreamsConfig streamsConfig = new StreamsConfig(props);
++        final Map<String, Object> producerConfigs = streamsConfig.getProducerConfigs("clientId");
++        assertThat((Integer) producerConfigs.get(ProducerConfig.MAX_IN_FLIGHT_REQUESTS_PER_CONNECTION), equalTo(2));
+     }
+ 
+     @Test

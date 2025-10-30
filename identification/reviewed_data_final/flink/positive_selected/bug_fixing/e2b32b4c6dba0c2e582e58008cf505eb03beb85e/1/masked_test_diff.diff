@@ -1,0 +1,30 @@
+diff --git a/sopremo/sopremo-common/src/test/java/eu/stratosphere/sopremo/serialization/TailArraySchemaTest.java b/sopremo/sopremo-common/src/test/java/eu/stratosphere/sopremo/serialization/TailArraySchemaTest.java
+index 0000000..1111111 100644
+--- a/sopremo/sopremo-common/src/test/java/eu/stratosphere/sopremo/serialization/TailArraySchemaTest.java
++++ b/sopremo/sopremo-common/src/test/java/eu/stratosphere/sopremo/serialization/TailArraySchemaTest.java
+ 		this.schema.setTailSize(2);
+ 		IArrayNode array = new ArrayNode();
+ 		array.add(IntNode.valueOf(1));
+-		PactRecord result = this.schema.jsonToRecord(array, null);
++		PactRecord result = this.schema.jsonToRecord(array, null, null);
+ 
+ 		PactRecord expected = new PactRecord(5);
+ 		expected.setField(0, SopremoUtil.wrap(IntNode.valueOf(1)));
+@@ -60,7 +60,7 @@
+ 		this.schema.setHeadSize(2);
+ 		this.schema.setTailSize(2);
+ 		IArrayNode array = new ArrayNode(IntNode.valueOf(1), IntNode.valueOf(2), IntNode.valueOf(3)/*, IntNode.valueOf(4)*/);
+-		PactRecord result = this.schema.jsonToRecord(array, null);
++		PactRecord result = this.schema.jsonToRecord(array, null, null);
+ 
+ 		PactRecord expected = new PactRecord(5);
+ 		expected.setField(0, SopremoUtil.wrap(IntNode.valueOf(1)));
+@@ -105,7 +105,7 @@
+ 		record.setField(5, SopremoUtil.wrap(new ArrayNode()));
+ 
+ 		IJsonNode node = this.schema.recordToJson(record, null);
+-		PactRecord result = this.schema.jsonToRecord(node, null);
++		PactRecord result = this.schema.jsonToRecord(node, null, null);
+ 
+ 		Assert.assertTrue(PactRecordEqualer.recordsEqual(record, result, this.schema.getPactSchema()));
+ 	}

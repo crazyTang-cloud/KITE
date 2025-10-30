@@ -1,0 +1,47 @@
+diff --git a/streams/src/main/java/org/apache/kafka/streams/processor/internals/assignment/ClientState.java b/streams/src/main/java/org/apache/kafka/streams/processor/internals/assignment/ClientState.java
+index 5b8857c78743e..3f64592a4c502 100644
+--- a/streams/src/main/java/org/apache/kafka/streams/processor/internals/assignment/ClientState.java
++++ b/streams/src/main/java/org/apache/kafka/streams/processor/internals/assignment/ClientState.java
+@@ -29,6 +29,10 @@
+ import java.util.Set;
+ import java.util.UUID;
+ 
++import static java.util.Collections.emptyMap;
++import static java.util.Collections.unmodifiableMap;
++import static java.util.Collections.unmodifiableSet;
++import static org.apache.kafka.common.utils.Utils.union;
+ import static org.apache.kafka.streams.processor.internals.assignment.SubscriptionInfo.UNKNOWN_OFFSET_SUM;
+ 
+ public class ClientState {
+@@ -86,6 +90,22 @@ private ClientState(final Set<TaskId> activeTasks,
+         this.capacity = capacity;
+     }
+ 
++    public ClientState(final Set<TaskId> previousActiveTasks,
++                       final Set<TaskId> previousStandbyTasks,
++                       final Map<TaskId, Long> taskLagTotals,
++                       final int capacity) {
++        activeTasks = new HashSet<>();
++        standbyTasks = new HashSet<>();
++        assignedTasks = new HashSet<>();
++        prevActiveTasks = unmodifiableSet(new HashSet<>(previousActiveTasks));
++        prevStandbyTasks = unmodifiableSet(new HashSet<>(previousStandbyTasks));
++        prevAssignedTasks = unmodifiableSet(union(HashSet::new, previousActiveTasks, previousStandbyTasks));
++        ownedPartitions = emptyMap();
++        taskOffsetSums = emptyMap();
++        this.taskLagTotals = unmodifiableMap(taskLagTotals);
++        this.capacity = capacity;
++    }
++
+     public ClientState copy() {
+         return new ClientState(
+             new HashSet<>(activeTasks),
+@@ -258,7 +278,7 @@ boolean hasUnfulfilledQuota(final int tasksPerThread) {
+     }
+ 
+     boolean hasMoreAvailableCapacityThan(final ClientState other) {
+-        if (this.capacity <= 0) {
++        if (capacity <= 0) {
+             throw new IllegalStateException("Capacity of this ClientState must be greater than 0.");
+         }
+ 

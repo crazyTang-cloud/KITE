@@ -1,0 +1,11 @@
+    public void testDimensions() {
+        final int m = matrix.getRowDimension();
+        EigenDecomposition ed;
+        ed = new EigenDecomposition(matrix);
+        Assert.assertEquals(m, ed.getV().getRowDimension());
+        Assert.assertEquals(m, ed.getV().getColumnDimension());
+        Assert.assertEquals(m, ed.getD().getColumnDimension());
+        Assert.assertEquals(m, ed.getD().getColumnDimension());
+        Assert.assertEquals(m, ed.getVT().getRowDimension());
+        Assert.assertEquals(m, ed.getVT().getColumnDimension());
+    }

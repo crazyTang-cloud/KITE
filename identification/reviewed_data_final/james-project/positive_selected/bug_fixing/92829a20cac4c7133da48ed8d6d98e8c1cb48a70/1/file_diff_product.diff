@@ -1,0 +1,23 @@
+diff --git a/backends-common/elasticsearch/src/main/java/org/apache/james/backends/es/ElasticSearchIndexer.java b/backends-common/elasticsearch/src/main/java/org/apache/james/backends/es/ElasticSearchIndexer.java
+index 009e3319952..ae61a9f1184 100644
+--- a/backends-common/elasticsearch/src/main/java/org/apache/james/backends/es/ElasticSearchIndexer.java
++++ b/backends-common/elasticsearch/src/main/java/org/apache/james/backends/es/ElasticSearchIndexer.java
+@@ -21,6 +21,7 @@
+ import java.util.List;
+ import java.util.Optional;
+ import java.util.concurrent.ExecutorService;
++import java.util.concurrent.Future;
+ 
+ import org.apache.commons.lang3.StringUtils;
+ import org.elasticsearch.action.bulk.BulkRequestBuilder;
+@@ -105,8 +106,8 @@ public Optional<BulkResponse> delete(List<String> ids) {
+         }
+     }
+ 
+-    public void deleteAllMatchingQuery(QueryBuilder queryBuilder) {
+-        deleteByQueryPerformer.perform(queryBuilder);
++    public Future<?> deleteAllMatchingQuery(QueryBuilder queryBuilder) {
++        return deleteByQueryPerformer.perform(queryBuilder);
+     }
+ 
+     private void checkArgument(String content) {

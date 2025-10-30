@@ -118,3 +118,97 @@ Round 2 - explanation of update
    - The expected result in the assertion was updated from `"a, b, c"` to `"[a, b, c]"` to match the actual output format of the list's `toString()` method, ensuring the test passes successfully.
 ============================================================
 
+
+============================================================
+Round 0 - outdated test method
+============================================================
+    public void testToString() {
+        new Assertion<>(
+            "toString() must be concatenation of nested elements",
+            new Immutable<>("a", "b", "c").toString(),
+            new IsEqual<>("a, b, c")
+        ).affirm();
+    }
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+public void testToString() {
+    new Assertion<>(
+        "toString() must be the string representation of the list",
+        new Immutable<>("a", "b", "c").toString(),
+        new IsEqual<>("[a, b, c]")
+    ).affirm();
+}
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+1. Identified main change points:
+   - The production function `toString()` was changed from using `UncheckedText(new TextOf(this)).asString()` to `this.list.toString()`. This indicates that the `toString()` method now directly returns the string representation of the list.
+
+2. Corresponding test update strategy:
+   - The test must now verify that the `toString()` method returns the string representation of the list, which typically includes square brackets and elements separated by commas.
+
+3. Specific content description of updates:
+   - The expected result in the test assertion was updated from `"a, b, c"` to `"[a, b, c]"` to match the typical output format of a list's `toString()` method in Java, which includes square brackets around the elements.
+============================================================
+
+
+============================================================
+Round 1 - feedback information
+============================================================
+D:\identification_update\update\repository\cactoos\src\test\java\org\cactoos\list\ImmutableTest.java:467:9
+java: 无法推断org.cactoos.list.Immutable<>的类型参数
+  原因: 无法推断类型变量 T
+    (实际参数列表和形式参数列表长度不同)
+============================================================
+
+
+============================================================
+Round 1 - feedback_catagory
+============================================================
+Compilation error
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 2 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 2 - updated test method
+============================================================
+public void testToString() {
+    new Assertion<>(
+        "toString() must be the string representation of the list",
+        new Immutable<>(Arrays.asList("a", "b", "c")).toString(),
+        new IsEqual<>("[a, b, c]")
+    ).affirm();
+}
+============================================================
+
+
+============================================================
+Round 2 - explanation of update
+============================================================
+1. Identified main change points:
+   - The error indicates a type inference issue with the `Immutable` constructor, likely due to incorrect or missing parameters.
+
+2. Corresponding test update strategy:
+   - The `Immutable` class constructor should be provided with a list to ensure proper type inference. This can be achieved by wrapping the elements in an `Arrays.asList()` call.
+
+3. Specific content description of updates:
+   - The test function was updated to use `new Immutable<>(Arrays.asList("a", "b", "c"))` instead of `new Immutable<>("a", "b", "c")`. This ensures that the `Immutable` object is correctly instantiated with a list, resolving the type inference issue.
+============================================================
+

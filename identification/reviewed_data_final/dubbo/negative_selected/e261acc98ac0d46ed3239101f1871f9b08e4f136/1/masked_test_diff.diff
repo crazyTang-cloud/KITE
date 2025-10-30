@@ -1,0 +1,33 @@
+diff --git a/dubbo-rpc/dubbo-rpc-api/src/test/java/org/apache/dubbo/rpc/filter/TokenFilterTest.java b/dubbo-rpc/dubbo-rpc-api/src/test/java/org/apache/dubbo/rpc/filter/TokenFilterTest.java
+index 0000000..1111111 100644
+--- a/dubbo-rpc/dubbo-rpc-api/src/test/java/org/apache/dubbo/rpc/filter/TokenFilterTest.java
++++ b/dubbo-rpc/dubbo-rpc-api/src/test/java/org/apache/dubbo/rpc/filter/TokenFilterTest.java
+ import java.util.HashMap;
+ import java.util.Map;
+ 
++import static org.apache.dubbo.rpc.Constants.TOKEN_KEY;
+ import static org.mockito.ArgumentMatchers.any;
+ import static org.mockito.Mockito.when;
+-
+-import static org.apache.dubbo.rpc.Constants.TOKEN_KEY;
+ 
+ public class TokenFilterTest {
+ 
+@@ -48,7 +47,7 @@
+         when(invoker.getUrl()).thenReturn(url);
+         when(invoker.invoke(any(Invocation.class))).thenReturn(new AppResponse("result"));
+ 
+-        Map<String, String> attachments = new HashMap<String, String>();
++        Map<String, Object> attachments = new HashMap<>();
+         attachments.put(TOKEN_KEY, token);
+         Invocation invocation = Mockito.mock(Invocation.class);
+         when(invocation.getAttachments()).thenReturn(attachments);
+@@ -67,7 +66,7 @@
+             when(invoker.getUrl()).thenReturn(url);
+             when(invoker.invoke(any(Invocation.class))).thenReturn(new AppResponse("result"));
+ 
+-            Map<String, String> attachments = new HashMap<String, String>();
++            Map<String, Object> attachments = new HashMap<>();
+             attachments.put(TOKEN_KEY, "wrongToken");
+             Invocation invocation = Mockito.mock(Invocation.class);
+             when(invocation.getAttachments()).thenReturn(attachments);

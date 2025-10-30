@@ -1,0 +1,384 @@
+================================================================================
+JAVA FILE COMMIT DIFFERENCE ANALYSIS REPORT
+================================================================================
+Old commit: f5012db8f60255f8804ebb58330cc6d7f27a414d
+New commit: eb4320230d0dd6392c028affa51f85e44cf977a3
+Scanned file count: 34
+Files with AST changes: 6
+
+============================================================
+File: datumbox-framework-applications/src/main/java/com/datumbox/framework/applications/datamodeling/Modeler.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 9 members
+  Deleted[DELETE]: 0 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: com.datumbox.framework.applications.datamodeling
+Class: public class Modeler extends AbstractWrapper
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 2
+  Total Methods: 2
+    - Public: 1
+    - Private: 0
+    - Protected: 1
+    - Package: 0
+
+CONSTRUCTORS:
+  [public Modeler(String dbName, Configuration conf, TrainingParameters trainingParameters)]
+  [public Modeler(String dbName, Configuration conf)]
+
+PUBLIC METHODS:
+  [public void predict(Dataframe newData)]
+
+PROTECTED METHODS:
+  [protected void _fit(Dataframe trainingData)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: com.datumbox.framework.applications.datamodeling
+Class: public class Modeler extends AbstractTrainer implements Parallelizable
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 2
+  Total Methods: 9
+    - Public: 6
+    - Private: 2
+    - Protected: 1
+    - Package: 0
+
+FIELDS:
+  private TrainableBundle bundle [ADD]
+  private boolean parallelized [ADD]
+
+CONSTRUCTORS:
+  [public Modeler(String dbName, Configuration conf, TrainingParameters trainingParameters)]
+  [public Modeler(String dbName, Configuration conf)]
+
+PUBLIC METHODS:
+  [public boolean isParallelized()] [ADD]
+  [public void setParallelized(boolean parallelized)] [ADD]
+  [public void predict(Dataframe newData)]
+  [public void save()] [ADD]
+  [public void delete()] [ADD]
+  [public void close()] [ADD]
+
+PROTECTED METHODS:
+  [protected void _fit(Dataframe trainingData)]
+
+PRIVATE METHODS:
+  [private void resetBundle()] [ADD]
+  [private void initBundle()] [ADD]
+
+
+============================================================
+File: datumbox-framework-applications/src/test/java/com/datumbox/framework/applications/nlp/TextClassifierTest.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: com.datumbox.framework.applications.nlp
+Class: public class TextClassifierTest extends AbstractTest
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 10
+    - Public: 9
+    - Private: 1
+    - Protected: 0
+    - Package: 0
+
+PUBLIC METHODS:
+  [public void testTrainAndValidateBernoulliNaiveBayes()]
+  [public void testTrainAndValidateBinarizedNaiveBayes()]
+  [public void testTrainAndValidateMaximumEntropy()]
+  [public void testTrainAndValidateMultinomialNaiveBayes()]
+  [public void testTrainAndValidateOrdinalRegression()]
+  [public void testTrainAndValidateSoftMaxRegression()]
+  [public void testTrainAndValidateSupportVectorMachine()]
+  [public void testTrainAndValidateMutualInformation()]
+  [public void testTrainAndValidateTFIDF()]
+
+PRIVATE METHODS:
+  [private void trainAndValidate(Class modelerClass, ML modelerTrainingParameters, Class featureSelectorClass, FS featureSelectorTrainingParameters, double expectedF1score)] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: com.datumbox.framework.applications.nlp
+Class: public class TextClassifierTest extends AbstractTest
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 10
+    - Public: 9
+    - Private: 1
+    - Protected: 0
+    - Package: 0
+
+PUBLIC METHODS:
+  [public void testTrainAndValidateBernoulliNaiveBayes()]
+  [public void testTrainAndValidateBinarizedNaiveBayes()]
+  [public void testTrainAndValidateMaximumEntropy()]
+  [public void testTrainAndValidateMultinomialNaiveBayes()]
+  [public void testTrainAndValidateOrdinalRegression()]
+  [public void testTrainAndValidateSoftMaxRegression()]
+  [public void testTrainAndValidateSupportVectorMachine()]
+  [public void testTrainAndValidateMutualInformation()]
+  [public void testTrainAndValidateTFIDF()]
+
+PRIVATE METHODS:
+  [private void trainAndValidate(ML modelerTrainingParameters, FS featureSelectorTrainingParameters, double expectedF1score)] [ADD]
+
+
+============================================================
+File: datumbox-framework-core/src/main/java/com/datumbox/framework/core/machinelearning/common/abstracts/algorithms/AbstractBoostingBagging.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 5 members
+  Deleted[DELETE]: 1 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: com.datumbox.framework.core.machinelearning.common.abstracts.algorithms
+Class: public abstract class AbstractBoostingBagging extends AbstractClassifier
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 2
+  Total Methods: 5
+    - Public: 1
+    - Private: 1
+    - Protected: 3
+    - Package: 0
+
+FIELDS:
+  private static final String DB_INDICATOR
+  private static final int MAX_NUM_OF_RETRIES
+
+CONSTRUCTORS:
+  [protected AbstractBoostingBagging(String dbName, Configuration conf, TP trainingParameters)]
+  [protected AbstractBoostingBagging(String dbName, Configuration conf)]
+
+PUBLIC METHODS:
+  [public void delete()]
+
+PROTECTED METHODS:
+  [protected void _predict(Dataframe newData)]
+  [protected void _fit(Dataframe trainingData)]
+  [protected abstract Status updateObservationAndClassifierWeights(Dataframe validationDataset, AssociativeArray observationWeights)]
+
+PRIVATE METHODS:
+  [private void deleteWeakClassifiers()] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: com.datumbox.framework.core.machinelearning.common.abstracts.algorithms
+Class: public abstract class AbstractBoostingBagging extends AbstractClassifier
+
+OVERVIEW:
+  Total Fields: 3
+  Total Constructors: 2
+  Total Methods: 8
+    - Public: 3
+    - Private: 2
+    - Protected: 3
+    - Package: 0
+
+FIELDS:
+  private TrainableBundle bundle [ADD]
+  private static final String DB_INDICATOR
+  private static final int MAX_NUM_OF_RETRIES
+
+CONSTRUCTORS:
+  [protected AbstractBoostingBagging(String dbName, Configuration conf, TP trainingParameters)]
+  [protected AbstractBoostingBagging(String dbName, Configuration conf)]
+
+PUBLIC METHODS:
+  [public void save()] [ADD]
+  [public void delete()]
+  [public void close()] [ADD]
+
+PROTECTED METHODS:
+  [protected void _predict(Dataframe newData)]
+  [protected void _fit(Dataframe trainingData)]
+  [protected abstract Status updateObservationAndClassifierWeights(Dataframe validationDataset, AssociativeArray observationWeights)]
+
+PRIVATE METHODS:
+  [private void resetBundle()] [ADD]
+  [private void initBundle()] [ADD]
+
+
+============================================================
+File: datumbox-framework-core/src/main/java/com/datumbox/framework/core/machinelearning/common/abstracts/wrappers/AbstractWrapper.java
+============================================================
+Status: Deleted file
+
+Change statistics:
+  Added[ADD]: 0 members
+  Deleted[DELETE]: 11 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: com.datumbox.framework.core.machinelearning.common.abstracts.wrappers
+Class: public abstract class AbstractWrapper extends AbstractTrainer implements Parallelizable
+
+OVERVIEW:
+  Total Fields: 4
+  Total Constructors: 2
+  Total Methods: 5
+    - Public: 4
+    - Private: 0
+    - Protected: 1
+    - Package: 0
+
+FIELDS:
+  protected AbstractTransformer dataTransformer [DELETE]
+  protected AbstractFeatureSelector featureSelector [DELETE]
+  protected AbstractModeler modeler [DELETE]
+  private boolean parallelized [DELETE]
+
+CONSTRUCTORS:
+  [protected AbstractWrapper(String dbName, Configuration conf, TP trainingParameters)] [DELETE]
+  [protected AbstractWrapper(String dbName, Configuration conf)] [DELETE]
+
+PUBLIC METHODS:
+  [public boolean isParallelized()] [DELETE]
+  [public void setParallelized(boolean parallelized)] [DELETE]
+  [public void delete()] [DELETE]
+  [public void close()] [DELETE]
+
+PROTECTED METHODS:
+  [protected void setParallelized(Trainable algorithm)] [DELETE]
+
+
+
+============================================================
+File: datumbox-framework-core/src/main/java/com/datumbox/framework/core/machinelearning/common/dataobjects/TrainableBundle.java
+============================================================
+Status: New file
+
+Change statistics:
+  Added[ADD]: 8 members
+  Deleted[DELETE]: 0 members
+
+【New Version AST Structure】
+----------------------------------------
+Package: com.datumbox.framework.core.machinelearning.common.dataobjects
+Class: public class TrainableBundle implements AutoCloseable
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 0
+  Total Methods: 7
+    - Public: 7
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private final Map bundle [ADD]
+
+PUBLIC METHODS:
+  [public boolean containsKey(String key)] [ADD]
+  [public Trainable get(String key)] [ADD]
+  [public Trainable put(String key, Trainable value)] [ADD]
+  [public void setParallelized(boolean parallelized)] [ADD]
+  [public void save()] [ADD]
+  [public void delete()] [ADD]
+  [public void close()] [ADD]
+
+
+============================================================
+File: datumbox-framework-core/src/main/java/com/datumbox/framework/core/machinelearning/regression/StepwiseRegression.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 4 members
+  Deleted[DELETE]: 2 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: com.datumbox.framework.core.machinelearning.regression
+Class: public class StepwiseRegression extends AbstractRegressor
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 2
+  Total Methods: 7
+    - Public: 2
+    - Private: 3
+    - Protected: 2
+    - Package: 0
+
+CONSTRUCTORS:
+  [protected StepwiseRegression(String dbName, Configuration conf, TrainingParameters trainingParameters)]
+  [protected StepwiseRegression(String dbName, Configuration conf)]
+
+PUBLIC METHODS:
+  [public void delete()]
+  [public void close()]
+
+PROTECTED METHODS:
+  [protected void _predict(Dataframe newData)]
+  [protected void _fit(Dataframe trainingData)]
+
+PRIVATE METHODS:
+  [private AbstractRegressor createRegressor()] [DELETE]
+  [private AbstractRegressor loadRegressor()] [DELETE]
+  [private Map runRegression(Dataframe trainingData)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: com.datumbox.framework.core.machinelearning.regression
+Class: public class StepwiseRegression extends AbstractRegressor
+
+OVERVIEW:
+  Total Fields: 1
+  Total Constructors: 2
+  Total Methods: 8
+    - Public: 3
+    - Private: 3
+    - Protected: 2
+    - Package: 0
+
+FIELDS:
+  private TrainableBundle bundle [ADD]
+
+CONSTRUCTORS:
+  [protected StepwiseRegression(String dbName, Configuration conf, TrainingParameters trainingParameters)]
+  [protected StepwiseRegression(String dbName, Configuration conf)]
+
+PUBLIC METHODS:
+  [public void save()] [ADD]
+  [public void delete()]
+  [public void close()]
+
+PROTECTED METHODS:
+  [protected void _predict(Dataframe newData)]
+  [protected void _fit(Dataframe trainingData)]
+
+PRIVATE METHODS:
+  [private void resetBundle()] [ADD]
+  [private void initBundle()] [ADD]
+  [private Map runRegression(Dataframe trainingData)]
+

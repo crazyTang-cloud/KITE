@@ -1,5 +1,14 @@
 import re
 from typing import List, Dict
+import sys
+from pathlib import Path
+
+
+BASE_SEARCH_DIR = str(Path(__file__).resolve().parents[2])
+print(BASE_SEARCH_DIR)
+if BASE_SEARCH_DIR not in sys.path:
+    sys.path.insert(0, BASE_SEARCH_DIR)
+
 from update.sample_config.sample_base_info import SAMPLE_BASE_INFO
 
 
@@ -114,9 +123,9 @@ def main():
     sample_id = sample_base_info.sample_id
 
     # 文件路径
-    ast_changes_path = f"./commit_AST_changes/{project_name}/{commit_id}/AST_changes_only.txt"
-    dependency_path = f"../Sootup-analyzer/result/{project_name}/{commit_id}/{sample_id}/dependency_analysis.txt"
-    output_path = f"../processed_data/{project_name}/{commit_id}/{sample_id}/dependency_analysis.txt"
+    ast_changes_path = rf"{sample_base_info.project_base}/update/utils/commit_AST_changes/{project_name}/{commit_id}/AST_changes_only.txt"
+    dependency_path = rf"{sample_base_info.project_base}/update/Sootup-analyzer/result/{project_name}/{commit_id}/{sample_id}/dependency_analysis.txt"
+    output_path = rf"{sample_base_info.project_base}/update/processed_data/{project_name}/{commit_id}/{sample_id}/dependency_analysis.txt"
 
     try:
         # 读取文件

@@ -1,0 +1,34 @@
+diff --git a/mailbox/elasticsearch/src/main/java/org/apache/james/mailbox/elasticsearch/ElasticSearchIndexer.java b/mailbox/elasticsearch/src/main/java/org/apache/james/mailbox/elasticsearch/ElasticSearchIndexer.java
+index f4bbec437fc..1292b28fd7e 100644
+--- a/mailbox/elasticsearch/src/main/java/org/apache/james/mailbox/elasticsearch/ElasticSearchIndexer.java
++++ b/mailbox/elasticsearch/src/main/java/org/apache/james/mailbox/elasticsearch/ElasticSearchIndexer.java
+@@ -24,7 +24,6 @@
+ 
+ import org.elasticsearch.action.bulk.BulkRequestBuilder;
+ import org.elasticsearch.action.bulk.BulkResponse;
+-import org.elasticsearch.action.delete.DeleteResponse;
+ import org.elasticsearch.action.index.IndexResponse;
+ import org.elasticsearch.client.Client;
+ import org.elasticsearch.common.Strings;
+@@ -85,15 +84,16 @@ public BulkResponse updateMessages(List<UpdatedRepresentation> updatedDocumentPa
+         }
+     }
+     
+-    public DeleteResponse deleteMessage(String id) {
++    public BulkResponse deleteMessages(List<String> ids) {
+         try (Client client = clientProvider.get()) {
+-            return client.prepareDelete(MAILBOX_INDEX, MESSAGE_TYPE, id)
+-                .get();
++            BulkRequestBuilder bulkRequestBuilder = client.prepareBulk();
++            ids.forEach(id -> bulkRequestBuilder.add(client.prepareDelete(MAILBOX_INDEX, MESSAGE_TYPE, id)));
++            return bulkRequestBuilder.get();
+         }
+     }
+     
+-    public void deleteAllMatchingQuery(QueryBuilder queryBuilder) {
+-        deleteByQueryPerformer.perform(queryBuilder);
++    public Void deleteAllMatchingQuery(QueryBuilder queryBuilder) {
++        return deleteByQueryPerformer.perform(queryBuilder);
+     }
+ 
+     private void checkArgument(String content) {

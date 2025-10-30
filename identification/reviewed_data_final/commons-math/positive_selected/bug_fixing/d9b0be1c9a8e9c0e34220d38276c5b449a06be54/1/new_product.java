@@ -1,0 +1,3 @@
+    public static Complex extractComplexFromRealArray(float[] real, int index) {
+        return Complex.ofReal(real[index]);
+    }

@@ -1,0 +1,34 @@
+diff --git a/basex-core/src/test/java/org/basex/query/func/XQueryModuleTest.java b/basex-core/src/test/java/org/basex/query/func/XQueryModuleTest.java
+index 0000000..1111111 100644
+--- a/basex-core/src/test/java/org/basex/query/func/XQueryModuleTest.java
++++ b/basex-core/src/test/java/org/basex/query/func/XQueryModuleTest.java
+ 
+   /** Test method. */
+   @Test
+-  public void update() {
+-    query(_XQUERY_UPDATE.args("delete node <a/>"));
+-    query(_XQUERY_UPDATE.args(" '" + _DB_OUTPUT.args(1) + '\''), 1);
+-    query(_XQUERY_UPDATE.args(" '()'"));
+-    error(_XQUERY_UPDATE.args("1"), BXXQ_NOUPDATE);
++  public void evalUpdate() {
++    query(_XQUERY_EVAL_UPDATE.args("delete node <a/>"));
++    query(_XQUERY_EVAL_UPDATE.args(" '" + _DB_OUTPUT.args(1) + '\''), 1);
++    query(_XQUERY_EVAL_UPDATE.args(" '()'"));
++    error(_XQUERY_EVAL_UPDATE.args("1"), XQUERY_UPDATE2);
+   }
+ 
+   /** Test method. */
+@@ -33,6 +33,13 @@
+   public void invoke() {
+     query(_XQUERY_INVOKE.args("src/test/resources/input.xq"), "XML");
+     error(_XQUERY_INVOKE.args("src/test/resources/xxx.xq"), WHICHRES_X);
++  }
++
++  /** Test method. */
++  @Test
++  public void invokeUpdate() {
++    error(_XQUERY_INVOKE_UPDATE.args("src/test/resources/input.xq"), XQUERY_UPDATE2);
++    error(_XQUERY_INVOKE_UPDATE.args("src/test/resources/xxx.xq"), WHICHRES_X);
+   }
+ 
+   /** Test method. */

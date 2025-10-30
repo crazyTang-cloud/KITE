@@ -1,0 +1,7 @@
+    public void shouldSuspendActiveTasks() {
+        EasyMock.expect(active.suspend()).andReturn(null);
+        replay();
+
+        taskManager.suspendTasksAndState();
+        verify(active);
+    }

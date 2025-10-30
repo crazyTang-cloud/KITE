@@ -1,0 +1,31 @@
+diff --git a/src/main/java/org/apache/commons/lang3/EnumUtils.java b/src/main/java/org/apache/commons/lang3/EnumUtils.java
+index 1e171bb0cde..2ccb2b6be63 100644
+--- a/src/main/java/org/apache/commons/lang3/EnumUtils.java
++++ b/src/main/java/org/apache/commons/lang3/EnumUtils.java
+@@ -149,7 +149,7 @@ public static <E extends Enum<E>> long[] generateBitVectors(final Class<E> enumC
+         Collections.addAll(condensed, values);
+         final long[] result = new long[(enumClass.getEnumConstants().length - 1) / Long.SIZE + 1];
+         for (final E value : condensed) {
+-            result[value.ordinal() / Long.SIZE] |= 1L << (value.ordinal() % Long.SIZE);
++            result[value.ordinal() / Long.SIZE] |= 1L << value.ordinal() % Long.SIZE;
+         }
+         ArrayUtils.reverse(result);
+         return result;
+@@ -178,7 +178,7 @@ public static <E extends Enum<E>> long[] generateBitVectors(final Class<E> enumC
+         values.forEach(constant -> condensed.add(Objects.requireNonNull(constant, NULL_ELEMENTS_NOT_PERMITTED)));
+         final long[] result = new long[(enumClass.getEnumConstants().length - 1) / Long.SIZE + 1];
+         for (final E value : condensed) {
+-            result[value.ordinal() / Long.SIZE] |= 1L << (value.ordinal() % Long.SIZE);
++            result[value.ordinal() / Long.SIZE] |= 1L << value.ordinal() % Long.SIZE;
+         }
+         ArrayUtils.reverse(result);
+         return result;
+@@ -412,7 +412,7 @@ public static <E extends Enum<E>> EnumSet<E> processBitVectors(final Class<E> en
+         ArrayUtils.reverse(lvalues);
+         for (final E constant : enumClass.getEnumConstants()) {
+             final int block = constant.ordinal() / Long.SIZE;
+-            if (block < lvalues.length && (lvalues[block] & 1L << (constant.ordinal() % Long.SIZE)) != 0) {
++            if (block < lvalues.length && (lvalues[block] & 1L << constant.ordinal() % Long.SIZE) != 0) {
+                 results.add(constant);
+             }
+         }

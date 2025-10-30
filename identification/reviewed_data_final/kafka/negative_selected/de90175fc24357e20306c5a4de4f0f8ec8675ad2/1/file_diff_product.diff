@@ -1,0 +1,55 @@
+diff --git a/clients/src/main/java/org/apache/kafka/common/requests/TxnOffsetCommitRequest.java b/clients/src/main/java/org/apache/kafka/common/requests/TxnOffsetCommitRequest.java
+index 279fc9cb070a7..a2862b48fcd35 100644
+--- a/clients/src/main/java/org/apache/kafka/common/requests/TxnOffsetCommitRequest.java
++++ b/clients/src/main/java/org/apache/kafka/common/requests/TxnOffsetCommitRequest.java
+@@ -45,9 +45,39 @@ public static class Builder extends AbstractRequest.Builder<TxnOffsetCommitReque
+ 
+         public final TxnOffsetCommitRequestData data;
+ 
+-        public Builder(TxnOffsetCommitRequestData data) {
++        public Builder(final String transactionalId,
++                       final String consumerGroupId,
++                       final long producerId,
++                       final short producerEpoch,
++                       final Map<TopicPartition, CommittedOffset> pendingTxnOffsetCommits) {
++            this(transactionalId,
++                consumerGroupId,
++                producerId,
++                producerEpoch,
++                pendingTxnOffsetCommits,
++                JoinGroupRequest.UNKNOWN_MEMBER_ID,
++                JoinGroupRequest.UNKNOWN_GENERATION_ID,
++                Optional.empty());
++        }
++
++        public Builder(final String transactionalId,
++                       final String consumerGroupId,
++                       final long producerId,
++                       final short producerEpoch,
++                       final Map<TopicPartition, CommittedOffset> pendingTxnOffsetCommits,
++                       final String memberId,
++                       final int generationId,
++                       final Optional<String> groupInstanceId) {
+             super(ApiKeys.TXN_OFFSET_COMMIT);
+-            this.data = data;
++            this.data = new TxnOffsetCommitRequestData()
++                            .setTransactionalId(transactionalId)
++                            .setGroupId(consumerGroupId)
++                            .setProducerId(producerId)
++                            .setProducerEpoch(producerEpoch)
++                            .setTopics(getTopics(pendingTxnOffsetCommits))
++                            .setMemberId(memberId)
++                            .setGenerationId(generationId)
++                            .setGroupInstanceId(groupInstanceId.orElse(null));
+         }
+ 
+         @Override
+@@ -86,7 +116,7 @@ public Map<TopicPartition, CommittedOffset> offsets() {
+         return offsetMap;
+     }
+ 
+-    public static List<TxnOffsetCommitRequestTopic> getTopics(Map<TopicPartition, CommittedOffset> pendingTxnOffsetCommits) {
++    static List<TxnOffsetCommitRequestTopic> getTopics(Map<TopicPartition, CommittedOffset> pendingTxnOffsetCommits) {
+         Map<String, List<TxnOffsetCommitRequestPartition>> topicPartitionMap = new HashMap<>();
+         for (Map.Entry<TopicPartition, CommittedOffset> entry : pendingTxnOffsetCommits.entrySet()) {
+             TopicPartition topicPartition = entry.getKey();

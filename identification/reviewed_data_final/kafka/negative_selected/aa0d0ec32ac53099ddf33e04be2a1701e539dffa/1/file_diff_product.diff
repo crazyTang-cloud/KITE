@@ -1,0 +1,108 @@
+diff --git a/streams/src/main/java/org/apache/kafka/streams/processor/internals/PartitionGroup.java b/streams/src/main/java/org/apache/kafka/streams/processor/internals/PartitionGroup.java
+index 365a7a2ad93a7..05cf66ad07227 100644
+--- a/streams/src/main/java/org/apache/kafka/streams/processor/internals/PartitionGroup.java
++++ b/streams/src/main/java/org/apache/kafka/streams/processor/internals/PartitionGroup.java
+@@ -59,14 +59,14 @@ public class PartitionGroup {
+     private boolean allBuffered;
+ 
+ 
+-    public static class RecordInfo {
++    static class RecordInfo {
+         RecordQueue queue;
+ 
+-        public ProcessorNode node() {
++        ProcessorNode node() {
+             return queue.source();
+         }
+ 
+-        public TopicPartition partition() {
++        TopicPartition partition() {
+             return queue.partition();
+         }
+ 
+@@ -88,7 +88,7 @@ RecordQueue queue() {
+     long partitionTimestamp(final TopicPartition partition) {
+         final RecordQueue queue = partitionQueues.get(partition);
+         if (queue == null) {
+-            throw new NullPointerException("Partition " + partition + " not found.");
++            throw new IllegalStateException("Partition " + partition + " not found.");
+         }
+         return queue.partitionTime();
+     }
+@@ -96,7 +96,7 @@ long partitionTimestamp(final TopicPartition partition) {
+     void setPartitionTime(final TopicPartition partition, final long partitionTime) {
+         final RecordQueue queue = partitionQueues.get(partition);
+         if (queue == null) {
+-            throw new NullPointerException("Partition " + partition + " not found.");
++            throw new IllegalStateException("Partition " + partition + " not found.");
+         }
+         if (streamTime < partitionTime) {
+             streamTime = partitionTime;
+@@ -152,6 +152,10 @@ record = queue.poll();
+     int addRawRecords(final TopicPartition partition, final Iterable<ConsumerRecord<byte[], byte[]>> rawRecords) {
+         final RecordQueue recordQueue = partitionQueues.get(partition);
+ 
++        if (recordQueue == null) {
++            throw new IllegalStateException("Partition " + partition + " not found.");
++        }
++
+         final int oldSize = recordQueue.size();
+         final int newSize = recordQueue.addRawRecords(rawRecords);
+ 
+@@ -172,17 +176,27 @@ int addRawRecords(final TopicPartition partition, final Iterable<ConsumerRecord<
+         return newSize;
+     }
+ 
+-    public Set<TopicPartition> partitions() {
++    Set<TopicPartition> partitions() {
+         return Collections.unmodifiableSet(partitionQueues.keySet());
+     }
+ 
+     /**
+      * Return the stream-time of this partition group defined as the largest timestamp seen across all partitions
+      */
+-    public long streamTime() {
++    long streamTime() {
+         return streamTime;
+     }
+ 
++    Long headRecordOffset(final TopicPartition partition) {
++        final RecordQueue recordQueue = partitionQueues.get(partition);
++
++        if (recordQueue == null) {
++            throw new IllegalStateException("Partition " + partition + " not found.");
++        }
++
++        return recordQueue.headRecordOffset();
++    }
++
+     /**
+      * @throws IllegalStateException if the record's partition does not belong to this partition group
+      */
+@@ -190,7 +204,7 @@ int numBuffered(final TopicPartition partition) {
+         final RecordQueue recordQueue = partitionQueues.get(partition);
+ 
+         if (recordQueue == null) {
+-            throw new IllegalStateException(String.format("Record's partition %s does not belong to this partition-group.", partition));
++            throw new IllegalStateException("Partition " + partition + " not found.");
+         }
+ 
+         return recordQueue.size();
+@@ -204,14 +218,15 @@ boolean allPartitionsBuffered() {
+         return allBuffered;
+     }
+ 
+-    public void close() {
++    void close() {
+         clear();
+         partitionQueues.clear();
+         streamTime = RecordQueue.UNKNOWN;
+     }
+ 
+-    public void clear() {
++    void clear() {
+         nonEmptyQueuesByTime.clear();
++        totalBuffered = 0;
+         for (final RecordQueue queue : partitionQueues.values()) {
+             queue.clear();
+         }

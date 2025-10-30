@@ -1,0 +1,3 @@
+    MessageUid nextUid(Mailbox mailbox) throws MailboxException {
+        return uidProvider.nextUid(mailbox);
+    }

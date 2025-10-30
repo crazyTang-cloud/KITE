@@ -1,0 +1,66 @@
+package org.basex.query.func;
+
+import static org.basex.query.func.Function.*;
+import static org.junit.Assert.*;
+
+import org.basex.*;
+import org.junit.*;
+
+/**
+ * This class tests the functions of the XSLT Module.
+ *
+ * @author BaseX Team 2005-19, BSD License
+ * @author Christian Gruen
+ */
+public final class XsltModuleTest extends SandboxTest {
+  /** Test method. */
+  @Test public void processor() {
+    final Function func = _XSLT_PROCESSOR;
+    assertFalse(query(func.args()).isEmpty());
+  }
+
+  /** Test method. */
+  @Test public void version() {
+    final Function func = _XSLT_VERSION;
+    assertFalse(query(func.args()).isEmpty());
+  }
+
+  /** Test method. */
+  @Test public void transform() {
+    final Function func = _XSLT_TRANSFORM;
+    final String doc = " <a/>";
+    String style = wrap("<xsl:template match='/'><X/></xsl:template>");
+    query(func.args(doc, ' ' + style), "<X/>");
+    query(func.args(doc, style), "<X/>");
+
+    style = wrap("<xsl:param name='t'/><xsl:template match='/'>" +
+        "<X><xsl:value-of select='$t'/></X></xsl:template>");
+    query(func.args(doc, ' ' + style, " map { 't': '1' }"), "<X>1</X>");
+    query(func.args(doc, ' ' + style, " map { 't' : text { '1' } }"), "<X>1</X>");
+  }
+
+  /** Test method. */
+  @Test public void transformText() {
+    final Function func = _XSLT_TRANSFORM_TEXT;
+    final String doc = " <a/>";
+    String style = wrap("<xsl:template match='/'>" +
+        "<xsl:output omit-xml-declaration='yes'/>1</xsl:template>");
+    query(func.args(doc, ' ' + style), 1);
+    query(func.args(doc, style), 1);
+
+    style = wrap("<xsl:param name='t'/><xsl:output omit-xml-declaration='yes'/>" +
+      "<xsl:template match='/'><xsl:value-of select='$t'/></xsl:template>");
+    query(func.args(doc, ' ' + style, " map { 't': '1' }"), 1);
+  }
+
+  /**
+   * Wraps the specified string with an XSLT header and footer.
+   * @param content content string
+   * @return wrapped string
+   */
+  private static String wrap(final String content) {
+    return "<xsl:stylesheet version='1.0'" +
+      " xmlns:xsl='http://www.w3.org/1999/XSL/Transform'>" + content +
+      "</xsl:stylesheet>";
+  }
+}

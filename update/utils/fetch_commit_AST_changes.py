@@ -1,11 +1,17 @@
+import sys
+
 import javalang
 import subprocess
 import os
 from typing import Dict, Any, List, Optional, Set
 from pathlib import Path
-from datetime import datetime
 
-from update.main import sample_base_info
+
+BASE_SEARCH_DIR = str(Path(__file__).resolve().parents[2])
+print(BASE_SEARCH_DIR)
+if BASE_SEARCH_DIR not in sys.path:
+    sys.path.insert(0, BASE_SEARCH_DIR)
+
 from update.sample_config.sample_base_info import SAMPLE_BASE_INFO
 
 
@@ -819,12 +825,12 @@ if __name__ == "__main__":
     # Example usage
     sample_base_info = SAMPLE_BASE_INFO()
     project_name =  sample_base_info.project_name
-    basedir = rf"D:\identification_update\update\repository\{project_name}"
+    basedir = rf"{sample_base_info.project_base}\update\repository\{project_name}"
     old_commit = sample_base_info.parent_commit_id
     new_commit = sample_base_info.commit_id
 
     # Can specify output directory, or set to None to use current directory
-    output_directory =  f"./commit_AST_changes/{project_name}/{new_commit}"  # Or set to None to use current directory
+    output_directory =  rf"{sample_base_info.project_base}\update\utils\commit_AST_changes\{project_name}\{new_commit}"  # Or set to None to use current directory
 
     result = analyze_java_commit_diff_simple(basedir, old_commit, new_commit, output_directory)
     print(result)

@@ -1,0 +1,13 @@
+	public void testStrictContiguity() {
+		Pattern<Object, ?> pattern = Pattern.begin("start").next("next").next("end");
+		Pattern<Object, ?> previous;
+		Pattern<Object, ?> previous2;
+
+		assertNotNull(previous = pattern.getPrevious());
+		assertNotNull(previous2 = previous.getPrevious());
+		assertNull(previous2.getPrevious());
+
+		assertEquals(pattern.getName(), "end");
+		assertEquals(previous.getName(), "next");
+		assertEquals(previous2.getName(), "start");
+	}

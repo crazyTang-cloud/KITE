@@ -1,0 +1,28 @@
+diff --git a/flink-runtime/src/test/java/org/apache/flink/runtime/io/network/buffer/NetworkBufferPoolTest.java b/flink-runtime/src/test/java/org/apache/flink/runtime/io/network/buffer/NetworkBufferPoolTest.java
+index 0000000..1111111 100644
+--- a/flink-runtime/src/test/java/org/apache/flink/runtime/io/network/buffer/NetworkBufferPoolTest.java
++++ b/flink-runtime/src/test/java/org/apache/flink/runtime/io/network/buffer/NetworkBufferPoolTest.java
+ import java.util.ArrayList;
+ import java.util.Collections;
+ import java.util.List;
++import java.util.Optional;
+ 
+ import static org.hamcrest.CoreMatchers.instanceOf;
+ import static org.hamcrest.CoreMatchers.nullValue;
+@@ -323,11 +324,11 @@
+ 
+ 		final List<Buffer> buffers = new ArrayList<>(numBuffers);
+ 		List<MemorySegment> memorySegments = Collections.emptyList();
+-		BufferPool bufferPool = networkBufferPool.createBufferPool(1, numBuffers);
+-		// make releaseMemory calls always fail:
+-		bufferPool.setBufferPoolOwner(numBuffersToRecycle -> {
+-			throw new TestIOException();
+-		});
++		BufferPool bufferPool = networkBufferPool.createBufferPool(1, numBuffers,
++			// make releaseMemory calls always fail:
++			Optional.of(numBuffersToRecycle -> {
++				throw new TestIOException();
++		}));
+ 
+ 		try {
+ 			// take all but one buffer

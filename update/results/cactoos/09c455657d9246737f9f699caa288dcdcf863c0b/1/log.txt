@@ -84,18 +84,18 @@ public void testToString() {
 Round 1 - explanation of update
 ============================================================
 1. Main change point identification based on diff analysis:
-   - The `toString()` method in the production code was changed from using `this.list.toString()` to `new UncheckedText(new TextOf(this)).asString()`. This change affects how the string representation of the list is generated, removing the brackets from the output.
+   - The `toString()` method in the production code was changed from using `this.list.toString()` to `new UncheckedText(new TextOf(this)).asString()`. This change affects how the string representation of the `Immutable` list is generated.
 
 2. Problem localization and solutions based on error messages:
-   - The error message indicates an `AssertionError` due to a mismatch between the expected and actual string representations. The expected value was "[a, b, c]", but the actual value was "a, b, c". This discrepancy is due to the removal of brackets in the new `toString()` implementation.
+   - The error message indicates a mismatch between the expected and actual string representations. The expected was "[a, b, c]", but the actual was "a, b, c". This suggests that the new `toString()` implementation no longer includes the brackets.
 
 3. Precise repair strategies based on key code lines:
-   - The test was updated to match the new expected output of the `toString()` method. The expected value in the assertion was changed from `new ListOf<>("a", "b", "c").toString()` to the string "a, b, c" to reflect the new behavior.
+   - The test function was updated to match the new expected output of the `toString()` method. The expected string was changed from "[a, b, c]" to "a, b, c" to align with the new behavior of the production code.
 
 4. Specific content description of updates and verification points:
-   - The test now verifies that the `toString()` method of the `Immutable` class returns a string without brackets, consistent with the new implementation using `UncheckedText` and `TextOf`.
+   - The `IsEqual<>` assertion was updated to compare the `toString()` output of the `Immutable` list to the string "a, b, c", which reflects the new format without brackets.
 
 5. Real basis for each code change (to suppress hallucinations):
-   - The change in the expected value is directly based on the error message and the production code diff, which shows the removal of brackets in the string representation. The test was updated to ensure it accurately reflects and verifies the new behavior of the `toString()` method.
+   - The change in the expected string is directly based on the error message and the production code diff, which shows the new `toString()` implementation. The test now correctly verifies the updated behavior of the `toString()` method in the `Immutable` class.
 ============================================================
 

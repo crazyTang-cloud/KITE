@@ -1,7 +1,6 @@
 from pathlib import Path
 import os
 
-
 class Logger:
     def __init__(self, LOG_BASE_DIR, project_name, commitID, sampleID):
         self.project_name = project_name

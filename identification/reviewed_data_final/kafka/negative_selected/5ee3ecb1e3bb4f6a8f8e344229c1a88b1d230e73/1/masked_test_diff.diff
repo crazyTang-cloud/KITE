@@ -1,0 +1,27 @@
+diff --git a/streams/src/test/java/org/apache/kafka/streams/processor/internals/StreamThreadTest.java b/streams/src/test/java/org/apache/kafka/streams/processor/internals/StreamThreadTest.java
+index 0000000..1111111 100644
+--- a/streams/src/test/java/org/apache/kafka/streams/processor/internals/StreamThreadTest.java
++++ b/streams/src/test/java/org/apache/kafka/streams/processor/internals/StreamThreadTest.java
+ import org.apache.kafka.clients.consumer.Consumer;
+ import org.apache.kafka.clients.consumer.ConsumerRebalanceListener;
+ import org.apache.kafka.clients.consumer.ConsumerRecord;
++import org.apache.kafka.clients.consumer.ConsumerRecords;
+ import org.apache.kafka.clients.consumer.InvalidOffsetException;
+ import org.apache.kafka.clients.consumer.MockConsumer;
+ import org.apache.kafka.clients.consumer.OffsetResetStrategy;
+@@ -109,6 +110,7 @@
+ import static org.apache.kafka.common.utils.Utils.mkSet;
+ import static org.apache.kafka.streams.processor.internals.ClientUtils.getSharedAdminClientId;
+ import static org.apache.kafka.streams.processor.internals.StateManagerUtil.CHECKPOINT_FILE_NAME;
++import static org.easymock.EasyMock.anyObject;
+ import static org.easymock.EasyMock.expect;
+ import static org.easymock.EasyMock.expectLastCall;
+ import static org.easymock.EasyMock.mock;
+@@ -460,6 +462,7 @@
+         );
+         
+         final Consumer<byte[], byte[]> mockConsumer = EasyMock.createNiceMock(Consumer.class);
++        expect(mockConsumer.poll(anyObject())).andStubReturn(ConsumerRecords.empty());
+         final EasyMockConsumerClientSupplier mockClientSupplier = new EasyMockConsumerClientSupplier(mockConsumer);
+ 
+         mockClientSupplier.setCluster(createCluster());

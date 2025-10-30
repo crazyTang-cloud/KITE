@@ -1,0 +1,87 @@
+diff --git a/flink-runtime/src/test/java/org/apache/flink/runtime/io/network/partition/consumer/RemoteInputChannelTest.java b/flink-runtime/src/test/java/org/apache/flink/runtime/io/network/partition/consumer/RemoteInputChannelTest.java
+index 0000000..1111111 100644
+--- a/flink-runtime/src/test/java/org/apache/flink/runtime/io/network/partition/consumer/RemoteInputChannelTest.java
++++ b/flink-runtime/src/test/java/org/apache/flink/runtime/io/network/partition/consumer/RemoteInputChannelTest.java
+ 			final BufferPool bufferPool = spy(networkBufferPool.createBufferPool(numFloatingBuffers, numFloatingBuffers));
+ 			inputGate.setBufferPool(bufferPool);
+ 			inputGate.assignExclusiveSegments(networkBufferPool, numExclusiveBuffers);
++			inputChannel.requestSubpartition(0);
+ 
+ 			// Prepare the exclusive and floating buffers to verify recycle logic later
+ 			final Buffer exclusiveBuffer = inputChannel.requestBuffer();
+@@ -417,6 +418,7 @@
+ 			final BufferPool bufferPool = spy(networkBufferPool.createBufferPool(numFloatingBuffers, numFloatingBuffers));
+ 			inputGate.setBufferPool(bufferPool);
+ 			inputGate.assignExclusiveSegments(networkBufferPool, numExclusiveBuffers);
++			inputChannel.requestSubpartition(0);
+ 
+ 			// Prepare the exclusive and floating buffers to verify recycle logic later
+ 			final Buffer exclusiveBuffer = inputChannel.requestBuffer();
+@@ -494,6 +496,7 @@
+ 			final BufferPool bufferPool = spy(networkBufferPool.createBufferPool(numFloatingBuffers, numFloatingBuffers));
+ 			inputGate.setBufferPool(bufferPool);
+ 			inputGate.assignExclusiveSegments(networkBufferPool, numExclusiveBuffers);
++			inputChannel.requestSubpartition(0);
+ 
+ 			// Prepare the exclusive and floating buffers to verify recycle logic later
+ 			final Buffer exclusiveBuffer = inputChannel.requestBuffer();
+@@ -589,6 +592,9 @@
+ 			final BufferPool bufferPool = spy(networkBufferPool.createBufferPool(numFloatingBuffers, numFloatingBuffers));
+ 			inputGate.setBufferPool(bufferPool);
+ 			inputGate.assignExclusiveSegments(networkBufferPool, numExclusiveBuffers);
++			channel1.requestSubpartition(0);
++			channel2.requestSubpartition(0);
++			channel3.requestSubpartition(0);
+ 
+ 			// Exhaust all the floating buffers
+ 			final List<Buffer> floatingBuffers = new ArrayList<>(numFloatingBuffers);
+@@ -658,6 +664,7 @@
+ 			final BufferPool bufferPool = networkBufferPool.createBufferPool(numFloatingBuffers, numFloatingBuffers);
+ 			inputGate.setBufferPool(bufferPool);
+ 			inputGate.assignExclusiveSegments(networkBufferPool, numExclusiveBuffers);
++			inputChannel.requestSubpartition(0);
+ 
+ 			final Callable<Void> requestBufferTask = new Callable<Void>() {
+ 				@Override
+@@ -726,6 +733,7 @@
+ 			final BufferPool bufferPool = networkBufferPool.createBufferPool(numFloatingBuffers, numFloatingBuffers);
+ 			inputGate.setBufferPool(bufferPool);
+ 			inputGate.assignExclusiveSegments(networkBufferPool, numExclusiveSegments);
++			inputChannel.requestSubpartition(0);
+ 
+ 			final Callable<Void> requestBufferTask = new Callable<Void>() {
+ 				@Override
+@@ -740,9 +748,9 @@
+ 
+ 			// Submit tasks and wait to finish
+ 			submitTasksAndWaitForResults(executor, new Callable[]{
+-					recycleExclusiveBufferTask(inputChannel, numExclusiveSegments),
+-					recycleFloatingBufferTask(bufferPool, numFloatingBuffers),
+-					requestBufferTask});
++				recycleExclusiveBufferTask(inputChannel, numExclusiveSegments),
++				recycleFloatingBufferTask(bufferPool, numFloatingBuffers),
++				requestBufferTask});
+ 
+ 			assertEquals("There should be " + inputChannel.getNumberOfRequiredBuffers() +" buffers available in channel.",
+ 				inputChannel.getNumberOfRequiredBuffers(), inputChannel.getNumberOfAvailableBuffers());
+@@ -781,6 +789,7 @@
+ 			final BufferPool bufferPool = networkBufferPool.createBufferPool(numFloatingBuffers, numFloatingBuffers);
+ 			inputGate.setBufferPool(bufferPool);
+ 			inputGate.assignExclusiveSegments(networkBufferPool, numExclusiveSegments);
++			inputChannel.requestSubpartition(0);
+ 
+ 			final Callable<Void> releaseTask = new Callable<Void>() {
+ 				@Override
+@@ -793,9 +802,9 @@
+ 
+ 			// Submit tasks and wait to finish
+ 			submitTasksAndWaitForResults(executor, new Callable[]{
+-					recycleExclusiveBufferTask(inputChannel, numExclusiveSegments),
+-					recycleFloatingBufferTask(bufferPool, numFloatingBuffers),
+-					releaseTask});
++				recycleExclusiveBufferTask(inputChannel, numExclusiveSegments),
++				recycleFloatingBufferTask(bufferPool, numFloatingBuffers),
++				releaseTask});
+ 
+ 			assertEquals("There should be no buffers available in the channel.",
+ 				0, inputChannel.getNumberOfAvailableBuffers());

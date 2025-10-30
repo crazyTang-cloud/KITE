@@ -1,0 +1,29 @@
+	public void testNullReturnException() {
+		try {
+			final UdfAnalyzer ua = new UdfAnalyzer(MapFunction.class, NullReturnMapper1.class, "operator",
+					BasicTypeInfo.STRING_TYPE_INFO, null, BasicTypeInfo.STRING_TYPE_INFO, null, null, true);
+			ua.analyze();
+			Assert.fail();
+		}
+		catch (CodeErrorException e) {
+			// ok
+		}
+		try {
+			final UdfAnalyzer ua = new UdfAnalyzer(MapFunction.class, NullReturnMapper2.class, "operator",
+					BasicTypeInfo.STRING_TYPE_INFO, null, BasicTypeInfo.STRING_TYPE_INFO, null, null, true);
+			ua.analyze();
+			Assert.fail();
+		}
+		catch (CodeErrorException e) {
+			// ok
+		}
+		try {
+			final UdfAnalyzer ua = new UdfAnalyzer(FlatMapFunction.class, NullReturnFlatMapper.class, "operator",
+					BasicTypeInfo.STRING_TYPE_INFO, null, BasicTypeInfo.STRING_TYPE_INFO, null, null, true);
+			ua.analyze();
+			Assert.fail();
+		}
+		catch (CodeErrorException e) {
+			// ok
+		}
+	}

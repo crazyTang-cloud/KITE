@@ -1,0 +1,61 @@
+
+============================================================
+Round 0 - outdated test method
+============================================================
+@Test
+	@Verifies(value = "should return default location for the implementation", method = "getDefaultLocation()")
+	public void getDefaultLocation_shouldReturnDefaultLocationForTheImplementation() throws Exception {
+		Assert.assertNotNull(Context.getLocationService().getDefaultLocation());
+	}
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+@Test
+	@Verifies(value = "should return default location for the implementation", method = "getDefaultLocation()")
+	public void getDefaultLocation_shouldReturnDefaultLocationForTheImplementation() throws Exception {
+		LocationService ls = Context.getLocationService();
+		
+		// Set up global property for default location name
+		GlobalProperty gp = new GlobalProperty(OpenmrsConstants.GLOBAL_PROPERTY_DEFAULT_LOCATION_NAME, "Test Location");
+		Context.getAdministrationService().saveGlobalProperty(gp);
+		
+		// Create a location with the name matching the global property
+		Location testLocation = new Location();
+		testLocation.setName("Test Location");
+		ls.saveLocation(testLocation);
+		
+		// Assert that the default location is the one set by the global property
+		Assert.assertEquals(testLocation, ls.getDefaultLocation());
+		
+		// Clean up by removing the global property
+		Context.getAdministrationService().purgeGlobalProperty(gp);
+	}
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+1. Identified main change points:
+   - The production function now checks for a global property to determine the default location name.
+   - It attempts to retrieve a location based on this global property before falling back to "Unknown Location" or "Unknown".
+
+2. Corresponding test update strategy:
+   - The test needs to verify that the function correctly uses the global property to determine the default location.
+   - It should also ensure that the function falls back to the correct default locations if the global property is not set or does not match any location.
+
+3. Specific content description of updates:
+   - Added setup for a global property with a specific location name.
+   - Created a location with the name matching the global property to test if the function retrieves it correctly.
+   - Added assertions to verify that the location returned by `getDefaultLocation()` matches the one specified by the global property.
+   - Included cleanup steps to remove the global property after the test to maintain test isolation.
+============================================================
+

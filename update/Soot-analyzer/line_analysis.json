@@ -1,0 +1,68 @@
+{
+    "methodBoundary": {
+        "className": "eu.verdelhan.ta4j.analysis.evaluators.DecisionTest",
+        "methodName": "applyFor",
+        "methodSignature": "\u003ceu.verdelhan.ta4j.analysis.evaluators.DecisionTest: void applyFor()\u003e",
+        "startLine": 125,
+        "endLine": 144
+    },
+    "inputLines": [
+        126
+    ],
+    "allRelatedLines": [
+        126,
+        127,
+        128,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        138,
+        140,
+        141,
+        142,
+        143,
+        144
+    ],
+    "parse_map": {
+        "126": [
+            126,
+            127,
+            128,
+            130,
+            131,
+            132,
+            133,
+            134,
+            135,
+            136,
+            138,
+            140,
+            141,
+            142,
+            143,
+            144
+        ]
+    },
+    "lineToCodeMap": {
+        "126": "DateTime date \u003d new DateTime();",
+        "127": "series \u003d new MockTimeSeries(new double[] { 1d, 2d, 3d, 4d, 5d,5d, 5d, 5d, 5d, 5d},new DateTime[]{date.withYear(2000),date.withYear(2000),date.withYear(2000),date.withYear(2000),date.withYear(2000),date.withYear(2001),date.withYear(2001),date.withYear(2001),date.withYear(2001),date.withYear(2001),});",
+        "128": "TimeSeriesSlicer slicer \u003d new RegularSlicer(series, new Period().withYears(1));",
+        "130": "Operation[] buy \u003d new Operation[] { new Operation(0, OperationType.BUY), null, null, null, null, null, null, null, null,null };",
+        "131": "Operation[] sell \u003d new Operation[] { null, null, null, null, new Operation(4, OperationType.SELL), null, null, null, null,null };",
+        "132": "Strategy fakeStrategy \u003d new MockStrategy(buy, sell);",
+        "133": "Runner runner \u003d new Runner(slicer, fakeStrategy);",
+        "134": "List\u003cTrade\u003e trades \u003d runner.run(0);",
+        "135": "Decision decision \u003d new Decision(fakeStrategy, slicer,0, criterion, trades, runner);",
+        "136": "Decision nextDecision \u003d new Decision(fakeStrategy, slicer,1, criterion, runner.run(1), runner);",
+        "138": "Decision appliedDecision \u003d decision.applyFor(1);",
+        "140": "assertThat(appliedDecision).isEqualTo(nextDecision);",
+        "141": "assertThat(appliedDecision.evaluateCriterion()).isEqualTo(1d);",
+        "142": "assertThat(appliedDecision.getActualSlice().getBegin()).isEqualTo(slicer.getSlice(1).getBegin());",
+        "143": "assertThat(appliedDecision.getActualSlice().getEnd()).isEqualTo(slicer.getSlice(1).getEnd());",
+        "144": "}"
+    }
+}

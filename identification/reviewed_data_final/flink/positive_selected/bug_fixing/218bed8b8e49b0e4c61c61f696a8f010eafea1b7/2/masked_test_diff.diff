@@ -1,0 +1,57 @@
+diff --git a/flink-runtime/src/test/java/org/apache/flink/runtime/checkpoint/StandaloneCompletedCheckpointStoreTest.java b/flink-runtime/src/test/java/org/apache/flink/runtime/checkpoint/StandaloneCompletedCheckpointStoreTest.java
+index 0000000..1111111 100644
+--- a/flink-runtime/src/test/java/org/apache/flink/runtime/checkpoint/StandaloneCompletedCheckpointStoreTest.java
++++ b/flink-runtime/src/test/java/org/apache/flink/runtime/checkpoint/StandaloneCompletedCheckpointStoreTest.java
+ package org.apache.flink.runtime.checkpoint;
+ 
+ import org.apache.flink.runtime.jobgraph.JobStatus;
++import org.apache.flink.runtime.state.SharedStateRegistry;
+ import org.junit.Test;
+ 
+ import java.io.IOException;
++import java.util.Collection;
++import java.util.Collections;
+ import java.util.List;
+ 
+ import static org.junit.Assert.assertEquals;
+@@ -56,15 +59,18 @@
+ 	@Test
+ 	public void testSuspendDiscardsCheckpoints() throws Exception {
+ 		CompletedCheckpointStore store = createCompletedCheckpoints(1);
++		SharedStateRegistry sharedStateRegistry = new SharedStateRegistry();
+ 		TestCompletedCheckpoint checkpoint = createCheckpoint(0);
++		Collection<TaskState> taskStates = checkpoint.getTaskStates().values();
+ 
+-		store.addCheckpoint(checkpoint);
++		store.addCheckpoint(checkpoint, sharedStateRegistry);
+ 		assertEquals(1, store.getNumberOfRetainedCheckpoints());
++		verifyCheckpointRegistered(taskStates, sharedStateRegistry);
+ 
+-		store.shutdown(JobStatus.SUSPENDED);
+-
++		store.shutdown(JobStatus.SUSPENDED, sharedStateRegistry);
+ 		assertEquals(0, store.getNumberOfRetainedCheckpoints());
+ 		assertTrue(checkpoint.isDiscarded());
++		verifyCheckpointDiscarded(taskStates);
+ 	}
+ 	
+ 	/**
+@@ -76,14 +82,16 @@
+ 		
+ 		final int numCheckpointsToRetain = 1;
+ 		CompletedCheckpointStore store = createCompletedCheckpoints(numCheckpointsToRetain);
++		SharedStateRegistry sharedStateRegistry = new SharedStateRegistry();
+ 		
+ 		for (long i = 0; i <= numCheckpointsToRetain; ++i) {
+ 			CompletedCheckpoint checkpointToAdd = mock(CompletedCheckpoint.class);
+ 			doReturn(i).when(checkpointToAdd).getCheckpointID();
+-			doThrow(new IOException()).when(checkpointToAdd).subsume();
++			doReturn(Collections.emptyMap()).when(checkpointToAdd).getTaskStates();
++			doThrow(new IOException()).when(checkpointToAdd).discardOnSubsume(sharedStateRegistry);
+ 			
+ 			try {
+-				store.addCheckpoint(checkpointToAdd);
++				store.addCheckpoint(checkpointToAdd, sharedStateRegistry);
+ 				
+ 				// The checkpoint should be in the store if we successfully add it into the store.
+ 				List<CompletedCheckpoint> addedCheckpoints = store.getAllCheckpoints();

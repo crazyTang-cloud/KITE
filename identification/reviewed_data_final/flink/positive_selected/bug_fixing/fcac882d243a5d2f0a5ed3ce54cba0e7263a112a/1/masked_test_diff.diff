@@ -1,0 +1,68 @@
+diff --git a/flink-runtime/src/test/java/org/apache/flink/runtime/registration/RetryingRegistrationTest.java b/flink-runtime/src/test/java/org/apache/flink/runtime/registration/RetryingRegistrationTest.java
+index 0000000..1111111 100644
+--- a/flink-runtime/src/test/java/org/apache/flink/runtime/registration/RetryingRegistrationTest.java
++++ b/flink-runtime/src/test/java/org/apache/flink/runtime/registration/RetryingRegistrationTest.java
+ package org.apache.flink.runtime.registration;
+ 
+ import org.apache.flink.api.java.tuple.Tuple2;
+-import org.apache.flink.runtime.concurrent.Future;
++import org.apache.flink.runtime.concurrent.FutureUtils;
+ import org.apache.flink.runtime.concurrent.impl.FlinkCompletableFuture;
+ import org.apache.flink.runtime.rpc.RpcService;
+ import org.apache.flink.runtime.rpc.TestingRpcService;
+@@ -29,6 +29,7 @@
+ import org.slf4j.LoggerFactory;
+ 
+ import java.util.UUID;
++import java.util.concurrent.CompletableFuture;
+ import java.util.concurrent.ExecutionException;
+ import java.util.concurrent.ExecutorService;
+ import java.util.concurrent.Executors;
+@@ -68,7 +69,7 @@
+ 			TestRetryingRegistration registration = new TestRetryingRegistration(rpc, testEndpointAddress, leaderId);
+ 			registration.startRegistration();
+ 
+-			Future<Tuple2<TestRegistrationGateway, TestRegistrationSuccess>> future = registration.getFuture();
++			CompletableFuture<Tuple2<TestRegistrationGateway, TestRegistrationSuccess>> future = registration.getFuture();
+ 			assertNotNull(future);
+ 
+ 			// multiple accesses return the same future
+@@ -146,7 +147,7 @@
+ 			long started = System.nanoTime();
+ 			registration.startRegistration();
+ 
+-			Future<Tuple2<TestRegistrationGateway, TestRegistrationSuccess>> future = registration.getFuture();
++			CompletableFuture<Tuple2<TestRegistrationGateway, TestRegistrationSuccess>> future = registration.getFuture();
+ 			Tuple2<TestRegistrationGateway, TestRegistrationSuccess> success =
+ 					future.get(10L, TimeUnit.SECONDS);
+ 
+@@ -189,7 +190,7 @@
+ 			long started = System.nanoTime();
+ 			registration.startRegistration();
+ 
+-			Future<Tuple2<TestRegistrationGateway, TestRegistrationSuccess>> future = registration.getFuture();
++			CompletableFuture<Tuple2<TestRegistrationGateway, TestRegistrationSuccess>> future = registration.getFuture();
+ 			Tuple2<TestRegistrationGateway, TestRegistrationSuccess> success =
+ 					future.get(10L, TimeUnit.SECONDS);
+ 
+@@ -234,7 +235,7 @@
+ 			long started = System.nanoTime();
+ 			registration.startRegistration();
+ 
+-			Future<Tuple2<TestRegistrationGateway, TestRegistrationSuccess>> future = registration.getFuture();
++			CompletableFuture<Tuple2<TestRegistrationGateway, TestRegistrationSuccess>> future = registration.getFuture();
+ 			Tuple2<TestRegistrationGateway, TestRegistrationSuccess> success =
+ 					future.get(10, TimeUnit.SECONDS);
+ 
+@@ -317,9 +318,9 @@
+ 		}
+ 
+ 		@Override
+-		protected Future<RegistrationResponse> invokeRegistration(
++		protected CompletableFuture<RegistrationResponse> invokeRegistration(
+ 				TestRegistrationGateway gateway, UUID leaderId, long timeoutMillis) {
+-			return gateway.registrationCall(leaderId, timeoutMillis);
++			return FutureUtils.toJava(gateway.registrationCall(leaderId, timeoutMillis));
+ 		}
+ 	}
+ }

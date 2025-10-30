@@ -1,0 +1,42 @@
+
+Starting test method dependency analysis...
+Target class: org.apache.commons.lang3.RandomUtilsTest
+Target method: testNextBytes
+Found target class: org.apache.commons.lang3.RandomUtilsTest
+Found target method: <org.apache.commons.lang3.RandomUtilsTest: void testNextBytes()>
+
+=== Analyzing Method Body Structure ===
+Method body contains 6 statements:
+  1. [JIdentityStmt] this := @this: org.apache.commons.lang3.RandomUtilsTest
+  2. [JAssignStmt] result = staticinvoke <org.apache.commons.lang3.RandomUtils: byte[] nextBytes(int)>(20)
+    → Assignment statement analysis:
+      Left operand: result (type: JavaLocal)
+      Right operand: staticinvoke <org.apache.commons.lang3.RandomUtils: byte[] nextBytes(int)>(20) (type: JStaticInvokeExpr)
+      → Calling method: <org.apache.commons.lang3.RandomUtils: byte[] nextBytes(int)>
+        Invocation type: JStaticInvokeExpr
+        Target class: org.apache.commons.lang3.RandomUtils
+        Method name: nextBytes
+        Parameter types: [int]
+        Arguments:
+          1. 20 (type: IntConstant)
+  3. [JAssignStmt] $stack2 = lengthof result
+    → Assignment statement analysis:
+      Left operand: $stack2 (type: JavaLocal)
+      Right operand: lengthof result (type: JLengthExpr)
+  4. [JAssignStmt] $stack3 = (long) $stack2
+    → Assignment statement analysis:
+      Left operand: $stack3 (type: JavaLocal)
+      Right operand: (long) $stack2 (type: JCastExpr)
+  5. [JInvokeStmt] staticinvoke <org.junit.Assert: void assertEquals(long,long)>(20L, $stack3)
+    → Method invocation statement analysis:
+      → Calling method: <org.junit.Assert: void assertEquals(long,long)>
+        Invocation type: JStaticInvokeExpr
+        Target class: org.junit.Assert
+        Method name: assertEquals
+        Parameter types: [long, long]
+        Arguments:
+          1. 20L (type: LongConstant)
+          2. $stack3 (type: JavaLocal)
+        ★ This is a test-related method call!
+  6. [JReturnVoidStmt] return
+Dependency analysis completed!

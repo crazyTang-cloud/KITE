@@ -1,0 +1,30 @@
+diff --git a/httpclient5/src/test/java/org/apache/hc/client5/http/protocol/TestRequestAddCookies.java b/httpclient5/src/test/java/org/apache/hc/client5/http/protocol/TestRequestAddCookies.java
+index 0000000..1111111 100644
+--- a/httpclient5/src/test/java/org/apache/hc/client5/http/protocol/TestRequestAddCookies.java
++++ b/httpclient5/src/test/java/org/apache/hc/client5/http/protocol/TestRequestAddCookies.java
+  */
+ package org.apache.hc.client5.http.protocol;
+ 
+-import java.util.Date;
++import java.time.Instant;
+ 
+ import org.apache.hc.client5.http.HttpRoute;
+ import org.apache.hc.client5.http.RouteInfo.LayerType;
+@@ -316,7 +316,7 @@
+         final BasicClientCookie cookie3 = new BasicClientCookie("name3", "value3");
+         cookie3.setDomain("localhost.local");
+         cookie3.setPath("/");
+-        cookie3.setExpiryDate(new Date(System.currentTimeMillis() + 100));
++        cookie3.setExpiryDate(Instant.now().plusMillis(100));
+         this.cookieStore.addCookie(cookie3);
+ 
+         Assertions.assertEquals(3, this.cookieStore.getCookies().size());
+@@ -341,7 +341,7 @@
+         Assertions.assertEquals(1, headers.length);
+         Assertions.assertEquals("name1=value1; name2=value2", headers[0].getValue());
+ 
+-        Mockito.verify(this.cookieStore, Mockito.times(1)).clearExpired(ArgumentMatchers.any());
++        Mockito.verify(this.cookieStore, Mockito.times(1)).clearExpired(ArgumentMatchers.any(Instant.class));
+     }
+ 
+     @Test

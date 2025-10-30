@@ -1,0 +1,17 @@
+    private final StoreChangelogReader changelogReader = new StoreChangelogReader(restoreStateConsumer, stateRestoreListener, new LogContext("stream-task-test ")) {
+        @Override
+        public Map<TopicPartition, Long> restoredOffsets() {
+            return Collections.singletonMap(changelogPartition, offset);
+    private StreamsConfig config;
+    private final MockConsumer<byte[], byte[]> consumer = new MockConsumer<>(OffsetResetStrategy.EARLIEST);
+    private final Set<TopicPartition> partitions = Utils.mkSet(partition1, partition2);
+    private final MockProducer<byte[], byte[]> producer = new MockProducer<>(false, bytesSerializer, bytesSerializer);
+    private StateDirectory stateDirectory;
+    private final StreamsMetrics streamsMetrics = new MockStreamsMetrics(metrics);
+    private final TaskId taskId00 = new TaskId(0, 0);
+    private final MockTime time = new MockTime();
+    private final ProcessorTopology topology = ProcessorTopology.withSources(
+            Utils.<ProcessorNode>mkList(source1, source2, processorStreamTime, processorSystemTime),
+            new HashMap<String, SourceNode>() {
+                {
+                    put(topic1, source1);

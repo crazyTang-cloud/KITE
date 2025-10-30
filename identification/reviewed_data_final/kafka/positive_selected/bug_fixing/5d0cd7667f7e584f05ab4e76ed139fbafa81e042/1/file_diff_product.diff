@@ -1,0 +1,118 @@
+diff --git a/streams/src/main/java/org/apache/kafka/streams/kstream/internals/KTableImpl.java b/streams/src/main/java/org/apache/kafka/streams/kstream/internals/KTableImpl.java
+index 496a476afaef1..ca1e659114658 100644
+--- a/streams/src/main/java/org/apache/kafka/streams/kstream/internals/KTableImpl.java
++++ b/streams/src/main/java/org/apache/kafka/streams/kstream/internals/KTableImpl.java
+@@ -131,27 +131,27 @@ public <V1> KTable<K, V1> mapValues(ValueMapper<V, V1> mapper) {
+     }
+ 
+     @Override
+-    public KTable<K, V> through(String topic,
+-                                Serde<K> keySerde,
+-                                Serde<V> valSerde) {
+-        to(topic, keySerde, valSerde);
++    public KTable<K, V> through(Serde<K> keySerde,
++                                Serde<V> valSerde,
++                                String topic) {
++        to(keySerde, valSerde, topic);
+ 
+         return topology.table(keySerde, valSerde, topic);
+     }
+ 
+     @Override
+     public KTable<K, V> through(String topic) {
+-        return through(topic, null, null);
++        return through(null, null, topic);
+     }
+ 
+     @Override
+     public void to(String topic) {
+-        to(topic, null, null);
++        to(null, null, topic);
+     }
+ 
+     @Override
+-    public void to(String topic, Serde<K> keySerde, Serde<V> valSerde) {
+-        this.toStream().to(topic, keySerde, valSerde);
++    public void to(Serde<K> keySerde, Serde<V> valSerde, String topic) {
++        this.toStream().to(keySerde, valSerde, topic);
+     }
+ 
+     @Override
+@@ -239,8 +239,8 @@ public <V1, R> KTable<K, R> leftJoin(KTable<K, V1> other, ValueJoiner<V, V1, R>
+ 
+     @Override
+     public <K1, V1, T> KTable<K1, T> aggregate(Initializer<T> initializer,
+-                                               Aggregator<K1, V1, T> add,
+-                                               Aggregator<K1, V1, T> remove,
++                                               Aggregator<K1, V1, T> adder,
++                                               Aggregator<K1, V1, T> subtractor,
+                                                KeyValueMapper<K, V, KeyValue<K1, V1>> selector,
+                                                Serde<K1> keySerde,
+                                                Serde<V1> valueSerde,
+@@ -259,7 +259,7 @@ public <K1, V1, T> KTable<K1, T> aggregate(Initializer<T> initializer,
+ 
+         KTableProcessorSupplier<K, V, KeyValue<K1, V1>> selectSupplier = new KTableRepartitionMap<>(this, selector);
+ 
+-        ProcessorSupplier<K1, Change<V1>> aggregateSupplier = new KTableAggregate<>(name, initializer, add, remove);
++        ProcessorSupplier<K1, Change<V1>> aggregateSupplier = new KTableAggregate<>(name, initializer, adder, subtractor);
+ 
+         StateStoreSupplier aggregateStore = Stores.create(name)
+                 .withKeys(keySerde)
+@@ -286,6 +286,16 @@ public <K1, V1, T> KTable<K1, T> aggregate(Initializer<T> initializer,
+         return new KTableImpl<>(topology, aggregateName, aggregateSupplier, Collections.singleton(sourceName));
+     }
+ 
++    @Override
++    public <K1, V1, T> KTable<K1, T> aggregate(Initializer<T> initializer,
++                                               Aggregator<K1, V1, T> adder,
++                                               Aggregator<K1, V1, T> substractor,
++                                               KeyValueMapper<K, V, KeyValue<K1, V1>> selector,
++                                               String name) {
++
++        return aggregate(initializer, adder, substractor, selector, null, null, null, name);
++    }
++
+     @Override
+     public <K1> KTable<K1, Long> count(final KeyValueMapper<K, V, K1> selector,
+                                        Serde<K1> keySerde,
+@@ -318,8 +328,13 @@ public KeyValue<K1, V> apply(K key, V value) {
+     }
+ 
+     @Override
+-    public <K1, V1> KTable<K1, V1> reduce(Reducer<V1> addReducer,
+-                                          Reducer<V1> removeReducer,
++    public <K1> KTable<K1, Long> count(final KeyValueMapper<K, V, K1> selector, String name) {
++        return count(selector, null, null, name);
++    }
++
++    @Override
++    public <K1, V1> KTable<K1, V1> reduce(Reducer<V1> adder,
++                                          Reducer<V1> subtractor,
+                                           KeyValueMapper<K, V, KeyValue<K1, V1>> selector,
+                                           Serde<K1> keySerde,
+                                           Serde<V1> valueSerde,
+@@ -337,7 +352,7 @@ public <K1, V1> KTable<K1, V1> reduce(Reducer<V1> addReducer,
+ 
+         KTableProcessorSupplier<K, V, KeyValue<K1, V1>> selectSupplier = new KTableRepartitionMap<>(this, selector);
+ 
+-        ProcessorSupplier<K1, Change<V1>> aggregateSupplier = new KTableReduce<>(name, addReducer, removeReducer);
++        ProcessorSupplier<K1, Change<V1>> aggregateSupplier = new KTableReduce<>(name, adder, subtractor);
+ 
+         StateStoreSupplier aggregateStore = Stores.create(name)
+                 .withKeys(keySerde)
+@@ -364,6 +379,15 @@ public <K1, V1> KTable<K1, V1> reduce(Reducer<V1> addReducer,
+         return new KTableImpl<>(topology, reduceName, aggregateSupplier, Collections.singleton(sourceName));
+     }
+ 
++    @Override
++    public <K1, V1> KTable<K1, V1> reduce(Reducer<V1> adder,
++                                          Reducer<V1> subtractor,
++                                          KeyValueMapper<K, V, KeyValue<K1, V1>> selector,
++                                          String name) {
++
++        return reduce(adder, subtractor, selector, null, null, name);
++    }
++
+     @SuppressWarnings("unchecked")
+     KTableValueGetterSupplier<K, V> valueGetterSupplier() {
+         if (processorSupplier instanceof KTableSource) {

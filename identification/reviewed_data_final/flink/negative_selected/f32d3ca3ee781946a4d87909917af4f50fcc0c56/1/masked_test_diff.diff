@@ -1,0 +1,26 @@
+diff --git a/pact/pact-runtime/src/test/java/eu/stratosphere/pact/runtime/sort/TestBufferSortable.java b/pact/pact-runtime/src/test/java/eu/stratosphere/pact/runtime/sort/TestBufferSortable.java
+index 0000000..1111111 100644
+--- a/pact/pact-runtime/src/test/java/eu/stratosphere/pact/runtime/sort/TestBufferSortable.java
++++ b/pact/pact-runtime/src/test/java/eu/stratosphere/pact/runtime/sort/TestBufferSortable.java
+ 
+ 	private static final int VALUE_LENGTH = 118;
+ 
+-	public static final int MEMORY_SIZE = 1024 * 1024 * 16;
++	public static final int MEMORY_SIZE = 1024 * 1024 * 1024;
+ 
+ 	public static final float OFFSETS_PERCENTAGE = 0.2f;
+ 
+@@ -216,7 +216,13 @@
+ 		// write pairs in sorted fashion
+ 		{
+ 			// sort
++			long start = System.currentTimeMillis();
++			
+ 			new QuickSort().sort(unsortedBuffer);
++			
++			long elapsed = System.currentTimeMillis() - start;
++			
++			System.out.println("Took " + (((float) elapsed) / 1000f) + " secs");
+ 
+ 			// buffer to buffer mock writer
+ 			Writer writer = new Writer() {

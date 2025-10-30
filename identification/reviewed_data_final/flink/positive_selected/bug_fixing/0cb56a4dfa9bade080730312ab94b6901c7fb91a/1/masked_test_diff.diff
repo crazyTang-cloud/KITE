@@ -1,0 +1,42 @@
+diff --git a/flink-runtime/src/test/java/org/apache/flink/runtime/io/network/netty/NettyConnectionManagerTest.java b/flink-runtime/src/test/java/org/apache/flink/runtime/io/network/netty/NettyConnectionManagerTest.java
+index 0000000..1111111 100644
+--- a/flink-runtime/src/test/java/org/apache/flink/runtime/io/network/netty/NettyConnectionManagerTest.java
++++ b/flink-runtime/src/test/java/org/apache/flink/runtime/io/network/netty/NettyConnectionManagerTest.java
+ 
+ import org.apache.flink.configuration.Configuration;
+ import org.apache.flink.runtime.io.network.TaskEventDispatcher;
+-import org.apache.flink.runtime.io.network.partition.ResultPartitionProvider;
++import org.apache.flink.runtime.io.network.partition.ResultPartitionManager;
+ import org.apache.flink.util.NetUtils;
+ 
+ import org.apache.flink.shaded.netty4.io.netty.bootstrap.Bootstrap;
+@@ -33,7 +33,6 @@
+ import java.net.InetAddress;
+ 
+ import static org.junit.Assert.assertEquals;
+-import static org.mockito.Mockito.mock;
+ 
+ /**
+  * Simple netty connection manager test.
+@@ -57,11 +56,8 @@
+ 				numberOfSlots,
+ 				new Configuration());
+ 
+-		NettyConnectionManager connectionManager = new NettyConnectionManager(config, true);
+-
+-		connectionManager.start(
+-				mock(ResultPartitionProvider.class),
+-				mock(TaskEventDispatcher.class));
++		NettyConnectionManager connectionManager = createNettyConnectionManager(config);
++		connectionManager.start();
+ 
+ 		assertEquals(numberOfSlots, connectionManager.getBufferPool().getNumberOfArenas());
+ 
+@@ -108,4 +104,7 @@
+ 	@Test
+ 	
+ 
++	private NettyConnectionManager createNettyConnectionManager(NettyConfig config) {
++		return new NettyConnectionManager(new ResultPartitionManager(), new TaskEventDispatcher(), config, true);
++	}
+ }

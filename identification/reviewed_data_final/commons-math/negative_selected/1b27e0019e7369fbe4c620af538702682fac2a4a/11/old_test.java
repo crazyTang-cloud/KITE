@@ -1,0 +1,5 @@
+    public void testScalarAdd() {
+        FieldMatrix<Fraction> m = new BlockFieldMatrix<Fraction>(testData);
+        TestUtils.assertEquals(new BlockFieldMatrix<Fraction>(testDataPlus2),
+                               m.scalarAdd(new Fraction(2)));
+    }

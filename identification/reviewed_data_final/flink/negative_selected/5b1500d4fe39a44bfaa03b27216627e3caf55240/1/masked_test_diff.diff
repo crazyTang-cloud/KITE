@@ -1,0 +1,36 @@
+diff --git a/flink-mesos/src/test/java/org/apache/flink/mesos/runtime/clusterframework/MesosResourceManagerTest.java b/flink-mesos/src/test/java/org/apache/flink/mesos/runtime/clusterframework/MesosResourceManagerTest.java
+index 0000000..1111111 100644
+--- a/flink-mesos/src/test/java/org/apache/flink/mesos/runtime/clusterframework/MesosResourceManagerTest.java
++++ b/flink-mesos/src/test/java/org/apache/flink/mesos/runtime/clusterframework/MesosResourceManagerTest.java
+ 		@Override
+ 		public void close() throws Exception {
+ 			rpcService.stopService().get();
++			fatalErrorHandler.rethrowError();
+ 		}
+ 	}
+ 
+@@ -795,4 +796,24 @@
+ 	 */
+ 	@Test
+ 	
++
++	@Test
++	public void testClearStateAfterRevokeLeadership() throws Exception {
++		new Context() {{
++			final MesosWorkerStore.Worker worker1 = MesosWorkerStore.Worker.newWorker(task1);
++			final MesosWorkerStore.Worker worker2 = MesosWorkerStore.Worker.newWorker(task2).launchWorker(slave1, slave1host);
++			final MesosWorkerStore.Worker worker3 = MesosWorkerStore.Worker.newWorker(task3).launchWorker(slave1, slave1host).releaseWorker();
++			when(rmServices.workerStore.getFrameworkID()).thenReturn(Option.apply(framework1));
++			when(rmServices.workerStore.recoverWorkers()).thenReturn(Arrays.asList(worker1, worker2, worker3)).thenReturn(Collections.emptyList());
++
++			startResourceManager();
++			rmServices.rmLeaderElectionService.notLeader();
++			rmServices.grantLeadership();
++
++			assertThat(resourceManager.workersInNew.size(), equalTo(0));
++			assertThat(resourceManager.workersInLaunch.size(), equalTo(0));
++			assertThat(resourceManager.workersBeingReturned.size(), equalTo(0));
++			verify(rmServices.schedulerDriver).stop(true);
++		}};
++	}
+ }

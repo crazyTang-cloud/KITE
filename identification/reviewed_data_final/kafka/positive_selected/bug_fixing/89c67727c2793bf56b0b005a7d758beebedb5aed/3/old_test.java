@@ -1,0 +1,12 @@
+    public void testGetConnectorConfig() throws Throwable {
+        final Capture<Callback<Map<String, String>>> cb = Capture.newInstance();
+        herder.connectorConfig(EasyMock.eq(CONNECTOR_NAME), EasyMock.capture(cb));
+        expectAndCallbackResult(cb, CONNECTOR_CONFIG);
+
+        PowerMock.replayAll();
+
+        Map<String, String> connConfig = connectorsResource.getConnectorConfig(CONNECTOR_NAME);
+        assertEquals(CONNECTOR_CONFIG, connConfig);
+
+        PowerMock.verifyAll();
+    }

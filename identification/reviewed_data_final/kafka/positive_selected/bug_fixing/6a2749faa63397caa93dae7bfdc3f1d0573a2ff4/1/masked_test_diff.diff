@@ -1,0 +1,24 @@
+diff --git a/streams/src/test/java/org/apache/kafka/streams/kstream/internals/TimestampedTupleForwarderTest.java b/streams/src/test/java/org/apache/kafka/streams/kstream/internals/TimestampedTupleForwarderTest.java
+index 0000000..1111111 100644
+--- a/streams/src/test/java/org/apache/kafka/streams/kstream/internals/TimestampedTupleForwarderTest.java
++++ b/streams/src/test/java/org/apache/kafka/streams/kstream/internals/TimestampedTupleForwarderTest.java
+ 
+ import org.apache.kafka.streams.processor.ProcessorContext;
+ import org.apache.kafka.streams.processor.StateStore;
++import org.apache.kafka.streams.processor.To;
+ import org.apache.kafka.streams.state.ValueAndTimestamp;
+ import org.apache.kafka.streams.state.internals.WrappedStateStore;
+ import org.junit.Test;
+@@ -64,8 +65,10 @@
+         expect(store.setFlushListener(null, false)).andReturn(true);
+         replay(store, context);
+ 
+-        new TimestampedTupleForwarder<>(store, context, null, false)
+-            .maybeForward("key", "newValue", "oldValue");
++        final TimestampedTupleForwarder<String, String> forwarder =
++            new TimestampedTupleForwarder<>(store, context, null, false);
++        forwarder.maybeForward("key", "newValue", "oldValue");
++        forwarder.maybeForward("key", "newValue", "oldValue", 42L);
+ 
+         verify(store, context);
+     }

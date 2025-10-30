@@ -42,35 +42,35 @@ Round 0 - outdated test method
 Round 1 - updated test method
 ============================================================
 public void testReleaseEndpointReusable() throws Exception {
-    final HttpClientContext context = HttpClientContext.create();
+        final HttpClientContext context = HttpClientContext.create();
 
-    Mockito.when(mgr.lease(Mockito.eq(route), Mockito.<Timeout>any(), Mockito.any())).thenReturn(leaseRequest);
-    Mockito.when(leaseRequest.get(
-            Mockito.anyLong(), Mockito.<TimeUnit>any())).thenReturn(connectionEndpoint);
+        Mockito.when(mgr.lease(Mockito.eq(route), Mockito.<Timeout>any(), Mockito.any())).thenReturn(leaseRequest);
+        Mockito.when(leaseRequest.get(
+                Mockito.anyLong(), Mockito.<TimeUnit>any())).thenReturn(connectionEndpoint);
 
-    execRuntime.acquireConnection(route, null, context);
-    Assert.assertTrue(execRuntime.isConnectionAcquired());
+        execRuntime.acquireConnection(route, null, context);
+        Assert.assertTrue(execRuntime.isConnectionAcquired());
 
-    Object state = "some state";
-    TimeValue validDuration = TimeValue.ofMillis(100000);
-    execRuntime.setConnectionState(state);
-    execRuntime.setConnectionValidFor(validDuration);
-    execRuntime.markConnectionReusable(state, validDuration);
+        Object state = "some state";
+        TimeValue validDuration = TimeValue.ofMillis(100000);
+        execRuntime.setConnectionState(state);
+        execRuntime.setConnectionValidFor(validDuration);
+        execRuntime.markConnectionReusable(state, validDuration);
 
-    execRuntime.releaseConnection();
+        execRuntime.releaseConnection();
 
-    Assert.assertFalse(execRuntime.isConnectionAcquired());
+        Assert.assertFalse(execRuntime.isConnectionAcquired());
 
-    Mockito.verify(connectionEndpoint, Mockito.never()).close();
-    Mockito.verify(mgr).release(connectionEndpoint, state, validDuration);
+        Mockito.verify(connectionEndpoint, Mockito.never()).close();
+        Mockito.verify(mgr).release(connectionEndpoint, state, validDuration);
 
-    execRuntime.releaseConnection();
+        execRuntime.releaseConnection();
 
-    Mockito.verify(mgr, Mockito.times(1)).release(
-            Mockito.<ConnectionEndpoint>any(),
-            Mockito.any(),
-            Mockito.<TimeValue>any());
-}
+        Mockito.verify(mgr, Mockito.times(1)).release(
+                Mockito.<ConnectionEndpoint>any(),
+                Mockito.any(),
+                Mockito.<TimeValue>any());
+    }
 ============================================================
 
 
@@ -78,30 +78,37 @@ public void testReleaseEndpointReusable() throws Exception {
 Round 1 - explanation of update
 ============================================================
 1. Identified main change points:
-   - The production function `markConnectionReusable` now requires two additional parameters: `state` and `validDuration`.
-   
+   - The `markConnectionReusable` method in the production code now requires two additional parameters: `Object state` and `TimeValue validDuration`.
+
 2. Corresponding test update strategy:
    - Update the test function to pass the new required parameters when calling `markConnectionReusable`.
-   - Ensure that the parameters used in the test are consistent with the values expected in the production function.
+   - Ensure that the test verifies the correct handling of these parameters by the `release` method.
 
 3. Specific content description of updates:
-   - Introduced two new variables `state` and `validDuration` in the test function to match the new parameters of the production function.
-   - Updated the call to `markConnectionReusable` to include these new parameters.
-   - Adjusted the verification step to check that the `release` method is called with the correct `state` and `validDuration` values.
+   - Added local variables `Object state` and `TimeValue validDuration` to store the values that will be passed to `markConnectionReusable`.
+   - Updated the call to `markConnectionReusable` to include the new parameters `state` and `validDuration`.
+   - Updated the verification of the `release` method to check that it is called with the correct `state` and `validDuration` values.
 ============================================================
 
 
 ============================================================
-Round 1 - error message
+Round 1 - feedback information
 ============================================================
-D:\identification_update\update\repository\httpcomponents-client\httpclient5\src\test\java\org\apache\hc\client5\http\impl\classic\TestInternalExecRuntime.java:211:16
+D:\identification_update\update\repository\httpcomponents-client\httpclient5\src\test\java\org\apache\hc\client5\http\impl\classic\TestInternalExecRuntime.java:211:20
 java: 找不到符号
   符号:   方法 setConnectionState(java.lang.Object)
   位置: 类型为org.apache.hc.client5.http.impl.classic.InternalExecRuntime的变量 execRuntime
-D:\identification_update\update\repository\httpcomponents-client\httpclient5\src\test\java\org\apache\hc\client5\http\impl\classic\TestInternalExecRuntime.java:212:16
+D:\identification_update\update\repository\httpcomponents-client\httpclient5\src\test\java\org\apache\hc\client5\http\impl\classic\TestInternalExecRuntime.java:212:20
 java: 找不到符号
   符号:   方法 setConnectionValidFor(org.apache.hc.core5.util.TimeValue)
   位置: 类型为org.apache.hc.client5.http.impl.classic.InternalExecRuntime的变量 execRuntime
+============================================================
+
+
+============================================================
+Round 1 - feedback_catagory
+============================================================
+Compilation error
 ============================================================
 
 
@@ -114,33 +121,33 @@ java: 找不到符号
 Round 2 - updated test method
 ============================================================
 public void testReleaseEndpointReusable() throws Exception {
-    final HttpClientContext context = HttpClientContext.create();
+        final HttpClientContext context = HttpClientContext.create();
 
-    Mockito.when(mgr.lease(Mockito.eq(route), Mockito.<Timeout>any(), Mockito.any())).thenReturn(leaseRequest);
-    Mockito.when(leaseRequest.get(
-            Mockito.anyLong(), Mockito.<TimeUnit>any())).thenReturn(connectionEndpoint);
+        Mockito.when(mgr.lease(Mockito.eq(route), Mockito.<Timeout>any(), Mockito.any())).thenReturn(leaseRequest);
+        Mockito.when(leaseRequest.get(
+                Mockito.anyLong(), Mockito.<TimeUnit>any())).thenReturn(connectionEndpoint);
 
-    execRuntime.acquireConnection(route, null, context);
-    Assert.assertTrue(execRuntime.isConnectionAcquired());
+        execRuntime.acquireConnection(route, null, context);
+        Assert.assertTrue(execRuntime.isConnectionAcquired());
 
-    Object state = "some state";
-    TimeValue validDuration = TimeValue.ofMillis(100000);
-    execRuntime.markConnectionReusable(state, validDuration);
+        Object state = "some state";
+        TimeValue validDuration = TimeValue.ofMillis(100000);
+        execRuntime.markConnectionReusable(state, validDuration);
 
-    execRuntime.releaseConnection();
+        execRuntime.releaseConnection();
 
-    Assert.assertFalse(execRuntime.isConnectionAcquired());
+        Assert.assertFalse(execRuntime.isConnectionAcquired());
 
-    Mockito.verify(connectionEndpoint, Mockito.never()).close();
-    Mockito.verify(mgr).release(connectionEndpoint, state, validDuration);
+        Mockito.verify(connectionEndpoint, Mockito.never()).close();
+        Mockito.verify(mgr).release(connectionEndpoint, state, validDuration);
 
-    execRuntime.releaseConnection();
+        execRuntime.releaseConnection();
 
-    Mockito.verify(mgr, Mockito.times(1)).release(
-            Mockito.<ConnectionEndpoint>any(),
-            Mockito.any(),
-            Mockito.<TimeValue>any());
-}
+        Mockito.verify(mgr, Mockito.times(1)).release(
+                Mockito.<ConnectionEndpoint>any(),
+                Mockito.any(),
+                Mockito.<TimeValue>any());
+    }
 ============================================================
 
 
@@ -148,14 +155,16 @@ public void testReleaseEndpointReusable() throws Exception {
 Round 2 - explanation of update
 ============================================================
 1. Identified main change points:
-   - The error indicates that the methods `setConnectionState` and `setConnectionValidFor` do not exist for the `execRuntime` object. This suggests that these methods are not part of the `InternalExecRuntime` class.
+   - The `markConnectionReusable` method in the production code now requires two additional parameters: `Object state` and `TimeValue validDuration`.
+   - The previous test function attempted to use non-existent methods `setConnectionState` and `setConnectionValidFor`, which caused compilation errors.
 
 2. Corresponding test update strategy:
-   - Remove the calls to `setConnectionState` and `setConnectionValidFor` since they are not valid methods for the `execRuntime` object.
-   - Directly pass the `state` and `validDuration` parameters to the `markConnectionReusable` method, which now handles these values internally.
+   - Remove the calls to the non-existent methods `setConnectionState` and `setConnectionValidFor`.
+   - Directly pass the required parameters `state` and `validDuration` to the `markConnectionReusable` method.
 
 3. Specific content description of updates:
-   - Removed the lines that attempted to call non-existent methods `setConnectionState` and `setConnectionValidFor`.
-   - Updated the call to `markConnectionReusable` to directly include the `state` and `validDuration` parameters, ensuring the test aligns with the updated production function signature.
+   - Removed the lines that called `setConnectionState` and `setConnectionValidFor` as they do not exist in the `execRuntime` object.
+   - Updated the call to `markConnectionReusable` to directly include the new parameters `state` and `validDuration`.
+   - Ensured that the verification of the `release` method checks that it is called with the correct `state` and `validDuration` values.
 ============================================================
 

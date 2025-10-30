@@ -1,0 +1,42 @@
+    public void testIterator() {
+        list.add((E) "1");
+        list.add((E) "2");
+        list.add((E) "3");
+        list.add((E) "4");
+        list.add((E) "5");
+        Iterator<E> it = list.iterator();
+        assertTrue(it.hasNext());
+        assertEquals("1", it.next());
+        assertTrue(it.hasNext());
+        assertEquals("2", it.next());
+        assertTrue(it.hasNext());
+        assertEquals("3", it.next());
+        assertTrue(it.hasNext());
+        assertEquals("4", it.next());
+        assertTrue(it.hasNext());
+        assertEquals("5", it.next());
+        assertTrue(!it.hasNext());
+
+        it = list.iterator();
+        assertTrue(it.hasNext());
+        assertEquals("1", it.next());
+        it.remove();
+        assertEquals("[2, 3, 4, 5]", list.toString());
+        assertTrue(it.hasNext());
+        assertEquals("2", it.next());
+        it.remove();
+        assertEquals("[3, 4, 5]", list.toString());
+        assertTrue(it.hasNext());
+        assertEquals("3", it.next());
+        it.remove();
+        assertEquals("[4, 5]", list.toString());
+        assertTrue(it.hasNext());
+        assertEquals("4", it.next());
+        it.remove();
+        assertEquals("[5]", list.toString());
+        assertTrue(it.hasNext());
+        assertEquals("5", it.next());
+        it.remove();
+        assertEquals("[]", list.toString());
+        assertTrue(!it.hasNext());
+    }

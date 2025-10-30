@@ -1,0 +1,142 @@
+diff --git a/src/main/java/org/apache/commons/lang3/builder/CompareToBuilder.java b/src/main/java/org/apache/commons/lang3/builder/CompareToBuilder.java
+index e79a1c915b5..875b088d7ab 100644
+--- a/src/main/java/org/apache/commons/lang3/builder/CompareToBuilder.java
++++ b/src/main/java/org/apache/commons/lang3/builder/CompareToBuilder.java
+@@ -322,9 +322,9 @@ private static void reflectionAppend(
+         for (int i = 0; i < fields.length && builder.comparison == 0; i++) {
+             final Field f = fields[i];
+             if (!ArrayUtils.contains(excludeFields, f.getName())
+-                && (!f.getName().contains("$"))
++                && !f.getName().contains("$")
+                 && (useTransients || !Modifier.isTransient(f.getModifiers()))
+-                && (!Modifier.isStatic(f.getModifiers()))) {
++                && !Modifier.isStatic(f.getModifiers())) {
+                 try {
+                     builder.append(f.get(lhs), f.get(rhs));
+                 } catch (final IllegalAccessException e) {
+@@ -475,7 +475,7 @@ public CompareToBuilder append(final long lhs, final long rhs) {
+         if (comparison != 0) {
+             return this;
+         }
+-        comparison = ((lhs < rhs) ? -1 : ((lhs > rhs) ? 1 : 0));
++        comparison = lhs < rhs ? -1 : lhs > rhs ? 1 : 0;
+         return this;
+     }
+ 
+@@ -491,7 +491,7 @@ public CompareToBuilder append(final int lhs, final int rhs) {
+         if (comparison != 0) {
+             return this;
+         }
+-        comparison = ((lhs < rhs) ? -1 : ((lhs > rhs) ? 1 : 0));
++        comparison = lhs < rhs ? -1 : lhs > rhs ? 1 : 0;
+         return this;
+     }
+ 
+@@ -507,7 +507,7 @@ public CompareToBuilder append(final short lhs, final short rhs) {
+         if (comparison != 0) {
+             return this;
+         }
+-        comparison = ((lhs < rhs) ? -1 : ((lhs > rhs) ? 1 : 0));
++        comparison = lhs < rhs ? -1 : lhs > rhs ? 1 : 0;
+         return this;
+     }
+ 
+@@ -523,7 +523,7 @@ public CompareToBuilder append(final char lhs, final char rhs) {
+         if (comparison != 0) {
+             return this;
+         }
+-        comparison = ((lhs < rhs) ? -1 : ((lhs > rhs) ? 1 : 0));
++        comparison = lhs < rhs ? -1 : lhs > rhs ? 1 : 0;
+         return this;
+     }
+ 
+@@ -539,7 +539,7 @@ public CompareToBuilder append(final byte lhs, final byte rhs) {
+         if (comparison != 0) {
+             return this;
+         }
+-        comparison = ((lhs < rhs) ? -1 : ((lhs > rhs) ? 1 : 0));
++        comparison = lhs < rhs ? -1 : lhs > rhs ? 1 : 0;
+         return this;
+     }
+ 
+@@ -672,7 +672,7 @@ public CompareToBuilder append(final Object[] lhs, final Object[] rhs, final Com
+             return this;
+         }
+         if (lhs.length != rhs.length) {
+-            comparison = (lhs.length < rhs.length) ? -1 : +1;
++            comparison = lhs.length < rhs.length ? -1 : +1;
+             return this;
+         }
+         for (int i = 0; i < lhs.length && comparison == 0; i++) {
+@@ -712,7 +712,7 @@ public CompareToBuilder append(final long[] lhs, final long[] rhs) {
+             return this;
+         }
+         if (lhs.length != rhs.length) {
+-            comparison = (lhs.length < rhs.length) ? -1 : +1;
++            comparison = lhs.length < rhs.length ? -1 : +1;
+             return this;
+         }
+         for (int i = 0; i < lhs.length && comparison == 0; i++) {
+@@ -752,7 +752,7 @@ public CompareToBuilder append(final int[] lhs, final int[] rhs) {
+             return this;
+         }
+         if (lhs.length != rhs.length) {
+-            comparison = (lhs.length < rhs.length) ? -1 : +1;
++            comparison = lhs.length < rhs.length ? -1 : +1;
+             return this;
+         }
+         for (int i = 0; i < lhs.length && comparison == 0; i++) {
+@@ -792,7 +792,7 @@ public CompareToBuilder append(final short[] lhs, final short[] rhs) {
+             return this;
+         }
+         if (lhs.length != rhs.length) {
+-            comparison = (lhs.length < rhs.length) ? -1 : +1;
++            comparison = lhs.length < rhs.length ? -1 : +1;
+             return this;
+         }
+         for (int i = 0; i < lhs.length && comparison == 0; i++) {
+@@ -832,7 +832,7 @@ public CompareToBuilder append(final char[] lhs, final char[] rhs) {
+             return this;
+         }
+         if (lhs.length != rhs.length) {
+-            comparison = (lhs.length < rhs.length) ? -1 : +1;
++            comparison = lhs.length < rhs.length ? -1 : +1;
+             return this;
+         }
+         for (int i = 0; i < lhs.length && comparison == 0; i++) {
+@@ -872,7 +872,7 @@ public CompareToBuilder append(final byte[] lhs, final byte[] rhs) {
+             return this;
+         }
+         if (lhs.length != rhs.length) {
+-            comparison = (lhs.length < rhs.length) ? -1 : +1;
++            comparison = lhs.length < rhs.length ? -1 : +1;
+             return this;
+         }
+         for (int i = 0; i < lhs.length && comparison == 0; i++) {
+@@ -912,7 +912,7 @@ public CompareToBuilder append(final double[] lhs, final double[] rhs) {
+             return this;
+         }
+         if (lhs.length != rhs.length) {
+-            comparison = (lhs.length < rhs.length) ? -1 : +1;
++            comparison = lhs.length < rhs.length ? -1 : +1;
+             return this;
+         }
+         for (int i = 0; i < lhs.length && comparison == 0; i++) {
+@@ -952,7 +952,7 @@ public CompareToBuilder append(final float[] lhs, final float[] rhs) {
+             return this;
+         }
+         if (lhs.length != rhs.length) {
+-            comparison = (lhs.length < rhs.length) ? -1 : +1;
++            comparison = lhs.length < rhs.length ? -1 : +1;
+             return this;
+         }
+         for (int i = 0; i < lhs.length && comparison == 0; i++) {
+@@ -992,7 +992,7 @@ public CompareToBuilder append(final boolean[] lhs, final boolean[] rhs) {
+             return this;
+         }
+         if (lhs.length != rhs.length) {
+-            comparison = (lhs.length < rhs.length) ? -1 : +1;
++            comparison = lhs.length < rhs.length ? -1 : +1;
+             return this;
+         }
+         for (int i = 0; i < lhs.length && comparison == 0; i++) {

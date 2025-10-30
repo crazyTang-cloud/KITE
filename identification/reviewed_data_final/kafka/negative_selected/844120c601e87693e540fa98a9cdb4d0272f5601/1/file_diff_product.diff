@@ -1,0 +1,62 @@
+diff --git a/clients/src/main/java/org/apache/kafka/common/security/ssl/SslFactory.java b/clients/src/main/java/org/apache/kafka/common/security/ssl/SslFactory.java
+index b9b52037c52a0..0c5094df4a5da 100644
+--- a/clients/src/main/java/org/apache/kafka/common/security/ssl/SslFactory.java
++++ b/clients/src/main/java/org/apache/kafka/common/security/ssl/SslFactory.java
+@@ -139,6 +139,7 @@ else if (clientAuthConfig.equals("requested"))
+                          (Password) configs.get(SslConfigs.SSL_TRUSTSTORE_PASSWORD_CONFIG));
+         try {
+             this.sslContext = createSSLContext(keystore, truststore);
++            log.debug("Created SSL context with keystore {} truststore {}", keystore, truststore);
+         } catch (Exception e) {
+             throw new KafkaException(e);
+         }
+@@ -173,6 +174,7 @@ public void reconfigure(Map<String, ?> configs) throws KafkaException {
+                 SecurityStore keystore = newKeystore != null ? newKeystore : this.keystore;
+                 SecurityStore truststore = newTruststore != null ? newTruststore : this.truststore;
+                 this.sslContext = createSSLContext(keystore, truststore);
++                log.info("Created new SSL context with keystore {} truststore {}", keystore, truststore);
+                 this.keystore = keystore;
+                 this.truststore = truststore;
+             } catch (Exception e) {
+@@ -316,7 +318,7 @@ static class SecurityStore {
+         private final String path;
+         private final Password password;
+         private final Password keyPassword;
+-        private Long fileLastModifiedMs;
++        private final Long fileLastModifiedMs;
+ 
+         SecurityStore(String type, String path, Password password, Password keyPassword) {
+             Objects.requireNonNull(type, "type must not be null");
+@@ -324,6 +326,7 @@ static class SecurityStore {
+             this.path = path;
+             this.password = password;
+             this.keyPassword = keyPassword;
++            fileLastModifiedMs = lastModifiedMs(path);
+         }
+ 
+         /**
+@@ -338,10 +341,6 @@ KeyStore load() {
+                 // If a password is not set access to the truststore is still available, but integrity checking is disabled.
+                 char[] passwordChars = password != null ? password.value().toCharArray() : null;
+                 ks.load(in, passwordChars);
+-                fileLastModifiedMs = lastModifiedMs(path);
+-
+-                log.debug("Loaded key store with path {} modification time {}", path,
+-                        fileLastModifiedMs == null ? null : new Date(fileLastModifiedMs));
+                 return ks;
+             } catch (GeneralSecurityException | IOException e) {
+                 throw new KafkaException("Failed to load SSL keystore " + path + " of type " + type, e);
+@@ -361,6 +360,13 @@ boolean modified() {
+             Long modifiedMs = lastModifiedMs(path);
+             return modifiedMs != null && !Objects.equals(modifiedMs, this.fileLastModifiedMs);
+         }
++
++        @Override
++        public String toString() {
++            return "SecurityStore(" +
++                    "path=" + path +
++                    ", modificationTime=" + (fileLastModifiedMs == null ? null : new Date(fileLastModifiedMs)) + ")";
++        }
+     }
+ 
+     /**

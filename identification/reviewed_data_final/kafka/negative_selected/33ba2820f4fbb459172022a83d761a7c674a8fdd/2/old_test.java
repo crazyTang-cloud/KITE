@@ -1,0 +1,4 @@
+    public void shouldWriteToInnerOnPutIfAbsentNoPreviousValue() {
+        store.putIfAbsent(hi, there);
+        assertThat(inner.get(hi), equalTo(there));
+    }

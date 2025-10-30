@@ -1,0 +1,283 @@
+diff --git a/connect/runtime/src/test/java/org/apache/kafka/connect/runtime/rest/resources/ConnectorsResourceTest.java b/connect/runtime/src/test/java/org/apache/kafka/connect/runtime/rest/resources/ConnectorsResourceTest.java
+index 0000000..1111111 100644
+--- a/connect/runtime/src/test/java/org/apache/kafka/connect/runtime/rest/resources/ConnectorsResourceTest.java
++++ b/connect/runtime/src/test/java/org/apache/kafka/connect/runtime/rest/resources/ConnectorsResourceTest.java
+ import org.apache.kafka.connect.errors.NotFoundException;
+ import org.apache.kafka.connect.runtime.ConnectorConfig;
+ import org.apache.kafka.connect.runtime.Herder;
++import org.apache.kafka.connect.runtime.distributed.NotAssignedException;
+ import org.apache.kafka.connect.runtime.distributed.NotLeaderException;
+ import org.apache.kafka.connect.runtime.rest.RestServer;
+ import org.apache.kafka.connect.runtime.rest.entities.ConnectorInfo;
+@@ -64,6 +65,7 @@
+     private static final String LEADER_URL = "http://leader:8083/";
+     private static final String CONNECTOR_NAME = "test";
+     private static final String CONNECTOR2_NAME = "test2";
++    private static final Boolean FORWARD = true;
+     private static final Map<String, String> CONNECTOR_CONFIG = new HashMap<>();
+     static {
+         CONNECTOR_CONFIG.put("name", CONNECTOR_NAME);
+@@ -103,7 +105,7 @@
+ 
+         PowerMock.replayAll();
+ 
+-        Collection<String> connectors = connectorsResource.listConnectors();
++        Collection<String> connectors = connectorsResource.listConnectors(FORWARD);
+         // Ordering isn't guaranteed, compare sets
+         assertEquals(new HashSet<>(Arrays.asList(CONNECTOR_NAME, CONNECTOR2_NAME)), new HashSet<>(connectors));
+ 
+@@ -116,13 +118,13 @@
+         herder.connectors(EasyMock.capture(cb));
+         expectAndCallbackNotLeaderException(cb);
+         // Should forward request
+-        EasyMock.expect(RestServer.httpRequest(EasyMock.eq("http://leader:8083/connectors"), EasyMock.eq("GET"),
++        EasyMock.expect(RestServer.httpRequest(EasyMock.eq("http://leader:8083/connectors?forward=false"), EasyMock.eq("GET"),
+                 EasyMock.isNull(), EasyMock.anyObject(TypeReference.class)))
+                 .andReturn(new RestServer.HttpResponse<>(200, new HashMap<String, List<String>>(), Arrays.asList(CONNECTOR2_NAME, CONNECTOR_NAME)));
+ 
+         PowerMock.replayAll();
+ 
+-        Collection<String> connectors = connectorsResource.listConnectors();
++        Collection<String> connectors = connectorsResource.listConnectors(FORWARD);
+         // Ordering isn't guaranteed, compare sets
+         assertEquals(new HashSet<>(Arrays.asList(CONNECTOR_NAME, CONNECTOR2_NAME)), new HashSet<>(connectors));
+ 
+@@ -138,7 +140,7 @@
+         PowerMock.replayAll();
+ 
+         // throws
+-        connectorsResource.listConnectors();
++        connectorsResource.listConnectors(FORWARD);
+     }
+ 
+     @Test
+@@ -152,12 +154,12 @@
+         herder.putConnectorConfig(EasyMock.eq(CONNECTOR_NAME), EasyMock.eq(body.config()), EasyMock.eq(false), EasyMock.capture(cb));
+         expectAndCallbackNotLeaderException(cb);
+         // Should forward request
+-        EasyMock.expect(RestServer.httpRequest(EasyMock.eq("http://leader:8083/connectors"), EasyMock.eq("POST"), EasyMock.eq(body), EasyMock.<TypeReference>anyObject()))
++        EasyMock.expect(RestServer.httpRequest(EasyMock.eq("http://leader:8083/connectors?forward=false"), EasyMock.eq("POST"), EasyMock.eq(body), EasyMock.<TypeReference>anyObject()))
+                 .andReturn(new RestServer.HttpResponse<>(201, new HashMap<String, List<String>>(), new ConnectorInfo(CONNECTOR_NAME, CONNECTOR_CONFIG, CONNECTOR_TASK_NAMES)));
+ 
+         PowerMock.replayAll();
+ 
+-        connectorsResource.createConnector(body);
++        connectorsResource.createConnector(FORWARD, body);
+ 
+         PowerMock.verifyAll();
+ 
+@@ -174,7 +176,7 @@
+ 
+         PowerMock.replayAll();
+ 
+-        connectorsResource.createConnector(body);
++        connectorsResource.createConnector(FORWARD, body);
+ 
+         PowerMock.verifyAll();
+     }
+@@ -187,7 +189,7 @@
+ 
+         PowerMock.replayAll();
+ 
+-        connectorsResource.destroyConnector(CONNECTOR_NAME);
++        connectorsResource.destroyConnector(CONNECTOR_NAME, FORWARD);
+ 
+         PowerMock.verifyAll();
+     }
+@@ -198,12 +200,12 @@
+         herder.putConnectorConfig(EasyMock.eq(CONNECTOR_NAME), EasyMock.<Map<String, String>>isNull(), EasyMock.eq(true), EasyMock.capture(cb));
+         expectAndCallbackNotLeaderException(cb);
+         // Should forward request
+-        EasyMock.expect(RestServer.httpRequest("http://leader:8083/connectors/" + CONNECTOR_NAME, "DELETE", null, null))
++        EasyMock.expect(RestServer.httpRequest("http://leader:8083/connectors/" + CONNECTOR_NAME + "?forward=false", "DELETE", null, null))
+                 .andReturn(new RestServer.HttpResponse<>(204, new HashMap<String, List<String>>(), null));
+ 
+         PowerMock.replayAll();
+ 
+-        connectorsResource.destroyConnector(CONNECTOR_NAME);
++        connectorsResource.destroyConnector(CONNECTOR_NAME, FORWARD);
+ 
+         PowerMock.verifyAll();
+     }
+@@ -217,7 +219,7 @@
+ 
+         PowerMock.replayAll();
+ 
+-        connectorsResource.destroyConnector(CONNECTOR_NAME);
++        connectorsResource.destroyConnector(CONNECTOR_NAME, FORWARD);
+ 
+         PowerMock.verifyAll();
+     }
+@@ -230,7 +232,7 @@
+ 
+         PowerMock.replayAll();
+ 
+-        ConnectorInfo connInfo = connectorsResource.getConnector(CONNECTOR_NAME);
++        ConnectorInfo connInfo = connectorsResource.getConnector(CONNECTOR_NAME, FORWARD);
+         assertEquals(new ConnectorInfo(CONNECTOR_NAME, CONNECTOR_CONFIG, CONNECTOR_TASK_NAMES), connInfo);
+ 
+         PowerMock.verifyAll();
+@@ -244,7 +246,7 @@
+ 
+         PowerMock.replayAll();
+ 
+-        Map<String, String> connConfig = connectorsResource.getConnectorConfig(CONNECTOR_NAME);
++        Map<String, String> connConfig = connectorsResource.getConnectorConfig(CONNECTOR_NAME, FORWARD);
+         assertEquals(CONNECTOR_CONFIG, connConfig);
+ 
+         PowerMock.verifyAll();
+@@ -258,7 +260,7 @@
+ 
+         PowerMock.replayAll();
+ 
+-        connectorsResource.getConnectorConfig(CONNECTOR_NAME);
++        connectorsResource.getConnectorConfig(CONNECTOR_NAME, FORWARD);
+ 
+         PowerMock.verifyAll();
+     }
+@@ -271,7 +273,7 @@
+ 
+         PowerMock.replayAll();
+ 
+-        connectorsResource.putConnectorConfig(CONNECTOR_NAME, CONNECTOR_CONFIG);
++        connectorsResource.putConnectorConfig(CONNECTOR_NAME, FORWARD, CONNECTOR_CONFIG);
+ 
+         PowerMock.verifyAll();
+     }
+@@ -284,7 +286,7 @@
+ 
+         PowerMock.replayAll();
+ 
+-        List<TaskInfo> taskInfos = connectorsResource.getTaskConfigs(CONNECTOR_NAME);
++        List<TaskInfo> taskInfos = connectorsResource.getTaskConfigs(CONNECTOR_NAME, FORWARD);
+         assertEquals(TASK_INFOS, taskInfos);
+ 
+         PowerMock.verifyAll();
+@@ -298,7 +300,7 @@
+ 
+         PowerMock.replayAll();
+ 
+-        connectorsResource.getTaskConfigs(CONNECTOR_NAME);
++        connectorsResource.getTaskConfigs(CONNECTOR_NAME, FORWARD);
+ 
+         PowerMock.verifyAll();
+     }
+@@ -311,7 +313,7 @@
+ 
+         PowerMock.replayAll();
+ 
+-        connectorsResource.putTaskConfigs(CONNECTOR_NAME, TASK_CONFIGS);
++        connectorsResource.putTaskConfigs(CONNECTOR_NAME, FORWARD, TASK_CONFIGS);
+ 
+         PowerMock.verifyAll();
+     }
+@@ -324,7 +326,108 @@
+ 
+         PowerMock.replayAll();
+ 
+-        connectorsResource.putTaskConfigs(CONNECTOR_NAME, TASK_CONFIGS);
++        connectorsResource.putTaskConfigs(CONNECTOR_NAME, FORWARD, TASK_CONFIGS);
++
++        PowerMock.verifyAll();
++    }
++
++    @Test(expected = NotFoundException.class)
++    public void testRestartConnectorNotFound() throws Throwable {
++        final Capture<Callback<Void>> cb = Capture.newInstance();
++        herder.restartConnector(EasyMock.eq(CONNECTOR_NAME), EasyMock.capture(cb));
++        expectAndCallbackException(cb, new NotFoundException("not found"));
++
++        PowerMock.replayAll();
++
++        connectorsResource.restartConnector(CONNECTOR_NAME, FORWARD);
++
++        PowerMock.verifyAll();
++    }
++
++    @Test
++    public void testRestartConnectorLeaderRedirect() throws Throwable {
++        final Capture<Callback<Void>> cb = Capture.newInstance();
++        herder.restartConnector(EasyMock.eq(CONNECTOR_NAME), EasyMock.capture(cb));
++        expectAndCallbackNotLeaderException(cb);
++
++        EasyMock.expect(RestServer.httpRequest(EasyMock.eq("http://leader:8083/connectors/" + CONNECTOR_NAME + "/restart?forward=true"),
++                EasyMock.eq("POST"), EasyMock.isNull(), EasyMock.<TypeReference>anyObject()))
++                .andReturn(new RestServer.HttpResponse<>(202, new HashMap<String, List<String>>(), null));
++
++        PowerMock.replayAll();
++
++        connectorsResource.restartConnector(CONNECTOR_NAME, null);
++
++        PowerMock.verifyAll();
++    }
++
++    @Test
++    public void testRestartConnectorOwnerRedirect() throws Throwable {
++        final Capture<Callback<Void>> cb = Capture.newInstance();
++        herder.restartConnector(EasyMock.eq(CONNECTOR_NAME), EasyMock.capture(cb));
++        String ownerUrl = "http://owner:8083";
++        expectAndCallbackException(cb, new NotAssignedException("not owner test", ownerUrl));
++
++        EasyMock.expect(RestServer.httpRequest(EasyMock.eq("http://owner:8083/connectors/" + CONNECTOR_NAME + "/restart?forward=false"),
++                EasyMock.eq("POST"), EasyMock.isNull(), EasyMock.<TypeReference>anyObject()))
++                .andReturn(new RestServer.HttpResponse<>(202, new HashMap<String, List<String>>(), null));
++
++        PowerMock.replayAll();
++
++        connectorsResource.restartConnector(CONNECTOR_NAME, true);
++
++        PowerMock.verifyAll();
++    }
++
++    @Test(expected = NotFoundException.class)
++    public void testRestartTaskNotFound() throws Throwable {
++        ConnectorTaskId taskId = new ConnectorTaskId(CONNECTOR_NAME, 0);
++        final Capture<Callback<Void>> cb = Capture.newInstance();
++        herder.restartTask(EasyMock.eq(taskId), EasyMock.capture(cb));
++        expectAndCallbackException(cb, new NotFoundException("not found"));
++
++        PowerMock.replayAll();
++
++        connectorsResource.restartTask(CONNECTOR_NAME, 0, FORWARD);
++
++        PowerMock.verifyAll();
++    }
++
++    @Test
++    public void testRestartTaskLeaderRedirect() throws Throwable {
++        ConnectorTaskId taskId = new ConnectorTaskId(CONNECTOR_NAME, 0);
++
++        final Capture<Callback<Void>> cb = Capture.newInstance();
++        herder.restartTask(EasyMock.eq(taskId), EasyMock.capture(cb));
++        expectAndCallbackNotLeaderException(cb);
++
++        EasyMock.expect(RestServer.httpRequest(EasyMock.eq("http://leader:8083/connectors/" + CONNECTOR_NAME + "/tasks/0/restart?forward=true"),
++                EasyMock.eq("POST"), EasyMock.isNull(), EasyMock.<TypeReference>anyObject()))
++                .andReturn(new RestServer.HttpResponse<>(202, new HashMap<String, List<String>>(), null));
++
++        PowerMock.replayAll();
++
++        connectorsResource.restartTask(CONNECTOR_NAME, 0, null);
++
++        PowerMock.verifyAll();
++    }
++
++    @Test
++    public void testRestartTaskOwnerRedirect() throws Throwable {
++        ConnectorTaskId taskId = new ConnectorTaskId(CONNECTOR_NAME, 0);
++
++        final Capture<Callback<Void>> cb = Capture.newInstance();
++        herder.restartTask(EasyMock.eq(taskId), EasyMock.capture(cb));
++        String ownerUrl = "http://owner:8083";
++        expectAndCallbackException(cb, new NotAssignedException("not owner test", ownerUrl));
++
++        EasyMock.expect(RestServer.httpRequest(EasyMock.eq("http://owner:8083/connectors/" + CONNECTOR_NAME + "/tasks/0/restart?forward=false"),
++                EasyMock.eq("POST"), EasyMock.isNull(), EasyMock.<TypeReference>anyObject()))
++                .andReturn(new RestServer.HttpResponse<>(202, new HashMap<String, List<String>>(), null));
++
++        PowerMock.replayAll();
++
++        connectorsResource.restartTask(CONNECTOR_NAME, 0, true);
+ 
+         PowerMock.verifyAll();
+     }

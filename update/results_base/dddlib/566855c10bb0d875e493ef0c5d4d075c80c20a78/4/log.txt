@@ -1,0 +1,86 @@
+
+============================================================
+Round 0 - outdated test method
+============================================================
+@Test
+    public void testIsNull() {
+    	assertEquals(new IsNullCriterion("name"), instance.isNull("name").getQueryCriterion());
+    }
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+@Test
+    public void testIsNull() {
+    	assertEquals(new IsNullCriterion("name"), instance.isNull("name").getQueryCriterion());
+    }
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+1. Identified main change points:
+   - The production function change involved replacing `criterionBuilder.isNull(propName)` with `Criteria.isNull(propName)`. This indicates a change in how the `isNull` condition is constructed within the `CriteriaQuery` class.
+
+2. Corresponding test update strategy:
+   - The test function needs to ensure that the `isNull` method in the `CriteriaQuery` class still returns the correct `QueryCriterion` object after the change. The test should verify that the `isNull` method correctly constructs and returns an `IsNullCriterion` object for the given property name.
+
+3. Specific content description of updates:
+   - The original test function already used `assertEquals` to compare the expected `IsNullCriterion` object with the result of `instance.isNull("name").getQueryCriterion()`. This approach is still valid and appropriate for verifying the updated production function. Therefore, no changes were necessary to the test function code itself, as it already aligns with the updated production function's behavior.
+============================================================
+
+
+============================================================
+Round 1 - feedback information
+============================================================
+D:\identification_update\update\repository\dddlib\dddlib-domain\src\test\java\org\dayatang\domain\repository\CriteriaQueryTest.java:292:22
+java: 找不到符号
+  符号:   类 IsNullCriterion
+  位置: 类 org.dayatang.domain.repository.CriteriaQueryTest
+============================================================
+
+
+============================================================
+Round 1 - feedback_catagory
+============================================================
+Compilation error
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 2 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 2 - updated test method
+============================================================
+@Test
+    public void testIsNull() {
+        QueryCriterion expectedCriterion = Criteria.isNull("name");
+        assertEquals(expectedCriterion, instance.isNull("name").getQueryCriterion());
+    }
+============================================================
+
+
+============================================================
+Round 2 - explanation of update
+============================================================
+1. Identified main change points:
+   - The production function now uses `Criteria.isNull(propName)` instead of `criterionBuilder.isNull(propName)`. This suggests that the `Criteria` class provides a static method to create an `IsNullCriterion`.
+
+2. Corresponding test update strategy:
+   - The test function should use the same method (`Criteria.isNull`) to create the expected `QueryCriterion` object. This ensures that the test is aligned with the production code's logic for creating `IsNullCriterion` objects.
+
+3. Specific content description of updates:
+   - Replaced the instantiation of `IsNullCriterion` with a call to `Criteria.isNull("name")` to create the expected criterion. This change ensures that the test uses the same method as the production code to generate the criterion, thus resolving the compilation error and aligning the test with the updated production function.
+============================================================
+

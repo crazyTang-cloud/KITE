@@ -1,0 +1,46 @@
+diff --git a/connect/runtime/src/test/java/org/apache/kafka/connect/runtime/isolation/PluginUtilsTest.java b/connect/runtime/src/test/java/org/apache/kafka/connect/runtime/isolation/PluginUtilsTest.java
+index 0000000..1111111 100644
+--- a/connect/runtime/src/test/java/org/apache/kafka/connect/runtime/isolation/PluginUtilsTest.java
++++ b/connect/runtime/src/test/java/org/apache/kafka/connect/runtime/isolation/PluginUtilsTest.java
+ import java.nio.file.Path;
+ import java.nio.file.Paths;
+ import java.util.ArrayList;
++import java.util.Arrays;
+ import java.util.Collections;
+ import java.util.List;
+ 
+@@ -154,6 +155,22 @@
+         List<Path> expectedUrls = createBasicExpectedUrls();
+ 
+         assertUrls(expectedUrls, PluginUtils.pluginUrls(pluginPath));
++    }
++
++    @Test
++    public void testOrderOfPluginUrlsWithJars() throws Exception {
++        createBasicDirectoryLayout();
++        // Here this method is just used to create the files. The result is not used.
++        createBasicExpectedUrls();
++
++        List<Path> actual = PluginUtils.pluginUrls(pluginPath);
++        // 'simple-transform.jar' is created first. In many cases, without sorting within the
++        // PluginUtils, this jar will be placed before 'another-transform.jar'. However this is
++        // not guaranteed because a DirectoryStream does not maintain a certain order in its
++        // results. Besides this test case, sorted order in every call to assertUrls below.
++        int i = Arrays.toString(actual.toArray()).indexOf("another-transform.jar");
++        int j = Arrays.toString(actual.toArray()).indexOf("simple-transform.jar");
++        assertTrue(i < j);
+     }
+ 
+     @Test
+@@ -260,9 +277,8 @@
+     }
+ 
+     private void assertUrls(List<Path> expected, List<Path> actual) {
+-        List<Path> actualCopy = new ArrayList<>(actual);
+         Collections.sort(expected);
+-        Collections.sort(actualCopy);
+-        assertEquals(expected, actualCopy);
++        // not sorting 'actual' because it should be returned sorted from withing the PluginUtils.
++        assertEquals(expected, actual);
+     }
+ }

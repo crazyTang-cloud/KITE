@@ -1,0 +1,3 @@
+    ReadAliasName getReadAliasMailboxName() {
+        return readAliasMailboxName;
+    }

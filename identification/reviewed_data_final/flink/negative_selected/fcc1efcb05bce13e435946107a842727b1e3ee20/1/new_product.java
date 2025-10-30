@@ -1,0 +1,3 @@
+	boolean externalizeCheckpoint() {
+		return externalize;
+	}

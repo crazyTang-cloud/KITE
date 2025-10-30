@@ -1,0 +1,31 @@
+diff --git a/geode-core/src/main/java/org/apache/geode/internal/cache/backup/PrepareBackupFactory.java b/geode-core/src/main/java/org/apache/geode/internal/cache/backup/PrepareBackupFactory.java
+index d4c18694c22d..8364d3af9aee 100644
+--- a/geode-core/src/main/java/org/apache/geode/internal/cache/backup/PrepareBackupFactory.java
++++ b/geode-core/src/main/java/org/apache/geode/internal/cache/backup/PrepareBackupFactory.java
+@@ -14,6 +14,7 @@
+  */
+ package org.apache.geode.internal.cache.backup;
+ 
++import java.io.File;
+ import java.util.HashSet;
+ import java.util.Set;
+ 
+@@ -30,12 +31,14 @@ BackupReplyProcessor createReplyProcessor(BackupResultCollector resultCollector,
+   }
+ 
+   PrepareBackupRequest createRequest(InternalDistributedMember sender,
+-      Set<InternalDistributedMember> recipients, int processorId) {
+-    return new PrepareBackupRequest(sender, recipients, processorId, this);
++      Set<InternalDistributedMember> recipients, int processorId, File targetDir,
++      File baselineDir) {
++    return new PrepareBackupRequest(sender, recipients, processorId, this, targetDir, baselineDir);
+   }
+ 
+-  PrepareBackup createPrepareBackup(InternalDistributedMember member, InternalCache cache) {
+-    return new PrepareBackup(member, cache);
++  PrepareBackup createPrepareBackup(InternalDistributedMember member, InternalCache cache,
++      File targetDir, File baselineDir) {
++    return new PrepareBackup(member, cache, targetDir, baselineDir);
+   }
+ 
+   BackupResponse createBackupResponse(InternalDistributedMember sender,

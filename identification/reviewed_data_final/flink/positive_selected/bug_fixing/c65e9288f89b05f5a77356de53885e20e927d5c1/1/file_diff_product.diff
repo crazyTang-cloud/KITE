@@ -1,0 +1,44 @@
+diff --git a/nephele/nephele-common/src/main/java/eu/stratosphere/nephele/execution/Environment.java b/nephele/nephele-common/src/main/java/eu/stratosphere/nephele/execution/Environment.java
+index ae2cd8720254a..85840b86a8d3f 100644
+--- a/nephele/nephele-common/src/main/java/eu/stratosphere/nephele/execution/Environment.java
++++ b/nephele/nephele-common/src/main/java/eu/stratosphere/nephele/execution/Environment.java
+@@ -287,8 +287,12 @@ public InputGate<? extends Record> getUnboundInputGate(int gateID) {
+ 	/**
+ 	 * Creates a new instance of the Nephele task and registers it with its
+ 	 * environment.
++	 * 
++	 * @throws Exception
++	 *         any exception that might be thrown by the user code during instantiation and registration of input and
++	 *         output channels
+ 	 */
+-	public void instantiateInvokable() {
++	public void instantiateInvokable() throws Exception {
+ 
+ 		if (this.invokableClass == null) {
+ 			LOG.fatal("InvokableClass is null");
+@@ -583,7 +587,11 @@ public void read(DataInput in) throws IOException {
+ 		this.executionState = EnumUtils.readEnum(in, ExecutionState.class);
+ 
+ 		// Finally, instantiate the invokable object
+-		instantiateInvokable();
++		try {
++			instantiateInvokable();
++		} catch (Exception e) {
++			throw new IOException(StringUtils.stringifyException(e));
++		}
+ 	}
+ 
+ 	/**
+@@ -774,8 +782,11 @@ public int getNumberOfInputSplits() {
+ 	 * does not cover the gates arrays. They must be manually reconstructed.
+ 	 * 
+ 	 * @return a duplicate (deep copy) of this environment object
++	 * @throws Exception
++	 *         any exception that might be thrown by the user code during instantiation and registration of input and
++	 *         output channels
+ 	 */
+-	public Environment duplicateEnvironment() {
++	public Environment duplicateEnvironment() throws Exception {
+ 
+ 		final Environment duplicatedEnvironment = new Environment();
+ 		duplicatedEnvironment.invokableClass = this.invokableClass;

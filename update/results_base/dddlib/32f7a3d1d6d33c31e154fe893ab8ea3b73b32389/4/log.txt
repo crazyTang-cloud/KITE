@@ -1,0 +1,148 @@
+
+============================================================
+Round 0 - outdated test method
+============================================================
+@Test
+    public void testContainsText() {
+        assertTrue(instance.containsText("name", "a").getQueryCriterions()
+                .contains(new ContainsTextCriterion("name", "a")));
+    }
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+@Test
+    public void testContainsText() {
+        assertTrue(instance.containsText("name", "a").getQueryCriterions()
+                .contains(Criteria.containsText("name", "a")));
+    }
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+1. Identified main change points:
+   - The production function change involved modifying the way the criterion is constructed. The `criterionBuilder.containsText` was replaced with `Criteria.containsText`.
+
+2. Corresponding test update strategy:
+   - The test function needs to reflect this change by using `Criteria.containsText` instead of creating a new `ContainsTextCriterion` object directly. This ensures that the test is aligned with the updated production logic.
+
+3. Specific content description of updates:
+   - The test function was updated to use `Criteria.containsText("name", "a")` in the assertion instead of `new ContainsTextCriterion("name", "a")`. This change ensures that the test verifies the updated behavior of the `containsText` method in the production code.
+============================================================
+
+
+============================================================
+Round 1 - feedback information
+============================================================
+D:\identification_update\update\repository\dddlib\dddlib-domain\src\test\java\org\dayatang\domain\repository\CriteriaQueryTest.java:265:27
+java: 找不到符号
+  符号:   变量 Criteria
+  位置: 类 org.dayatang.domain.repository.CriteriaQueryTest
+D:\identification_update\update\repository\dddlib\dddlib-domain\src\test\java\org\dayatang\domain\repository\CriteriaQueryTest.java:264:54
+java: 找不到符号
+  符号:   方法 getQueryCriterions()
+  位置: 类 org.dayatang.domain.CriteriaQuery
+============================================================
+
+
+============================================================
+Round 1 - feedback_catagory
+============================================================
+Compilation error
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 2 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 2 - updated test method
+============================================================
+@Test
+    public void testContainsText() {
+        assertTrue(instance.containsText("name", "a").getCriterions()
+                .contains(instance.getCriterionBuilder().containsText("name", "a")));
+    }
+============================================================
+
+
+============================================================
+Round 2 - explanation of update
+============================================================
+1. Identified main change points:
+   - The previous update incorrectly assumed the existence of a `Criteria` class and a `getQueryCriterions()` method, which led to compilation errors. The correct method to retrieve the criterions is `getCriterions()`, and the `criterionBuilder` should be used to create the criterion.
+
+2. Corresponding test update strategy:
+   - The test function should use the `getCriterions()` method to retrieve the list of criterions and verify that it contains the expected criterion created by `criterionBuilder.containsText`.
+
+3. Specific content description of updates:
+   - The test function was updated to call `getCriterions()` instead of the non-existent `getQueryCriterions()`.
+   - The expected criterion is now created using `instance.getCriterionBuilder().containsText("name", "a")` to match the production code's logic.
+============================================================
+
+
+============================================================
+Round 2 - feedback information
+============================================================
+D:\identification_update\update\repository\dddlib\dddlib-domain\src\test\java\org\dayatang\domain\repository\CriteriaQueryTest.java:265:35
+java: 找不到符号
+  符号:   方法 getCriterionBuilder()
+  位置: 类型为org.dayatang.domain.CriteriaQuery的变量 instance
+D:\identification_update\update\repository\dddlib\dddlib-domain\src\test\java\org\dayatang\domain\repository\CriteriaQueryTest.java:264:54
+java: 找不到符号
+  符号:   方法 getCriterions()
+  位置: 类 org.dayatang.domain.CriteriaQuery
+============================================================
+
+
+============================================================
+Round 2 - feedback catagory
+============================================================
+Compilation error
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 3 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 3 - updated test method
+============================================================
+import static org.junit.Assert.assertTrue;
+
+@Test
+    public void testContainsText() {
+        assertTrue(instance.containsText("name", "a").getCriterion()
+                .contains(criterionBuilder.containsText("name", "a")));
+    }
+============================================================
+
+
+============================================================
+Round 3 - explanation of update
+============================================================
+1. Identified main change points:
+   - The previous update incorrectly used methods and variables that do not exist, such as `getCriterions()` and `getCriterionBuilder()`. The correct method to retrieve the criterion is `getCriterion()`.
+
+2. Corresponding test update strategy:
+   - The test function should use the `getCriterion()` method to retrieve the criterion and verify that it contains the expected criterion created by `criterionBuilder.containsText`.
+
+3. Specific content description of updates:
+   - The test function was updated to call `getCriterion()` instead of the non-existent `getCriterions()`.
+   - The expected criterion is now created using `criterionBuilder.containsText("name", "a")` directly, assuming `criterionBuilder` is accessible in the test context.
+   - Added the import statement for `assertTrue` to ensure the test compiles and runs correctly.
+============================================================
+

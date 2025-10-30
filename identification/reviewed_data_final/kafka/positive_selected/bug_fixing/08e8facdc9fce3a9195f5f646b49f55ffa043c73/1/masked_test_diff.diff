@@ -1,0 +1,93 @@
+diff --git a/connect/runtime/src/test/java/org/apache/kafka/connect/runtime/distributed/DistributedHerderTest.java b/connect/runtime/src/test/java/org/apache/kafka/connect/runtime/distributed/DistributedHerderTest.java
+index 0000000..1111111 100644
+--- a/connect/runtime/src/test/java/org/apache/kafka/connect/runtime/distributed/DistributedHerderTest.java
++++ b/connect/runtime/src/test/java/org/apache/kafka/connect/runtime/distributed/DistributedHerderTest.java
+         EasyMock.expect(worker.isRunning(CONN1)).andReturn(true);
+ 
+         EasyMock.expect(worker.connectorTaskConfigs(CONN1, conn1SinkConfig)).andReturn(TASK_CONFIGS);
+-        worker.startTask(EasyMock.eq(TASK1), EasyMock.<Map<String, String>>anyObject(), EasyMock.<Map<String, String>>anyObject(),
++        worker.startTask(EasyMock.eq(TASK1), EasyMock.<ClusterConfigState>anyObject(), EasyMock.<Map<String, String>>anyObject(), EasyMock.<Map<String, String>>anyObject(),
+                 EasyMock.eq(herder), EasyMock.eq(TargetState.STARTED));
+         PowerMock.expectLastCall().andReturn(true);
+         member.poll(EasyMock.anyInt());
+@@ -241,7 +241,7 @@
+         PowerMock.expectLastCall().andReturn(true);
+         EasyMock.expect(worker.isRunning(CONN1)).andReturn(true);
+         EasyMock.expect(worker.connectorTaskConfigs(CONN1, conn1SinkConfig)).andReturn(TASK_CONFIGS);
+-        worker.startTask(EasyMock.eq(TASK1), EasyMock.<Map<String, String>>anyObject(), EasyMock.<Map<String, String>>anyObject(),
++        worker.startTask(EasyMock.eq(TASK1), EasyMock.<ClusterConfigState>anyObject(), EasyMock.<Map<String, String>>anyObject(), EasyMock.<Map<String, String>>anyObject(),
+                 EasyMock.eq(herder), EasyMock.eq(TargetState.STARTED));
+         PowerMock.expectLastCall().andReturn(true);
+         member.poll(EasyMock.anyInt());
+@@ -288,7 +288,7 @@
+         PowerMock.expectLastCall().andReturn(true);
+         EasyMock.expect(worker.isRunning(CONN1)).andReturn(true);
+         EasyMock.expect(worker.connectorTaskConfigs(CONN1, conn1SinkConfig)).andReturn(TASK_CONFIGS);
+-        worker.startTask(EasyMock.eq(TASK1), EasyMock.<Map<String, String>>anyObject(), EasyMock.<Map<String, String>>anyObject(),
++        worker.startTask(EasyMock.eq(TASK1), EasyMock.<ClusterConfigState>anyObject(), EasyMock.<Map<String, String>>anyObject(), EasyMock.<Map<String, String>>anyObject(),
+                 EasyMock.eq(herder), EasyMock.eq(TargetState.STARTED));
+         PowerMock.expectLastCall().andReturn(true);
+         member.poll(EasyMock.anyInt());
+@@ -756,7 +756,7 @@
+         expectPostRebalanceCatchup(SNAPSHOT);
+         member.poll(EasyMock.anyInt());
+         PowerMock.expectLastCall();
+-        worker.startTask(EasyMock.eq(TASK0), EasyMock.<Map<String, String>>anyObject(), EasyMock.<Map<String, String>>anyObject(),
++        worker.startTask(EasyMock.eq(TASK0), EasyMock.<ClusterConfigState>anyObject(), EasyMock.<Map<String, String>>anyObject(), EasyMock.<Map<String, String>>anyObject(),
+                 EasyMock.eq(herder), EasyMock.eq(TargetState.STARTED));
+         PowerMock.expectLastCall().andReturn(true);
+ 
+@@ -770,7 +770,7 @@
+ 
+         worker.stopAndAwaitTask(TASK0);
+         PowerMock.expectLastCall();
+-        worker.startTask(EasyMock.eq(TASK0), EasyMock.<Map<String, String>>anyObject(), EasyMock.<Map<String, String>>anyObject(),
++        worker.startTask(EasyMock.eq(TASK0), EasyMock.<ClusterConfigState>anyObject(), EasyMock.<Map<String, String>>anyObject(), EasyMock.<Map<String, String>>anyObject(),
+                 EasyMock.eq(herder), EasyMock.eq(TargetState.STARTED));
+         PowerMock.expectLastCall().andReturn(true);
+ 
+@@ -1070,7 +1070,7 @@
+         // join
+         expectRebalance(1, Collections.<String>emptyList(), singletonList(TASK0));
+         expectPostRebalanceCatchup(SNAPSHOT);
+-        worker.startTask(EasyMock.eq(TASK0), EasyMock.<Map<String, String>>anyObject(), EasyMock.<Map<String, String>>anyObject(),
++        worker.startTask(EasyMock.eq(TASK0), EasyMock.<ClusterConfigState>anyObject(), EasyMock.<Map<String, String>>anyObject(), EasyMock.<Map<String, String>>anyObject(),
+                 EasyMock.eq(herder), EasyMock.eq(TargetState.STARTED));
+         PowerMock.expectLastCall().andReturn(true);
+         member.poll(EasyMock.anyInt());
+@@ -1107,7 +1107,7 @@
+         // join
+         expectRebalance(1, Collections.<String>emptyList(), singletonList(TASK0));
+         expectPostRebalanceCatchup(SNAPSHOT);
+-        worker.startTask(EasyMock.eq(TASK0), EasyMock.<Map<String, String>>anyObject(), EasyMock.<Map<String, String>>anyObject(),
++        worker.startTask(EasyMock.eq(TASK0), EasyMock.<ClusterConfigState>anyObject(), EasyMock.<Map<String, String>>anyObject(), EasyMock.<Map<String, String>>anyObject(),
+                 EasyMock.eq(herder), EasyMock.eq(TargetState.STARTED));
+         PowerMock.expectLastCall().andReturn(true);
+         member.poll(EasyMock.anyInt());
+@@ -1147,7 +1147,7 @@
+         // join
+         expectRebalance(1, Collections.<String>emptyList(), singletonList(TASK0));
+         expectPostRebalanceCatchup(SNAPSHOT_PAUSED_CONN1);
+-        worker.startTask(EasyMock.eq(TASK0), EasyMock.<Map<String, String>>anyObject(), EasyMock.<Map<String, String>>anyObject(),
++        worker.startTask(EasyMock.eq(TASK0), EasyMock.<ClusterConfigState>anyObject(), EasyMock.<Map<String, String>>anyObject(), EasyMock.<Map<String, String>>anyObject(),
+                 EasyMock.eq(herder), EasyMock.eq(TargetState.PAUSED));
+         PowerMock.expectLastCall().andReturn(true);
+         member.poll(EasyMock.anyInt());
+@@ -1200,7 +1200,7 @@
+         expectRebalance(Collections.<String>emptyList(), Collections.<ConnectorTaskId>emptyList(),
+                 ConnectProtocol.Assignment.NO_ERROR, 1, Collections.<String>emptyList(),
+                 Arrays.asList(TASK0));
+-        worker.startTask(EasyMock.eq(TASK0), EasyMock.<Map<String, String>>anyObject(), EasyMock.<Map<String, String>>anyObject(),
++        worker.startTask(EasyMock.eq(TASK0), EasyMock.<ClusterConfigState>anyObject(), EasyMock.<Map<String, String>>anyObject(), EasyMock.<Map<String, String>>anyObject(),
+                 EasyMock.eq(herder), EasyMock.eq(TargetState.STARTED));
+         PowerMock.expectLastCall().andReturn(true);
+         member.poll(EasyMock.anyInt());
+@@ -1240,7 +1240,7 @@
+         PowerMock.expectLastCall().andReturn(true);
+         EasyMock.expect(worker.getPlugins()).andReturn(plugins);
+         EasyMock.expect(worker.connectorTaskConfigs(CONN1, conn1SinkConfig)).andReturn(TASK_CONFIGS);
+-        worker.startTask(EasyMock.eq(TASK1), EasyMock.<Map<String, String>>anyObject(), EasyMock.<Map<String, String>>anyObject(),
++        worker.startTask(EasyMock.eq(TASK1), EasyMock.<ClusterConfigState>anyObject(), EasyMock.<Map<String, String>>anyObject(), EasyMock.<Map<String, String>>anyObject(),
+                 EasyMock.eq(herder), EasyMock.eq(TargetState.STARTED));
+         PowerMock.expectLastCall().andReturn(true);
+         EasyMock.expect(worker.isRunning(CONN1)).andReturn(true);

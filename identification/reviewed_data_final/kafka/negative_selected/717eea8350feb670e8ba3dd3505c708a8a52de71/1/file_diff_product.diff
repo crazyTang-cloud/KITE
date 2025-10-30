@@ -1,0 +1,32 @@
+diff --git a/clients/src/main/java/org/apache/kafka/clients/producer/internals/RecordAccumulator.java b/clients/src/main/java/org/apache/kafka/clients/producer/internals/RecordAccumulator.java
+index 1766609ace026..5339096efa750 100644
+--- a/clients/src/main/java/org/apache/kafka/clients/producer/internals/RecordAccumulator.java
++++ b/clients/src/main/java/org/apache/kafka/clients/producer/internals/RecordAccumulator.java
+@@ -430,8 +430,10 @@ public void deallocate(RecordBatch batch) {
+     
+     /**
+      * Are there any threads currently waiting on a flush?
++     *
++     * package private for test
+      */
+-    private boolean flushInProgress() {
++    boolean flushInProgress() {
+         return flushesInProgress.get() > 0;
+     }
+     
+@@ -453,9 +455,12 @@ private boolean appendsInProgress() {
+      * Mark all partitions as ready to send and block until the send is complete
+      */
+     public void awaitFlushCompletion() throws InterruptedException {
+-        for (RecordBatch batch: this.incomplete.all())
+-            batch.produceFuture.await();
+-        this.flushesInProgress.decrementAndGet();
++        try {
++            for (RecordBatch batch : this.incomplete.all())
++                batch.produceFuture.await();
++        } finally {
++            this.flushesInProgress.decrementAndGet();
++        }
+     }
+ 
+     /**

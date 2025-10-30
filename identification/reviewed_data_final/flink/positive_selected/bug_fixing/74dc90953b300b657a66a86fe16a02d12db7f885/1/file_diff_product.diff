@@ -1,0 +1,31 @@
+diff --git a/flink-runtime/src/main/java/org/apache/flink/runtime/rest/RestServerEndpoint.java b/flink-runtime/src/main/java/org/apache/flink/runtime/rest/RestServerEndpoint.java
+index 195b714c823b8..486fcff09511b 100644
+--- a/flink-runtime/src/main/java/org/apache/flink/runtime/rest/RestServerEndpoint.java
++++ b/flink-runtime/src/main/java/org/apache/flink/runtime/rest/RestServerEndpoint.java
+@@ -107,7 +107,7 @@ public RestServerEndpoint(RestServerEndpointConfiguration configuration) throws
+ 		this.sslHandlerFactory = configuration.getSslHandlerFactory();
+ 
+ 		this.uploadDir = configuration.getUploadDir();
+-		createUploadDir(uploadDir, log);
++		createUploadDir(uploadDir, log, true);
+ 
+ 		this.maxContentLength = configuration.getMaxContentLength();
+ 		this.responseHeaders = configuration.getResponseHeaders();
+@@ -448,10 +448,14 @@ private static void registerHandler(Router router, String handlerURL, HttpMethod
+ 	 * Creates the upload dir if needed.
+ 	 */
+ 	@VisibleForTesting
+-	static void createUploadDir(final Path uploadDir, final Logger log) throws IOException {
++	static void createUploadDir(final Path uploadDir, final Logger log, final boolean initialCreation) throws IOException {
+ 		if (!Files.exists(uploadDir)) {
+-			log.warn("Upload directory {} does not exist, or has been deleted externally. " +
+-				"Previously uploaded files are no longer available.", uploadDir);
++			if (initialCreation) {
++				log.info("Upload directory {} does not exist. " + uploadDir);
++			} else {
++				log.warn("Upload directory {} has been deleted externally. " +
++					"Previously uploaded files are no longer available.", uploadDir);
++			}
+ 			checkAndCreateUploadDir(uploadDir, log);
+ 		}
+ 	}

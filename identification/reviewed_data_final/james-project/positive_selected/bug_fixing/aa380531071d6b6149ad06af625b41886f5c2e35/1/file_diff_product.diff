@@ -1,0 +1,34 @@
+diff --git a/mailbox/api/src/main/java/org/apache/james/mailbox/MailboxManager.java b/mailbox/api/src/main/java/org/apache/james/mailbox/MailboxManager.java
+index 782aeb10ca2..6b83d9fca05 100644
+--- a/mailbox/api/src/main/java/org/apache/james/mailbox/MailboxManager.java
++++ b/mailbox/api/src/main/java/org/apache/james/mailbox/MailboxManager.java
+@@ -34,6 +34,7 @@
+ import org.apache.james.mailbox.model.MessageRange;
+ import org.apache.james.mailbox.model.MultimailboxesSearchQuery;
+ import org.apache.james.mailbox.model.search.MailboxQuery;
++import org.reactivestreams.Publisher;
+ 
+ /**
+  * <p>
+@@ -259,10 +260,10 @@ enum SearchCapabilities {
+      *            not null
+      * @param session
+      *            the context for this call, not null
+-     * @return true when the mailbox exists and is accessible for the given
++     * @return A publisher holding true when the mailbox exists and is accessible for the given
+      *            user, false otherwise
+      */
+-    boolean mailboxExists(MailboxPath mailboxPath, MailboxSession session) throws MailboxException;
++    Publisher<Boolean> mailboxExists(MailboxPath mailboxPath, MailboxSession session) throws MailboxException;
+ 
+     /**
+      * Does the user INBOX exist?
+@@ -272,7 +273,7 @@ enum SearchCapabilities {
+      * @return true when the INBOX exists and is accessible for the given
+      *            user, false otherwise
+      */
+-    default boolean hasInbox(MailboxSession session) throws MailboxException {
++    default Publisher<Boolean> hasInbox(MailboxSession session) throws MailboxException {
+         return mailboxExists(MailboxPath.inbox(session), session);
+     }
+ 

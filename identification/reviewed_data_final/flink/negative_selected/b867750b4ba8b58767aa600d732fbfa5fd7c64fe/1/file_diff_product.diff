@@ -1,0 +1,32 @@
+diff --git a/flink-connectors/flink-connector-hive/src/main/java/org/apache/flink/batch/connectors/hive/HiveTableFactory.java b/flink-connectors/flink-connector-hive/src/main/java/org/apache/flink/batch/connectors/hive/HiveTableFactory.java
+index fd142da604d1b..a22014ab1a816 100644
+--- a/flink-connectors/flink-connector-hive/src/main/java/org/apache/flink/batch/connectors/hive/HiveTableFactory.java
++++ b/flink-connectors/flink-connector-hive/src/main/java/org/apache/flink/batch/connectors/hive/HiveTableFactory.java
+@@ -88,8 +88,7 @@ public TableSource<Row> createTableSource(ObjectPath tablePath, CatalogTable tab
+ 	 * Creates and configures a {@link org.apache.flink.table.sources.InputFormatTableSource} using the given {@link CatalogTable}.
+ 	 */
+ 	private InputFormatTableSource<Row> createInputFormatTableSource(ObjectPath tablePath, CatalogTable table) {
+-		// TODO: create an InputFormatTableSource from a HiveCatalogTable instance.
+-		return null;
++		return new HiveTableSource(new JobConf(hiveConf), tablePath, table);
+ 	}
+ 
+ 	@Override
+@@ -100,7 +99,7 @@ public TableSink<Row> createTableSink(ObjectPath tablePath, CatalogTable table)
+ 		boolean isGeneric = Boolean.valueOf(table.getProperties().get(CatalogConfig.IS_GENERIC));
+ 
+ 		if (!isGeneric) {
+-			return createOutputFormatTableSink(tablePath, (CatalogTableImpl) table);
++			return createOutputFormatTableSink(tablePath, table);
+ 		} else {
+ 			return TableFactoryUtil.findAndCreateTableSink(table);
+ 		}
+@@ -109,7 +108,7 @@ public TableSink<Row> createTableSink(ObjectPath tablePath, CatalogTable table)
+ 	/**
+ 	 * Creates and configures a {@link org.apache.flink.table.sinks.OutputFormatTableSink} using the given {@link CatalogTable}.
+ 	 */
+-	private OutputFormatTableSink<Row> createOutputFormatTableSink(ObjectPath tablePath, CatalogTableImpl table) {
++	private OutputFormatTableSink<Row> createOutputFormatTableSink(ObjectPath tablePath, CatalogTable table) {
+ 		return new HiveTableSink(new JobConf(hiveConf), tablePath, table);
+ 	}
+ 

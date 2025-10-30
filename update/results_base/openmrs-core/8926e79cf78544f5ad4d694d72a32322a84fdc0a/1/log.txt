@@ -1,0 +1,53 @@
+
+============================================================
+Round 0 - outdated test method
+============================================================
+@Test(expected = APIException.class)
+	@Verifies(value = "should fail if the visit has encounters associated to it", method = "purgeVisit(Visit)")
+	public void purgeVisit_shouldFailIfTheVisitHasEncountersAssociatedToIt() throws Exception {
+		Visit visit = Context.getVisitService().getVisit(1);
+		Encounter e = Context.getEncounterService().getEncounter(3);
+		e.setVisit(visit);
+		Context.getEncounterService().saveEncounter(e);
+		//sanity check
+		Assert.assertTrue(Context.getEncounterService().getEncountersByVisit(visit).size() > 0);
+		Context.getVisitService().purgeVisit(visit);
+	}
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+@Test(expected = APIException.class)
+	@Verifies(value = "should fail if the visit has encounters associated to it", method = "purgeVisit(Visit)")
+	public void purgeVisit_shouldFailIfTheVisitHasEncountersAssociatedToIt() throws Exception {
+		Visit visit = Context.getVisitService().getVisit(1);
+		Encounter e = Context.getEncounterService().getEncounter(3);
+		e.setVisit(visit);
+		Context.getEncounterService().saveEncounter(e);
+		//sanity check
+		Assert.assertTrue(Context.getEncounterService().getEncountersByVisit(visit, true).size() > 0);
+		Context.getVisitService().purgeVisit(visit);
+	}
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+1. Identified main change points:
+   - The production function `purgeVisit` was updated to include an additional boolean parameter `includeVoided` in the method `getEncountersByVisit(visit, true)`. This change affects how encounters are retrieved for a visit, specifically including voided encounters in the count.
+
+2. Corresponding test update strategy:
+   - The test function needs to be updated to reflect the change in the method call to `getEncountersByVisit`. The test should verify that the method correctly handles the inclusion of voided encounters by using the updated method signature.
+
+3. Specific content description of updates:
+   - The test function was updated by modifying the sanity check line to use the new method signature `getEncountersByVisit(visit, true)`. This ensures that the test accurately reflects the updated logic in the production code, verifying that the visit cannot be purged if it has encounters associated with it, including voided ones.
+============================================================
+

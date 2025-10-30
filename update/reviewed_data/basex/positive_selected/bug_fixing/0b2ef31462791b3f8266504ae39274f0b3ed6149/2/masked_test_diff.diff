@@ -1,0 +1,38 @@
+diff --git a/basex-core/src/test/java/org/basex/query/func/FNDbTest.java b/basex-core/src/test/java/org/basex/query/func/FNDbTest.java
+index 0000000..1111111 100644
+--- a/basex-core/src/test/java/org/basex/query/func/FNDbTest.java
++++ b/basex-core/src/test/java/org/basex/query/func/FNDbTest.java
+     // eventually drop database
+     query(_DB_DROP.args(NAME));
+ 
+-    // specify additional index options
++    // specify index options
+     for(final boolean b : new boolean[] { false, true }) {
+       query(_DB_CREATE.args(NAME, "()", "()", " map { 'updindex':" + b + "() }"));
+       query(_DB_INFO.args(NAME) + "//updindex/text()", b);
+@@ -372,9 +372,17 @@
+       query(_DB_CREATE.args(NAME, "()", "()", " map { '" + k + "':'' }"));
+     }
+ 
++    // specify parsing options
++    query(_DB_CREATE.args(NAME, " '<a> </a>'", "a.xml", " map { 'chop':true() }"));
++    query(_DB_OPEN.args(NAME), "<a/>");
++    query(_DB_CREATE.args(NAME, " '<a> </a>'", "a.xml", " map { 'chop':false() }"));
++    query(_DB_OPEN.args(NAME), "<a> </a>");
++
++    // specify unknown or invalid options
+     error(_DB_CREATE.args(NAME, "()", "()", " map { 'xyz':'abc' }"), Err.BASX_OPTIONS);
+     error(_DB_CREATE.args(NAME, "()", "()", " map { 'maxlen':-1 }"), Err.BASX_VALUE);
+     error(_DB_CREATE.args(NAME, "()", "()", " map { 'maxlen':'a' }"), Err.BASX_VALUE);
++    error(_DB_CREATE.args(NAME, "()", "()", " map { 'textindex':'nope' }"), Err.BASX_VALUE);
+   }
+ 
+   /**
+@@ -499,6 +507,7 @@
+     error(_DB_OPTIMIZE.args(NAME, "false()", " map { 'updindex': 1 }"), Err.BASX_OPTIONS);
+     error(_DB_OPTIMIZE.args(NAME, "false()", " map { 'maxlen': -1 }"), Err.BASX_VALUE);
+     error(_DB_OPTIMIZE.args(NAME, "false()", " map { 'maxlen': 'a' }"), Err.BASX_VALUE);
++    error(_DB_OPTIMIZE.args(NAME, "false()", " map { 'textindex':'nope' }"), Err.BASX_VALUE);
+ 
+     // check if optimize call preserves original options
+     query(_DB_OPTIMIZE.args(NAME));

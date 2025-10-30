@@ -1,0 +1,56 @@
+diff --git a/flink-addons/flink-streaming/flink-streaming-core/src/main/java/org/apache/flink/streaming/state/SlidingWindowState.java b/flink-addons/flink-streaming/flink-streaming-core/src/main/java/org/apache/flink/streaming/state/SlidingWindowState.java
+index a062ba9627215..f352399e93c8b 100644
+--- a/flink-addons/flink-streaming/flink-streaming-core/src/main/java/org/apache/flink/streaming/state/SlidingWindowState.java
++++ b/flink-addons/flink-streaming/flink-streaming-core/src/main/java/org/apache/flink/streaming/state/SlidingWindowState.java
+@@ -20,9 +20,11 @@
+ package org.apache.flink.streaming.state;
+ 
+ import java.io.Serializable;
++import java.util.Iterator;
+ import java.util.List;
+ 
+ import org.apache.commons.collections.buffer.CircularFifoBuffer;
++import org.apache.flink.streaming.api.streamrecord.StreamRecord;
+ 
+ /**
+  * The window state for window operator. To be general enough, this class
+@@ -49,14 +51,14 @@ public SlidingWindowState(long windowSize, long slideInterval, long timeUnitInMi
+ 		this.iterator = new SlidingWindowStateIterator<T>(buffer);
+ 	}
+ 
+-	public void pushBack(List<T> array) {
++	public void pushBack(List<StreamRecord<T>> array) {
+ 		buffer.add(array);
+ 		currentRecordCount += 1;
+ 	}
+ 
+ 	@SuppressWarnings("unchecked")
+-	public List<T> popFront() {
+-		List<T> frontRecord = (List<T>) buffer.get();
++	public List<StreamRecord<T>> popFront() {
++		List<StreamRecord<T>> frontRecord = (List<StreamRecord<T>>) buffer.get();
+ 		buffer.remove();
+ 		return frontRecord;
+ 	}
+@@ -66,17 +68,13 @@ public boolean isFull() {
+ 	}
+ 
+ 	public SlidingWindowStateIterator<T> getIterator() {
+-		if (isFull()) {
+-			iterator.reset();
+-			return iterator;
+-		} else {
+-			return null;
+-		}
++		iterator.reset();
++		return iterator;
+ 	}
+ 
+-	public SlidingWindowStateIterator<T> forceGetIterator() {
++	public Iterator<StreamRecord<T>> getStreamRecordIterator() {
+ 		iterator.reset();
+-		return iterator;
++		return iterator.getStreamRecordIterator();
+ 	}
+ 
+ 	public boolean isEmittable() {

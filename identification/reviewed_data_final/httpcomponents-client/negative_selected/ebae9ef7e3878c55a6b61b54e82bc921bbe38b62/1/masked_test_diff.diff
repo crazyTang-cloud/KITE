@@ -1,0 +1,85 @@
+diff --git a/httpclient5-cache/src/test/java/org/apache/hc/client5/http/impl/cache/TestCacheValidityPolicy.java b/httpclient5-cache/src/test/java/org/apache/hc/client5/http/impl/cache/TestCacheValidityPolicy.java
+index 0000000..1111111 100644
+--- a/httpclient5-cache/src/test/java/org/apache/hc/client5/http/impl/cache/TestCacheValidityPolicy.java
++++ b/httpclient5-cache/src/test/java/org/apache/hc/client5/http/impl/cache/TestCacheValidityPolicy.java
+ 
+ import static org.junit.jupiter.api.Assertions.assertEquals;
+ import static org.junit.jupiter.api.Assertions.assertFalse;
+-import static org.junit.jupiter.api.Assertions.assertSame;
+ import static org.junit.jupiter.api.Assertions.assertTrue;
+ 
+ import java.time.Instant;
+@@ -241,26 +240,6 @@
+     }
+ 
+     @Test
+-    public void testResponseIsFreshIfFreshnessLifetimeExceedsCurrentAge() {
+-        final HttpCacheEntry entry = HttpTestUtils.makeCacheEntry();
+-        final ResponseCacheControl responseCacheControl = ResponseCacheControl.builder().build();
+-        impl = new CacheValidityPolicy() {
+-            @Override
+-            public TimeValue getCurrentAge(final HttpCacheEntry e, final Instant d) {
+-                assertSame(entry, e);
+-                assertEquals(now, d);
+-                return TimeValue.ofSeconds(6);
+-            }
+-            @Override
+-            public TimeValue getFreshnessLifetime(final ResponseCacheControl cacheControl, final HttpCacheEntry e) {
+-                assertSame(entry, e);
+-                return TimeValue.ofSeconds(10);
+-            }
+-        };
+-        assertTrue(impl.isResponseFresh(responseCacheControl, entry, now));
+-    }
+-
+-    @Test
+     public void testHeuristicFreshnessLifetimeCustomProperly() {
+         final CacheConfig cacheConfig = CacheConfig.custom().setHeuristicDefaultLifetime(TimeValue.ofSeconds(10))
+                 .setHeuristicCoefficient(0.5f).build();
+@@ -271,46 +250,6 @@
+     }
+ 
+     @Test
+-    public void testResponseIsNotFreshIfFreshnessLifetimeEqualsCurrentAge() {
+-        final HttpCacheEntry entry = HttpTestUtils.makeCacheEntry();
+-        final ResponseCacheControl responseCacheControl = ResponseCacheControl.builder().build();
+-        impl = new CacheValidityPolicy() {
+-            @Override
+-            public TimeValue getCurrentAge(final HttpCacheEntry e, final Instant d) {
+-                assertEquals(now, d);
+-                assertSame(entry, e);
+-                return TimeValue.ofSeconds(6);
+-            }
+-            @Override
+-            public TimeValue getFreshnessLifetime(final ResponseCacheControl cacheControl, final HttpCacheEntry e) {
+-                assertSame(entry, e);
+-                return TimeValue.ofSeconds(6);
+-            }
+-        };
+-        assertFalse(impl.isResponseFresh(responseCacheControl, entry, now));
+-    }
+-
+-    @Test
+-    public void testResponseIsNotFreshIfCurrentAgeExceedsFreshnessLifetime() {
+-        final HttpCacheEntry entry = HttpTestUtils.makeCacheEntry();
+-        final ResponseCacheControl responseCacheControl = ResponseCacheControl.builder().build();
+-        impl = new CacheValidityPolicy() {
+-            @Override
+-            public TimeValue getCurrentAge(final HttpCacheEntry e, final Instant d) {
+-                assertEquals(now, d);
+-                assertSame(entry, e);
+-                return TimeValue.ofSeconds(10);
+-            }
+-            @Override
+-            public TimeValue getFreshnessLifetime(final ResponseCacheControl cacheControl, final HttpCacheEntry e) {
+-                assertSame(entry, e);
+-                return TimeValue.ofSeconds(6);
+-            }
+-        };
+-        assertFalse(impl.isResponseFresh(responseCacheControl, entry, now));
+-    }
+-
+-    @Test
+     public void testCacheEntryIsRevalidatableIfHeadersIncludeETag() {
+         final HttpCacheEntry entry = HttpTestUtils.makeCacheEntry(
+                 new BasicHeader("Expires", DateUtils.formatStandardDate(Instant.now())),

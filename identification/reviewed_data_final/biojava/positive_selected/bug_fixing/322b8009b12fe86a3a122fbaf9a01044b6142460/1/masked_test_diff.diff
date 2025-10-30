@@ -1,0 +1,34 @@
+diff --git a/biojava-structure/src/test/java/org/biojava/nbio/structure/cluster/TestSubunitExtractor.java b/biojava-structure/src/test/java/org/biojava/nbio/structure/cluster/TestSubunitExtractor.java
+index 0000000..1111111 100644
+--- a/biojava-structure/src/test/java/org/biojava/nbio/structure/cluster/TestSubunitExtractor.java
++++ b/biojava-structure/src/test/java/org/biojava/nbio/structure/cluster/TestSubunitExtractor.java
+ 	public void testCollagen() throws StructureException, IOException {
+ 
+ 		Structure s = StructureIO.getStructure("1A3I");
+-		SubunitClustererParameters params = new SubunitClustererParameters();
+ 
+-		List<Subunit> subunits = SubunitExtractor.extractSubunits(s, params);
++		List<Subunit> subunits = SubunitExtractor.extractSubunits(s, 5, 0.75, 20);
+ 
+ 		// We expect all 3 subunits to be returned
+ 		assertEquals(subunits.size(), 3);
+ 
+-		params.setMinimumSequenceLength(9);
+-		params.setAbsoluteMinimumSequenceLength(8);
+-
+-		subunits = SubunitExtractor.extractSubunits(s, params);
++		subunits = SubunitExtractor.extractSubunits(s, 8, 0.75, 9);
+ 
+ 		// Now we expect only the long Subunit to be returned
+ 		assertEquals(subunits.size(), 1);
+@@ -83,9 +79,7 @@
+ 		cache.setUseMmCif(true);
+ 		Structure s = cache.getStructure("BIO:4E3E:1");
+ 
+-		SubunitClustererParameters params = new SubunitClustererParameters();
+-
+-		List<Subunit> subunits = SubunitExtractor.extractSubunits(s, params);
++		List<Subunit> subunits = SubunitExtractor.extractSubunits(s, 5, 0.75, 20);
+ 
+ 		// We expect all 3 equal double hot-dog subunits to be returned
+ 		assertEquals(subunits.size(), 3);

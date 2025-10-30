@@ -1,0 +1,244 @@
+diff --git a/mailbox/cassandra/src/test/java/org/apache/james/mailbox/cassandra/mail/CassandraMailboxCounterDAOTest.java b/mailbox/cassandra/src/test/java/org/apache/james/mailbox/cassandra/mail/CassandraMailboxCounterDAOTest.java
+index 0000000..1111111 100644
+--- a/mailbox/cassandra/src/test/java/org/apache/james/mailbox/cassandra/mail/CassandraMailboxCounterDAOTest.java
++++ b/mailbox/cassandra/src/test/java/org/apache/james/mailbox/cassandra/mail/CassandraMailboxCounterDAOTest.java
+     
+ 
+     @Test
+-    void countUnseenMessagesInMailboxShouldReturnEmptyByDefault() throws Exception {
++    void countUnseenMessagesInMailboxShouldReturnEmptyByDefault() {
+         assertThat(testee.countUnseenMessagesInMailbox(mailbox).hasElement().block()).isFalse();
+     }
+ 
+     @Test
+-    void retrieveMailboxCounterShouldReturnEmptyByDefault() throws Exception {
++    void retrieveMailboxCounterShouldReturnEmptyByDefault() {
+         assertThat(testee.retrieveMailboxCounters(MAILBOX_ID).hasElement().block()).isFalse();
+     }
+ 
+     @Test
+-    void incrementCountShouldAddOneWhenAbsent() throws Exception {
++    void incrementCountShouldAddOneWhenAbsent() {
+         testee.incrementCount(MAILBOX_ID).block();
+ 
+         assertThat(testee.countMessagesInMailbox(mailbox).block()).isEqualTo(1L);
+     }
+ 
+     @Test
+-    void incrementUnseenShouldAddOneWhenAbsent() throws Exception {
++    void incrementUnseenShouldAddOneWhenAbsent() {
+         testee.incrementUnseen(MAILBOX_ID).block();
+ 
+         assertThat(testee.countUnseenMessagesInMailbox(mailbox).block()).isEqualTo(1L);
+     }
+ 
+     @Test
+-    void incrementUnseenShouldAddOneWhenAbsentOnMailboxCounters() throws Exception {
++    void incrementUnseenShouldAddOneWhenAbsentOnMailboxCounters() {
+         testee.incrementUnseen(MAILBOX_ID).block();
+ 
+         assertThat(testee.retrieveMailboxCounters(MAILBOX_ID).block())
+@@ -91,7 +91,7 @@
+     }
+ 
+     @Test
+-    void incrementCountShouldAddOneWhenAbsentOnMailboxCounters() throws Exception {
++    void incrementCountShouldAddOneWhenAbsentOnMailboxCounters() {
+         testee.incrementCount(MAILBOX_ID).block();
+ 
+         assertThat(testee.retrieveMailboxCounters(MAILBOX_ID).block())
+@@ -103,7 +103,7 @@
+     }
+ 
+     @Test
+-    void retrieveMailboxCounterShouldWorkWhenFullRow() throws Exception {
++    void retrieveMailboxCounterShouldWorkWhenFullRow() {
+         testee.incrementCount(MAILBOX_ID).block();
+         testee.incrementUnseen(MAILBOX_ID).block();
+ 
+@@ -116,7 +116,7 @@
+     }
+ 
+     @Test
+-    void decrementCountShouldRemoveOne() throws Exception {
++    void decrementCountShouldRemoveOne() {
+         testee.incrementCount(MAILBOX_ID).block();
+ 
+         testee.decrementCount(MAILBOX_ID).block();
+@@ -126,7 +126,7 @@
+     }
+ 
+     @Test
+-    void decrementUnseenShouldRemoveOne() throws Exception {
++    void decrementUnseenShouldRemoveOne() {
+         testee.incrementUnseen(MAILBOX_ID).block();
+ 
+         testee.decrementUnseen(MAILBOX_ID).block();
+@@ -136,7 +136,7 @@
+     }
+ 
+     @Test
+-    void incrementUnseenShouldHaveNoImpactOnMessageCount() throws Exception {
++    void incrementUnseenShouldHaveNoImpactOnMessageCount() {
+         testee.incrementUnseen(MAILBOX_ID).block();
+ 
+         assertThat(testee.countMessagesInMailbox(mailbox).block())
+@@ -144,7 +144,7 @@
+     }
+ 
+     @Test
+-    void incrementCountShouldHaveNoEffectOnUnseenCount() throws Exception {
++    void incrementCountShouldHaveNoEffectOnUnseenCount() {
+         testee.incrementCount(MAILBOX_ID).block();
+ 
+         assertThat(testee.countUnseenMessagesInMailbox(mailbox).block())
+@@ -152,7 +152,7 @@
+     }
+ 
+     @Test
+-    void decrementUnseenShouldHaveNoEffectOnMessageCount() throws Exception {
++    void decrementUnseenShouldHaveNoEffectOnMessageCount() {
+         testee.incrementCount(MAILBOX_ID).block();
+ 
+         testee.decrementUnseen(MAILBOX_ID).block();
+@@ -162,7 +162,7 @@
+     }
+ 
+     @Test
+-    void decrementCountShouldHaveNoEffectOnUnseenCount() throws Exception {
++    void decrementCountShouldHaveNoEffectOnUnseenCount() {
+         testee.incrementUnseen(MAILBOX_ID).block();
+ 
+         testee.decrementCount(MAILBOX_ID).block();
+@@ -172,7 +172,7 @@
+     }
+ 
+     @Test
+-    void decrementCountCanLeadToNegativeValue() throws Exception {
++    void decrementCountCanLeadToNegativeValue() {
+         testee.decrementCount(MAILBOX_ID).block();
+ 
+         assertThat(testee.countMessagesInMailbox(mailbox).block())
+@@ -180,10 +180,121 @@
+     }
+ 
+     @Test
+-    void decrementUnseenCanLeadToNegativeValue() throws Exception {
++    void decrementUnseenCanLeadToNegativeValue() {
+         testee.decrementUnseen(MAILBOX_ID).block();
+ 
+         assertThat(testee.countUnseenMessagesInMailbox(mailbox).block())
+             .isEqualTo(-1L);
+     }
++
++    @Test
++    void resetCountersShouldNoopWhenZeroAndNoData() {
++        MailboxCounters counters = MailboxCounters.builder()
++            .unseen(0)
++            .count(0)
++            .mailboxId(MAILBOX_ID)
++            .build();
++
++        testee.resetCounters(counters).block();
++
++        assertThat(testee.retrieveMailboxCounters(MAILBOX_ID).blockOptional())
++            .isEmpty();
++    }
++
++    @Test
++    void resetCountersShouldNoopWhenZeroAndZeroData() {
++        MailboxCounters counters = MailboxCounters.builder()
++            .unseen(0)
++            .count(0)
++            .mailboxId(MAILBOX_ID)
++            .build();
++
++        testee.incrementUnseen(MAILBOX_ID).block();
++        testee.decrementUnseen(MAILBOX_ID).block();
++
++        testee.resetCounters(counters).block();
++
++        assertThat(testee.retrieveMailboxCounters(MAILBOX_ID).blockOptional())
++            .contains(counters);
++    }
++
++    @Test
++    void resetCountersShouldReInitCountWhenNothing() {
++        MailboxCounters counters = MailboxCounters.builder()
++            .unseen(45)
++            .count(78)
++            .mailboxId(MAILBOX_ID)
++            .build();
++
++        testee.resetCounters(counters).block();
++
++        assertThat(testee.retrieveMailboxCounters(MAILBOX_ID).blockOptional())
++            .contains(counters);
++    }
++
++    @Test
++    void resetCountersShouldReInitCountWhenData() {
++        MailboxCounters counters = MailboxCounters.builder()
++            .unseen(45)
++            .count(78)
++            .mailboxId(MAILBOX_ID)
++            .build();
++
++        testee.incrementCount(MAILBOX_ID).block();
++        testee.incrementUnseen(MAILBOX_ID).block();
++
++        testee.resetCounters(counters).block();
++
++        assertThat(testee.retrieveMailboxCounters(MAILBOX_ID).blockOptional())
++            .contains(counters);
++    }
++
++    @Test
++    void resetCountersShouldBeIdempotent() {
++        MailboxCounters counters = MailboxCounters.builder()
++            .unseen(45)
++            .count(78)
++            .mailboxId(MAILBOX_ID)
++            .build();
++
++        testee.resetCounters(counters).block();
++        testee.resetCounters(counters).block();
++
++        assertThat(testee.retrieveMailboxCounters(MAILBOX_ID).blockOptional())
++            .contains(counters);
++    }
++
++    @Test
++    void resetCountersShouldReInitCountWhenZeroUnseen() {
++        MailboxCounters counters = MailboxCounters.builder()
++            .unseen(0)
++            .count(78)
++            .mailboxId(MAILBOX_ID)
++            .build();
++
++        testee.incrementCount(MAILBOX_ID).block();
++        testee.incrementUnseen(MAILBOX_ID).block();
++
++        testee.resetCounters(counters).block();
++
++        assertThat(testee.retrieveMailboxCounters(MAILBOX_ID).blockOptional())
++            .contains(counters);
++    }
++
++    @Test
++    void resetCountersShouldReInitCountWhenZeroCount() {
++        MailboxCounters counters = MailboxCounters.builder()
++            .unseen(46)
++            .count(0)
++            .mailboxId(MAILBOX_ID)
++            .build();
++
++        testee.incrementCount(MAILBOX_ID).block();
++        testee.incrementUnseen(MAILBOX_ID).block();
++
++        testee.resetCounters(counters).block();
++
++        assertThat(testee.retrieveMailboxCounters(MAILBOX_ID).blockOptional())
++            .contains(counters);
++    }
+ }

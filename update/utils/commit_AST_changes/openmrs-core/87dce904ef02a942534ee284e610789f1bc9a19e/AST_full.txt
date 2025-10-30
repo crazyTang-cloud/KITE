@@ -1,0 +1,294 @@
+================================================================================
+JAVA FILE COMMIT DIFFERENCE ANALYSIS REPORT
+================================================================================
+Old commit: 05b88a9b399d99072618fc5d03b9d2eb0254fe29
+New commit: 87dce904ef02a942534ee284e610789f1bc9a19e
+Scanned file count: 5
+Files with AST changes: 3
+
+============================================================
+File: api/src/main/java/org/openmrs/api/impl/OrderServiceImpl.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 4 members
+  Deleted[DELETE]: 2 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.openmrs.api.impl
+Class: public class OrderServiceImpl extends BaseOpenmrsService implements OrderService, OrderNumberGenerator
+
+OVERVIEW:
+  Total Fields: 3
+  Total Constructors: 1
+  Total Methods: 22
+    - Public: 20
+    - Private: 2
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  protected final Log log
+  private static final String ORDER_NUMBER_PREFIX
+  protected OrderDAO dao
+
+CONSTRUCTORS:
+  [public OrderServiceImpl()]
+
+PUBLIC METHODS:
+  [public void setOrderDAO(OrderDAO dao)]
+  [public Order saveOrder(Order order)]
+  [public void purgeOrder(Order order)]
+  [public void purgeOrder(Order order, boolean cascade)]
+  [public Order voidOrder(Order order, String voidReason)]
+  [public Order unvoidOrder(Order order)]
+  [public Order getOrder(Integer orderId)]
+  [public o getOrder(Integer orderId, Class orderClassType)]
+  [public List getOrders(Class orderClassType, List patients, List concepts, List orderers, List encounters)]
+  [public Order getOrderByUuid(String uuid)]
+  [public synchronized String getNewOrderNumber()]
+  [public Order getOrderByOrderNumber(String orderNumber)]
+  [public List getOrderHistoryByConcept(Patient patient, Concept concept)]
+  [public Long getNextOrderNumberSeedSequenceValue()]
+  [public List getOrderHistoryByOrderNumber(String orderNumber)]
+  [public List getActiveOrders(Patient patient, Class orderClass, CareSetting careSetting, Date asOfDate)]
+  [public CareSetting getCareSetting(Integer careSettingId)]
+  [public OrderFrequency getOrderFrequency(Integer orderFrequencyId)]
+  [public Order discontinueOrder(Order orderToDiscontinue, Concept reasonCoded, Date discontinueDate)]
+  [public Order discontinueOrder(Order orderToDiscontinue, String reasonNonCoded, Date discontinueDate)]
+
+PRIVATE METHODS:
+  [private void discontinueExistingOrdersIfRequired(Order order)] [DELETE]
+  [private void discontinue(Order orderToDiscontinue, Date discontinueDate)] [DELETE]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.openmrs.api.impl
+Class: public class OrderServiceImpl extends BaseOpenmrsService implements OrderService, OrderNumberGenerator
+
+OVERVIEW:
+  Total Fields: 3
+  Total Constructors: 1
+  Total Methods: 24
+    - Public: 20
+    - Private: 4
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  protected final Log log
+  private static final String ORDER_NUMBER_PREFIX
+  protected OrderDAO dao
+
+CONSTRUCTORS:
+  [public OrderServiceImpl()]
+
+PUBLIC METHODS:
+  [public void setOrderDAO(OrderDAO dao)]
+  [public Order saveOrder(Order order)]
+  [public void purgeOrder(Order order)]
+  [public void purgeOrder(Order order, boolean cascade)]
+  [public Order voidOrder(Order order, String voidReason)]
+  [public Order unvoidOrder(Order order)]
+  [public Order getOrder(Integer orderId)]
+  [public o getOrder(Integer orderId, Class orderClassType)]
+  [public List getOrders(Class orderClassType, List patients, List concepts, List orderers, List encounters)]
+  [public Order getOrderByUuid(String uuid)]
+  [public synchronized String getNewOrderNumber()]
+  [public Order getOrderByOrderNumber(String orderNumber)]
+  [public List getOrderHistoryByConcept(Patient patient, Concept concept)]
+  [public Long getNextOrderNumberSeedSequenceValue()]
+  [public List getOrderHistoryByOrderNumber(String orderNumber)]
+  [public List getActiveOrders(Patient patient, Class orderClass, CareSetting careSetting, Date asOfDate)]
+  [public CareSetting getCareSetting(Integer careSettingId)]
+  [public OrderFrequency getOrderFrequency(Integer orderFrequencyId)]
+  [public Order discontinueOrder(Order orderToDiscontinue, Concept reasonCoded, Date discontinueDate)]
+  [public Order discontinueOrder(Order orderToDiscontinue, String reasonNonCoded, Date discontinueDate)]
+
+PRIVATE METHODS:
+  [private boolean isValidActiveOrder(Order order)] [ADD]
+  [private Order saveOrderInternal(Order order)] [ADD]
+  [private void discontinueExistingOrdersIfNecessary(Order order)] [ADD]
+  [private void markAsDiscontinued(Order orderToDiscontinue, Date discontinueDate)] [ADD]
+
+
+============================================================
+File: api/src/test/java/org/openmrs/OrderTest.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 0 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.openmrs
+Class: public class OrderTest
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 5
+    - Public: 5
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+PUBLIC METHODS:
+  [public void shouldIsDiscontinued()]
+  [public void shouldIsCurrent()]
+  [public void cloneForDiscontinuing_shouldSetPreviousOrderOnNewOrder()]
+  [public void cloneForDiscontinuing_shouldSetActionToDiscontinueOnNewOrder()]
+  [public void cloneForDiscontinuing_shouldSetThisCareSettingToNewOrder()]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.openmrs
+Class: public class OrderTest
+
+OVERVIEW:
+  Total Fields: 0
+  Total Constructors: 0
+  Total Methods: 6
+    - Public: 6
+    - Private: 0
+    - Protected: 0
+    - Package: 0
+
+PUBLIC METHODS:
+  [public void shouldIsDiscontinued()]
+  [public void shouldIsCurrent()]
+  [public void cloneForDiscontinuing_shouldSetPreviousOrderOnNewOrder()]
+  [public void cloneForDiscontinuing_shouldSetActionToDiscontinueOnNewOrder()]
+  [public void cloneForDiscontinuing_shouldSetThisCareSettingToNewOrder()]
+  [public void cloneForDiscontinuing_shouldReturnAnInstanceOfTheSameType()] [ADD]
+
+
+============================================================
+File: api/src/test/java/org/openmrs/api/OrderServiceTest.java
+============================================================
+Status: Modified file
+
+Change statistics:
+  Added[ADD]: 5 members
+  Deleted[DELETE]: 0 members
+
+【Old Version AST Structure】
+----------------------------------------
+Package: org.openmrs.api
+Class: public class OrderServiceTest extends BaseContextSensitiveTest
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 0
+  Total Methods: 32
+    - Public: 31
+    - Private: 1
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private OrderService orderService
+  private PatientService patientService
+
+PUBLIC METHODS:
+  [public void setup()]
+  [public void saveOrder_shouldNotSaveOrderIfOrderDoesntValidate()]
+  [public void getOrderByUuid_shouldFindObjectGivenValidUuid()]
+  [public void getOrderByUuid_shouldReturnNullIfNoObjectFoundWithGivenUuid()]
+  [public void saveOrder_shouldSaveDiscontinuedReasonNonCoded()]
+  [public void purgeOrder_shouldDeleteObsThatReference()]
+  [public void getNewOrderNumber_shouldAlwaysReturnUniqueOrderNumbersWhenCalledMultipleTimesWithoutSavingOrders()]
+  [public void getOrderByOrderNumber_shouldFindObjectGivenValidOrderNumber()]
+  [public void getOrderByOrderNumber_shouldReturnNullIfNoObjectFoundWithGivenOrderNumber()]
+  [public void getOrderHistoryByConcept_shouldReturnOrdersWithTheGivenConcept()]
+  [public void getOrderHistoryByConcept_shouldReturnEmptyListForConceptWithoutOrders()]
+  [public void getOrderHistoryByConcept_shouldRejectANullConcept()]
+  [public void getOrderHistoryByConcept_shouldRejectANullPatient()]
+  [public void getOrderHistoryByOrderNumber_shouldReturnAllOrderHistoryForGivenOrderNumber()]
+  [public void getOrderFrequency_shouldReturnTheOrderFrequencyThatMatchedTheSpecifiedId()]
+  [public void getActiveOrders_shouldReturnAllActiveOrdersForTheSpecifiedPatient()]
+  [public void getActiveOrders_shouldReturnAllActiveOrdersForTheSpecifiedPatientAndCareSetting()]
+  [public void getActiveOrders_shouldReturnAllActiveDrugOrdersForTheSpecifiedPatient()]
+  [public void getActiveOrders_shouldReturnAllActiveTestOrdersForTheSpecifiedPatient()]
+  [public void getActiveOrders_shouldFailIfPatientIsNull()]
+  [public void getActiveOrders_shouldReturnActiveOrdersAsOfTheSpecifiedDate()]
+  [public void getActiveOrders_shouldDefaultToOrderClassIfNoOrderClassIsSpecified()]
+  [public void discontinueOrderWithNonCodedReason_shouldPopulateCorrectAttributesOnBothOrders()]
+  [public void discontinueOrderWithConcept_shouldPopulateCorrectAttributesOnBothOrders()]
+  [public void discontinueOrderWithNonCodedReason_shouldFailForADiscontinueOrder()]
+  [public void discontinueOrderWithConcept_shouldFailForADiscontinueOrder()]
+  [public void saveOrder_shouldDiscontinueExistingActiveOrderIfNewOrderBeingSavedWithActionToDiscontinue()]
+  [public void saveOrder_shouldDiscontinuePreviousOrderIfItIsNotAlreadyDiscontinued()]
+  [public void saveOrder_shouldFailIfConceptInPreviousOrderDoesNotMatchThisConcept()]
+  [public void discontinueOrder_shouldRejectAFutureDiscontinueDate()]
+  [public void discontinueOrder_shouldFailIfDiscontinueDateIsInTheFuture()]
+
+PRIVATE METHODS:
+  [private boolean isOrderActive(Order order, Date asOfDate)]
+
+
+【New Version AST Structure】
+----------------------------------------
+Package: org.openmrs.api
+Class: public class OrderServiceTest extends BaseContextSensitiveTest
+
+OVERVIEW:
+  Total Fields: 2
+  Total Constructors: 0
+  Total Methods: 37
+    - Public: 36
+    - Private: 1
+    - Protected: 0
+    - Package: 0
+
+FIELDS:
+  private OrderService orderService
+  private PatientService patientService
+
+PUBLIC METHODS:
+  [public void setup()]
+  [public void saveOrder_shouldNotSaveOrderIfOrderDoesntValidate()]
+  [public void getOrderByUuid_shouldFindObjectGivenValidUuid()]
+  [public void getOrderByUuid_shouldReturnNullIfNoObjectFoundWithGivenUuid()]
+  [public void saveOrder_shouldSaveDiscontinuedReasonNonCoded()]
+  [public void purgeOrder_shouldDeleteObsThatReference()]
+  [public void getNewOrderNumber_shouldAlwaysReturnUniqueOrderNumbersWhenCalledMultipleTimesWithoutSavingOrders()]
+  [public void getOrderByOrderNumber_shouldFindObjectGivenValidOrderNumber()]
+  [public void getOrderByOrderNumber_shouldReturnNullIfNoObjectFoundWithGivenOrderNumber()]
+  [public void getOrderHistoryByConcept_shouldReturnOrdersWithTheGivenConcept()]
+  [public void getOrderHistoryByConcept_shouldReturnEmptyListForConceptWithoutOrders()]
+  [public void getOrderHistoryByConcept_shouldRejectANullConcept()]
+  [public void getOrderHistoryByConcept_shouldRejectANullPatient()]
+  [public void getOrderHistoryByOrderNumber_shouldReturnAllOrderHistoryForGivenOrderNumber()]
+  [public void getOrderFrequency_shouldReturnTheOrderFrequencyThatMatchedTheSpecifiedId()]
+  [public void getActiveOrders_shouldReturnAllActiveOrdersForTheSpecifiedPatient()]
+  [public void getActiveOrders_shouldReturnAllActiveOrdersForTheSpecifiedPatientAndCareSetting()]
+  [public void getActiveOrders_shouldReturnAllActiveDrugOrdersForTheSpecifiedPatient()]
+  [public void getActiveOrders_shouldReturnAllActiveTestOrdersForTheSpecifiedPatient()]
+  [public void getActiveOrders_shouldFailIfPatientIsNull()]
+  [public void getActiveOrders_shouldReturnActiveOrdersAsOfTheSpecifiedDate()]
+  [public void getActiveOrders_shouldDefaultToOrderClassIfNoOrderClassIsSpecified()]
+  [public void discontinueOrderWithNonCodedReason_shouldPopulateCorrectAttributesOnBothOrders()]
+  [public void discontinueOrderWithConcept_shouldPopulateCorrectAttributesOnBothOrders()]
+  [public void discontinueOrderWithNonCodedReason_shouldFailForADiscontinueOrder()]
+  [public void discontinueOrderWithConcept_shouldFailForADiscontinueOrder()]
+  [public void saveOrder_shouldDiscontinueExistingActiveOrderIfNewOrderBeingSavedWithActionToDiscontinue()]
+  [public void saveOrder_shouldDiscontinuePreviousOrderIfItIsNotAlreadyDiscontinued()]
+  [public void saveOrder_shouldFailIfConceptInPreviousOrderDoesNotMatchThisConcept()]
+  [public void discontinueOrder_shouldRejectAFutureDiscontinueDate()]
+  [public void discontinueOrder_shouldFailIfDiscontinueDateIsInTheFuture()]
+  [public void saveOrder_shouldPassIfTheExistingDrugOrderMatchesTheConceptAndDrugOfTheDCOrder()] [ADD]
+  [public void saveOrder_shouldFailIfTheExistingDrugOrderMatchesTheConceptAndNotDrugOfTheDCOrder()] [ADD]
+  [public void discontinueOrder_shouldFailForAStoppedOrder()] [ADD]
+  [public void discontinueOrder_shouldFailForAVoidedOrder()] [ADD]
+  [public void discontinueOrder_shouldFailForAnExpiredOrder()] [ADD]
+
+PRIVATE METHODS:
+  [private boolean isOrderActive(Order order, Date asOfDate)]
+

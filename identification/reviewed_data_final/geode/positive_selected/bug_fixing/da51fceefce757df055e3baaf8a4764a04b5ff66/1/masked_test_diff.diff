@@ -1,0 +1,82 @@
+diff --git a/geode-connectors/src/test/java/org/apache/geode/connectors/jdbc/internal/SqlHandlerTest.java b/geode-connectors/src/test/java/org/apache/geode/connectors/jdbc/internal/SqlHandlerTest.java
+index 0000000..1111111 100644
+--- a/geode-connectors/src/test/java/org/apache/geode/connectors/jdbc/internal/SqlHandlerTest.java
++++ b/geode-connectors/src/test/java/org/apache/geode/connectors/jdbc/internal/SqlHandlerTest.java
+ import static org.mockito.ArgumentMatchers.any;
+ import static org.mockito.ArgumentMatchers.anyInt;
+ import static org.mockito.ArgumentMatchers.anyString;
++import static org.mockito.ArgumentMatchers.eq;
+ import static org.mockito.Mockito.doThrow;
+ import static org.mockito.Mockito.mock;
+ import static org.mockito.Mockito.times;
+@@ -96,6 +97,7 @@
+     when(region.getRegionService()).thenReturn(cache);
+     tableMetaDataManager = mock(TableMetaDataManager.class);
+     tableMetaDataView = mock(TableMetaDataView.class);
++    when(tableMetaDataView.getTableName()).thenReturn(TABLE_NAME);
+     when(tableMetaDataView.getKeyColumnName()).thenReturn(KEY_COLUMN);
+     when(tableMetaDataManager.getTableMetaDataView(connection, TABLE_NAME))
+         .thenReturn(tableMetaDataView);
+@@ -182,7 +184,7 @@
+   public void writeWithCharField() throws Exception {
+     String fieldName = "fieldName";
+     Object fieldValue = 'S';
+-    when(regionMapping.getColumnNameForField(fieldName)).thenReturn(fieldName);
++    when(regionMapping.getColumnNameForField(eq(fieldName), any())).thenReturn(fieldName);
+     when(value.getFieldNames()).thenReturn(Arrays.asList(fieldName));
+     when(value.getField(fieldName)).thenReturn(fieldValue);
+ 
+@@ -199,7 +201,7 @@
+   public void writeWithNonCharField() throws Exception {
+     String fieldName = "fieldName";
+     int fieldValue = 100;
+-    when(regionMapping.getColumnNameForField(fieldName)).thenReturn(fieldName);
++    when(regionMapping.getColumnNameForField(eq(fieldName), any())).thenReturn(fieldName);
+     when(value.getFieldNames()).thenReturn(Arrays.asList(fieldName));
+     when(value.getField(fieldName)).thenReturn(fieldValue);
+ 
+@@ -217,7 +219,7 @@
+     String fieldName = "fieldName";
+     Object fieldValue = null;
+     int dataType = 0;
+-    when(regionMapping.getColumnNameForField(fieldName)).thenReturn(fieldName);
++    when(regionMapping.getColumnNameForField(eq(fieldName), any())).thenReturn(fieldName);
+     when(value.getFieldNames()).thenReturn(Arrays.asList(fieldName));
+     when(value.getField(fieldName)).thenReturn(fieldValue);
+ 
+@@ -236,7 +238,7 @@
+     Object fieldValue = null;
+     int dataType = 79;
+     when(tableMetaDataView.getColumnDataType(fieldName)).thenReturn(dataType);
+-    when(regionMapping.getColumnNameForField(fieldName)).thenReturn(fieldName);
++    when(regionMapping.getColumnNameForField(eq(fieldName), any())).thenReturn(fieldName);
+     when(value.getFieldNames()).thenReturn(Arrays.asList(fieldName));
+     when(value.getField(fieldName)).thenReturn(fieldValue);
+ 
+@@ -402,7 +404,7 @@
+     when(primaryKeys.next()).thenReturn(true).thenReturn(false);
+ 
+     List<ColumnValue> columnValueList =
+-        handler.getColumnToValueList(connection, regionMapping, key, value, Operation.GET);
++        handler.getColumnToValueList(tableMetaDataView, regionMapping, key, value, Operation.GET);
+ 
+     assertThat(columnValueList).hasSize(1);
+     assertThat(columnValueList.get(0).getColumnName()).isEqualTo(KEY_COLUMN);
+@@ -412,13 +414,13 @@
+   public void returnsCorrectColumnsForUpsertOperations() throws Exception {
+     ResultSet primaryKeys = getPrimaryKeysMetaData();
+     String nonKeyColumn = "otherColumn";
+-    when(regionMapping.getColumnNameForField(KEY_COLUMN)).thenReturn(KEY_COLUMN);
+-    when(regionMapping.getColumnNameForField(nonKeyColumn)).thenReturn(nonKeyColumn);
++    when(regionMapping.getColumnNameForField(eq(KEY_COLUMN), any())).thenReturn(KEY_COLUMN);
++    when(regionMapping.getColumnNameForField(eq(nonKeyColumn), any())).thenReturn(nonKeyColumn);
+     when(primaryKeys.next()).thenReturn(true).thenReturn(false);
+     when(value.getFieldNames()).thenReturn(Arrays.asList(KEY_COLUMN, nonKeyColumn));
+ 
+-    List<ColumnValue> columnValueList =
+-        handler.getColumnToValueList(connection, regionMapping, key, value, Operation.UPDATE);
++    List<ColumnValue> columnValueList = handler.getColumnToValueList(tableMetaDataView,
++        regionMapping, key, value, Operation.UPDATE);
+ 
+     assertThat(columnValueList).hasSize(2);
+     assertThat(columnValueList.get(0).getColumnName()).isEqualTo(nonKeyColumn);

@@ -1,0 +1,38 @@
+diff --git a/api/src/main/java/org/openmrs/api/impl/OrderServiceImpl.java b/api/src/main/java/org/openmrs/api/impl/OrderServiceImpl.java
+index 0a5708b17dbd..51e3f22aebb9 100644
+--- a/api/src/main/java/org/openmrs/api/impl/OrderServiceImpl.java
++++ b/api/src/main/java/org/openmrs/api/impl/OrderServiceImpl.java
+@@ -92,7 +92,6 @@ public synchronized Order saveOrder(Order order, OrderContext orderContext) thro
+ 		if (order.getDateActivated() == null) {
+ 			order.setDateActivated(new Date());
+ 		}
+-		//Reject if there is an active order for the same orderable with overlapping schedule
+ 		boolean isDrugOrder = DrugOrder.class.isAssignableFrom(getActualType(order));
+ 		Concept concept = order.getConcept();
+ 		if (concept == null && isDrugOrder) {
+@@ -203,9 +202,8 @@ public synchronized Order saveOrder(Order order, OrderContext orderContext) thro
+ 		if (DISCONTINUE != order.getAction()) {
+ 			List<Order> activeOrders = getActiveOrders(order.getPatient(), null, order.getCareSetting(), null);
+ 			for (Order activeOrder : activeOrders) {
+-				if (order.hasSameOrderableAs(activeOrder)
+-				        && !OpenmrsUtil.nullSafeEquals(order.getPreviousOrder(), activeOrder)
+-				        && OrderUtil.checkScheduleOverlap(order, activeOrder)) {
++				//Reject if there is an active drug order for the same orderable with overlapping schedule
++				if (areDrugOrdersOfSameOrderableAndOverlappingSchedule(order, activeOrder)) {
+ 					throw new APIException("Order.cannot.have.more.than.one", (Object[]) null);
+ 				}
+ 			}
+@@ -213,6 +211,13 @@ public synchronized Order saveOrder(Order order, OrderContext orderContext) thro
+ 		
+ 		return saveOrderInternal(order, orderContext);
+ 	}
++
++	private boolean areDrugOrdersOfSameOrderableAndOverlappingSchedule(Order firstOrder, Order secondOrder) {
++		return firstOrder.hasSameOrderableAs(secondOrder)
++				&& !OpenmrsUtil.nullSafeEquals(firstOrder.getPreviousOrder(), secondOrder)
++				&& OrderUtil.checkScheduleOverlap(firstOrder, secondOrder)
++				&& firstOrder.getOrderType().equals(Context.getOrderService().getOrderTypeByUuid(OrderType.DRUG_ORDER_TYPE_UUID));
++	}
+ 	
+ 	/**
+ 	 * To support MySQL datetime values (which are only precise to the second) we subtract one

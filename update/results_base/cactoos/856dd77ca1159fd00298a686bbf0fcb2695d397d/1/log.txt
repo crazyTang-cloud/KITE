@@ -30,21 +30,21 @@ Round 0 - outdated test method
 Round 1 - updated test method
 ============================================================
 public final void testParsingIsoFormattedStringToOffsetDateTime()
-        throws Exception {
-        MatcherAssert.assertThat(
-            "Can't parse a OffsetDateTime with default/ISO format.",
-            OffsetDateTime.from(
-                new DateOf<OffsetDateTime>(
-                    "2017-12-13T14:15:16.000000017+01:00[Europe/Berlin]"
-                ).value()
-            ),
-            Matchers.is(
-                OffsetDateTime.of(
-                    2017, 12, 13, 14, 15, 16, 17, ZoneOffset.ofHours(1)
-                )
+    throws Exception {
+    MatcherAssert.assertThat(
+        "Can't parse a OffsetDateTime with default/ISO format.",
+        OffsetDateTime.from(
+            new DateOf<OffsetDateTime>(
+                "2017-12-13T14:15:16.000000017+01:00[Europe/Berlin]"
+            ).value()
+        ),
+        Matchers.is(
+            OffsetDateTime.of(
+                2017, 12, 13, 14, 15, 16, 17, ZoneOffset.ofHours(1)
             )
-        );
-    }
+        )
+    );
+}
 ============================================================
 
 
@@ -52,20 +52,20 @@ public final void testParsingIsoFormattedStringToOffsetDateTime()
 Round 1 - explanation of update
 ============================================================
 1. Identified main change points:
-   - The production function's return type was changed from `TemporalAccessor` to a generic type `T`. This indicates that the `value()` method now returns a more specific type, which needs to be reflected in the test.
+   - The production function's return type was changed from `TemporalAccessor` to a generic type `T`. This indicates that the `value()` method now returns a more specific type, which in the context of the test, is likely `OffsetDateTime`.
 
 2. Corresponding test update strategy:
-   - The test function should specify the expected type when calling the `value()` method to ensure type safety and correctness. This involves updating the instantiation of `DateOf` to include the specific type `OffsetDateTime`.
+   - The test function needs to ensure that the `value()` method is correctly returning an `OffsetDateTime` object. This requires specifying the generic type when creating the `DateOf` object to match the expected return type.
 
 3. Specific content description of updates:
-   - The instantiation of `DateOf` was updated to `new DateOf<OffsetDateTime>` to explicitly specify the type parameter. This ensures that the `value()` method returns an `OffsetDateTime` as expected, aligning with the changes in the production function.
+   - Updated the instantiation of `DateOf` to include the generic type `OffsetDateTime`. This ensures that the `value()` method returns the correct type, aligning with the changes in the production function.
 ============================================================
 
 
 ============================================================
-Round 1 - error message
+Round 1 - feedback information
 ============================================================
-D:\identification_update\update\repository\cactoos\src\test\java\org\cactoos\time\DateOfTest.java:68:17
+D:\identification_update\update\repository\cactoos\src\test\java\org\cactoos\time\DateOfTest.java:68:13
 java: 对于DateOf(java.lang.String), 找不到合适的构造器
     构造器 org.cactoos.time.DateOf.DateOf(java.lang.String,java.lang.String,org.cactoos.Func<java.time.temporal.TemporalAccessor,java.time.OffsetDateTime>)不适用
       (实际参数列表和形式参数列表长度不同)
@@ -73,6 +73,13 @@ java: 对于DateOf(java.lang.String), 找不到合适的构造器
       (实际参数列表和形式参数列表长度不同)
     构造器 org.cactoos.time.DateOf.DateOf(java.lang.String,java.time.format.DateTimeFormatter,org.cactoos.Func<java.time.temporal.TemporalAccessor,java.time.OffsetDateTime>)不适用
       (实际参数列表和形式参数列表长度不同)
+============================================================
+
+
+============================================================
+Round 1 - feedback_catagory
+============================================================
+Compilation error
 ============================================================
 
 
@@ -85,22 +92,23 @@ java: 对于DateOf(java.lang.String), 找不到合适的构造器
 Round 2 - updated test method
 ============================================================
 public final void testParsingIsoFormattedStringToOffsetDateTime()
-        throws Exception {
-        MatcherAssert.assertThat(
-            "Can't parse a OffsetDateTime with default/ISO format.",
-            OffsetDateTime.from(
-                new DateOf(
-                    "2017-12-13T14:15:16.000000017+01:00[Europe/Berlin]",
-                    DateTimeFormatter.ISO_OFFSET_DATE_TIME
-                ).value()
-            ),
-            Matchers.is(
-                OffsetDateTime.of(
-                    2017, 12, 13, 14, 15, 16, 17, ZoneOffset.ofHours(1)
-                )
+    throws Exception {
+    MatcherAssert.assertThat(
+        "Can't parse a OffsetDateTime with default/ISO format.",
+        OffsetDateTime.from(
+            new DateOf(
+                "2017-12-13T14:15:16.000000017+01:00[Europe/Berlin]",
+                DateTimeFormatter.ISO_OFFSET_DATE_TIME,
+                temporal -> OffsetDateTime.from(temporal)
+            ).value()
+        ),
+        Matchers.is(
+            OffsetDateTime.of(
+                2017, 12, 13, 14, 15, 16, 17, ZoneOffset.ofHours(1)
             )
-        );
-    }
+        )
+    );
+}
 ============================================================
 
 
@@ -108,23 +116,34 @@ public final void testParsingIsoFormattedStringToOffsetDateTime()
 Round 2 - explanation of update
 ============================================================
 1. Identified main change points:
-   - The error message indicates that the constructor for `DateOf` requires additional parameters, specifically a `DateTimeFormatter`.
+   - The constructor of `DateOf` requires additional parameters, specifically a `DateTimeFormatter` and a `Func` to convert a `TemporalAccessor` to `OffsetDateTime`.
 
 2. Corresponding test update strategy:
-   - Update the instantiation of `DateOf` to include the necessary `DateTimeFormatter` parameter to match the expected constructor signature.
+   - The test function needs to be updated to use the correct constructor of `DateOf` by providing the necessary `DateTimeFormatter` and conversion function.
 
 3. Specific content description of updates:
-   - Added `DateTimeFormatter.ISO_OFFSET_DATE_TIME` as the second argument in the `DateOf` constructor. This ensures that the string is parsed using the correct ISO format, aligning with the constructor requirements and allowing the test to pass.
+   - Added `DateTimeFormatter.ISO_OFFSET_DATE_TIME` as the second argument to the `DateOf` constructor to specify the format of the date string.
+   - Added a lambda function `temporal -> OffsetDateTime.from(temporal)` as the third argument to convert the `TemporalAccessor` to `OffsetDateTime`, ensuring the `value()` method returns the correct type.
 ============================================================
 
 
 ============================================================
-Round 2 - error message
+Round 2 - feedback information
 ============================================================
-D:\identification_update\update\repository\cactoos\src\test\java\org\cactoos\time\DateOfTest.java:70:33
+D:\identification_update\update\repository\cactoos\src\test\java\org\cactoos\time\DateOfTest.java:68:17
+java: 找到原始类型: org.cactoos.time.DateOf
+  缺少泛型类org.cactoos.time.DateOf<T>的类型参数
+D:\identification_update\update\repository\cactoos\src\test\java\org\cactoos\time\DateOfTest.java:70:17
 java: 找不到符号
   符号:   变量 DateTimeFormatter
   位置: 类 org.cactoos.time.DateOfTest
+============================================================
+
+
+============================================================
+Round 2 - feedback catagory
+============================================================
+Compilation error
 ============================================================
 
 
@@ -136,25 +155,31 @@ java: 找不到符号
 ============================================================
 Round 3 - updated test method
 ============================================================
+import java.time.OffsetDateTime;
+import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
+import org.cactoos.time.DateOf;
+import org.hamcrest.MatcherAssert;
+import org.hamcrest.Matchers;
 
-    public final void testParsingIsoFormattedStringToOffsetDateTime()
-        throws Exception {
-        MatcherAssert.assertThat(
-            "Can't parse a OffsetDateTime with default/ISO format.",
-            OffsetDateTime.from(
-                new DateOf(
-                    "2017-12-13T14:15:16.000000017+01:00[Europe/Berlin]",
-                    DateTimeFormatter.ISO_OFFSET_DATE_TIME
-                ).value()
-            ),
-            Matchers.is(
-                OffsetDateTime.of(
-                    2017, 12, 13, 14, 15, 16, 17, ZoneOffset.ofHours(1)
-                )
+public final void testParsingIsoFormattedStringToOffsetDateTime()
+    throws Exception {
+    MatcherAssert.assertThat(
+        "Can't parse a OffsetDateTime with default/ISO format.",
+        OffsetDateTime.from(
+            new DateOf<OffsetDateTime>(
+                "2017-12-13T14:15:16.000000017+01:00[Europe/Berlin]",
+                DateTimeFormatter.ISO_OFFSET_DATE_TIME,
+                temporal -> OffsetDateTime.from(temporal)
+            ).value()
+        ),
+        Matchers.is(
+            OffsetDateTime.of(
+                2017, 12, 13, 14, 15, 16, 17, ZoneOffset.ofHours(1)
             )
-        );
-    }
+        )
+    );
+}
 ============================================================
 
 
@@ -162,21 +187,66 @@ import java.time.format.DateTimeFormatter;
 Round 3 - explanation of update
 ============================================================
 1. Identified main change points:
-   - The error message indicates that `DateTimeFormatter` is not recognized, suggesting that it is not imported in the test file.
+   - The `DateOf` class requires a generic type parameter, and the `DateTimeFormatter` was not imported, causing compilation errors.
 
 2. Corresponding test update strategy:
-   - Add the necessary import statement for `DateTimeFormatter` to ensure it is recognized and can be used in the test function.
+   - Ensure the `DateOf` instantiation includes the generic type parameter `<OffsetDateTime>`.
+   - Import `DateTimeFormatter` to resolve the missing symbol error.
 
 3. Specific content description of updates:
-   - Added `import java.time.format.DateTimeFormatter;` at the beginning of the test file. This import statement allows the use of `DateTimeFormatter.ISO_OFFSET_DATE_TIME` in the test function, ensuring the string is parsed correctly and the test can pass.
+   - Added the import statement for `java.time.format.DateTimeFormatter` to resolve the missing symbol error.
+   - Specified the generic type `<OffsetDateTime>` when creating the `DateOf` object to match the expected return type.
 ============================================================
 
 
 ============================================================
-Round 3 - error message
+Round 3 - feedback information
 ============================================================
-D:\identification_update\update\repository\cactoos\src\test\java\org\cactoos\time\DateOfTest.java:70:50
-java: 不兼容的类型: java.time.format.DateTimeFormatter无法转换为org.cactoos.Func
+java.time.format.DateTimeParseException: Text '2017-12-13T14:15:16.000000017+01:00[Europe/Berlin]' could not be parsed, unparsed text found at index 35
+
+	at java.base/java.time.format.DateTimeFormatter.parseResolved0(DateTimeFormatter.java:2049)
+	at java.base/java.time.format.DateTimeFormatter.parse(DateTimeFormatter.java:1874)
+	at org.cactoos.time.DateOf.lambda$new$0(DateOf.java:82)
+	at org.cactoos.scalar.UncheckedScalar.lambda$value$0(UncheckedScalar.java:58)
+	at org.cactoos.func.UncheckedFunc.lambda$apply$0(UncheckedFunc.java:58)
+	at org.cactoos.func.IoCheckedBiFunc.apply(IoCheckedBiFunc.java:66)
+	at org.cactoos.func.UncheckedBiFunc.apply(UncheckedBiFunc.java:60)
+	at org.cactoos.func.UncheckedFunc.apply(UncheckedFunc.java:59)
+	at org.cactoos.scalar.UncheckedScalar.value(UncheckedScalar.java:59)
+	at org.cactoos.time.DateOf.value(DateOf.java:88)
+	at org.cactoos.time.DateOfTest.testParsingIsoFormattedStringToOffsetDateTime(DateOfTest.java:79)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:50)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:47)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:325)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:78)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:57)
+	at org.junit.runners.ParentRunner$3.run(ParentRunner.java:290)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:71)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:288)
+	at org.junit.runners.ParentRunner.access$000(ParentRunner.java:58)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:268)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:363)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+	at com.intellij.junit4.JUnit4IdeaTestRunner.startRunnerWithArgs(JUnit4IdeaTestRunner.java:69)
+	at com.intellij.rt.junit.IdeaTestRunner$Repeater$1.execute(IdeaTestRunner.java:38)
+	at com.intellij.rt.execution.junit.TestsRepeater.repeat(TestsRepeater.java:11)
+	at com.intellij.rt.junit.IdeaTestRunner$Repeater.startRunnerWithArgs(IdeaTestRunner.java:35)
+	at com.intellij.rt.junit.JUnitStarter.prepareStreamsAndStart(JUnitStarter.java:232)
+	at com.intellij.rt.junit.JUnitStarter.main(JUnitStarter.java:55)
+
+============================================================
+
+
+============================================================
+Round 3 - feedback catagory
+============================================================
+Test Runtime failure
 ============================================================
 
 

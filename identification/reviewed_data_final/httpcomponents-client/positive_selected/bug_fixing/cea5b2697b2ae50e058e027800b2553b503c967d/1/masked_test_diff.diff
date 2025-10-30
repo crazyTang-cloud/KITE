@@ -1,0 +1,25 @@
+diff --git a/httpclient5/src/test/java/org/apache/hc/client5/http/ssl/TestDefaultHostnameVerifier.java b/httpclient5/src/test/java/org/apache/hc/client5/http/ssl/TestDefaultHostnameVerifier.java
+index 0000000..1111111 100644
+--- a/httpclient5/src/test/java/org/apache/hc/client5/http/ssl/TestDefaultHostnameVerifier.java
++++ b/httpclient5/src/test/java/org/apache/hc/client5/http/ssl/TestDefaultHostnameVerifier.java
+         in = new ByteArrayInputStream(CertificatesToPlayWith.X509_MULTIPLE_VALUE_AVA);
+         x509 = (X509Certificate) cf.generateCertificate(in);
+         impl.verify("repository.infonotary.com", x509);
++
++        in = new ByteArrayInputStream(CertificatesToPlayWith.S_GOOGLE_COM);
++        x509 = (X509Certificate) cf.generateCertificate(in);
++        impl.verify("*.google.com", x509);
++
++        in = new ByteArrayInputStream(CertificatesToPlayWith.S_GOOGLE_COM);
++        x509 = (X509Certificate) cf.generateCertificate(in);
++        impl.verify("*.Google.com", x509);
++
++        in = new ByteArrayInputStream(CertificatesToPlayWith.IP_1_1_1_1);
++        x509 = (X509Certificate) cf.generateCertificate(in);
++        impl.verify("1.1.1.1", x509);
++
++        exceptionPlease(impl, "1.1.1.2", x509);
++        exceptionPlease(impl, "dummy-value.com", x509);
+     }
+ 
+     @Test

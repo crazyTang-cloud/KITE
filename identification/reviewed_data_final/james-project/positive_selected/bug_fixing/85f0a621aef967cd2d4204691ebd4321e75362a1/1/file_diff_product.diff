@@ -1,0 +1,24 @@
+diff --git a/server/blob/blob-objectstorage/src/main/java/org/apache/james/blob/objectstorage/ObjectStorageBlobsDAO.java b/server/blob/blob-objectstorage/src/main/java/org/apache/james/blob/objectstorage/ObjectStorageBlobsDAO.java
+index c288f6b0e2c..7cecf822ac9 100644
+--- a/server/blob/blob-objectstorage/src/main/java/org/apache/james/blob/objectstorage/ObjectStorageBlobsDAO.java
++++ b/server/blob/blob-objectstorage/src/main/java/org/apache/james/blob/objectstorage/ObjectStorageBlobsDAO.java
+@@ -85,7 +85,7 @@ public static ObjectStorageBlobsDAOBuilder.RequireDefaultBucketName builder(AwsS
+         return AwsS3ObjectStorage.daoBuilder(testConfig);
+     }
+ 
+-    public Mono<BucketName> createContainer(BucketName name) {
++    public Mono<BucketName> createBucket(BucketName name) {
+         return Mono.fromCallable(() -> blobStore.createContainerInLocation(DEFAULT_LOCATION, name.asString()))
+             .filter(created -> created == false)
+             .doOnNext(ignored -> LOGGER.debug("{} already existed", name))
+@@ -171,8 +171,8 @@ public BucketName getDefaultBucketName() {
+         return defaultBucketName;
+     }
+ 
+-    public void deleteContainer() {
+-        blobStore.deleteContainer(defaultBucketName.asString());
++    public void deleteContainer(BucketName bucketName) {
++        blobStore.deleteContainer(bucketName.asString());
+     }
+ 
+     public PayloadCodec getPayloadCodec() {

@@ -1,0 +1,48 @@
+diff --git a/geode-lucene/src/main/java/com/gemstone/gemfire/cache/lucene/internal/LuceneIndexForPartitionedRegion.java b/geode-lucene/src/main/java/com/gemstone/gemfire/cache/lucene/internal/LuceneIndexForPartitionedRegion.java
+index 3def8889424c..8fe5fac7313d 100644
+--- a/geode-lucene/src/main/java/com/gemstone/gemfire/cache/lucene/internal/LuceneIndexForPartitionedRegion.java
++++ b/geode-lucene/src/main/java/com/gemstone/gemfire/cache/lucene/internal/LuceneIndexForPartitionedRegion.java
+@@ -29,6 +29,9 @@
+ import com.gemstone.gemfire.cache.RegionShortcut;
+ import com.gemstone.gemfire.cache.asyncqueue.AsyncEventQueue;
+ import com.gemstone.gemfire.cache.asyncqueue.internal.AsyncEventQueueFactoryImpl;
++import com.gemstone.gemfire.cache.execute.FunctionService;
++import com.gemstone.gemfire.cache.execute.ResultCollector;
++import com.gemstone.gemfire.cache.lucene.internal.directory.DumpDirectoryFiles;
+ import com.gemstone.gemfire.cache.lucene.internal.filesystem.ChunkKey;
+ import com.gemstone.gemfire.cache.lucene.internal.filesystem.File;
+ import com.gemstone.gemfire.cache.lucene.internal.filesystem.FileSystemStats;
+@@ -49,7 +52,7 @@ public LuceneIndexForPartitionedRegion(String indexName, String regionPath, Cach
+   public void initialize() {
+     if (!hasInitialized) {
+       /* create index region */
+-      PartitionedRegion dataRegion = (PartitionedRegion) cache.getRegion(regionPath);
++      PartitionedRegion dataRegion = getDataRegion();
+       //assert dataRegion != null;
+       RegionAttributes ra = dataRegion.getAttributes();
+       DataPolicy dp = ra.getDataPolicy();
+@@ -99,6 +102,10 @@ public void initialize() {
+     }
+   }
+ 
++  private PartitionedRegion getDataRegion() {
++    return (PartitionedRegion) cache.getRegion(regionPath);
++  }
++
+   private AsyncEventQueueFactoryImpl createAEQFactory(final Region dataRegion) {
+     AsyncEventQueueFactoryImpl factory = (AsyncEventQueueFactoryImpl) cache.createAsyncEventQueueFactory();
+     factory.setParallel(true); // parallel AEQ for PR
+@@ -176,5 +183,12 @@ public void close() {
+     // TODO Auto-generated method stub
+     
+   }
+-  
++
++  @Override
++  public void dumpFiles(final String directory) {
++    ResultCollector results = FunctionService.onRegion(getDataRegion())
++      .withArgs(new String[] {directory, indexName})
++      .execute(DumpDirectoryFiles.ID);
++    results.getResult();
++  }
+ }

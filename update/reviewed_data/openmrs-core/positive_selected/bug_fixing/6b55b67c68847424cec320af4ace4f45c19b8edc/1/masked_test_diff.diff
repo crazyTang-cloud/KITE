@@ -1,0 +1,12 @@
+diff --git a/api/src/test/java/org/openmrs/api/db/hibernate/ImmutableEntityInterceptorTest.java b/api/src/test/java/org/openmrs/api/db/hibernate/ImmutableEntityInterceptorTest.java
+index 0000000..1111111 100644
+--- a/api/src/test/java/org/openmrs/api/db/hibernate/ImmutableEntityInterceptorTest.java
++++ b/api/src/test/java/org/openmrs/api/db/hibernate/ImmutableEntityInterceptorTest.java
+ 		String[] currentState = new String[] { "new" };
+ 		ImmutableEntityInterceptor interceptor = new SomeImmutableEntityInterceptor();
+ 		expectedException.expect(APIException.class);
+-		expectedException.expectMessage(is(Context.getMessageSourceService().getMessage("editing.fields.not.allowed", new Object[] { Order.class.getSimpleName() },  null)));
++		expectedException.expectMessage(is(Context.getMessageSourceService().getMessage("editing.fields.not.allowed", new Object[] { "[immutable]", Order.class.getSimpleName() },  null)));
+ 		Order order = new Order();
+ 		order.setVoided(true);
+ 		interceptor.onFlushDirty(order, null, currentState, previousState, propertyNames, null);

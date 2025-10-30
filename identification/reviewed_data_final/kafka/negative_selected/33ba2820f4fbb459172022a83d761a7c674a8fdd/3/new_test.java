@@ -1,0 +1,4 @@
+    public void shouldWriteKeyValueBytesToInnerStoreOnPut() {
+        store.put(hi, there);
+        assertThat(inner.get(hi), equalTo(there));
+    }

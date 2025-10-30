@@ -1,0 +1,31 @@
+diff --git a/streams/src/test/java/org/apache/kafka/streams/state/internals/SegmentIteratorTest.java b/streams/src/test/java/org/apache/kafka/streams/state/internals/SegmentIteratorTest.java
+index 0000000..1111111 100644
+--- a/streams/src/test/java/org/apache/kafka/streams/state/internals/SegmentIteratorTest.java
++++ b/streams/src/test/java/org/apache/kafka/streams/state/internals/SegmentIteratorTest.java
+ import org.junit.Test;
+ 
+ import java.util.Arrays;
++import java.util.Collections;
+ import java.util.NoSuchElementException;
+ 
+ import static org.junit.Assert.assertEquals;
+@@ -82,6 +83,19 @@
+     
+ 
+     @Test
++    public void shouldNotThrowExceptionOnHasNextWhenStoreClosed() {
++        iterator = new SegmentIterator(Collections.singletonList(segmentOne).iterator(),
++                                       hasNextCondition,
++                                       Bytes.wrap("a".getBytes()),
++                                       Bytes.wrap("z".getBytes()));
++
++
++        iterator.currentIterator = segmentOne.all();
++        segmentOne.close();
++        assertFalse(iterator.hasNext());
++    }
++
++    @Test
+     public void shouldOnlyIterateOverSegmentsInRange() {
+         iterator = new SegmentIterator(Arrays.asList(segmentOne, segmentTwo).iterator(),
+                 hasNextCondition,

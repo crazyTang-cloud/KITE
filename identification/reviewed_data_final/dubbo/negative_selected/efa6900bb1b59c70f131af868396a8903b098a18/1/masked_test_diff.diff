@@ -1,0 +1,49 @@
+diff --git a/dubbo-cluster/src/test/java/org/apache/dubbo/rpc/cluster/support/AbstractClusterInvokerTest.java b/dubbo-cluster/src/test/java/org/apache/dubbo/rpc/cluster/support/AbstractClusterInvokerTest.java
+index 0000000..1111111 100644
+--- a/dubbo-cluster/src/test/java/org/apache/dubbo/rpc/cluster/support/AbstractClusterInvokerTest.java
++++ b/dubbo-cluster/src/test/java/org/apache/dubbo/rpc/cluster/support/AbstractClusterInvokerTest.java
+ import org.apache.dubbo.rpc.cluster.loadbalance.LeastActiveLoadBalance;
+ import org.apache.dubbo.rpc.cluster.loadbalance.RandomLoadBalance;
+ import org.apache.dubbo.rpc.cluster.loadbalance.RoundRobinLoadBalance;
++
++import org.junit.jupiter.api.AfterAll;
+ import org.junit.jupiter.api.AfterEach;
+ import org.junit.jupiter.api.Assertions;
+ import org.junit.jupiter.api.BeforeAll;
+@@ -49,6 +51,7 @@
+ import java.util.concurrent.atomic.AtomicLong;
+ 
+ import static org.apache.dubbo.common.constants.CommonConstants.DUBBO;
++import static org.apache.dubbo.common.constants.CommonConstants.ENABLE_CONNECTIVITY_VALIDATION;
+ import static org.apache.dubbo.common.constants.CommonConstants.INTERFACE_KEY;
+ import static org.apache.dubbo.common.constants.CommonConstants.MONITOR_KEY;
+ import static org.apache.dubbo.common.constants.CommonConstants.PATH_KEY;
+@@ -83,14 +86,19 @@
+     Invoker<IHelloService> invoker5;
+     Invoker<IHelloService> mockedInvoker1;
+ 
+-
+     @BeforeAll
+     public static void setUpBeforeClass() throws Exception {
++        System.setProperty(ENABLE_CONNECTIVITY_VALIDATION, "false");
+     }
+ 
+     @AfterEach
+     public void teardown() throws Exception {
+         RpcContext.removeContext();
++    }
++
++    @AfterAll
++    public static void afterClass() {
++        System.clearProperty(ENABLE_CONNECTIVITY_VALIDATION);
+     }
+ 
+     @SuppressWarnings({"unchecked"})
+@@ -474,6 +482,7 @@
+     }
+ 
+     private void initDic() {
++        dic.notify(invokers);
+         dic.buildRouterChain();
+     }
+ 

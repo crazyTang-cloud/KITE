@@ -1,0 +1,112 @@
+	static public LinkedHashMap<String, ChromosomeSequence> loadFastaAddGeneFeaturesFromUpperCaseExonFastaFile(File fastaSequenceFile, File uppercaseFastaFile, boolean throwExceptionGeneNotFound) throws Exception {
+		LinkedHashMap<String, ChromosomeSequence> chromosomeSequenceList = new LinkedHashMap<>();
+		Map<String, DNASequence> dnaSequenceList = FastaReaderHelper.readFastaDNASequence(fastaSequenceFile);
+		for (String accession : dnaSequenceList.keySet()) {
+			DNASequence contigSequence = dnaSequenceList.get(accession);
+			ChromosomeSequence chromsomeSequence = new ChromosomeSequence(contigSequence.getSequenceAsString());
+			chromsomeSequence.setAccession(contigSequence.getAccession());
+			chromosomeSequenceList.put(accession, chromsomeSequence);
+		}
+
+
+		Map<String, DNASequence> geneSequenceList = FastaReaderHelper.readFastaDNASequence(uppercaseFastaFile);
+		for (DNASequence dnaSequence : geneSequenceList.values()) {
+			String geneSequence = dnaSequence.getSequenceAsString();
+			String lcGeneSequence = geneSequence.toLowerCase();
+			String reverseGeneSequence = dnaSequence.getReverse().getSequenceAsString();
+			String lcReverseGeneSequence = reverseGeneSequence.toLowerCase();
+			Integer bioStart = null;
+			Integer bioEnd = null;
+			Strand strand = Strand.POSITIVE;
+			boolean geneFound = false;
+			String accession = "";
+			DNASequence contigDNASequence = null;
+			for (String id : dnaSequenceList.keySet()) {
+				accession = id;
+				contigDNASequence = dnaSequenceList.get(id);
+				String contigSequence = contigDNASequence.getSequenceAsString().toLowerCase();
+				bioStart = contigSequence.indexOf(lcGeneSequence);
+				if (bioStart != -1) {
+					bioStart = bioStart + 1;
+					bioEnd = bioStart + geneSequence.length() - 1;
+					geneFound = true;
+					break;
+				} else {
+					bioStart = contigSequence.indexOf(lcReverseGeneSequence);
+					if (bioStart != -1) {
+						bioStart = bioStart + 1;
+						bioEnd = bioStart - geneSequence.length() - 1;
+						strand = Strand.NEGATIVE;
+						geneFound = true;
+						break;
+					}
+				}
+			}
+
+			if (geneFound) {
+				logger.info("Gene {} found at {} {} {} {}",
+						dnaSequence.getAccession().toString(), contigDNASequence.getAccession().toString(), bioStart, bioEnd, strand);
+				ChromosomeSequence chromosomeSequence = chromosomeSequenceList.get(accession);
+
+				ArrayList<Integer> exonBoundries = new ArrayList<>();
+
+				//look for transitions from lowercase to upper case
+				for (int i = 0; i < geneSequence.length(); i++) {
+					if (i == 0 && Character.isUpperCase(geneSequence.charAt(i))) {
+						exonBoundries.add(i);
+					} else if (i == geneSequence.length() - 1) {
+						exonBoundries.add(i);
+					} else if (Character.isUpperCase(geneSequence.charAt(i)) && Character.isLowerCase(geneSequence.charAt(i - 1))) {
+						exonBoundries.add(i);
+					} else if (Character.isUpperCase(geneSequence.charAt(i)) && Character.isLowerCase(geneSequence.charAt(i + 1))) {
+						exonBoundries.add(i);
+					}
+				}
+				if (strand == Strand.NEGATIVE) {
+					Collections.reverse(exonBoundries);
+				}
+
+
+				String geneaccession = dnaSequence.getAccession().getID();
+				String note = geneaccession;
+				String[] values = geneaccession.split(" ");
+				geneaccession = values[0];
+
+
+
+				GeneSequence geneSeq = chromosomeSequence.addGene(new AccessionID(geneaccession), bioStart, bioEnd, strand);
+				geneSeq.addNote(note);
+				geneSeq.setSource(uppercaseFastaFile.getName());
+				//String transcriptName = geneaccession + "-transcript";
+				//TranscriptSequence transcriptSequence = geneSeq.addTranscript(new AccessionID(transcriptName), bioStart, bioEnd);
+
+				int runningFrameLength = 0;
+				for (int i = 0; i < exonBoundries.size() - 1; i = i + 2) {
+					int cdsBioStart = exonBoundries.get(i) + bioStart;
+					int cdsBioEnd = exonBoundries.get(i + 1) + bioStart;
+					runningFrameLength = runningFrameLength + Math.abs(cdsBioEnd - cdsBioStart) + 1;
+					//String cdsName = transcriptName + "-cds-" + cdsBioStart + "-" + cdsBioEnd;
+
+					//AccessionID cdsAccessionID = new AccessionID(cdsName);
+					//ExonSequence exonSequence = geneSeq.addExon(cdsAccessionID, cdsBioStart, cdsBioEnd);
+					int remainder = runningFrameLength % 3;
+					//int frame = 0;
+					if (remainder == 1) {
+						//frame = 2; // borrow 2 from next CDS region
+					} else if (remainder == 2) {
+						//frame = 1;
+					}
+					//CDSSequence cdsSequence = transcriptSequence.addCDS(cdsAccessionID, cdsBioStart, cdsBioEnd, frame);
+				}
+
+
+			} else {
+				if (throwExceptionGeneNotFound) {
+					throw new Exception(dnaSequence.getAccession().toString() + " not found");
+				}
+				logger.info("Gene not found {}", dnaSequence.getAccession().toString());
+			}
+
+		}
+		return chromosomeSequenceList;
+	}

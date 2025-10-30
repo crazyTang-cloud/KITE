@@ -1,0 +1,49 @@
+diff --git a/flink-streaming-java/src/main/java/org/apache/flink/streaming/runtime/operators/windowing/WindowOperator.java b/flink-streaming-java/src/main/java/org/apache/flink/streaming/runtime/operators/windowing/WindowOperator.java
+index 4d8f6550d8000..459c679bee37f 100644
+--- a/flink-streaming-java/src/main/java/org/apache/flink/streaming/runtime/operators/windowing/WindowOperator.java
++++ b/flink-streaming-java/src/main/java/org/apache/flink/streaming/runtime/operators/windowing/WindowOperator.java
+@@ -223,7 +223,7 @@ public final void open() throws Exception {
+ 		windowAssignerContext = new WindowAssigner.WindowAssignerContext() {
+ 			@Override
+ 			public long getCurrentProcessingTime() {
+-				return WindowOperator.this.getTimerService().getCurrentProcessingTime();
++				return WindowOperator.this.getProcessingTimeService().getCurrentProcessingTime();
+ 			}
+ 		};
+ 
+@@ -233,7 +233,7 @@ public long getCurrentProcessingTime() {
+ 
+ 		// re-register the restored timers (if any)
+ 		if (processingTimeTimersQueue.size() > 0) {
+-			nextTimer = getTimerService().registerTimer(processingTimeTimersQueue.peek().timestamp, this);
++			nextTimer = getProcessingTimeService().registerTimer(processingTimeTimersQueue.peek().timestamp, this);
+ 		}
+ 	}
+ 
+@@ -495,7 +495,7 @@ public void trigger(long time) throws Exception {
+ 		}
+ 
+ 		if (timer != null) {
+-			nextTimer = getTimerService().registerTimer(timer.timestamp, this);
++			nextTimer = getProcessingTimeService().registerTimer(timer.timestamp, this);
+ 		}
+ 	}
+ 
+@@ -697,7 +697,7 @@ public <S extends State> S getPartitionedState(StateDescriptor<S, ?> stateDescri
+ 
+ 		@Override
+ 		public long getCurrentProcessingTime() {
+-			return WindowOperator.this.getTimerService().getCurrentProcessingTime();
++			return WindowOperator.this.getProcessingTimeService().getCurrentProcessingTime();
+ 		}
+ 
+ 		@Override
+@@ -717,7 +717,7 @@ public void registerProcessingTimeTimer(long time) {
+ 					if (nextTimer != null) {
+ 						nextTimer.cancel(false);
+ 					}
+-					nextTimer = getTimerService().registerTimer(time, WindowOperator.this);
++					nextTimer = getProcessingTimeService().registerTimer(time, WindowOperator.this);
+ 				}
+ 			}
+ 		}

@@ -1,0 +1,14 @@
+diff --git a/flink-runtime/src/test/java/org/apache/flink/runtime/instance/InstanceManagerTest.java b/flink-runtime/src/test/java/org/apache/flink/runtime/instance/InstanceManagerTest.java
+index 0000000..1111111 100644
+--- a/flink-runtime/src/test/java/org/apache/flink/runtime/instance/InstanceManagerTest.java
++++ b/flink-runtime/src/test/java/org/apache/flink/runtime/instance/InstanceManagerTest.java
+ 		try {
+ 			InstanceManager cm = new InstanceManager();
+ 			
++			// catches error that some parts assumed config values in seconds, others in
++			// milliseconds by verifying that the timeout is not larger than 2 minutes.
++			assertTrue(cm.getHeartbeatTimeout() < 2 * 60 * 1000);
++			
+ 			final int ipcPort = 10000;
+ 			final int dataPort = 20000;
+ 

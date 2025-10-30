@@ -1,0 +1,81 @@
+
+============================================================
+Round 0 - outdated test method
+============================================================
+@Test
+	public void compareTo_shouldFailIfStartOrEndDateDoNotMatch() throws Exception {
+		CohortMembership firstMembership = new CohortMembership(4);
+		CohortMembership secondMembership = new CohortMembership(4);
+		
+		Cohort cohort = new Cohort(1);
+		
+		firstMembership.setCohort(cohort);
+		secondMembership.setCohort(cohort);
+		
+		SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+		Date oneDate = dateFormat.parse("2017-01-01 00:00:00");
+		Date twoDate = dateFormat.parse("2017-01-31 00:00:00");
+		
+		firstMembership.setStartDate(oneDate);
+		secondMembership.setStartDate(twoDate);
+		
+		assertEquals(-1, firstMembership.compareTo(secondMembership));
+		
+		secondMembership.setStartDate(oneDate);
+		secondMembership.setEndDate(twoDate);
+		
+		assertEquals(-1, firstMembership.compareTo(secondMembership));
+	}
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+@Test
+	public void compareTo_shouldFailIfStartOrEndDateDoNotMatch() throws Exception {
+		CohortMembership firstMembership = new CohortMembership(4);
+		CohortMembership secondMembership = new CohortMembership(4);
+		
+		Cohort cohort = new Cohort(1);
+		
+		firstMembership.setCohort(cohort);
+		secondMembership.setCohort(cohort);
+		
+		SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+		Date oneDate = dateFormat.parse("2017-01-01 00:00:00");
+		Date twoDate = dateFormat.parse("2017-01-31 00:00:00");
+		
+		firstMembership.setStartDate(oneDate);
+		secondMembership.setStartDate(twoDate);
+		
+		assertEquals(-1, firstMembership.compareTo(secondMembership));
+		
+		secondMembership.setStartDate(oneDate);
+		secondMembership.setEndDate(twoDate);
+		
+		assertEquals(1, firstMembership.compareTo(secondMembership));
+	}
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+1. Identified main change points:
+   - The production function now uses `compareWithNullAsLowest` for cohort comparison and `compareWithNullAsLatest` for end date comparison.
+   - The order of comparison has changed, affecting how ties are broken between different attributes.
+
+2. Corresponding test update strategy:
+   - Ensure that the test function reflects the new comparison logic, especially focusing on the order and method of comparison for start and end dates.
+   - Adjust assertions to match the new expected outcomes based on the updated comparison logic.
+
+3. Specific content description of updates:
+   - The assertion for the second comparison was updated from `-1` to `1` to reflect the new logic where the end date comparison uses `compareWithNullAsLatest`, which changes the expected result when the end date of the second membership is later.
+============================================================
+

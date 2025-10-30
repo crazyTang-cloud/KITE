@@ -1,0 +1,24 @@
+diff --git a/streams/src/test/java/org/apache/kafka/streams/processor/internals/StateRestorerTest.java b/streams/src/test/java/org/apache/kafka/streams/processor/internals/StateRestorerTest.java
+index 0000000..1111111 100644
+--- a/streams/src/test/java/org/apache/kafka/streams/processor/internals/StateRestorerTest.java
++++ b/streams/src/test/java/org/apache/kafka/streams/processor/internals/StateRestorerTest.java
+         assertThat(restorer.restoredOffset(), equalTo(OFFSET_LIMIT));
+     }
+ 
++    @Test
++    public void shouldSetStartingOffsetToMinOfLimitAndOffset() throws Exception {
++        restorer.setStartingOffset(20);
++        assertThat(restorer.startingOffset(), equalTo(20L));
++        restorer.setRestoredOffset(100);
++        assertThat(restorer.restoredOffset(), equalTo(OFFSET_LIMIT));
++    }
+ 
++    @Test
++    public void shouldReturnCorrectNumRestoredRecords() throws Exception {
++        restorer.setStartingOffset(20);
++        restorer.setRestoredOffset(40);
++        assertThat(restorer.restoredNumRecords(), equalTo(20L));
++        restorer.setRestoredOffset(100);
++        assertThat(restorer.restoredNumRecords(), equalTo(OFFSET_LIMIT - 20));
++    }
+ }

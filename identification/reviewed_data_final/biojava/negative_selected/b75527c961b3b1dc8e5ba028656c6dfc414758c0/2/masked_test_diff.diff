@@ -1,0 +1,35 @@
+diff --git a/biojava3-alignment/src/test/java/org/biojava3/alignment/SimpleGapPenaltyTest.java b/biojava3-alignment/src/test/java/org/biojava3/alignment/SimpleGapPenaltyTest.java
+index 0000000..1111111 100644
+--- a/biojava3-alignment/src/test/java/org/biojava3/alignment/SimpleGapPenaltyTest.java
++++ b/biojava3-alignment/src/test/java/org/biojava3/alignment/SimpleGapPenaltyTest.java
+     @Test
+     public void testSimpleGapPenalty() {
+         GapPenalty gaps = new SimpleGapPenalty();
+-        short gop = SimpleGapPenalty.Defaults.getOpenPenalty();
+-        short gep = SimpleGapPenalty.Defaults.getExtensionPenalty();
++        short gop = SimpleGapPenalty.Default.getOpenPenalty();
++        short gep = SimpleGapPenalty.Default.getExtensionPenalty();
+         assertEquals(gaps.getOpenPenalty(), gop);
+         assertEquals(gaps.getExtensionPenalty(), gep);
+         assertEquals(gaps.getType(), new SimpleGapPenalty().getType());
+@@ -71,12 +71,18 @@
+     public void testDefaults() {
+         short gop = 5;
+         short gep = 0;
+-        SimpleGapPenalty.Defaults.setOpenPenalty(gop);
+-        SimpleGapPenalty.Defaults.setExtensionPenalty(gep);
++        SimpleGapPenalty.Default.setOpenPenalty(gop);
++        SimpleGapPenalty.Default.setExtensionPenalty(gep);
+         GapPenalty gaps = new SimpleGapPenalty();
+         assertEquals(gaps.getOpenPenalty(), gop);
+         assertEquals(gaps.getExtensionPenalty(), gep);
+         assertEquals(gaps.getType(), GapPenalty.Type.CONSTANT);
++        gep = 5;
++        SimpleGapPenalty.Default.set(gop, gep);
++        gaps = new SimpleGapPenalty();
++        assertEquals(gaps.getOpenPenalty(), gop);
++        assertEquals(gaps.getExtensionPenalty(), gep);
++        assertEquals(gaps.getType(), GapPenalty.Type.LINEAR);
+     }
+ 
+ }

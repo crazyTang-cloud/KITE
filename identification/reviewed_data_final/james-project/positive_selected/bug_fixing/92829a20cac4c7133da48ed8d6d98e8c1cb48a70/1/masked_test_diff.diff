@@ -1,0 +1,21 @@
+diff --git a/backends-common/elasticsearch/src/test/java/org/apache/james/backends/es/ElasticSearchIndexerTest.java b/backends-common/elasticsearch/src/test/java/org/apache/james/backends/es/ElasticSearchIndexerTest.java
+index 0000000..1111111 100644
+--- a/backends-common/elasticsearch/src/test/java/org/apache/james/backends/es/ElasticSearchIndexerTest.java
++++ b/backends-common/elasticsearch/src/test/java/org/apache/james/backends/es/ElasticSearchIndexerTest.java
+     
+ 
+     @Test
+-    public void deleteByQueryShouldWorkWhenMultipleMessages() {
++    public void deleteByQueryShouldWorkWhenMultipleMessages() throws Exception {
+         String messageId = "1:1";
+         String content = "{\"message\": \"trying out Elasticsearch\", \"property\":\"1\"}";
+         
+@@ -160,7 +160,7 @@
+         testee.index(messageId3, content3);
+         embeddedElasticSearch.awaitForElasticSearch();
+ 
+-        testee.deleteAllMatchingQuery(termQuery("property", "1"));
++        testee.deleteAllMatchingQuery(termQuery("property", "1")).get();
+         embeddedElasticSearch.awaitForElasticSearch();
+         
+         try (Client client = node.client()) {

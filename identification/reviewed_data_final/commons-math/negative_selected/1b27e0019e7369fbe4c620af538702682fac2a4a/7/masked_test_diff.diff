@@ -1,0 +1,355 @@
+diff --git a/src/test/java/org/apache/commons/math/linear/BlockFieldMatrixTest.java b/src/test/java/org/apache/commons/math/linear/BlockFieldMatrixTest.java
+index 0000000..1111111 100644
+--- a/src/test/java/org/apache/commons/math/linear/BlockFieldMatrixTest.java
++++ b/src/test/java/org/apache/commons/math/linear/BlockFieldMatrixTest.java
+ import org.apache.commons.math.fraction.Fraction;
+ import org.apache.commons.math.fraction.FractionField;
+ import org.apache.commons.math.exception.MatrixDimensionMismatchException;
++import org.apache.commons.math.exception.NoDataException;
++import org.apache.commons.math.exception.OutOfRangeException;
++import org.apache.commons.math.exception.NumberIsTooSmallException;
++import org.apache.commons.math.exception.NotStrictlyPositiveException;
++import org.apache.commons.math.exception.NullArgumentException;
+ 
+ /**
+  * Test cases for the {@link BlockFieldMatrix} class.
+@@ -452,14 +457,14 @@
+         TestUtils.assertEquals(m.getColumn(2), testDataCol3);
+         try {
+             m.getRow(10);
+-            fail("expecting MatrixIndexException");
+-        } catch (MatrixIndexException ex) {
++            fail("expecting OutOfRangeException");
++        } catch (OutOfRangeException ex) {
+             // ignored
+         }
+         try {
+             m.getColumn(-1);
+-            fail("expecting MatrixIndexException");
+-        } catch (MatrixIndexException ex) {
++            fail("expecting OutOfRangeException");
++        } catch (OutOfRangeException ex) {
+             // ignored
+         }
+     }
+@@ -469,8 +474,8 @@
+         assertEquals(m.getEntry(0,1),new Fraction(2));
+         try {
+             m.getEntry(10, 4);
+-            fail ("Expecting MatrixIndexException");
+-        } catch (MatrixIndexException ex) {
++            fail ("Expecting OutOfRangeException");
++        } catch (OutOfRangeException ex) {
+             // expected
+         }
+     }
+@@ -550,9 +555,22 @@
+             if (reference != null) {
+                 assertEquals(new BlockFieldMatrix<Fraction>(reference), sub);
+             } else {
+-                fail("Expecting MatrixIndexException");
+-            }
+-        } catch (MatrixIndexException e) {
++                fail("Expecting OutOfRangeException or NotStrictlyPositiveException"
++                     + " or NumberIsTooSmallException or NoDataException");
++            }
++        } catch (OutOfRangeException e) {
++            if (reference != null) {
++                throw e;
++            }
++        } catch (NotStrictlyPositiveException e) {
++            if (reference != null) {
++                throw e;
++            }
++        } catch (NumberIsTooSmallException e) {
++            if (reference != null) {
++                throw e;
++            }
++        } catch (NoDataException e) {
+             if (reference != null) {
+                 throw e;
+             }
+@@ -566,9 +584,21 @@
+             if (reference != null) {
+                 assertEquals(new BlockFieldMatrix<Fraction>(reference), sub);
+             } else {
+-                fail("Expecting MatrixIndexException");
+-            }
+-        } catch (MatrixIndexException e) {
++                fail("Expecting OutOfRangeException");
++            }
++        } catch (OutOfRangeException e) {
++            if (reference != null) {
++                throw e;
++            }
++        } catch (NotStrictlyPositiveException e) {
++            if (reference != null) {
++                throw e;
++            }
++        } catch (NumberIsTooSmallException e) {
++            if (reference != null) {
++                throw e;
++            }
++        } catch (NoDataException e) {
+             if (reference != null) {
+                 throw e;
+             }
+@@ -612,7 +642,7 @@
+         checkCopy(m, null, -1, 1, 2, 2);
+         checkCopy(m, null,  1, 0, 2, 2);
+         checkCopy(m, null,  1, 0, 2, 4);
+-        checkCopy(m, null, new int[] {},    new int[] { 0 });
++        checkCopy(m, null, new int[] {}, new int[] { 0 });
+         checkCopy(m, null, new int[] { 0 }, new int[] { 4 });
+     }
+ 
+@@ -626,9 +656,17 @@
+             if (reference != null) {
+                 assertEquals(new BlockFieldMatrix<Fraction>(reference), new BlockFieldMatrix<Fraction>(sub));
+             } else {
+-                fail("Expecting MatrixIndexException");
+-            }
+-        } catch (MatrixIndexException e) {
++                fail("Expecting OutOfRangeException or NumberIsTooSmallException or NoDataException");
++            }
++        } catch (OutOfRangeException e) {
++            if (reference != null) {
++                throw e;
++            }
++        } catch (NumberIsTooSmallException e) {
++            if (reference != null) {
++                throw e;
++            }
++        } catch (NoDataException e) {
+             if (reference != null) {
+                 throw e;
+             }
+@@ -645,9 +683,17 @@
+             if (reference != null) {
+                 assertEquals(new BlockFieldMatrix<Fraction>(reference), new BlockFieldMatrix<Fraction>(sub));
+             } else {
+-                fail("Expecting MatrixIndexException");
+-            }
+-        } catch (MatrixIndexException e) {
++                fail("Expecting OutOfRangeException or NumberIsTooSmallException or NoDataException");
++            }
++        } catch (OutOfRangeException e) {
++            if (reference != null) {
++                throw e;
++            }
++        } catch (NumberIsTooSmallException e) {
++            if (reference != null) {
++                throw e;
++            }
++        } catch (NoDataException e) {
+             if (reference != null) {
+                 throw e;
+             }
+@@ -662,14 +708,14 @@
+         assertEquals("Row3", mRow3, m.getRowMatrix(3));
+         try {
+             m.getRowMatrix(-1);
+-            fail("Expecting MatrixIndexException");
+-        } catch (MatrixIndexException ex) {
++            fail("Expecting OutOfRangeException");
++        } catch (OutOfRangeException ex) {
+             // expected
+         }
+         try {
+             m.getRowMatrix(4);
+-            fail("Expecting MatrixIndexException");
+-        } catch (MatrixIndexException ex) {
++            fail("Expecting OutOfRangeException");
++        } catch (OutOfRangeException ex) {
+             // expected
+         }
+     }
+@@ -682,8 +728,8 @@
+         assertEquals(mRow3, m.getRowMatrix(0));
+         try {
+             m.setRowMatrix(-1, mRow3);
+-            fail("Expecting MatrixIndexException");
+-        } catch (MatrixIndexException ex) {
++            fail("Expecting OutOfRangeException");
++        } catch (OutOfRangeException ex) {
+             // expected
+         }
+         try {
+@@ -723,14 +769,14 @@
+         assertEquals(mColumn3, m.getColumnMatrix(3));
+         try {
+             m.getColumnMatrix(-1);
+-            fail("Expecting MatrixIndexException");
+-        } catch (MatrixIndexException ex) {
++            fail("Expecting OutOfRangeException");
++        } catch (OutOfRangeException ex) {
+             // expected
+         }
+         try {
+             m.getColumnMatrix(4);
+-            fail("Expecting MatrixIndexException");
+-        } catch (MatrixIndexException ex) {
++            fail("Expecting OutOfRangeException");
++        } catch (OutOfRangeException ex) {
+             // expected
+         }
+     }
+@@ -743,8 +789,8 @@
+         assertEquals(mColumn3, m.getColumnMatrix(1));
+         try {
+             m.setColumnMatrix(-1, mColumn3);
+-            fail("Expecting MatrixIndexException");
+-        } catch (MatrixIndexException ex) {
++            fail("Expecting OutOfRangeException");
++        } catch (OutOfRangeException ex) {
+             // expected
+         }
+         try {
+@@ -784,14 +830,14 @@
+         assertEquals(mRow3, m.getRowVector(3));
+         try {
+             m.getRowVector(-1);
+-            fail("Expecting MatrixIndexException");
+-        } catch (MatrixIndexException ex) {
++            fail("Expecting OutOfRangeException");
++        } catch (OutOfRangeException ex) {
+             // expected
+         }
+         try {
+             m.getRowVector(4);
+-            fail("Expecting MatrixIndexException");
+-        } catch (MatrixIndexException ex) {
++            fail("Expecting OutOfRangeException");
++        } catch (OutOfRangeException ex) {
+             // expected
+         }
+     }
+@@ -804,8 +850,8 @@
+         assertEquals(mRow3, m.getRowVector(0));
+         try {
+             m.setRowVector(-1, mRow3);
+-            fail("Expecting MatrixIndexException");
+-        } catch (MatrixIndexException ex) {
++            fail("Expecting OutOfRangeException");
++        } catch (OutOfRangeException ex) {
+             // expected
+         }
+         try {
+@@ -843,14 +889,14 @@
+         assertEquals(mColumn3, m.getColumnVector(3));
+         try {
+             m.getColumnVector(-1);
+-            fail("Expecting MatrixIndexException");
+-        } catch (MatrixIndexException ex) {
++            fail("Expecting OutOfRangeException");
++        } catch (OutOfRangeException ex) {
+             // expected
+         }
+         try {
+             m.getColumnVector(4);
+-            fail("Expecting MatrixIndexException");
+-        } catch (MatrixIndexException ex) {
++            fail("Expecting OutOfRangeException");
++        } catch (OutOfRangeException ex) {
+             // expected
+         }
+     }
+@@ -863,8 +909,8 @@
+         assertEquals(mColumn3, m.getColumnVector(1));
+         try {
+             m.setColumnVector(-1, mColumn3);
+-            fail("Expecting MatrixIndexException");
+-        } catch (MatrixIndexException ex) {
++            fail("Expecting OutOfRangeException");
++        } catch (OutOfRangeException ex) {
+             // expected
+         }
+         try {
+@@ -908,14 +954,14 @@
+         checkArrays(subRow3[0], m.getRow(3));
+         try {
+             m.getRow(-1);
+-            fail("Expecting MatrixIndexException");
+-        } catch (MatrixIndexException ex) {
++            fail("Expecting OutOfRangeException");
++        } catch (OutOfRangeException ex) {
+             // expected
+         }
+         try {
+             m.getRow(4);
+-            fail("Expecting MatrixIndexException");
+-        } catch (MatrixIndexException ex) {
++            fail("Expecting OutOfRangeException");
++        } catch (OutOfRangeException ex) {
+             // expected
+         }
+     }
+@@ -927,8 +973,8 @@
+         checkArrays(subRow3[0], m.getRow(0));
+         try {
+             m.setRow(-1, subRow3[0]);
+-            fail("Expecting MatrixIndexException");
+-        } catch (MatrixIndexException ex) {
++            fail("Expecting OutOfRangeException");
++        } catch (OutOfRangeException ex) {
+             // expected
+         }
+         try {
+@@ -967,14 +1013,14 @@
+         checkArrays(mColumn3, m.getColumn(3));
+         try {
+             m.getColumn(-1);
+-            fail("Expecting MatrixIndexException");
+-        } catch (MatrixIndexException ex) {
++            fail("Expecting OutOfRangeException");
++        } catch (OutOfRangeException ex) {
+             // expected
+         }
+         try {
+             m.getColumn(4);
+-            fail("Expecting MatrixIndexException");
+-        } catch (MatrixIndexException ex) {
++            fail("Expecting OutOfRangeException");
++        } catch (OutOfRangeException ex) {
+             // expected
+         }
+     }
+@@ -987,8 +1033,8 @@
+         checkArrays(mColumn3, m.getColumn(1));
+         try {
+             m.setColumn(-1, mColumn3);
+-            fail("Expecting MatrixIndexException");
+-        } catch (MatrixIndexException ex) {
++            fail("Expecting OutOfRangeException");
++        } catch (OutOfRangeException ex) {
+             // expected
+         }
+         try {
+@@ -1091,21 +1137,21 @@
+         // dimension overflow
+         try {
+             m.setSubMatrix(testData,1,1);
+-            fail("expecting MatrixIndexException");
+-        } catch (MatrixIndexException e) {
++            fail("expecting OutOfRangeException");
++        } catch (OutOfRangeException e) {
+             // expected
+         }
+         // dimension underflow
+         try {
+             m.setSubMatrix(testData,-1,1);
+-            fail("expecting MatrixIndexException");
+-        } catch (MatrixIndexException e) {
++            fail("expecting OutOfRangeException");
++        } catch (OutOfRangeException e) {
+             // expected
+         }
+         try {
+             m.setSubMatrix(testData,1,-1);
+-            fail("expecting MatrixIndexException");
+-        } catch (MatrixIndexException e) {
++            fail("expecting OutOfRangeException");
++        } catch (OutOfRangeException e) {
+             // expected
+         }
+ 

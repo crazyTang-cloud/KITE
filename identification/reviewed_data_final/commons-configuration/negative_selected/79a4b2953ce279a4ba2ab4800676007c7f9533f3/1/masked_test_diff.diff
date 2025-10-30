@@ -1,0 +1,61 @@
+diff --git a/src/test/java/org/apache/commons/configuration2/builder/TestBasicBuilderParameters.java b/src/test/java/org/apache/commons/configuration2/builder/TestBasicBuilderParameters.java
+index 0000000..1111111 100644
+--- a/src/test/java/org/apache/commons/configuration2/builder/TestBasicBuilderParameters.java
++++ b/src/test/java/org/apache/commons/configuration2/builder/TestBasicBuilderParameters.java
+     public void testGetParametersDefensiveCopy()
+     {
+         Map<String, Object> map1 = params.getParameters();
+-        Map<String, Object> mapCopy = new HashMap<String, Object>(map1);
++        Map<String, Object> mapCopy = new HashMap<>(map1);
+         map1.put("otherProperty", "value");
+         Map<String, Object> map2 = params.getParameters();
+         assertNotSame("Same map returned", map1, map2);
+@@ -255,7 +255,7 @@
+     {
+         ListDelimiterHandler handler1 = EasyMock.createMock(ListDelimiterHandler.class);
+         ListDelimiterHandler handler2 = EasyMock.createMock(ListDelimiterHandler.class);
+-        Map<String, Object> props = new HashMap<String, Object>();
++        Map<String, Object> props = new HashMap<>();
+         props.put("throwExceptionOnMissing", Boolean.TRUE);
+         props.put("listDelimiterHandler", handler1);
+         props.put("other", "test");
+@@ -308,7 +308,7 @@
+     @Test(expected = IllegalArgumentException.class)
+     public void testFetchInterpolatorSpecificationInvalidDataType()
+     {
+-        Map<String, Object> map = new HashMap<String, Object>();
++        Map<String, Object> map = new HashMap<>();
+         map.put("interpolator", this);
+         BasicBuilderParameters.fetchInterpolatorSpecification(map);
+     }
+@@ -320,8 +320,8 @@
+     @Test(expected = IllegalArgumentException.class)
+     public void testFetchInterpolatorSpecificationInvalidMapKey()
+     {
+-        Map<String, Object> map = new HashMap<String, Object>();
+-        Map<Object, Object> prefix = new HashMap<Object, Object>();
++        Map<String, Object> map = new HashMap<>();
++        Map<Object, Object> prefix = new HashMap<>();
+         prefix.put(42, EasyMock.createMock(Lookup.class));
+         map.put("prefixLookups", prefix);
+         BasicBuilderParameters.fetchInterpolatorSpecification(map);
+@@ -334,8 +334,8 @@
+     @Test(expected = IllegalArgumentException.class)
+     public void testFetchInterpolatorSpecificationInvalidMapValue()
+     {
+-        Map<String, Object> map = new HashMap<String, Object>();
+-        Map<Object, Object> prefix = new HashMap<Object, Object>();
++        Map<String, Object> map = new HashMap<>();
++        Map<Object, Object> prefix = new HashMap<>();
+         prefix.put("test", this);
+         map.put("prefixLookups", prefix);
+         BasicBuilderParameters.fetchInterpolatorSpecification(map);
+@@ -348,7 +348,7 @@
+     @Test(expected = IllegalArgumentException.class)
+     public void testFetchInterpolatorSpecificationInvalidCollectionValue()
+     {
+-        Map<String, Object> map = new HashMap<String, Object>();
++        Map<String, Object> map = new HashMap<>();
+         map.put("defaultLookups", Collections.singleton("not a lookup"));
+         BasicBuilderParameters.fetchInterpolatorSpecification(map);
+     }

@@ -1,0 +1,22 @@
+diff --git a/streams/src/main/java/org/apache/kafka/streams/processor/internals/assignment/SubscriptionInfo.java b/streams/src/main/java/org/apache/kafka/streams/processor/internals/assignment/SubscriptionInfo.java
+index 81430ff605311..20f2ce001b4b1 100644
+--- a/streams/src/main/java/org/apache/kafka/streams/processor/internals/assignment/SubscriptionInfo.java
++++ b/streams/src/main/java/org/apache/kafka/streams/processor/internals/assignment/SubscriptionInfo.java
+@@ -212,7 +212,7 @@ private ByteBuffer encodeVersionThreeFourAndFive(final int usedVersion) {
+         final ByteBuffer buf = ByteBuffer.allocate(getVersionThreeFourAndFiveByteLength(endPointBytes));
+ 
+         buf.putInt(usedVersion); // used version
+-        buf.putInt(LATEST_SUPPORTED_VERSION); // supported version
++        buf.putInt(latestSupportedVersion); // supported version
+         encodeClientUUID(buf);
+         encodeTasks(buf, prevTasks);
+         encodeTasks(buf, standbyTasks);
+@@ -272,7 +272,7 @@ public static SubscriptionInfo decode(final ByteBuffer data) {
+             default:
+                 latestSupportedVersion = data.getInt();
+                 subscriptionInfo = new SubscriptionInfo(usedVersion, latestSupportedVersion);
+-                log.info("Unable to decode subscription data: used version: {}; latest supported version: {}", usedVersion, LATEST_SUPPORTED_VERSION);
++                log.info("Unable to decode subscription data: used version: {}; latest supported version: {}", usedVersion, latestSupportedVersion);
+         }
+ 
+         return subscriptionInfo;

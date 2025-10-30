@@ -1,0 +1,3 @@
+    RuntimeException lastError() {
+        return lastError;
+    }

@@ -1,0 +1,130 @@
+diff --git a/flink-connectors/flink-connector-kafka-base/src/test/java/org/apache/flink/streaming/connectors/kafka/FlinkKafkaProducerBaseTest.java b/flink-connectors/flink-connector-kafka-base/src/test/java/org/apache/flink/streaming/connectors/kafka/FlinkKafkaProducerBaseTest.java
+index 0000000..1111111 100644
+--- a/flink-connectors/flink-connector-kafka-base/src/test/java/org/apache/flink/streaming/connectors/kafka/FlinkKafkaProducerBaseTest.java
++++ b/flink-connectors/flink-connector-kafka-base/src/test/java/org/apache/flink/streaming/connectors/kafka/FlinkKafkaProducerBaseTest.java
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
++
+ package org.apache.flink.streaming.connectors.kafka;
+ 
+ import org.apache.flink.api.common.functions.RuntimeContext;
++import org.apache.flink.configuration.Configuration;
+ import org.apache.flink.core.testutils.CheckedThread;
+ import org.apache.flink.core.testutils.MultiShotLatch;
+ import org.apache.flink.runtime.state.FunctionSnapshotContext;
+ import org.apache.flink.streaming.api.operators.StreamSink;
+ import org.apache.flink.streaming.connectors.kafka.partitioner.FlinkKafkaPartitioner;
++import org.apache.flink.streaming.connectors.kafka.testutils.FakeStandardProducerConfig;
+ import org.apache.flink.streaming.runtime.streamrecord.StreamRecord;
+ import org.apache.flink.streaming.util.OneInputStreamOperatorTestHarness;
+-import org.apache.flink.configuration.Configuration;
+-import org.apache.flink.streaming.connectors.kafka.testutils.FakeStandardProducerConfig;
+ import org.apache.flink.streaming.util.serialization.KeyedSerializationSchema;
+ import org.apache.flink.streaming.util.serialization.KeyedSerializationSchemaWrapper;
+ import org.apache.flink.streaming.util.serialization.SimpleStringSchema;
++
+ import org.apache.kafka.clients.producer.Callback;
+ import org.apache.kafka.clients.producer.KafkaProducer;
+ import org.apache.kafka.clients.producer.ProducerConfig;
+@@ -53,10 +55,13 @@
+ import static org.mockito.Mockito.verify;
+ import static org.mockito.Mockito.when;
+ 
++/**
++ * Tests for the {@link FlinkKafkaProducerBase}.
++ */
+ public class FlinkKafkaProducerBaseTest {
+ 
+ 	/**
+-	 * Tests that the constructor eagerly checks bootstrap servers are set in config
++	 * Tests that the constructor eagerly checks bootstrap servers are set in config.
+ 	 */
+ 	@Test(expected = IllegalArgumentException.class)
+ 	public void testInstantiationFailsWhenBootstrapServersMissing() throws Exception {
+@@ -67,7 +72,7 @@
+ 	}
+ 
+ 	/**
+-	 * Tests that constructor defaults to key value serializers in config to byte array deserializers if not set
++	 * Tests that constructor defaults to key value serializers in config to byte array deserializers if not set.
+ 	 */
+ 	@Test
+ 	public void testKeyValueDeserializersSetIfMissing() throws Exception {
+@@ -83,14 +88,14 @@
+ 	}
+ 
+ 	/**
+-	 * Tests that partitions list is determinate and correctly provided to custom partitioner
++	 * Tests that partitions list is determinate and correctly provided to custom partitioner.
+ 	 */
+ 	@SuppressWarnings("unchecked")
+ 	@Test
+ 	
+ 
+ 	/**
+-	 * Test ensuring that if an invoke call happens right after an async exception is caught, it should be rethrown
++	 * Test ensuring that if an invoke call happens right after an async exception is caught, it should be rethrown.
+ 	 */
+ 	@Test
+ 	public void testAsyncErrorRethrownOnInvoke() throws Throwable {
+@@ -121,7 +126,7 @@
+ 	}
+ 
+ 	/**
+-	 * Test ensuring that if a snapshot call happens right after an async exception is caught, it should be rethrown
++	 * Test ensuring that if a snapshot call happens right after an async exception is caught, it should be rethrown.
+ 	 */
+ 	@Test
+ 	public void testAsyncErrorRethrownOnCheckpoint() throws Throwable {
+@@ -155,11 +160,11 @@
+ 	 * Test ensuring that if an async exception is caught for one of the flushed requests on checkpoint,
+ 	 * it should be rethrown; we set a timeout because the test will not finish if the logic is broken.
+ 	 *
+-	 * Note that this test does not test the snapshot method is blocked correctly when there are pending recorrds.
++	 * <p>Note that this test does not test the snapshot method is blocked correctly when there are pending recorrds.
+ 	 * The test for that is covered in testAtLeastOnceProducer.
+ 	 */
+ 	@SuppressWarnings("unchecked")
+-	@Test(timeout=5000)
++	@Test(timeout = 5000)
+ 	public void testAsyncErrorRethrownOnCheckpointAfterFlush() throws Throwable {
+ 		final DummyFlinkKafkaProducer<String> producer = new DummyFlinkKafkaProducer<>(
+ 			FakeStandardProducerConfig.get(), new KeyedSerializationSchemaWrapper<>(new SimpleStringSchema()), null);
+@@ -209,10 +214,10 @@
+ 
+ 	/**
+ 	 * Test ensuring that the producer is not dropping buffered records;
+-	 * we set a timeout because the test will not finish if the logic is broken
++	 * we set a timeout because the test will not finish if the logic is broken.
+ 	 */
+ 	@SuppressWarnings("unchecked")
+-	@Test(timeout=10000)
++	@Test(timeout = 10000)
+ 	public void testAtLeastOnceProducer() throws Throwable {
+ 		final DummyFlinkKafkaProducer<String> producer = new DummyFlinkKafkaProducer<>(
+ 			FakeStandardProducerConfig.get(), new KeyedSerializationSchemaWrapper<>(new SimpleStringSchema()), null);
+@@ -269,10 +274,10 @@
+ 	/**
+ 	 * This test is meant to assure that testAtLeastOnceProducer is valid by testing that if flushing is disabled,
+ 	 * the snapshot method does indeed finishes without waiting for pending records;
+-	 * we set a timeout because the test will not finish if the logic is broken
++	 * we set a timeout because the test will not finish if the logic is broken.
+ 	 */
+ 	@SuppressWarnings("unchecked")
+-	@Test(timeout=5000)
++	@Test(timeout = 5000)
+ 	public void testDoesNotWaitForPendingRecordsIfFlushingDisabled() throws Throwable {
+ 		final DummyFlinkKafkaProducer<String> producer = new DummyFlinkKafkaProducer<>(
+ 			FakeStandardProducerConfig.get(), new KeyedSerializationSchemaWrapper<>(new SimpleStringSchema()), null);
+@@ -300,8 +305,8 @@
+ 
+ 	private static class DummyFlinkKafkaProducer<T> extends FlinkKafkaProducerBase<T> {
+ 		private static final long serialVersionUID = 1L;
+-		
+-		private final static String DUMMY_TOPIC = "dummy-topic";
++
++		private static final String DUMMY_TOPIC = "dummy-topic";
+ 
+ 		private transient KafkaProducer<?, ?> mockProducer;
+ 		private transient List<Callback> pendingCallbacks;

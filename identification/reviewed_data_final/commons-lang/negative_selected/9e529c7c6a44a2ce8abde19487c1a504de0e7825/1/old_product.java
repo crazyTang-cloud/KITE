@@ -1,0 +1,57 @@
+    static Token[] lexx(final String format) {
+        final char[] array = format.toCharArray();
+        final ArrayList<Token> list = new ArrayList<Token>(array.length);
+
+        boolean inLiteral = false;
+        // Although the buffer is stored in a Token, the Tokens are only
+        // used internally, so cannot be accessed by other threads
+        StringBuilder buffer = null;
+        Token previous = null;
+        final int sz = array.length;
+        for(int i=0; i<sz; i++) {
+            final char ch = array[i];
+            if(inLiteral && ch != '\'') {
+                buffer.append(ch); // buffer can't be null if inLiteral is true
+                continue;
+            }
+            Object value = null;
+            switch(ch) {
+                // TODO: Need to handle escaping of '
+                case '\'' : 
+                  if(inLiteral) {
+                      buffer = null;
+                      inLiteral = false;
+                  } else {
+                      buffer = new StringBuilder();
+                      list.add(new Token(buffer));
+                      inLiteral = true;
+                  }
+                  break;
+                case 'y'  : value = y; break;
+                case 'M'  : value = M; break;
+                case 'd'  : value = d; break;
+                case 'H'  : value = H; break;
+                case 'm'  : value = m; break;
+                case 's'  : value = s; break;
+                case 'S'  : value = S; break;
+                default   : 
+                  if(buffer == null) {
+                      buffer = new StringBuilder();
+                      list.add(new Token(buffer));
+                  }
+                  buffer.append(ch);
+            }
+
+            if(value != null) {
+                if(previous != null && previous.getValue() == value) {
+                    previous.increment();
+                } else {
+                    final Token token = new Token(value);
+                    list.add(token); 
+                    previous = token;
+                }
+                buffer = null; 
+            }
+        }
+        return list.toArray( new Token[list.size()] );
+    }

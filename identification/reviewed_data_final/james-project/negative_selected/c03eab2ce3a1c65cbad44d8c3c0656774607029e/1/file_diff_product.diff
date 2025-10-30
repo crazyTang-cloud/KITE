@@ -1,0 +1,21 @@
+diff --git a/mailbox/elasticsearch/src/main/java/org/apache/james/mailbox/elasticsearch/json/HeaderCollection.java b/mailbox/elasticsearch/src/main/java/org/apache/james/mailbox/elasticsearch/json/HeaderCollection.java
+index 709c964aab4..6125ebf64e4 100644
+--- a/mailbox/elasticsearch/src/main/java/org/apache/james/mailbox/elasticsearch/json/HeaderCollection.java
++++ b/mailbox/elasticsearch/src/main/java/org/apache/james/mailbox/elasticsearch/json/HeaderCollection.java
+@@ -40,6 +40,7 @@
+ import java.time.ZonedDateTime;
+ import java.time.format.DateTimeFormatter;
+ import java.util.HashSet;
++import java.util.Locale;
+ import java.util.Optional;
+ import java.util.Set;
+ import java.util.regex.Matcher;
+@@ -81,7 +82,7 @@ private Builder() {
+ 
+         public Builder add(Field field) {
+             Preconditions.checkNotNull(field);
+-            String headerName = field.getName().toLowerCase();
++            String headerName = field.getName().toLowerCase(Locale.US);
+             String headerValue = field.getBody();
+             headers.put(headerName, DecoderUtil.decodeEncodedWords(headerValue, DecodeMonitor.SILENT));
+             handleSpecificHeader(headerName, headerValue);

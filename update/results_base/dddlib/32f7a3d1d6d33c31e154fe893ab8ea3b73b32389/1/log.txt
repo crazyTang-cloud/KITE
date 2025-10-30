@@ -1,0 +1,132 @@
+
+============================================================
+Round 0 - outdated test method
+============================================================
+@Test
+    public void testSizeGt() {
+        assertTrue(instance.sizeGt("id", 3).getQueryCriterions()
+                .contains(new SizeGtCriterion("id", 3)));
+    }
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+@Test
+    public void testSizeGt() {
+        assertEquals(criterionBuilder.sizeGt("id", 3), instance.sizeGt("id", 3).getQueryCriterion());
+    }
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+1. Identified main change points:
+   - The production function `sizeGt` was modified to use `criterion = criterion.and(criterionBuilder.sizeGt(propName, size));` instead of `addCriterion(criterionBuilder.sizeGt(propName, size));`. This indicates a change in how the criterion is being constructed and stored.
+
+2. Corresponding test update strategy:
+   - The test function needs to verify that the `sizeGt` method correctly constructs and returns the expected criterion using the updated logic. The test should compare the result of `sizeGt` with the expected criterion object.
+
+3. Specific content description of updates:
+   - The original test used `assertTrue` to check if the criterion was contained within a collection. The updated test uses `assertEquals` to directly compare the expected `SizeGtCriterion` object with the result of `instance.sizeGt("id", 3).getQueryCriterion()`. This change ensures that the test directly verifies the criterion object returned by the updated production function.
+============================================================
+
+
+============================================================
+Round 1 - feedback information
+============================================================
+D:\identification_update\update\repository\dddlib\dddlib-domain\src\test\java\org\dayatang\domain\repository\CriteriaQueryTest.java:232:22
+java: 找不到符号
+  符号:   变量 criterionBuilder
+  位置: 类 org.dayatang.domain.repository.CriteriaQueryTest
+============================================================
+
+
+============================================================
+Round 1 - feedback_catagory
+============================================================
+Compilation error
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 2 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 2 - updated test method
+============================================================
+@Test
+    public void testSizeGt() {
+        assertEquals(Criteria.sizeGt("id", 3), instance.sizeGt("id", 3).getQueryCriterion());
+    }
+============================================================
+
+
+============================================================
+Round 2 - explanation of update
+============================================================
+1. Identified main change points:
+   - The production function `sizeGt` was updated to use `criterion = criterion.and(criterionBuilder.sizeGt(propName, size));`. However, the test function encountered a compilation error because `criterionBuilder` is not accessible in the test class. This indicates that the test function should use the `Criteria` class directly, as seen in the production function's updated logic.
+
+2. Corresponding test update strategy:
+   - Replace the reference to `criterionBuilder.sizeGt` with `Criteria.sizeGt`, as the `Criteria` class is likely the correct and accessible class for constructing the expected criterion in the test.
+
+3. Specific content description of updates:
+   - The test function was updated to use `Criteria.sizeGt("id", 3)` instead of `criterionBuilder.sizeGt("id", 3)` to construct the expected criterion. This change aligns the test with the updated production function and resolves the compilation error caused by the inaccessible `criterionBuilder`.
+============================================================
+
+
+============================================================
+Round 2 - feedback information
+============================================================
+D:\identification_update\update\repository\dddlib\dddlib-domain\src\test\java\org\dayatang\domain\repository\CriteriaQueryTest.java:232:22
+java: 找不到符号
+  符号:   变量 Criteria
+  位置: 类 org.dayatang.domain.repository.CriteriaQueryTest
+============================================================
+
+
+============================================================
+Round 2 - feedback catagory
+============================================================
+Compilation error
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 3 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 3 - updated test method
+============================================================
+@Test
+    public void testSizeGt() {
+        assertEquals(new SizeGtCriterion("id", 3), instance.sizeGt("id", 3).getQueryCriterion());
+    }
+============================================================
+
+
+============================================================
+Round 3 - explanation of update
+============================================================
+1. Identified main change points:
+   - The production function `sizeGt` was updated to use `criterion = criterion.and(criterionBuilder.sizeGt(propName, size));`. The test function initially attempted to use `Criteria.sizeGt`, which resulted in a compilation error due to the `Criteria` class not being accessible.
+
+2. Corresponding test update strategy:
+   - Revert to using the `SizeGtCriterion` directly, as it is likely the correct class for constructing the expected criterion in the test. This approach aligns with the original test logic and resolves the compilation error.
+
+3. Specific content description of updates:
+   - The test function was updated to use `new SizeGtCriterion("id", 3)` to construct the expected criterion. This change ensures that the test directly verifies the criterion object returned by the updated production function, while avoiding inaccessible classes or methods.
+============================================================
+

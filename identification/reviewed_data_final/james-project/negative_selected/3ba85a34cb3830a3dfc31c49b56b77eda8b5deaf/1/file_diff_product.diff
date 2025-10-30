@@ -1,0 +1,39 @@
+diff --git a/server/container/guice/guice-common/src/main/java/org/apache/james/PeriodicalHealthChecksConfiguration.java b/server/container/guice/guice-common/src/main/java/org/apache/james/PeriodicalHealthChecksConfiguration.java
+index aa8bbfb80c0..444ef4eb5b9 100644
+--- a/server/container/guice/guice-common/src/main/java/org/apache/james/PeriodicalHealthChecksConfiguration.java
++++ b/server/container/guice/guice-common/src/main/java/org/apache/james/PeriodicalHealthChecksConfiguration.java
+@@ -23,6 +23,7 @@
+ import java.util.Objects;
+ 
+ import org.apache.commons.configuration2.Configuration;
++import org.apache.james.util.DurationParser;
+ 
+ import com.google.common.annotations.VisibleForTesting;
+ import com.google.common.base.Preconditions;
+@@ -30,9 +31,9 @@
+ public class PeriodicalHealthChecksConfiguration {
+ 
+     private static final String HEALTH_CHECK_PERIOD = "healthcheck.period";
+-    private static final String DEFAULT_HEALTH_CHECK_PERIOD = "PT60s";
++    private static final String DEFAULT_HEALTH_CHECK_PERIOD = "60s";
+     public static final PeriodicalHealthChecksConfiguration DEFAULT_CONFIGURATION = builder()
+-        .period(Duration.parse(DEFAULT_HEALTH_CHECK_PERIOD))
++        .period(DurationParser.parse(DEFAULT_HEALTH_CHECK_PERIOD))
+         .build();
+ 
+     public interface Builder {
+@@ -59,12 +60,12 @@ PeriodicalHealthChecksConfiguration build() {
+     }
+ 
+     public static Builder.RequiredPeriod builder() {
+-        return period -> new Builder.ReadyToBuild(period);
++        return Builder.ReadyToBuild::new;
+     }
+ 
+     public static PeriodicalHealthChecksConfiguration from(Configuration configuration) {
+         return builder()
+-            .period(Duration.parse(configuration.getString(HEALTH_CHECK_PERIOD, DEFAULT_HEALTH_CHECK_PERIOD)))
++            .period(DurationParser.parse(configuration.getString(HEALTH_CHECK_PERIOD, DEFAULT_HEALTH_CHECK_PERIOD)))
+             .build();
+     }
+ 

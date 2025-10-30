@@ -1,0 +1,74 @@
+diff --git a/server/mailrepository/mailrepository-api/src/main/java/org/apache/james/mailrepository/api/MailRepositoryUrl.java b/server/mailrepository/mailrepository-api/src/main/java/org/apache/james/mailrepository/api/MailRepositoryUrl.java
+index c6e69ecf2cd..f88ca2a3d8b 100644
+--- a/server/mailrepository/mailrepository-api/src/main/java/org/apache/james/mailrepository/api/MailRepositoryUrl.java
++++ b/server/mailrepository/mailrepository-api/src/main/java/org/apache/james/mailrepository/api/MailRepositoryUrl.java
+@@ -23,37 +23,63 @@
+ import java.net.URLDecoder;
+ import java.net.URLEncoder;
+ import java.nio.charset.StandardCharsets;
++import java.util.List;
+ import java.util.Objects;
+ 
++import com.google.common.base.Joiner;
+ import com.google.common.base.MoreObjects;
+ import com.google.common.base.Preconditions;
+ import com.google.common.base.Splitter;
++import com.google.common.collect.Iterables;
+ 
+ public class MailRepositoryUrl {
+-    public static final MailRepositoryUrl fromEncoded(String encodedUrl) throws UnsupportedEncodingException {
++    private static final int PROTOCOL_PART = 0;
++    private static final String PROTOCOL_SEPARATOR = "://";
++    private static final int SKIP_PROTOCOL = 1;
++
++    public static MailRepositoryUrl fromEncoded(String encodedUrl) throws UnsupportedEncodingException {
+         return new MailRepositoryUrl(URLDecoder.decode(encodedUrl, StandardCharsets.UTF_8.displayName()));
+     }
+ 
+-    public static final MailRepositoryUrl from(String url) {
++    public static MailRepositoryUrl from(String url) {
+         return new MailRepositoryUrl(url);
+     }
+ 
++    public static MailRepositoryUrl fromPathAndProtocol(MailRepositoryPath path, String protocol) {
++        return new MailRepositoryUrl(path, protocol);
++    }
++
+     private final String value;
++    private final MailRepositoryPath path;
+     private final Protocol protocol;
+ 
+     private MailRepositoryUrl(String value) {
+         Preconditions.checkNotNull(value);
+-        Preconditions.checkArgument(value.contains(":"), "':' is mandatory to delimit protocol");
++        Preconditions.checkArgument(value.contains(PROTOCOL_SEPARATOR), "The expected format is: <protocol> \"" + PROTOCOL_SEPARATOR + "\" <path>");
+         this.value = value;
+-        this.protocol = new Protocol(Splitter.on(':')
+-            .splitToList(value)
+-            .get(0));
++        List<String> urlParts = Splitter.on(PROTOCOL_SEPARATOR).splitToList(value);
++        this.protocol = new Protocol(urlParts.get(PROTOCOL_PART));
++        this.path = MailRepositoryPath.from(
++            Joiner.on(PROTOCOL_SEPARATOR)
++                .join(Iterables.skip(urlParts, SKIP_PROTOCOL)));
++    }
++
++    private MailRepositoryUrl(MailRepositoryPath path, String protocol) {
++        Preconditions.checkNotNull(path);
++        Preconditions.checkNotNull(protocol);
++        this.path = path;
++        this.protocol = new Protocol(protocol);
++        this.value = protocol + PROTOCOL_SEPARATOR + path.asString();
+     }
+ 
+     public String asString() {
+         return value;
+     }
+ 
++    public MailRepositoryPath getPath() {
++        return path;
++    }
++
+     public String urlEncoded() throws UnsupportedEncodingException {
+         return URLEncoder.encode(value, StandardCharsets.UTF_8.displayName());
+     }

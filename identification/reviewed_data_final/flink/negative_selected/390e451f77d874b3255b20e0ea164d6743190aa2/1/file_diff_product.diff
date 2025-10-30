@@ -1,0 +1,69 @@
+diff --git a/flink-runtime/src/main/java/org/apache/flink/runtime/io/network/buffer/NetworkBufferPool.java b/flink-runtime/src/main/java/org/apache/flink/runtime/io/network/buffer/NetworkBufferPool.java
+index 419f6f3ed61dd..a369ce5a5fb78 100644
+--- a/flink-runtime/src/main/java/org/apache/flink/runtime/io/network/buffer/NetworkBufferPool.java
++++ b/flink-runtime/src/main/java/org/apache/flink/runtime/io/network/buffer/NetworkBufferPool.java
+@@ -155,6 +155,12 @@ public List<MemorySegment> requestMemorySegments(int numRequiredBuffers) throws
+ 				redistributeBuffers();
+ 			} catch (Throwable t) {
+ 				this.numTotalRequiredBuffers -= numRequiredBuffers;
++
++				try {
++					redistributeBuffers();
++				} catch (IOException inner) {
++					t.addSuppressed(inner);
++				}
+ 				ExceptionUtils.rethrowIOException(t);
+ 			}
+ 		}
+@@ -172,7 +178,11 @@ public List<MemorySegment> requestMemorySegments(int numRequiredBuffers) throws
+ 				}
+ 			}
+ 		} catch (Throwable e) {
+-			recycleMemorySegments(segments, numRequiredBuffers);
++			try {
++				recycleMemorySegments(segments, numRequiredBuffers);
++			} catch (IOException inner) {
++				e.addSuppressed(inner);
++			}
+ 			ExceptionUtils.rethrowIOException(e);
+ 		}
+ 
+@@ -277,14 +287,23 @@ public BufferPool createBufferPool(int numRequiredBuffers, int maxUsedBuffers) t
+ 
+ 			allBufferPools.add(localBufferPool);
+ 
+-			redistributeBuffers();
++			try {
++				redistributeBuffers();
++			} catch (IOException e) {
++				try {
++					destroyBufferPool(localBufferPool);
++				} catch (IOException inner) {
++					e.addSuppressed(inner);
++				}
++				ExceptionUtils.rethrowIOException(e);
++			}
+ 
+ 			return localBufferPool;
+ 		}
+ 	}
+ 
+ 	@Override
+-	public void destroyBufferPool(BufferPool bufferPool) {
++	public void destroyBufferPool(BufferPool bufferPool) throws IOException {
+ 		if (!(bufferPool instanceof LocalBufferPool)) {
+ 			throw new IllegalArgumentException("bufferPool is no LocalBufferPool");
+ 		}
+@@ -293,11 +312,7 @@ public void destroyBufferPool(BufferPool bufferPool) {
+ 			if (allBufferPools.remove(bufferPool)) {
+ 				numTotalRequiredBuffers -= bufferPool.getNumberOfRequiredMemorySegments();
+ 
+-				try {
+-					redistributeBuffers();
+-				} catch (IOException e) {
+-					throw new RuntimeException(e);
+-				}
++				redistributeBuffers();
+ 			}
+ 		}
+ 	}

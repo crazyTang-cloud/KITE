@@ -1,0 +1,177 @@
+diff --git a/mailet/api/src/test/java/org/apache/mailet/AttributeValueTest.java b/mailet/api/src/test/java/org/apache/mailet/AttributeValueTest.java
+index 0000000..1111111 100644
+--- a/mailet/api/src/test/java/org/apache/mailet/AttributeValueTest.java
++++ b/mailet/api/src/test/java/org/apache/mailet/AttributeValueTest.java
+ 
+     @Test
+     void ofShouldThrowAnExceptionOnNullValue() {
+-        assertThatNullPointerException().
+-                isThrownBy(() -> AttributeValue.of((String) null));
++        assertThatNullPointerException()
++            .isThrownBy(() -> AttributeValue.of((String) null));
+     }
+ 
+     @Nested
+@@ -79,8 +79,8 @@
+ 
+         @Test
+         void nullStringShouldThrowAnException() {
+-            assertThatNullPointerException().
+-                isThrownBy(() -> AttributeValue.of((String) null));
++            assertThatNullPointerException()
++                .isThrownBy(() -> AttributeValue.of((String) null));
+         }
+ 
+         @Test
+@@ -123,8 +123,8 @@
+ 
+         @Test
+         void nullBooleanShouldThrowAnException() {
+-            assertThatNullPointerException().
+-                isThrownBy(() -> AttributeValue.of((Boolean) null));
++            assertThatNullPointerException()
++                .isThrownBy(() -> AttributeValue.of((Boolean) null));
+         }
+ 
+         @Test
+@@ -157,8 +157,8 @@
+ 
+         @Test
+         void nullIntShouldThrowAnException() {
+-            assertThatNullPointerException().
+-                isThrownBy(() -> AttributeValue.of((Integer) null));
++            assertThatNullPointerException()
++                .isThrownBy(() -> AttributeValue.of((Integer) null));
+         }
+ 
+         @Test
+@@ -201,6 +201,7 @@
+ 
+             assertThat(actual).isEqualTo(expected);
+         }
++
+         @Test
+         void longShouldBeSerializedAndBackForLongMaxValue() {
+             AttributeValue<Long> expected = AttributeValue.of(Long.MAX_VALUE);
+@@ -213,8 +214,8 @@
+ 
+         @Test
+         void nullLongShouldThrowAnException() {
+-            assertThatNullPointerException().
+-                isThrownBy(() -> AttributeValue.of((Long) null));
++            assertThatNullPointerException()
++                .isThrownBy(() -> AttributeValue.of((Long) null));
+         }
+ 
+         @Test
+@@ -253,8 +254,8 @@
+ 
+         @Test
+         void nullFloatShouldThrowAnException() {
+-            assertThatNullPointerException().
+-                isThrownBy(() -> AttributeValue.of((Float) null));
++            assertThatNullPointerException()
++                .isThrownBy(() -> AttributeValue.of((Float) null));
+         }
+ 
+         @Test
+@@ -290,6 +291,7 @@
+ 
+             assertThat(actual).isEqualTo(expected);
+         }
++
+         @Test
+         void doubleShouldBeSerializedAndBackForMaxValue() {
+             AttributeValue<Double> expected = AttributeValue.of(Double.MAX_VALUE);
+@@ -302,8 +304,8 @@
+ 
+         @Test
+         void nullDoubleShouldThrowAnException() {
+-            assertThatNullPointerException().
+-                isThrownBy(() -> AttributeValue.of((Double) null));
++            assertThatNullPointerException()
++                .isThrownBy(() -> AttributeValue.of((Double) null));
+         }
+ 
+         @Test
+@@ -365,8 +367,8 @@
+ 
+         @Test
+         void nullURLShouldThrowAnException() {
+-            assertThatNullPointerException().
+-                isThrownBy(() -> AttributeValue.of((URL) null));
++            assertThatNullPointerException()
++                .isThrownBy(() -> AttributeValue.of((URL) null));
+         }
+ 
+         @Test
+@@ -405,8 +407,8 @@
+ 
+         @Test
+         void nullMessageIdDtoShouldThrowAnException() {
+-            assertThatNullPointerException().
+-                isThrownBy(() -> AttributeValue.of((MessageIdDto) null));
++            assertThatNullPointerException()
++                .isThrownBy(() -> AttributeValue.of((MessageIdDto) null));
+         }
+ 
+         @Test
+@@ -429,8 +431,8 @@
+     class ListSerialization {
+         @Test
+         void nullStringListShouldThrowAnException() {
+-            assertThatNullPointerException().
+-                isThrownBy(() -> AttributeValue.ofAny((List<String>) null));
++            assertThatNullPointerException()
++                .isThrownBy(() -> AttributeValue.ofAny((List<String>) null));
+         }
+ 
+         @Test
+@@ -473,10 +475,11 @@
+ 
+     @Nested
+     class MapSerialization {
++        @SuppressWarnings({ "rawtypes", "unchecked" })
+         @Test
+         void nullMapShouldThrowAnException() {
+-            assertThatNullPointerException().
+-                isThrownBy(() -> AttributeValue.of((Map) null));
++            assertThatNullPointerException()
++                .isThrownBy(() -> AttributeValue.of((Map) null));
+         }
+ 
+         @Test
+@@ -527,10 +530,11 @@
+ 
+     @Nested
+     class OptionalSerialization {
++        @SuppressWarnings({ "unchecked", "rawtypes" })
+         @Test
+         void nullMapShouldThrowAnException() {
+-            assertThatNullPointerException().
+-                isThrownBy(() -> AttributeValue.of((Optional) null));
++            assertThatNullPointerException()
++                .isThrownBy(() -> AttributeValue.of((Optional) null));
+         }
+ 
+         @Test
+@@ -591,8 +595,8 @@
+ 
+         @Test
+         void nullSerializableShouldThrowAnException() {
+-            assertThatNullPointerException().
+-                isThrownBy(() -> AttributeValue.ofSerializable((java.io.Serializable) null));
++            assertThatNullPointerException()
++                .isThrownBy(() -> AttributeValue.ofSerializable((java.io.Serializable) null));
+         }
+ 
+         @Test
+@@ -613,7 +617,7 @@
+ 
+     @Test
+     void fromJsonStringShouldThrowOnBrokenJson() {
+-        assertThatThrownBy(() ->AttributeValue.fromJsonString("{\"serializer\":\"StringSerializer\",\"value\": \"Missing closing bracket\""))
++        assertThatThrownBy(() -> AttributeValue.fromJsonString("{\"serializer\":\"StringSerializer\",\"value\": \"Missing closing bracket\""))
+             .isInstanceOf(JsonEOFException.class);
+     }
+ 

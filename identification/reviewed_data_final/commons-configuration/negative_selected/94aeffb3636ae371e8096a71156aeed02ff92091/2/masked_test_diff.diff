@@ -1,0 +1,69 @@
+diff --git a/src/test/java/org/apache/commons/configuration/TestXMLConfiguration.java b/src/test/java/org/apache/commons/configuration/TestXMLConfiguration.java
+index 0000000..1111111 100644
+--- a/src/test/java/org/apache/commons/configuration/TestXMLConfiguration.java
++++ b/src/test/java/org/apache/commons/configuration/TestXMLConfiguration.java
+ import javax.xml.parsers.DocumentBuilderFactory;
+ import javax.xml.parsers.ParserConfigurationException;
+ 
++import org.apache.commons.configuration.SynchronizerTestImpl.Methods;
+ import org.apache.commons.configuration.builder.FileBasedBuilderParametersImpl;
+ import org.apache.commons.configuration.builder.FileBasedConfigurationBuilder;
+ import org.apache.commons.configuration.io.FileHandler;
+@@ -1455,7 +1456,10 @@
+         conf.setSchemaValidation(true);
+         load(conf, testFile2);
+         conf.setProperty("Employee.SSN", "123456789");
++        SynchronizerTestImpl sync = new SynchronizerTestImpl();
++        conf.setSynchronizer(sync);
+         conf.validate();
++        sync.verify(Methods.BEGIN_WRITE, Methods.END_WRITE);
+         saveTestConfig();
+         conf = new XMLConfiguration();
+         load(conf, testSaveConf.getAbsolutePath());
+@@ -1613,6 +1617,46 @@
+     }
+ 
+     /**
++     * Tests whether the system ID is accessed in a synchronized manner.
++     */
++    @Test
++    public void testSystemIdSynchronized()
++    {
++        SynchronizerTestImpl sync = new SynchronizerTestImpl();
++        conf.setSynchronizer(sync);
++        conf.setSystemID(SYSTEM_ID);
++        assertEquals("SystemID not set", SYSTEM_ID, conf.getSystemID());
++        sync.verify(Methods.BEGIN_WRITE, Methods.END_WRITE, Methods.BEGIN_READ,
++                Methods.END_READ);
++    }
++
++    /**
++     * Tests whether the public ID is accessed in a synchronized manner.
++     */
++    @Test
++    public void testPublicIdSynchronized()
++    {
++        SynchronizerTestImpl sync = new SynchronizerTestImpl();
++        conf.setSynchronizer(sync);
++        conf.setPublicID(PUBLIC_ID);
++        assertEquals("PublicID not set", PUBLIC_ID, conf.getPublicID());
++        sync.verify(Methods.BEGIN_WRITE, Methods.END_WRITE, Methods.BEGIN_READ,
++                Methods.END_READ);
++    }
++
++    /**
++     * Tests whether access to the document is synchronized.
++     */
++    @Test
++    public void testGetDocumentSynchronized()
++    {
++        SynchronizerTestImpl sync = new SynchronizerTestImpl();
++        conf.setSynchronizer(sync);
++        assertNotNull("No document", conf.getDocument());
++        sync.verify(Methods.BEGIN_READ, Methods.END_READ);
++    }
++
++    /**
+      * Removes the test output file if it exists.
+      */
+     private void removeTestFile()

@@ -1,0 +1,3 @@
+        public String getMethod() {
+            return this.method;
+        }

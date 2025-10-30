@@ -1,0 +1,184 @@
+diff --git a/streams/src/test/java/org/apache/kafka/streams/processor/internals/StreamTaskTest.java b/streams/src/test/java/org/apache/kafka/streams/processor/internals/StreamTaskTest.java
+index 0000000..1111111 100644
+--- a/streams/src/test/java/org/apache/kafka/streams/processor/internals/StreamTaskTest.java
++++ b/streams/src/test/java/org/apache/kafka/streams/processor/internals/StreamTaskTest.java
+ import static org.apache.kafka.streams.processor.internals.StreamTask.encodeTimestamp;
+ import static org.apache.kafka.streams.processor.internals.metrics.StreamsMetricsImpl.THREAD_ID_TAG;
+ import static org.apache.kafka.streams.processor.internals.metrics.StreamsMetricsImpl.THREAD_ID_TAG_0100_TO_24;
+-import static org.easymock.EasyMock.createStrictControl;
+-import static org.easymock.EasyMock.verify;
+ import static org.hamcrest.CoreMatchers.equalTo;
+ import static org.hamcrest.CoreMatchers.nullValue;
+ import static org.hamcrest.MatcherAssert.assertThat;
+@@ -146,7 +144,6 @@
+ 
+     @Mock(type = MockType.NICE)
+     private ProcessorStateManager stateManager;
+-
+     @Mock(type = MockType.NICE)
+     private RecordCollector recordCollector;
+ 
+@@ -157,8 +154,8 @@
+         }
+     };
+ 
+-    private static ProcessorTopology withRepartitionTopics(final List<ProcessorNode> processorNodes,
+-                                                           final Map<String, SourceNode> sourcesByTopic,
++    private static ProcessorTopology withRepartitionTopics(final List<ProcessorNode<?, ?>> processorNodes,
++                                                           final Map<String, SourceNode<?, ?>> sourcesByTopic,
+                                                            final Set<String> repartitionTopics) {
+         return new ProcessorTopology(processorNodes,
+                                      sourcesByTopic,
+@@ -169,8 +166,8 @@
+                                      repartitionTopics);
+     }
+ 
+-    private static ProcessorTopology withSources(final List<ProcessorNode> processorNodes,
+-                                                 final Map<String, SourceNode> sourcesByTopic) {
++    private static ProcessorTopology withSources(final List<ProcessorNode<?, ?>> processorNodes,
++                                                 final Map<String, SourceNode<?, ?>> sourcesByTopic) {
+         return new ProcessorTopology(processorNodes,
+                                      sourcesByTopic,
+                                      Collections.emptyMap(),
+@@ -240,12 +237,12 @@
+         task.initializeIfNeeded();
+ 
+         // should fail if lock is called
+-        verify(stateDirectory);
++        EasyMock.verify(stateDirectory);
+     }
+ 
+     @Test
+     public void shouldAttemptToDeleteStateDirectoryWhenCloseDirtyAndEosEnabled() throws IOException {
+-        final IMocksControl ctrl = createStrictControl();
++        final IMocksControl ctrl = EasyMock.createStrictControl();
+         final ProcessorStateManager stateManager = ctrl.createMock(ProcessorStateManager.class);
+         stateDirectory = ctrl.createMock(StateDirectory.class);
+ 
+@@ -322,7 +319,7 @@
+         assertTrue(source1.initialized);
+         assertTrue(source2.initialized);
+ 
+-        verify(stateDirectory);
++        EasyMock.verify(stateDirectory);
+     }
+ 
+     @Test
+@@ -747,7 +744,7 @@
+         task.process(0L);
+         task.commit();
+ 
+-        verify(recordCollector);
++        EasyMock.verify(recordCollector);
+     }
+ 
+     @Test
+@@ -768,7 +765,7 @@
+         task.process(0L);
+         task.commit();
+ 
+-        verify(recordCollector);
++        EasyMock.verify(recordCollector);
+     }
+ 
+     @Test
+@@ -1062,7 +1059,7 @@
+         assertTrue(source1.closed);
+         assertTrue(source2.closed);
+ 
+-        verify(stateManager);
++        EasyMock.verify(stateManager);
+     }
+ 
+     @Test
+@@ -1138,7 +1135,7 @@
+         task.completeRestoration();
+         task.commit();
+ 
+-        verify(recordCollector);
++        EasyMock.verify(recordCollector);
+     }
+ 
+     @Test
+@@ -1214,7 +1211,7 @@
+ 
+         task.closeDirty();
+ 
+-        verify(stateManager);
++        EasyMock.verify(stateManager);
+     }
+ 
+     @Test
+@@ -1355,7 +1352,7 @@
+         final double expectedCloseTaskMetric = 1.0;
+         verifyCloseTaskMetric(expectedCloseTaskMetric, streamsMetrics, metricName);
+ 
+-        verify(stateManager);
++        EasyMock.verify(stateManager);
+     }
+ 
+     @Test
+@@ -1376,7 +1373,7 @@
+ 
+         assertEquals(Task.State.SUSPENDED, task.state());
+ 
+-        verify(stateManager);
++        EasyMock.verify(stateManager);
+     }
+ 
+     @Test
+@@ -1397,7 +1394,7 @@
+ 
+         assertEquals(Task.State.CLOSED, task.state());
+ 
+-        verify(stateManager);
++        EasyMock.verify(stateManager);
+     }
+ 
+     @Test
+@@ -1427,7 +1424,7 @@
+         final double expectedCloseTaskMetric = 1.0;
+         verifyCloseTaskMetric(expectedCloseTaskMetric, streamsMetrics, metricName);
+ 
+-        verify(stateManager);
++        EasyMock.verify(stateManager);
+     }
+ 
+     @Test
+@@ -1456,7 +1453,7 @@
+         final double expectedCloseTaskMetric = 0.0;
+         verifyCloseTaskMetric(expectedCloseTaskMetric, streamsMetrics, metricName);
+ 
+-        verify(stateManager);
++        EasyMock.verify(stateManager);
+         EasyMock.reset(stateManager);
+         EasyMock.expect(stateManager.changelogPartitions()).andReturn(Collections.singleton(changelogPartition)).anyTimes();
+         EasyMock.replay(stateManager);
+@@ -1489,7 +1486,7 @@
+         final double expectedCloseTaskMetric = 0.0;
+         verifyCloseTaskMetric(expectedCloseTaskMetric, streamsMetrics, metricName);
+ 
+-        verify(stateManager);
++        EasyMock.verify(stateManager);
+         EasyMock.reset(stateManager);
+         EasyMock.expect(stateManager.changelogPartitions()).andReturn(Collections.emptySet()).anyTimes();
+         EasyMock.replay(stateManager);
+@@ -1523,7 +1520,7 @@
+         final double expectedCloseTaskMetric = 0.0;
+         verifyCloseTaskMetric(expectedCloseTaskMetric, streamsMetrics, metricName);
+ 
+-        verify(stateManager);
++        EasyMock.verify(stateManager);
+         EasyMock.reset(stateManager);
+         EasyMock.expect(stateManager.changelogPartitions()).andReturn(Collections.emptySet()).anyTimes();
+         EasyMock.replay(stateManager);
+@@ -1555,6 +1552,9 @@
+         // close call are not idempotent since we are already in closed
+         assertThrows(IllegalStateException.class, task::closeClean);
+         assertThrows(IllegalStateException.class, task::closeDirty);
++
++        EasyMock.reset(stateManager);
++        EasyMock.replay(stateManager);
+     }
+ 
+     private StreamTask createOptimizedStatefulTask(final StreamsConfig config, final Consumer<byte[], byte[]> consumer) {

@@ -1,0 +1,21 @@
+diff --git a/flink-addons/flink-streaming/src/test/java/eu/stratosphere/streaming/api/FaultToleranceBufferTest.java b/flink-addons/flink-streaming/src/test/java/eu/stratosphere/streaming/api/FaultToleranceBufferTest.java
+index 0000000..1111111 100644
+--- a/flink-addons/flink-streaming/src/test/java/eu/stratosphere/streaming/api/FaultToleranceBufferTest.java
++++ b/flink-addons/flink-streaming/src/test/java/eu/stratosphere/streaming/api/FaultToleranceBufferTest.java
+ 		record.addRecord(new StringValue("V1"));
+ 		faultTolerancyBuffer.addRecord(record);
+ 		assertEquals((Integer) 3, faultTolerancyBuffer.getAckCounter().get(record.getId()));
+-		assertEquals(record,faultTolerancyBuffer.getRecordBuffer().get(record.getId()));
++		assertArrayEquals(record.getRecord(0),faultTolerancyBuffer.getRecordBuffer().get(record.getId()).getRecord(0));
+ 	}
+ 
+ 	@Test
+@@ -51,7 +51,7 @@
+ 		record1.addRecord(new StringValue("V1"));
+ 		faultTolerancyBuffer.addRecord(record1);
+ 		
+-		assertEquals(record1, faultTolerancyBuffer.popRecord(record1.getId()));
++		assertArrayEquals(record1.getRecord(0), faultTolerancyBuffer.popRecord(record1.getId()).getRecord(0));
+ 		System.out.println("---------");
+ 	}
+ 	

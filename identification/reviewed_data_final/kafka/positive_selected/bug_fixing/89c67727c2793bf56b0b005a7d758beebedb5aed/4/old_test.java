@@ -1,0 +1,11 @@
+    public void testPutConnectorTaskConfigs() throws Throwable {
+        final Capture<Callback<Void>> cb = Capture.newInstance();
+        herder.putTaskConfigs(EasyMock.eq(CONNECTOR_NAME), EasyMock.eq(TASK_CONFIGS), EasyMock.capture(cb));
+        expectAndCallbackResult(cb, null);
+
+        PowerMock.replayAll();
+
+        connectorsResource.putTaskConfigs(CONNECTOR_NAME, TASK_CONFIGS);
+
+        PowerMock.verifyAll();
+    }

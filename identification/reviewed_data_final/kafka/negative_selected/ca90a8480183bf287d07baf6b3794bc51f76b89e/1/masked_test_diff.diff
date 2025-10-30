@@ -1,0 +1,48 @@
+diff --git a/streams/src/test/java/org/apache/kafka/streams/processor/internals/StreamsMetadataStateTest.java b/streams/src/test/java/org/apache/kafka/streams/processor/internals/StreamsMetadataStateTest.java
+index 0000000..1111111 100644
+--- a/streams/src/test/java/org/apache/kafka/streams/processor/internals/StreamsMetadataStateTest.java
++++ b/streams/src/test/java/org/apache/kafka/streams/processor/internals/StreamsMetadataStateTest.java
+ import org.junit.Test;
+ 
+ import java.util.Arrays;
++import java.util.ArrayList;
+ import java.util.Collection;
+ import java.util.Collections;
+ import java.util.HashMap;
+@@ -49,6 +50,7 @@
+ import static org.junit.Assert.assertNotNull;
+ import static org.junit.Assert.assertNull;
+ import static org.junit.Assert.assertTrue;
++import static org.junit.Assert.assertFalse;
+ 
+ public class StreamsMetadataStateTest {
+ 
+@@ -332,4 +334,28 @@
+         streamsMetadataState.onChange(hostToActivePartitions, hostToStandbyPartitions, cluster);
+         assertNotNull(streamsMetadataState.getKeyQueryMetadataForKey(globalTable, "key", partitioner));
+     }
++
++    @Test
++    public void shouldReturnAllMetadataThatRemainsValidAfterChange() {
++        final Collection<StreamsMetadata> allMetadata = metadataState.getAllMetadata();
++        final Collection<StreamsMetadata> copy = new ArrayList<>(allMetadata);
++        assertFalse("invalid test", allMetadata.isEmpty());
++        metadataState.onChange(Collections.emptyMap(), Collections.emptyMap(), cluster);
++        assertEquals("encapsulation broken", allMetadata, copy);
++    }
++
++    @Test
++    public void shouldNotReturnMutableReferenceToInternalAllMetadataCollection() {
++        final Collection<StreamsMetadata> allMetadata = metadataState.getAllMetadata();
++        assertFalse("invalid test", allMetadata.isEmpty());
++
++        try {
++            // Either this should not affect internal state of 'metadataState'
++            allMetadata.clear();
++        } catch (final UnsupportedOperationException e) {
++            // Or should fail.
++        }
++
++        assertFalse("encapsulation broken", metadataState.getAllMetadata().isEmpty());
++    }
+ }

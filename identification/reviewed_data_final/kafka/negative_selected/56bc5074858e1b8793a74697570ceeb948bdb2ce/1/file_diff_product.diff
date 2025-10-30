@@ -1,0 +1,22 @@
+diff --git a/streams/src/main/java/org/apache/kafka/streams/processor/internals/TaskManager.java b/streams/src/main/java/org/apache/kafka/streams/processor/internals/TaskManager.java
+index a2dac408b3618..a9ccbf59aca06 100644
+--- a/streams/src/main/java/org/apache/kafka/streams/processor/internals/TaskManager.java
++++ b/streams/src/main/java/org/apache/kafka/streams/processor/internals/TaskManager.java
+@@ -279,15 +279,12 @@ Set<TaskId> closeLostTasks(final Collection<TopicPartition> lostPartitions) {
+     void shutdown(final boolean clean) {
+         final AtomicReference<RuntimeException> firstException = new AtomicReference<>(null);
+ 
+-        log.debug("Shutting down all active tasks {}, standby tasks {}, and suspended tasks {}", active.runningTaskIds(), standby.runningTaskIds(),
+-                  active.suspendedTaskIds());
+-
+         try {
+-            active.close(clean);
++            active.shutdown(clean);
+         } catch (final RuntimeException fatalException) {
+             firstException.compareAndSet(null, fatalException);
+         }
+-        standby.close(clean);
++        standby.shutdown(clean);
+ 
+         // remove the changelog partitions from restore consumer
+         try {

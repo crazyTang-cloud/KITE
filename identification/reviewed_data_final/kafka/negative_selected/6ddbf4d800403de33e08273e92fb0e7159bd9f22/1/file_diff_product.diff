@@ -1,0 +1,14 @@
+diff --git a/streams/src/main/java/org/apache/kafka/streams/StreamsConfig.java b/streams/src/main/java/org/apache/kafka/streams/StreamsConfig.java
+index 6418b594db02a..61471900624b1 100644
+--- a/streams/src/main/java/org/apache/kafka/streams/StreamsConfig.java
++++ b/streams/src/main/java/org/apache/kafka/streams/StreamsConfig.java
+@@ -1271,6 +1271,9 @@ public Map<String, Object> getProducerConfigs(final String clientId) {
+         // add client id with stream client id prefix
+         props.put(CommonClientConfigs.CLIENT_ID_CONFIG, clientId);
+ 
++        // Reduce the transaction timeout for quicker pending offset expiration on broker side.
++        props.put(ProducerConfig.TRANSACTION_TIMEOUT_CONFIG, 10000);
++
+         return props;
+     }
+ 

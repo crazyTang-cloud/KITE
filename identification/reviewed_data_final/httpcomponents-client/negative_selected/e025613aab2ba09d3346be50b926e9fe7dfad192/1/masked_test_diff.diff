@@ -1,0 +1,96 @@
+diff --git a/httpclient-cache/src/test/java/org/apache/http/impl/client/cache/TestCacheInvalidator.java b/httpclient-cache/src/test/java/org/apache/http/impl/client/cache/TestCacheInvalidator.java
+index 0000000..1111111 100644
+--- a/httpclient-cache/src/test/java/org/apache/http/impl/client/cache/TestCacheInvalidator.java
++++ b/httpclient-cache/src/test/java/org/apache/http/impl/client/cache/TestCacheInvalidator.java
+ package org.apache.http.impl.client.cache;
+ 
+ import java.io.IOException;
+-import java.util.HashSet;
+-import java.util.Set;
+-
++import java.util.HashMap;
++import java.util.Map;
+ import org.apache.http.HttpEntityEnclosingRequest;
+ import org.apache.http.HttpHost;
+ import org.apache.http.HttpRequest;
+@@ -78,8 +77,8 @@
+         HttpRequest request = new BasicHttpRequest("POST","/path", HTTP_1_1);
+ 
+         final String theUri = "http://foo.example.com:80/path";
+-        Set<String> variantURIs = new HashSet<String>();
+-        cacheEntryHasVariantURIs(variantURIs);
++        Map<String,String> variantMap = new HashMap<String,String>();
++        cacheEntryHasVariantMap(variantMap);
+ 
+         cacheReturnsEntryForUri(theUri);
+         entryIsRemoved(theUri);
+@@ -100,8 +99,7 @@
+         request.setHeader("Content-Location", contentLocation);
+ 
+         final String theUri = "http://foo.example.com:80/";
+-        Set<String> variantURIs = new HashSet<String>();
+-        cacheEntryHasVariantURIs(variantURIs);
++        cacheEntryHasVariantMap(new HashMap<String,String>());
+ 
+         cacheReturnsEntryForUri(theUri);
+         entryIsRemoved(theUri);
+@@ -124,8 +122,7 @@
+         request.setHeader("Location",contentLocation);
+ 
+         final String theUri = "http://foo.example.com:80/";
+-        Set<String> variantURIs = new HashSet<String>();
+-        cacheEntryHasVariantURIs(variantURIs);
++        cacheEntryHasVariantMap(new HashMap<String,String>());
+ 
+         cacheReturnsEntryForUri(theUri);
+         entryIsRemoved(theUri);
+@@ -148,8 +145,7 @@
+         request.setHeader("Content-Location",relativePath);
+ 
+         final String theUri = "http://foo.example.com:80/";
+-        Set<String> variantURIs = new HashSet<String>();
+-        cacheEntryHasVariantURIs(variantURIs);
++        cacheEntryHasVariantMap(new HashMap<String,String>());
+ 
+         cacheReturnsEntryForUri(theUri);
+         entryIsRemoved(theUri);
+@@ -172,8 +168,7 @@
+         request.setHeader("Content-Location",contentLocation);
+ 
+         final String theUri = "http://foo.example.com:80/";
+-        Set<String> variantURIs = new HashSet<String>();
+-        cacheEntryHasVariantURIs(variantURIs);
++        cacheEntryHasVariantMap(new HashMap<String,String>());
+ 
+         cacheReturnsEntryForUri(theUri);
+         entryIsRemoved(theUri);
+@@ -230,11 +225,11 @@
+         final String theUri = "http://foo.example.com:80/";
+         final String variantUri = "theVariantURI";
+ 
+-        Set<String> listOfURIs = new HashSet<String>();
+-        listOfURIs.add(variantUri);
+-
+-        cacheReturnsEntryForUri(theUri);
+-        cacheEntryHasVariantURIs(listOfURIs);
++        Map<String,String> mapOfURIs = new HashMap<String,String>();
++        mapOfURIs.put(variantUri,variantUri);
++
++        cacheReturnsEntryForUri(theUri);
++        cacheEntryHasVariantMap(mapOfURIs);
+ 
+         entryIsRemoved(variantUri);
+         entryIsRemoved(theUri);
+@@ -256,10 +251,8 @@
+     }
+ 
+     // Expectations
+-
+-
+-    private void cacheEntryHasVariantURIs(Set<String> variantURIs) {
+-        org.easymock.EasyMock.expect(mockEntry.getVariantURIs()).andReturn(variantURIs);
++    private void cacheEntryHasVariantMap(Map<String,String> variantMap) {
++        org.easymock.EasyMock.expect(mockEntry.getVariantMap()).andReturn(variantMap);
+     }
+ 
+     private void cacheReturnsEntryForUri(String theUri) throws IOException {

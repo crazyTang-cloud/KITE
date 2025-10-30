@@ -1,0 +1,23 @@
+diff --git a/streams/src/main/java/org/apache/kafka/streams/state/internals/CachingKeyValueStore.java b/streams/src/main/java/org/apache/kafka/streams/state/internals/CachingKeyValueStore.java
+index a6a24ea098fab..8d9b20734c3e5 100644
+--- a/streams/src/main/java/org/apache/kafka/streams/state/internals/CachingKeyValueStore.java
++++ b/streams/src/main/java/org/apache/kafka/streams/state/internals/CachingKeyValueStore.java
+@@ -129,9 +129,15 @@ public void flush() {
+ 
+     @Override
+     public void close() {
+-        flush();
+-        underlying.close();
+-        cache.close(cacheName);
++        try {
++            flush();
++        } finally {
++            try {
++                underlying.close();
++            } finally {
++                cache.close(cacheName);
++            }
++        }
+     }
+ 
+     @Override

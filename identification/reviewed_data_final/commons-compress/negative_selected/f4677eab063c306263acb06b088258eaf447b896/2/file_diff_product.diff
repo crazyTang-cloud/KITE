@@ -1,0 +1,44 @@
+diff --git a/src/main/java/org/apache/commons/compress/archivers/zip/ParallelScatterZipCreator.java b/src/main/java/org/apache/commons/compress/archivers/zip/ParallelScatterZipCreator.java
+index 2ade4aed8b5..b46fb0bf2ff 100644
+--- a/src/main/java/org/apache/commons/compress/archivers/zip/ParallelScatterZipCreator.java
++++ b/src/main/java/org/apache/commons/compress/archivers/zip/ParallelScatterZipCreator.java
+@@ -52,7 +52,7 @@
+ public class ParallelScatterZipCreator {
+ 
+     private final Deque<ScatterZipOutputStream> streams = new ConcurrentLinkedDeque<>();
+-    private final ExecutorService es;
++    private final ExecutorService executorService;
+     private final ScatterGatherBackingStoreSupplier backingStoreSupplier;
+ 
+     private final Deque<Future<? extends ScatterZipOutputStream>> futures = new ConcurrentLinkedDeque<>();
+@@ -125,7 +125,7 @@ public ParallelScatterZipCreator(final ExecutorService executorService,
+         }
+ 
+         this.backingStoreSupplier = backingStoreSupplier;
+-        es = executorService;
++        this.executorService = executorService;
+         this.compressionLevel = compressionLevel;
+     }
+ 
+@@ -262,7 +262,7 @@ public final void submit(final Callable<? extends Object> callable) {
+      * @since 1.19
+      */
+     public final void submitStreamAwareCallable(final Callable<? extends ScatterZipOutputStream> callable) {
+-        futures.add(es.submit(callable));
++        futures.add(executorService.submit(callable));
+     }
+ 
+     /**
+@@ -290,10 +290,10 @@ public void writeTo(final ZipArchiveOutputStream targetStream)
+                     future.get();
+                 }
+             } finally {
+-                es.shutdown();
++                executorService.shutdown();
+             }
+ 
+-            es.awaitTermination(1000 * 60L, TimeUnit.SECONDS);  // == Infinity. We really *must* wait for this to complete
++            executorService.awaitTermination(1000 * 60L, TimeUnit.SECONDS);  // == Infinity. We really *must* wait for this to complete
+ 
+             // It is important that all threads terminate before we go on, ensure happens-before relationship
+             compressionDoneAt = System.currentTimeMillis();

@@ -1,0 +1,64 @@
+diff --git a/httpclient5-cache/src/test/java/org/apache/hc/client5/http/impl/cache/TestAbstractSerializingCacheStorage.java b/httpclient5-cache/src/test/java/org/apache/hc/client5/http/impl/cache/TestAbstractSerializingCacheStorage.java
+index 0000000..1111111 100644
+--- a/httpclient5-cache/src/test/java/org/apache/hc/client5/http/impl/cache/TestAbstractSerializingCacheStorage.java
++++ b/httpclient5-cache/src/test/java/org/apache/hc/client5/http/impl/cache/TestAbstractSerializingCacheStorage.java
+ 
+ import org.apache.hc.client5.http.cache.HttpCacheEntry;
+ import org.apache.hc.client5.http.cache.HttpCacheStorageEntry;
+-import org.apache.hc.client5.http.cache.HttpCacheUpdateCallback;
++import org.apache.hc.client5.http.cache.HttpCacheCASOperation;
+ import org.apache.hc.client5.http.cache.HttpCacheUpdateException;
+ import org.apache.hc.client5.http.cache.ResourceIOException;
+ import org.hamcrest.CoreMatchers;
+@@ -135,10 +135,10 @@
+         when(impl.digestToStorageKey(key)).thenReturn("bar");
+         when(impl.getForUpdateCAS("bar")).thenReturn(null);
+ 
+-        impl.updateEntry(key, new HttpCacheUpdateCallback() {
++        impl.updateEntry(key, new HttpCacheCASOperation() {
+ 
+             @Override
+-            public HttpCacheEntry update(final HttpCacheEntry existing) throws ResourceIOException {
++            public HttpCacheEntry execute(final HttpCacheEntry existing) throws ResourceIOException {
+                 Assert.assertThat(existing, CoreMatchers.nullValue());
+                 return updatedValue;
+             }
+@@ -163,10 +163,10 @@
+         when(impl.getStorageObject("stuff")).thenReturn(serialize("not-foo", existingValue));
+         when(impl.updateCAS(Mockito.eq("bar"), Mockito.eq("stuff"), Mockito.<byte[]>any())).thenReturn(true);
+ 
+-        impl.updateEntry(key, new HttpCacheUpdateCallback() {
++        impl.updateEntry(key, new HttpCacheCASOperation() {
+ 
+             @Override
+-            public HttpCacheEntry update(final HttpCacheEntry existing) throws ResourceIOException {
++            public HttpCacheEntry execute(final HttpCacheEntry existing) throws ResourceIOException {
+                 Assert.assertThat(existing, CoreMatchers.nullValue());
+                 return updatedValue;
+             }
+@@ -189,10 +189,10 @@
+         when(impl.getStorageObject("stuff")).thenReturn(serialize(key, existingValue));
+         when(impl.updateCAS(Mockito.eq("bar"), Mockito.eq("stuff"), Mockito.<byte[]>any())).thenReturn(false, true);
+ 
+-        impl.updateEntry(key, new HttpCacheUpdateCallback() {
++        impl.updateEntry(key, new HttpCacheCASOperation() {
+ 
+             @Override
+-            public HttpCacheEntry update(final HttpCacheEntry existing) throws ResourceIOException {
++            public HttpCacheEntry execute(final HttpCacheEntry existing) throws ResourceIOException {
+                 return updatedValue;
+             }
+ 
+@@ -215,10 +215,10 @@
+         when(impl.updateCAS(Mockito.eq("bar"), Mockito.eq("stuff"), Mockito.<byte[]>any())).thenReturn(false, false, false, true);
+ 
+         try {
+-            impl.updateEntry(key, new HttpCacheUpdateCallback() {
++            impl.updateEntry(key, new HttpCacheCASOperation() {
+ 
+                 @Override
+-                public HttpCacheEntry update(final HttpCacheEntry existing) throws ResourceIOException {
++                public HttpCacheEntry execute(final HttpCacheEntry existing) throws ResourceIOException {
+                     return updatedValue;
+                 }
+ 

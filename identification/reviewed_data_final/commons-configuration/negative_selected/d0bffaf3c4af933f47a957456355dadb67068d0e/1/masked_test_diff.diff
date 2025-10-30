@@ -1,0 +1,43 @@
+diff --git a/src/test/java/org/apache/commons/configuration/io/TestFileLocatorUtils.java b/src/test/java/org/apache/commons/configuration/io/TestFileLocatorUtils.java
+index 0000000..1111111 100644
+--- a/src/test/java/org/apache/commons/configuration/io/TestFileLocatorUtils.java
++++ b/src/test/java/org/apache/commons/configuration/io/TestFileLocatorUtils.java
+ import java.net.MalformedURLException;
+ import java.net.URL;
+ 
+-import org.apache.commons.configuration.DefaultFileSystem;
+ import org.junit.Test;
+ 
+ /**
+@@ -96,6 +95,22 @@
+     }
+ 
+     @Test
++    public void testGetFile() throws Exception
++    {
++        File directory = new File("target");
++        File reference = new File(directory, "test.txt").getAbsoluteFile();
++
++        assertEquals(reference, FileLocatorUtils.getFile(null, reference.getAbsolutePath()));
++        assertEquals(reference, FileLocatorUtils.getFile(directory.getAbsolutePath(), reference.getAbsolutePath()));
++        assertEquals(reference, FileLocatorUtils.getFile(directory.getAbsolutePath(), reference.getName()));
++        assertEquals(reference, FileLocatorUtils.getFile(directory.toURI().toURL().toString(), reference.getName()));
++        assertEquals(reference, FileLocatorUtils.getFile("invalid", reference.toURI().toURL().toString()));
++        assertEquals(reference, FileLocatorUtils.getFile(
++                "jar:file:/C:/myjar.jar!/my-config.xml/someprops.properties",
++                reference.getAbsolutePath()));
++    }
++
++    @Test
+     public void testLocateWithNullTCCL() throws Exception
+     {
+         ClassLoader cl = Thread.currentThread().getContextClassLoader();
+@@ -104,7 +119,7 @@
+             Thread.currentThread().setContextClassLoader(null);
+             assertNull(FileLocatorUtils.locate(new DefaultFileSystem(), "abase", "aname"));
+             // This assert fails when maven 2 is used, so commented out
+-            //assertNotNull(ConfigurationUtils.locate("test.xml"));
++            //assertNotNull(FileLocatorUtils.locate("test.xml"));
+         }
+         finally
+         {

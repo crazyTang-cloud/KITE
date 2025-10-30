@@ -1,0 +1,3 @@
+    InternalProcessorContext processorContext() {
+        return processorContext;
+    }

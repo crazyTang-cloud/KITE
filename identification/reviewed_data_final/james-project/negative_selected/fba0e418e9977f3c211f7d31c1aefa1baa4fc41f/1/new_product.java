@@ -1,0 +1,3 @@
+    IndexName getIndexMailboxName() {
+        return indexMailboxName;
+    }

@@ -1,0 +1,13 @@
+diff --git a/mailbox/cassandra/src/main/java/org/apache/james/mailbox/cassandra/mail/task/SolveMailboxInconsistenciesService.java b/mailbox/cassandra/src/main/java/org/apache/james/mailbox/cassandra/mail/task/SolveMailboxInconsistenciesService.java
+index 4777ed88d33..5aeb18197bf 100644
+--- a/mailbox/cassandra/src/main/java/org/apache/james/mailbox/cassandra/mail/task/SolveMailboxInconsistenciesService.java
++++ b/mailbox/cassandra/src/main/java/org/apache/james/mailbox/cassandra/mail/task/SolveMailboxInconsistenciesService.java
+@@ -368,7 +368,7 @@ Snapshot snapshot() {
+ 
+     Mono<Result> fixMailboxInconsistencies(Context context) {
+         assertValidVersion();
+-        return Flux.merge(
++        return Flux.concat(
+                 processMailboxDaoInconsistencies(context),
+                 processMailboxPathDaoInconsistencies(context))
+             .reduce(Result.COMPLETED, Task::combine);

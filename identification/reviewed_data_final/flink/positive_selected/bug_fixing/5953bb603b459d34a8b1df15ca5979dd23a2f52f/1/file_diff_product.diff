@@ -1,0 +1,33 @@
+diff --git a/flink-runtime/src/main/java/org/apache/flink/runtime/io/network/buffer/NetworkBufferPool.java b/flink-runtime/src/main/java/org/apache/flink/runtime/io/network/buffer/NetworkBufferPool.java
+index 1fddb6127815a..48ce27e90b18e 100644
+--- a/flink-runtime/src/main/java/org/apache/flink/runtime/io/network/buffer/NetworkBufferPool.java
++++ b/flink-runtime/src/main/java/org/apache/flink/runtime/io/network/buffer/NetworkBufferPool.java
+@@ -33,6 +33,7 @@
+ import java.util.ArrayList;
+ import java.util.HashSet;
+ import java.util.List;
++import java.util.Optional;
+ import java.util.Set;
+ import java.util.concurrent.ArrayBlockingQueue;
+ import java.util.concurrent.TimeUnit;
+@@ -253,6 +254,11 @@ public int countBuffers() {
+ 
+ 	@Override
+ 	public BufferPool createBufferPool(int numRequiredBuffers, int maxUsedBuffers) throws IOException {
++		return createBufferPool(numRequiredBuffers, maxUsedBuffers, Optional.empty());
++	}
++
++	@Override
++	public BufferPool createBufferPool(int numRequiredBuffers, int maxUsedBuffers, Optional<BufferPoolOwner> owner) throws IOException {
+ 		// It is necessary to use a separate lock from the one used for buffer
+ 		// requests to ensure deadlock freedom for failure cases.
+ 		synchronized (factoryLock) {
+@@ -281,7 +287,7 @@ public BufferPool createBufferPool(int numRequiredBuffers, int maxUsedBuffers) t
+ 			// We are good to go, create a new buffer pool and redistribute
+ 			// non-fixed size buffers.
+ 			LocalBufferPool localBufferPool =
+-				new LocalBufferPool(this, numRequiredBuffers, maxUsedBuffers);
++				new LocalBufferPool(this, numRequiredBuffers, maxUsedBuffers, owner);
+ 
+ 			allBufferPools.add(localBufferPool);
+ 

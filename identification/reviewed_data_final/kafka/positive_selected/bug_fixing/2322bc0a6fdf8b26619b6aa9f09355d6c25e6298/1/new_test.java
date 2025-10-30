@@ -1,0 +1,12 @@
+    public void shouldAssignOneActiveTaskToEachProcessWhenTaskCountSameAsProcessCount() {
+        createClient(p1, 1);
+        createClient(p2, 1);
+        createClient(p3, 1);
+
+        final StickyTaskAssignor taskAssignor = createTaskAssignor(task00, task01, task02);
+        taskAssignor.assign();
+
+        for (final Integer processId : clients.keySet()) {
+            assertThat(clients.get(processId).activeTaskCount(), equalTo(1));
+        }
+    }

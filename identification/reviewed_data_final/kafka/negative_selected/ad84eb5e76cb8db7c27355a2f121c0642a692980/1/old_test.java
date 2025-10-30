@@ -1,0 +1,5 @@
+    public void noAuthorizationIdSpecified() throws Exception {
+        byte[] nextChallenge = saslServer
+                .evaluateResponse(clientInitialResponse(null));
+        assertTrue("Next challenge is not empty", nextChallenge.length == 0);
+    }

@@ -1,0 +1,19 @@
+diff --git a/server/protocols/jmap/src/main/java/org/apache/james/jmap/methods/JmapResponseWriterImpl.java b/server/protocols/jmap/src/main/java/org/apache/james/jmap/methods/JmapResponseWriterImpl.java
+index 917672bcf5c..c7281608f3c 100644
+--- a/server/protocols/jmap/src/main/java/org/apache/james/jmap/methods/JmapResponseWriterImpl.java
++++ b/server/protocols/jmap/src/main/java/org/apache/james/jmap/methods/JmapResponseWriterImpl.java
+@@ -45,9 +45,11 @@ public JmapResponseWriterImpl(Set<Module> jacksonModules) {
+     }
+ 
+     @Override
+-    public ProtocolResponse formatMethodResponse(ProtocolRequest request, JmapResponse jmapResponse) {
+-        ObjectNode objectNode = objectMapper.valueToTree(jmapResponse);
+-        return new ProtocolResponse(request.getMethod(), objectNode, request.getClientId());
++    public ProtocolResponse formatMethodResponse(JmapResponse jmapResponse) {
++        return new ProtocolResponse(
++                jmapResponse.getMethod(), 
++                objectMapper.valueToTree(jmapResponse.getResponse()), 
++                jmapResponse.getClientId());
+     }
+ 
+     @Override

@@ -1,0 +1,107 @@
+diff --git a/streams/src/main/java/org/apache/kafka/streams/processor/internals/StreamTask.java b/streams/src/main/java/org/apache/kafka/streams/processor/internals/StreamTask.java
+index cf1f44339761b..89be8a5bff15c 100644
+--- a/streams/src/main/java/org/apache/kafka/streams/processor/internals/StreamTask.java
++++ b/streams/src/main/java/org/apache/kafka/streams/processor/internals/StreamTask.java
+@@ -33,7 +33,6 @@
+ import org.apache.kafka.streams.errors.StreamsException;
+ import org.apache.kafka.streams.errors.TaskMigratedException;
+ import org.apache.kafka.streams.processor.Cancellable;
+-import org.apache.kafka.streams.processor.ProcessorContext;
+ import org.apache.kafka.streams.processor.PunctuationType;
+ import org.apache.kafka.streams.processor.Punctuator;
+ import org.apache.kafka.streams.processor.TaskId;
+@@ -118,10 +117,14 @@ public StreamTask(final TaskId id,
+                       final ThreadCache cache,
+                       final Time time,
+                       final ProcessorStateManager stateMgr,
+-                      final RecordCollector recordCollector) {
++                      final RecordCollector recordCollector,
++                      final InternalProcessorContext processorContext) {
+         super(id, topology, stateDirectory, stateMgr, partitions);
+         this.mainConsumer = mainConsumer;
+ 
++        this.processorContext = processorContext;
++        processorContext.transitionToActive(this, recordCollector, cache);
++
+         final String threadIdPrefix = String.format("stream-thread [%s] ", Thread.currentThread().getName());
+         logPrefix = threadIdPrefix + String.format("%s [%s] ", "task", id);
+         final LogContext logContext = new LogContext(logPrefix);
+@@ -169,8 +172,6 @@ public StreamTask(final TaskId id,
+         consumedOffsets = new HashMap<>();
+ 
+         recordQueueCreator = new RecordQueueCreator(logContext, config.defaultTimestampExtractor(), config.defaultDeserializationExceptionHandler());
+-        // initialize the topology with its own context
+-        processorContext = new ProcessorContextImpl(id, this, config, this.recordCollector, stateMgr, streamsMetrics, cache);
+ 
+         recordInfo = new PartitionGroup.RecordInfo();
+         partitionGroup = new PartitionGroup(createPartitionQueues(),
+@@ -450,6 +451,33 @@ public void update(final Set<TopicPartition> topicPartitions, final ProcessorTop
+         }
+     }
+ 
++    @Override
++    public void closeAndRecycleState() {
++        final Map<TopicPartition, Long> checkpoint = prepareClose(true);
++
++        if (checkpoint != null) {
++            stateMgr.checkpoint(checkpoint);
++        }
++        switch (state()) {
++            case CREATED:
++            case RUNNING:
++            case RESTORING:
++            case SUSPENDED:
++                stateMgr.recycle();
++                recordCollector.close();
++                break;
++            default:
++                throw new IllegalStateException("Illegal state " + state() + " while closing active task " + id);
++        }
++
++        partitionGroup.close();
++        closeTaskSensor.record();
++
++        transitionTo(State.CLOSED);
++
++        log.info("Closed clean and recycled state");
++    }
++
+     /**
+      * <pre>
+      * the following order must be followed:
+@@ -500,8 +528,7 @@ private Map<TopicPartition, Long> prepareClose(final boolean clean) {
+      *  3. finally release the state manager lock
+      * </pre>
+      */
+-    private void close(final boolean clean,
+-                       final Map<TopicPartition, Long> checkpoint) {
++    private void close(final boolean clean, final Map<TopicPartition, Long> checkpoint) {
+         if (clean && checkpoint != null) {
+             executeAndMaybeSwallow(clean, () -> stateMgr.checkpoint(checkpoint), "state manager checkpoint", log);
+         }
+@@ -970,7 +997,7 @@ long decodeTimestamp(final String encryptedString) {
+         }
+     }
+ 
+-    public ProcessorContext context() {
++    public InternalProcessorContext processorContext() {
+         return processorContext;
+     }
+ 
+@@ -1037,15 +1064,11 @@ public boolean hasRecordsQueued() {
+         return numBuffered() > 0;
+     }
+ 
+-    // below are visible for testing only
+     RecordCollector recordCollector() {
+         return recordCollector;
+     }
+ 
+-    InternalProcessorContext processorContext() {
+-        return processorContext;
+-    }
+-
++    // below are visible for testing only
+     int numBuffered() {
+         return partitionGroup.numBuffered();
+     }

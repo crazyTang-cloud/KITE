@@ -1,0 +1,10 @@
+	public void testCreateHadoopFsWithoutConfig() throws Exception {
+		final URI uri = URI.create("hdfs://localhost:12345/");
+
+		HadoopFsFactory factory = new HadoopFsFactory();
+		HadoopFileSystem fs = factory.create(uri);
+
+		assertEquals(uri.getScheme(), fs.getUri().getScheme());
+		assertEquals(uri.getAuthority(), fs.getUri().getAuthority());
+		assertEquals(uri.getPort(), fs.getUri().getPort());
+	}

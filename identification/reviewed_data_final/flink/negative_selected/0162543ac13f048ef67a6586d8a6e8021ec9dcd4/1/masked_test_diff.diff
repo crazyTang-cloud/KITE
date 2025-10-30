@@ -1,0 +1,27 @@
+diff --git a/flink-runtime/src/test/java/org/apache/flink/runtime/checkpoint/CompletedCheckpointTest.java b/flink-runtime/src/test/java/org/apache/flink/runtime/checkpoint/CompletedCheckpointTest.java
+index 0000000..1111111 100644
+--- a/flink-runtime/src/test/java/org/apache/flink/runtime/checkpoint/CompletedCheckpointTest.java
++++ b/flink-runtime/src/test/java/org/apache/flink/runtime/checkpoint/CompletedCheckpointTest.java
+ 		checkpoint.discardOnSubsume(sharedStateRegistry);
+ 
+ 		verify(state, times(1)).discardState();
+-		verify(state, times(1)).unregisterSharedStates(sharedStateRegistry);
+ 	}
+ 
+ 	/**
+@@ -118,7 +117,6 @@
+ 			checkpoint.discardOnShutdown(status, sharedStateRegistry);
+ 			verify(state, times(0)).discardState();
+ 			assertEquals(true, file.exists());
+-			verify(state, times(0)).unregisterSharedStates(sharedStateRegistry);
+ 
+ 			// Discard
+ 			props = new CheckpointProperties(false, false, true, true, true, true, true);
+@@ -132,7 +130,6 @@
+ 
+ 			checkpoint.discardOnShutdown(status, sharedStateRegistry);
+ 			verify(state, times(1)).discardState();
+-			verify(state, times(1)).unregisterSharedStates(sharedStateRegistry);
+ 		}
+ 	}
+ 

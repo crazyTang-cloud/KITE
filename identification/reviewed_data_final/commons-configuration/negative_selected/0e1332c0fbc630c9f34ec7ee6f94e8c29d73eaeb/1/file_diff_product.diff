@@ -1,0 +1,54 @@
+diff --git a/src/main/java/org/apache/commons/configuration2/spring/ConfigurationPropertiesFactoryBean.java b/src/main/java/org/apache/commons/configuration2/spring/ConfigurationPropertiesFactoryBean.java
+index e228f9916f..f1267bf28c 100644
+--- a/src/main/java/org/apache/commons/configuration2/spring/ConfigurationPropertiesFactoryBean.java
++++ b/src/main/java/org/apache/commons/configuration2/spring/ConfigurationPropertiesFactoryBean.java
+@@ -135,7 +135,7 @@ public void afterPropertiesSet() throws Exception
+ 
+     public Configuration[] getConfigurations()
+     {
+-        return configurations;
++        return defensiveCopy(configurations);
+     }
+ 
+     /**
+@@ -145,12 +145,12 @@ public Configuration[] getConfigurations()
+      */
+     public void setConfigurations(Configuration[] configurations)
+     {
+-        this.configurations = configurations;
++        this.configurations = defensiveCopy(configurations);
+     }
+ 
+     public Resource[] getLocations()
+     {
+-        return locations;
++        return defensiveCopy(locations);
+     }
+ 
+     /**
+@@ -162,7 +162,7 @@ public Resource[] getLocations()
+      */
+     public void setLocations(Resource[] locations)
+     {
+-        this.locations = locations;
++        this.locations = defensiveCopy(locations);
+     }
+ 
+     public boolean isThrowExceptionOnMissing()
+@@ -186,4 +186,16 @@ public CompositeConfiguration getConfiguration()
+         return compositeConfiguration;
+     }
+ 
++    /**
++     * Creates a defensive copy of the specified array. Handles null values
++     * correctly.
++     *
++     * @param src the source array
++     * @param <T> the type of the array
++     * @return the defensive copy of the array
++     */
++    private static <T> T[] defensiveCopy(T[] src)
++    {
++        return (src != null) ? src.clone() : null;
++    }
+ }

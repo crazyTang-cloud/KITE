@@ -1,0 +1,26 @@
+diff --git a/mdn/src/test/java/org/apache/james/mdn/MDNReportParserTest.java b/mdn/src/test/java/org/apache/james/mdn/MDNReportParserTest.java
+index 0000000..1111111 100644
+--- a/mdn/src/test/java/org/apache/james/mdn/MDNReportParserTest.java
++++ b/mdn/src/test/java/org/apache/james/mdn/MDNReportParserTest.java
+ 
+ import org.apache.james.mdn.MDNReportParser.Parser;
+ import org.apache.james.mdn.fields.AddressType;
++import org.apache.james.mdn.fields.FinalRecipient;
+ import org.apache.james.mdn.fields.Gateway;
+ import org.apache.james.mdn.fields.OriginalRecipient;
+ import org.apache.james.mdn.fields.ReportingUserAgent;
+@@ -110,4 +111,14 @@
+ 
+     @Test
+     
++
++    @Test
++    public void finalRecipientFieldShouldParse() {
++        String finalRecipient = "Final-Recipient: rfc822; final_recipient";
++        Parser parser = Parboiled.createParser(MDNReportParser.Parser.class);
++        ParsingResult<Object> result = new ReportingParseRunner<>(parser.finalRecipientField()).run(finalRecipient);
++        assertThat(result.matched).isTrue();
++        assertThat(result.resultValue).isInstanceOf(FinalRecipient.class);
++        assertThat((FinalRecipient)result.resultValue).isEqualTo(FinalRecipient.builder().addressType(new AddressType("rfc822")).finalRecipient(Text.fromRawText("final_recipient")).build());
++    }
+ }

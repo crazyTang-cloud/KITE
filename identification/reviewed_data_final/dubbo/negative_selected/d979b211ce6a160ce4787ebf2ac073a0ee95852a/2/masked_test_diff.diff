@@ -1,0 +1,136 @@
+diff --git a/dubbo-rpc/dubbo-rpc-api/src/test/java/org/apache/dubbo/rpc/RpcContextTest.java b/dubbo-rpc/dubbo-rpc-api/src/test/java/org/apache/dubbo/rpc/RpcContextTest.java
+index 0000000..1111111 100644
+--- a/dubbo-rpc/dubbo-rpc-api/src/test/java/org/apache/dubbo/rpc/RpcContextTest.java
++++ b/dubbo-rpc/dubbo-rpc-api/src/test/java/org/apache/dubbo/rpc/RpcContextTest.java
+ 
+ import org.apache.dubbo.common.URL;
+ 
+-import org.junit.jupiter.api.Assertions;
+-import org.junit.jupiter.api.Test;
+-
+ import java.util.Collection;
+ import java.util.HashMap;
+ import java.util.Map;
+@@ -28,6 +25,9 @@
+ import java.util.concurrent.CompletableFuture;
+ import java.util.concurrent.ExecutionException;
+ 
++import org.junit.jupiter.api.Assertions;
++import org.junit.jupiter.api.Test;
++
+ class RpcContextTest {
+ 
+     @Test
+@@ -57,8 +57,8 @@
+ 
+         RpcContext context = RpcContext.getServiceContext();
+ 
+-        //TODO fix npe
+-        //context.isProviderSide();
++        // TODO fix npe
++        // context.isProviderSide();
+ 
+         context.setUrl(URL.valueOf("test://test:11/test?accesslog=true&group=dubbo&version=1.1"));
+         Assertions.assertFalse(context.isConsumerSide());
+@@ -137,7 +137,8 @@
+         Assertions.assertTrue(rpcContext.isAsyncStarted());
+ 
+         asyncContext.write(new Object());
+-        Assertions.assertTrue(((AsyncContextImpl) asyncContext).getInternalFuture().isDone());
++        Assertions.assertTrue(
++                ((AsyncContextImpl) asyncContext).getInternalFuture().isDone());
+ 
+         rpcContext.stopAsync();
+         Assertions.assertTrue(rpcContext.isAsyncStarted());
+@@ -187,6 +188,7 @@
+         rpcContext.setObjectAttachments(map);
+         Assertions.assertEquals(map, rpcContext.getObjectAttachments());
+     }
++
+     @Test
+     public void say() {
+         final String key = "user-attachment";
+@@ -198,15 +200,13 @@
+     }
+ 
+     @Test
+-    void testRestore() {
+-
+-    }
++    void testRestore() {}
+ 
+     @Test
+     public void testRpcServerContextAttachment() {
+         RpcContextAttachment attachment = RpcContext.getServerContext();
+-        attachment.setAttachment("key_1","value_1");
+-        attachment.setAttachment("key_2","value_2");
++        attachment.setAttachment("key_1", "value_1");
++        attachment.setAttachment("key_2", "value_2");
+         Assertions.assertEquals("value_1", attachment.getAttachment("key_1"));
+         Assertions.assertEquals(null, attachment.getAttachment("aaa"));
+         attachment.removeAttachment("key_1");
+@@ -246,23 +246,22 @@
+         Assertions.assertEquals("value_7", objectMap1.get("key_7"));
+         Assertions.assertEquals("value_8", objectMap1.get("key_8"));
+         attachment.clearAttachments();
+-
+     }
+ 
+     @Test
+     public void testRpcServerContextClearAttachment() {
+         RpcServerContextAttachment attachment = new RpcServerContextAttachment();
+-        attachment.setAttachment("key_1","value_1");
+-        attachment.setAttachment("key_2","value_2");
+-        attachment.setAttachment("key_3","value_3");
++        attachment.setAttachment("key_1", "value_1");
++        attachment.setAttachment("key_2", "value_2");
++        attachment.setAttachment("key_3", "value_3");
+         attachment.clearAttachments();
+         Assertions.assertEquals(null, attachment.getAttachment("key_1"));
+         Assertions.assertEquals(null, attachment.getAttachment("key_2"));
+         Assertions.assertEquals(null, attachment.getAttachment("key_3"));
+ 
+-        attachment.setObjectAttachment("key_1","value_1");
+-        attachment.setObjectAttachment("key_2","value_2");
+-        attachment.setObjectAttachment("key_3","value_3");
++        attachment.setObjectAttachment("key_1", "value_1");
++        attachment.setObjectAttachment("key_2", "value_2");
++        attachment.setObjectAttachment("key_3", "value_3");
+         attachment.clearAttachments();
+         Assertions.assertEquals(null, attachment.getAttachment("key_1"));
+         Assertions.assertEquals(null, attachment.getAttachment("key_2"));
+@@ -282,8 +281,9 @@
+ 
+     @Test
+     public void testObjectAttachmentMap() {
+-        RpcServerContextAttachment attachment  = new RpcServerContextAttachment();
+-        RpcServerContextAttachment.ObjectAttachmentMap objectAttachmentMap = new RpcServerContextAttachment.ObjectAttachmentMap(attachment);
++        RpcServerContextAttachment attachment = new RpcServerContextAttachment();
++        RpcServerContextAttachment.ObjectAttachmentMap objectAttachmentMap =
++                new RpcServerContextAttachment.ObjectAttachmentMap(attachment);
+         objectAttachmentMap.put("key_1", "value_1");
+         Set<String> keySet = objectAttachmentMap.keySet();
+         Assertions.assertEquals(true, keySet.contains("key_1"));
+@@ -300,8 +300,8 @@
+         objectAttachmentMap.remove("key_1");
+         Assertions.assertEquals(null, objectAttachmentMap.get("key_1"));
+         Map<String, String> map = new HashMap<>();
+-        map.put("key_3","value_3");
+-        map.put("key_4","value_4");
++        map.put("key_3", "value_3");
++        map.put("key_4", "value_4");
+         objectAttachmentMap.putAll(map);
+         Assertions.assertEquals("value_3", objectAttachmentMap.get("key_3"));
+         Assertions.assertEquals("value_4", objectAttachmentMap.get("key_4"));
+@@ -311,8 +311,9 @@
+ 
+     @Test
+     public void testClearAttachmentMap() {
+-        RpcServerContextAttachment attachment  = new RpcServerContextAttachment();
+-        RpcServerContextAttachment.ObjectAttachmentMap objectAttachmentMap = new RpcServerContextAttachment.ObjectAttachmentMap(attachment);
++        RpcServerContextAttachment attachment = new RpcServerContextAttachment();
++        RpcServerContextAttachment.ObjectAttachmentMap objectAttachmentMap =
++                new RpcServerContextAttachment.ObjectAttachmentMap(attachment);
+         objectAttachmentMap.put("key_1", "value_1");
+         objectAttachmentMap.put("key_2", "value_2");
+         objectAttachmentMap.put("key_3", "value_3");

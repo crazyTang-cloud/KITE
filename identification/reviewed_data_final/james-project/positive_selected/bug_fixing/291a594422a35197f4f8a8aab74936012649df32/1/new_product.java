@@ -1,0 +1,3 @@
+    AttributeName getDestinationAttributeName() {
+        return destinationAttributeName;
+    }

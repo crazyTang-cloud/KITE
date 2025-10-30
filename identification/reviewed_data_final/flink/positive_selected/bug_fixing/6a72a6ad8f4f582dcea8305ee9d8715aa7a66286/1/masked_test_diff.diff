@@ -1,0 +1,66 @@
+diff --git a/flink-runtime/src/test/java/org/apache/flink/runtime/executiongraph/ExecutionTest.java b/flink-runtime/src/test/java/org/apache/flink/runtime/executiongraph/ExecutionTest.java
+index 0000000..1111111 100644
+--- a/flink-runtime/src/test/java/org/apache/flink/runtime/executiongraph/ExecutionTest.java
++++ b/flink-runtime/src/test/java/org/apache/flink/runtime/executiongraph/ExecutionTest.java
+ 		final LogicalSlot otherSlot = new TestingLogicalSlot();
+ 
+ 		CompletableFuture<Execution> allocationFuture = execution.allocateResourcesForExecution(
+-			slotProvider,
++			executionGraph.getSlotProviderStrategy(),
+ 			false,
+ 			LocationPreferenceConstraint.ALL,
+ 			Collections.emptySet(),
+@@ -189,7 +189,7 @@
+ 		final Execution execution = executionJobVertex.getTaskVertices()[0].getCurrentExecutionAttempt();
+ 
+ 		CompletableFuture<Execution> allocationFuture = execution.allocateResourcesForExecution(
+-			slotProvider,
++			executionGraph.getSlotProviderStrategy(),
+ 			false,
+ 			LocationPreferenceConstraint.ALL,
+ 			Collections.emptySet(),
+@@ -239,7 +239,7 @@
+ 		final Execution execution = executionJobVertex.getTaskVertices()[0].getCurrentExecutionAttempt();
+ 
+ 		CompletableFuture<Execution> allocationFuture = execution.allocateResourcesForExecution(
+-			slotProvider,
++			executionGraph.getSlotProviderStrategy(),
+ 			false,
+ 			LocationPreferenceConstraint.ALL,
+ 			Collections.emptySet(),
+@@ -291,7 +291,7 @@
+ 		final Execution currentExecutionAttempt = executionJobVertex.getTaskVertices()[0].getCurrentExecutionAttempt();
+ 
+ 		final CompletableFuture<Execution> allocationFuture = currentExecutionAttempt.allocateResourcesForExecution(
+-			slotProvider,
++			executionGraph.getSlotProviderStrategy(),
+ 			false,
+ 			LocationPreferenceConstraint.ALL,
+ 			Collections.emptySet(),
+@@ -400,7 +400,7 @@
+ 
+ 		ExecutionVertex executionVertex = executionJobVertex.getTaskVertices()[0];
+ 
+-		executionVertex.scheduleForExecution(slotProvider, false, LocationPreferenceConstraint.ANY, Collections.emptySet()).get();
++		executionVertex.scheduleForExecution(executionGraph.getSlotProviderStrategy(), false, LocationPreferenceConstraint.ANY, Collections.emptySet()).get();
+ 
+ 		Execution currentExecutionAttempt = executionVertex.getCurrentExecutionAttempt();
+ 
+@@ -482,7 +482,7 @@
+ 
+ 		final CompletableFuture<Void> schedulingFuture = testMainThreadUtil.execute(
+ 			() -> execution.scheduleForExecution(
+-				slotProvider,
++				executionGraph.getSlotProviderStrategy(),
+ 				false,
+ 				LocationPreferenceConstraint.ANY,
+ 				Collections.emptySet()));
+@@ -574,7 +574,7 @@
+ 		final Execution execution = executionVertex.getCurrentExecutionAttempt();
+ 
+ 		execution.allocateResourcesForExecution(
+-			slotProvider,
++			executionGraph.getSlotProviderStrategy(),
+ 			false,
+ 			LocationPreferenceConstraint.ALL,
+ 			Collections.emptySet(),

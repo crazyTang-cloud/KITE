@@ -1,0 +1,54 @@
+diff --git a/httpclient-cache/src/main/java/org/apache/http/impl/client/cache/BasicHttpCache.java b/httpclient-cache/src/main/java/org/apache/http/impl/client/cache/BasicHttpCache.java
+index b5240933c6..205fa8f6dd 100644
+--- a/httpclient-cache/src/main/java/org/apache/http/impl/client/cache/BasicHttpCache.java
++++ b/httpclient-cache/src/main/java/org/apache/http/impl/client/cache/BasicHttpCache.java
+@@ -28,7 +28,9 @@
+ 
+ import java.io.IOException;
+ import java.util.Date;
++import java.util.HashMap;
+ import java.util.HashSet;
++import java.util.Map;
+ import java.util.Set;
+ 
+ import org.apache.commons.logging.Log;
+@@ -165,8 +167,9 @@ HttpCacheEntry doGetUpdatedParentEntry(
+         if (src == null) {
+             src = entry;
+         }
+-        Set<String> variants = new HashSet<String>(src.getVariantURIs());
+-        variants.add(variantURI);
++        
++        Map<String,String> variantMap = new HashMap<String,String>(src.getVariantMap());
++        variantMap.put(variantURI, variantURI);
+         Resource resource = resourceFactory.copy(requestId, src.getResource());
+         return new HttpCacheEntry(
+                 src.getRequestDate(),
+@@ -174,7 +177,7 @@ HttpCacheEntry doGetUpdatedParentEntry(
+                 src.getStatusLine(),
+                 src.getAllHeaders(),
+                 resource,
+-                variants);
++                variantMap);
+     }
+ 
+     public HttpCacheEntry updateCacheEntry(HttpHost target, HttpRequest request,
+@@ -211,8 +214,7 @@ public HttpResponse cacheAndReturnResponse(HttpHost host, HttpRequest request,
+                 responseReceived,
+                 originResponse.getStatusLine(),
+                 originResponse.getAllHeaders(),
+-                resource,
+-                null);
++                resource);
+         storeInCache(host, request, entry);
+         return responseGenerator.generateResponse(entry);
+     }
+@@ -243,7 +245,7 @@ public Set<HttpCacheEntry> getVariantCacheEntries(HttpHost host, HttpRequest req
+         HttpCacheEntry root = storage.getEntry(uriExtractor.getURI(host, request));
+         if (root != null) {
+             if (root.hasVariants()) {
+-                for(String variantUri : root.getVariantURIs()) {
++                for(String variantUri : root.getVariantMap().values()) {
+                     variants.add(storage.getEntry(variantUri));
+                 }
+             }

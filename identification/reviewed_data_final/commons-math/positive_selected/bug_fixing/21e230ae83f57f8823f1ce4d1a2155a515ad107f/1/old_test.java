@@ -1,0 +1,6 @@
+    public void testExp() {
+        for (double x = 0.1; x < 1.2; x += 0.001) {
+            double refExp = AccurateMath.exp(x);
+            checkF0F1(SparseGradient.createVariable(0, x).exp(), refExp, refExp);
+        }
+    }

@@ -1,0 +1,3 @@
+    long streamTime() {
+        return streamTime;
+    }

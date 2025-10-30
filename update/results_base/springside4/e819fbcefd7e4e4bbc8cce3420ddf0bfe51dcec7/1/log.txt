@@ -1,0 +1,58 @@
+
+============================================================
+Round 0 - outdated test method
+============================================================
+@Test
+	public void createUser() {
+		User user = AccountData.getRandomUser();
+
+		UserDTO userDTO = new UserDTO();
+		userDTO.setLoginName(user.getLoginName());
+		userDTO.setName(user.getName());
+		userDTO.setEmail(user.getEmail());
+
+		IdResult result = accountWebServiceClient.createUser(userDTO);
+		assertNotNull(result.getId());
+	}
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+@Test
+	public void createUser() {
+		User user = AccountData.getRandomUser();
+
+		UserDTO userDTO = new UserDTO();
+		userDTO.setLoginName(user.getLoginName());
+		userDTO.setName(user.getName());
+		userDTO.setEmail(user.getEmail());
+
+		IdResponse result = accountWebServiceClient.createUser(userDTO);
+		assertNotNull(result.getId());
+	}
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+1. Identified main change points:
+   - The return type of the `createUser` method in the production code changed from `IdResult` to `IdResponse`.
+   - The error handling within the method also changed from using `WSResult` to `WSResponse`.
+
+2. Corresponding test update strategy:
+   - Update the test function to use the new return type `IdResponse` instead of `IdResult`.
+   - Ensure that the test still verifies the main functionality, which is checking that the returned ID is not null.
+
+3. Specific content description of updates:
+   - Changed the type of the `result` variable in the test function from `IdResult` to `IdResponse` to match the updated return type of the `createUser` method.
+   - The rest of the test function remains unchanged as the main logic of creating a user and verifying the ID remains the same.
+============================================================
+

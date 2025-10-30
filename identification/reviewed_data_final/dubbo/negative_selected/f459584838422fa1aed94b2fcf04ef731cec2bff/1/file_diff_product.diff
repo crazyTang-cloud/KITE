@@ -1,0 +1,41 @@
+diff --git a/dubbo-common/src/main/java/org/apache/dubbo/common/utils/ConfigUtils.java b/dubbo-common/src/main/java/org/apache/dubbo/common/utils/ConfigUtils.java
+index 57923fb94bb9..1a5bf8b01a69 100644
+--- a/dubbo-common/src/main/java/org/apache/dubbo/common/utils/ConfigUtils.java
++++ b/dubbo-common/src/main/java/org/apache/dubbo/common/utils/ConfigUtils.java
+@@ -136,7 +136,7 @@ public static String replaceProperty(String expression, Map<String, String> para
+     }
+ 
+     public static String replaceProperty(String expression, Configuration configuration) {
+-        if (expression == null || expression.length() == 0 || expression.indexOf('$') < 0) {
++        if (StringUtils.isEmpty(expression)|| expression.indexOf('$') < 0) {
+             return expression;
+         }
+         Matcher matcher = VARIABLE_PATTERN.matcher(expression);
+@@ -160,15 +160,15 @@ public static String replaceProperty(String expression, Configuration configurat
+ 
+     /**
+      * Get dubbo properties.
+-     * It is not recommended to use this method to modify dubbo properties.
++     * It is not recommended using this method to modify dubbo properties.
+      *
+      * @return
+      */
+     public static Properties getProperties(Set<ClassLoader> classLoaders) {
+         String path = System.getProperty(CommonConstants.DUBBO_PROPERTIES_KEY);
+-        if (path == null || path.length() == 0) {
++        if (StringUtils.isEmpty(path)) {
+             path = System.getenv(CommonConstants.DUBBO_PROPERTIES_KEY);
+-            if (path == null || path.length() == 0) {
++            if (StringUtils.isEmpty(path)) {
+                 path = CommonConstants.DEFAULT_DUBBO_PROPERTIES;
+             }
+         }
+@@ -249,7 +249,7 @@ public static Properties loadProperties(Set<ClassLoader> classLoaders, String fi
+         if (!allowMultiFile) {
+             if (set.size() > 1) {
+                 String errMsg = String.format("only 1 %s file is expected, but %d dubbo.properties files found on class path: %s",
+-                    fileName, set.size(), set.toString());
++                    fileName, set.size(), set);
+                 logger.warn(errMsg);
+             }
+ 

@@ -1,0 +1,23 @@
+diff --git a/mailbox/store/src/main/java/org/apache/james/mailbox/store/event/MessageMoveEvent.java b/mailbox/store/src/main/java/org/apache/james/mailbox/store/event/MessageMoveEvent.java
+index 8fe8c551c5e..06221c9e129 100644
+--- a/mailbox/store/src/main/java/org/apache/james/mailbox/store/event/MessageMoveEvent.java
++++ b/mailbox/store/src/main/java/org/apache/james/mailbox/store/event/MessageMoveEvent.java
+@@ -67,7 +67,6 @@ public MessageMoveEvent build() {
+             Preconditions.checkNotNull(messageMoves, "'messageMoves' is mandatory");
+ 
+             ImmutableMap<MessageUid, MailboxMessage> messages = messagesBuilder.build();
+-            Preconditions.checkArgument(!messages.isEmpty(), "'messages' should not be empty");
+ 
+             return new MessageMoveEvent(session, messageMoves, messages);
+         }
+@@ -84,6 +83,10 @@ public MessageMoveEvent build() {
+         this.messages = messages;
+     }
+ 
++    public boolean isNoop() {
++        return messages.isEmpty();
++    }
++
+     @Override
+     public MailboxSession getSession() {
+         return session;

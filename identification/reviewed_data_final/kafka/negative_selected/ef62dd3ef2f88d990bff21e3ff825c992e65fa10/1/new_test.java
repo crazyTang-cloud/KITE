@@ -1,0 +1,5 @@
+    public void shouldExtractBytesKeyFromBinary() {
+        final Windowed<Bytes> windowedBytesKey = new Windowed<>(Bytes.wrap(key.getBytes()), window);
+        final Bytes serialized = WindowKeySchema.toStoreKeyBinary(windowedBytesKey, 0);
+        assertEquals(windowedBytesKey, WindowKeySchema.fromStoreBytesKey(serialized.get(), endTime - startTime));
+    }

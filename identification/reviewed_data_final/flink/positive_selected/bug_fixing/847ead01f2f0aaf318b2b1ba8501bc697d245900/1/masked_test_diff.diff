@@ -1,0 +1,50 @@
+diff --git a/flink-runtime/src/test/java/org/apache/flink/runtime/checkpoint/PendingCheckpointTest.java b/flink-runtime/src/test/java/org/apache/flink/runtime/checkpoint/PendingCheckpointTest.java
+index 0000000..1111111 100644
+--- a/flink-runtime/src/test/java/org/apache/flink/runtime/checkpoint/PendingCheckpointTest.java
++++ b/flink-runtime/src/test/java/org/apache/flink/runtime/checkpoint/PendingCheckpointTest.java
+ 		setTaskState(pending, state);
+ 
+ 		pending.abortDeclined();
+-		verify(state, times(1)).discard(Matchers.any(ClassLoader.class));
++		verify(state, times(1)).discardState();
+ 
+ 		// Abort error
+ 		Mockito.reset(state);
+@@ -75,7 +75,7 @@
+ 		setTaskState(pending, state);
+ 
+ 		pending.abortError(new Exception("Expected Test Exception"));
+-		verify(state, times(1)).discard(Matchers.any(ClassLoader.class));
++		verify(state, times(1)).discardState();
+ 
+ 		// Abort expired
+ 		Mockito.reset(state);
+@@ -84,7 +84,7 @@
+ 		setTaskState(pending, state);
+ 
+ 		pending.abortExpired();
+-		verify(state, times(1)).discard(Matchers.any(ClassLoader.class));
++		verify(state, times(1)).discardState();
+ 
+ 		// Abort subsumed
+ 		Mockito.reset(state);
+@@ -93,7 +93,7 @@
+ 		setTaskState(pending, state);
+ 
+ 		pending.abortSubsumed();
+-		verify(state, times(1)).discard(Matchers.any(ClassLoader.class));
++		verify(state, times(1)).discardState();
+ 	}
+ 
+ 	/**
+@@ -106,9 +106,8 @@
+ 	// ------------------------------------------------------------------------
+ 
+ 	private static PendingCheckpoint createPendingCheckpoint() {
+-		ClassLoader classLoader = ClassLoader.getSystemClassLoader();
+ 		Map<ExecutionAttemptID, ExecutionVertex> ackTasks = new HashMap<>(ACK_TASKS);
+-		return new PendingCheckpoint(new JobID(), 0, 1, ackTasks, classLoader);
++		return new PendingCheckpoint(new JobID(), 0, 1, ackTasks);
+ 	}
+ 
+ 	@SuppressWarnings("unchecked")

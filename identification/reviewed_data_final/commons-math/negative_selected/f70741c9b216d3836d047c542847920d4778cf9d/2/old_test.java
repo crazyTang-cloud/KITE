@@ -1,0 +1,3 @@
+    public void testEbeSubtractPrecondition() {
+        MathArrays.ebeSubtract(new double[3], new double[4]);
+    }

@@ -1,0 +1,39 @@
+diff --git a/server/data/data-cassandra/src/main/java/org/apache/james/rrt/cassandra/CassandraMappingsSourcesDAO.java b/server/data/data-cassandra/src/main/java/org/apache/james/rrt/cassandra/CassandraMappingsSourcesDAO.java
+index 777a50ef4c0..6ff3072d15c 100644
+--- a/server/data/data-cassandra/src/main/java/org/apache/james/rrt/cassandra/CassandraMappingsSourcesDAO.java
++++ b/server/data/data-cassandra/src/main/java/org/apache/james/rrt/cassandra/CassandraMappingsSourcesDAO.java
+@@ -41,14 +41,14 @@
+ import reactor.core.publisher.Flux;
+ import reactor.core.publisher.Mono;
+ 
+-class CassandraMappingsSourcesDAO {
++public class CassandraMappingsSourcesDAO {
+     private final CassandraAsyncExecutor executor;
+     private final PreparedStatement insertStatement;
+     private final PreparedStatement deleteStatement;
+     private final PreparedStatement retrieveSourcesStatement;
+ 
+     @Inject
+-    CassandraMappingsSourcesDAO(Session session) {
++    public CassandraMappingsSourcesDAO(Session session) {
+         this.executor = new CassandraAsyncExecutor(session);
+         this.insertStatement = prepareInsertStatement(session);
+         this.deleteStatement = prepareDelete(session);
+@@ -77,7 +77,7 @@ private PreparedStatement prepareRetrieveSourcesStatement(Session session) {
+             .and(eq(MAPPING_VALUE, bindMarker(MAPPING_VALUE))));
+     }
+ 
+-    Mono<Void> addMapping(Mapping mapping, MappingSource source) {
++    public Mono<Void> addMapping(Mapping mapping, MappingSource source) {
+         return executor.executeVoidReactor(insertStatement.bind()
+             .setString(MAPPING_TYPE, mapping.getType().asPrefix())
+             .setString(MAPPING_VALUE, mapping.getMappingValue())
+@@ -91,7 +91,7 @@ Mono<Void> removeMapping(Mapping mapping, MappingSource source) {
+             .setString(SOURCE, source.asMailAddressString()));
+     }
+ 
+-    Flux<MappingSource> retrieveSources(Mapping mapping) {
++    public Flux<MappingSource> retrieveSources(Mapping mapping) {
+         return executor.executeReactor(retrieveSourcesStatement.bind()
+             .setString(MAPPING_TYPE, mapping.getType().asPrefix())
+             .setString(MAPPING_VALUE, mapping.getMappingValue()))

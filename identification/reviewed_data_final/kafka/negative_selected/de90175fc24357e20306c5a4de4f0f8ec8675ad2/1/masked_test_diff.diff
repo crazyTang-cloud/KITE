@@ -1,0 +1,59 @@
+diff --git a/clients/src/test/java/org/apache/kafka/common/requests/TxnOffsetCommitRequestTest.java b/clients/src/test/java/org/apache/kafka/common/requests/TxnOffsetCommitRequestTest.java
+index 0000000..1111111 100644
+--- a/clients/src/test/java/org/apache/kafka/common/requests/TxnOffsetCommitRequestTest.java
++++ b/clients/src/test/java/org/apache/kafka/common/requests/TxnOffsetCommitRequestTest.java
+ package org.apache.kafka.common.requests;
+ 
+ import org.apache.kafka.common.TopicPartition;
+-import org.apache.kafka.common.message.TxnOffsetCommitRequestData;
+ import org.apache.kafka.common.message.TxnOffsetCommitRequestData.TxnOffsetCommitRequestPartition;
+ import org.apache.kafka.common.message.TxnOffsetCommitRequestData.TxnOffsetCommitRequestTopic;
+ import org.apache.kafka.common.protocol.ApiKeys;
+@@ -29,6 +28,7 @@
+ import java.util.Arrays;
+ import java.util.Collections;
+ import java.util.HashMap;
++import java.util.List;
+ import java.util.Map;
+ import java.util.Optional;
+ 
+@@ -39,38 +39,12 @@
+     private static String transactionalId = "transactionalId";
+     private static int producerId = 10;
+     private static short producerEpoch = 1;
+-
+-    private static TxnOffsetCommitRequestData data;
++    private static int generationId = 5;
+ 
+     @Before
+     @Override
+     public void setUp() {
+         super.setUp();
+-        data = new TxnOffsetCommitRequestData()
+-                   .setGroupId(groupId)
+-                   .setTransactionalId(transactionalId)
+-                   .setProducerId(producerId)
+-                   .setProducerEpoch(producerEpoch)
+-                   .setTopics(Arrays.asList(
+-                       new TxnOffsetCommitRequestTopic()
+-                           .setName(topicOne)
+-                           .setPartitions(Collections.singletonList(
+-                               new TxnOffsetCommitRequestPartition()
+-                                   .setPartitionIndex(partitionOne)
+-                                   .setCommittedOffset(offset)
+-                                   .setCommittedLeaderEpoch(leaderEpoch)
+-                                   .setCommittedMetadata(metadata)
+-                           )),
+-                       new TxnOffsetCommitRequestTopic()
+-                           .setName(topicTwo)
+-                           .setPartitions(Collections.singletonList(
+-                               new TxnOffsetCommitRequestPartition()
+-                                   .setPartitionIndex(partitionTwo)
+-                                   .setCommittedOffset(offset)
+-                                   .setCommittedLeaderEpoch(leaderEpoch)
+-                                   .setCommittedMetadata(metadata)
+-                           ))
+-                   ));
+     }
+ 
+     @Test

@@ -1,0 +1,32 @@
+diff --git a/mailbox/plugin/deleted-messages-vault/src/test/java/org/apache/james/vault/DeletedMessageZipperTest.java b/mailbox/plugin/deleted-messages-vault/src/test/java/org/apache/james/vault/DeletedMessageZipperTest.java
+index 0000000..1111111 100644
+--- a/mailbox/plugin/deleted-messages-vault/src/test/java/org/apache/james/vault/DeletedMessageZipperTest.java
++++ b/mailbox/plugin/deleted-messages-vault/src/test/java/org/apache/james/vault/DeletedMessageZipperTest.java
+ import static org.apache.james.vault.DeletedMessageFixture.MESSAGE_ID;
+ import static org.apache.james.vault.DeletedMessageFixture.MESSAGE_ID_2;
+ import static org.apache.james.vault.DeletedMessageZipper.DeletedMessageContentLoader;
+-import static org.apache.james.vault.DeletedMessageZipper.ZIPPED_FILE_EXTENSION;
++import static org.apache.james.vault.DeletedMessageZipper.EML_FILE_EXTENSION;
+ import static org.assertj.core.api.Assertions.assertThat;
+ import static org.assertj.core.api.Assertions.assertThatCode;
+ import static org.assertj.core.api.Assertions.assertThatThrownBy;
+@@ -89,8 +89,8 @@
+ 
+             try (ZipAssert zipAssert = assertThatZip(outputStream)) {
+                 zipAssert.containsOnlyEntriesMatching(
+-                        hasName(MESSAGE_ID.serialize() + ZIPPED_FILE_EXTENSION).hasStringContent(MESSAGE_CONTENT),
+-                        hasName(MESSAGE_ID_2.serialize() + ZIPPED_FILE_EXTENSION).hasStringContent(MESSAGE_CONTENT));
++                        hasName(MESSAGE_ID.serialize() + EML_FILE_EXTENSION).hasStringContent(MESSAGE_CONTENT),
++                        hasName(MESSAGE_ID_2.serialize() + EML_FILE_EXTENSION).hasStringContent(MESSAGE_CONTENT));
+             }
+         }
+ 
+@@ -102,7 +102,7 @@
+ 
+             try (ZipAssert zipAssert = assertThatZip(outputStream)) {
+                 zipAssert.containsOnlyEntriesMatching(
+-                        hasName(MESSAGE_ID.serialize() + ZIPPED_FILE_EXTENSION)
++                        hasName(MESSAGE_ID.serialize() + EML_FILE_EXTENSION)
+                             .containsExtraFields(new MessageIdExtraField(MESSAGE_ID))
+                             .containsExtraFields(new SizeExtraField(CONTENT.length)));
+             }

@@ -1,0 +1,55 @@
+diff --git a/connect/runtime/src/test/java/org/apache/kafka/connect/util/KafkaBasedLogTest.java b/connect/runtime/src/test/java/org/apache/kafka/connect/util/KafkaBasedLogTest.java
+index 0000000..1111111 100644
+--- a/connect/runtime/src/test/java/org/apache/kafka/connect/util/KafkaBasedLogTest.java
++++ b/connect/runtime/src/test/java/org/apache/kafka/connect/util/KafkaBasedLogTest.java
+ import org.apache.kafka.common.PartitionInfo;
+ import org.apache.kafka.common.TopicPartition;
+ import org.apache.kafka.common.errors.LeaderNotAvailableException;
++import org.apache.kafka.common.errors.WakeupException;
+ import org.apache.kafka.common.protocol.Errors;
+ import org.apache.kafka.common.record.TimestampType;
+ import org.apache.kafka.common.utils.Time;
+@@ -165,6 +166,43 @@
+     
+ 
+     @Test
++    public void testReloadOnStartWithNoNewRecordsPresent() throws Exception {
++        expectStart();
++        expectStop();
++
++        PowerMock.replayAll();
++
++        Map<TopicPartition, Long> endOffsets = new HashMap<>();
++        endOffsets.put(TP0, 7L);
++        endOffsets.put(TP1, 7L);
++        consumer.updateEndOffsets(endOffsets);
++        // Better test with an advanced offset other than just 0L
++        consumer.updateBeginningOffsets(endOffsets);
++
++        consumer.schedulePollTask(new Runnable() {
++            @Override
++            public void run() {
++                // Throw an exception that will not be ignored or handled by Connect framework. In
++                // reality a misplaced call to poll blocks indefinitely and connect aborts due to
++                // time outs (for instance via ConnectRestException)
++                throw new WakeupException();
++            }
++        });
++
++        store.start();
++
++        assertEquals(CONSUMER_ASSIGNMENT, consumer.assignment());
++        assertEquals(7L, consumer.position(TP0));
++        assertEquals(7L, consumer.position(TP1));
++
++        store.stop();
++
++        assertFalse(Whitebox.<Thread>getInternalState(store, "thread").isAlive());
++        assertTrue(consumer.closed());
++        PowerMock.verifyAll();
++    }
++
++    @Test
+     public void testSendAndReadToEnd() throws Exception {
+         expectStart();
+         TestFuture<RecordMetadata> tp0Future = new TestFuture<>();

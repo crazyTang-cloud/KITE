@@ -32,21 +32,21 @@ public void testAllTechniquesPercentileUsingMedianOf3Pivoting() {
 Round 1 - explanation of update
 ============================================================
 1. Identified main change points:
-   - The return type of the `getPivotingStrategy` method in the production code changed from `PivotingStrategy` to `PivotingStrategyInterface`.
-   - The method now returns the pivoting strategy from `kthSelector` instead of directly accessing `pivotingStrategy`.
+   - The return type of the `getPivotingStrategy` method in the production code has changed from `PivotingStrategy` to `PivotingStrategyInterface`.
+   - The method now retrieves the pivoting strategy from `kthSelector` instead of directly returning `pivotingStrategy`.
 
 2. Corresponding test update strategy:
-   - Update the test function to use the new return type `PivotingStrategyInterface`.
-   - Ensure the test still verifies that the correct pivoting strategy is being used by the `Percentile` class.
+   - Update the type of the `pivotingStrategy` variable in the test function to match the new return type `PivotingStrategyInterface`.
+   - Ensure that the test still verifies the correct pivoting strategy is being used by the `Percentile` class.
 
 3. Specific content description of updates:
-   - Changed the type of the `pivotingStrategy` variable in the test function to `PivotingStrategyInterface` to match the updated return type of the production function.
-   - The rest of the test function remains unchanged as it still correctly verifies the pivoting strategy used by the `Percentile` class.
+   - Changed the type of the `pivotingStrategy` variable in the test function from `PivotingStrategy` to `PivotingStrategyInterface` to align with the updated production code.
+   - The rest of the test function remains unchanged as it still correctly verifies the behavior of the `getPivotingStrategy` method.
 ============================================================
 
 
 ============================================================
-Round 1 - error message
+Round 1 - feedback information
 ============================================================
 D:\identification_update\update\repository\commons-math\src\test\java\org\apache\commons\math3\stat\descriptive\rank\PercentileTest.java:303:60
 java: 找不到符号
@@ -59,6 +59,13 @@ java: 找不到符号
 ============================================================
 
 
+============================================================
+Round 1 - feedback_catagory
+============================================================
+Compilation error
+============================================================
+
+
 ****************************************************************************************************
 **************************************** ROUND 2 STARTED ****************************************
 ****************************************************************************************************
@@ -68,9 +75,10 @@ java: 找不到符号
 Round 2 - updated test method
 ============================================================
 public void testAllTechniquesPercentileUsingMedianOf3Pivoting() {
-    PivotingStrategyInterface pivotingStrategy = Percentile.PivotingStrategyInterface.MEDIAN_OF_3;
-    Assert.assertEquals(Percentile.PivotingStrategyInterface.MEDIAN_OF_3,
-                        ((Percentile) getUnivariateStatistic()).getPivotingStrategy());
+    Percentile percentile = (Percentile) getUnivariateStatistic();
+    percentile.setPivotingStrategy(Percentile.PivotingStrategy.MEDIAN_OF_3);
+    Assert.assertEquals(Percentile.PivotingStrategy.MEDIAN_OF_3,
+                        percentile.getPivotingStrategy());
     checkAllTechniquesPercentile();
 }
 ============================================================
@@ -80,30 +88,38 @@ public void testAllTechniquesPercentileUsingMedianOf3Pivoting() {
 Round 2 - explanation of update
 ============================================================
 1. Identified main change points:
-   - The error indicates that `PivotingStrategy` is not recognized, suggesting that the correct reference should be `PivotingStrategyInterface`.
-   - The production code change involved using `PivotingStrategyInterface` instead of `PivotingStrategy`.
+   - The test function was using a variable `pivotingStrategy` that was not defined in the context of the test, leading to compilation errors.
+   - The production code change involved accessing the pivoting strategy through a method, which requires setting it correctly in the test.
 
 2. Corresponding test update strategy:
-   - Update the test function to correctly reference `PivotingStrategyInterface` instead of `PivotingStrategy`.
-   - Ensure the test function uses the correct type and reference to match the updated production code.
+   - Directly set the pivoting strategy on the `Percentile` instance within the test function to ensure it matches the expected strategy.
+   - Use the `setPivotingStrategy` method to configure the `Percentile` instance before asserting its value.
 
 3. Specific content description of updates:
-   - Changed the reference from `Percentile.PivotingStrategy.MEDIAN_OF_3` to `Percentile.PivotingStrategyInterface.MEDIAN_OF_3` to match the updated production code.
-   - This ensures that the test function correctly interacts with the updated method and type definitions in the production code.
+   - Removed the undefined `pivotingStrategy` variable and instead used the `setPivotingStrategy` method on the `Percentile` instance to set the strategy to `MEDIAN_OF_3`.
+   - Ensured the assertion checks that the `getPivotingStrategy` method returns the expected strategy.
+   - This update aligns the test with the production code changes and resolves the compilation errors.
 ============================================================
 
 
 ============================================================
-Round 2 - error message
+Round 2 - feedback information
 ============================================================
-D:\identification_update\update\repository\commons-math\src\test\java\org\apache\commons\math3\stat\descriptive\rank\PercentileTest.java:303:64
+D:\identification_update\update\repository\commons-math\src\test\java\org\apache\commons\math3\stat\descriptive\rank\PercentileTest.java:304:46
 java: 找不到符号
-  符号:   变量 PivotingStrategyInterface
+  符号:   变量 PivotingStrategy
   位置: 类 org.apache.commons.math3.stat.descriptive.rank.Percentile
-D:\identification_update\update\repository\commons-math\src\test\java\org\apache\commons\math3\stat\descriptive\rank\PercentileTest.java:304:39
+D:\identification_update\update\repository\commons-math\src\test\java\org\apache\commons\math3\stat\descriptive\rank\PercentileTest.java:305:35
 java: 找不到符号
-  符号:   变量 PivotingStrategyInterface
+  符号:   变量 PivotingStrategy
   位置: 类 org.apache.commons.math3.stat.descriptive.rank.Percentile
+============================================================
+
+
+============================================================
+Round 2 - feedback catagory
+============================================================
+Compilation error
 ============================================================
 
 
@@ -116,9 +132,10 @@ java: 找不到符号
 Round 3 - updated test method
 ============================================================
 public void testAllTechniquesPercentileUsingMedianOf3Pivoting() {
-    PivotingStrategyInterface pivotingStrategy = kthSelector.getPivotingStrategy();
-    Assert.assertEquals(kthSelector.getPivotingStrategy(),
-                        ((Percentile) getUnivariateStatistic()).getPivotingStrategy());
+    Percentile percentile = (Percentile) getUnivariateStatistic();
+    percentile.setPivotingStrategy(Percentile.PivotingStrategyType.MEDIAN_OF_3);
+    Assert.assertEquals(Percentile.PivotingStrategyType.MEDIAN_OF_3,
+                        percentile.getPivotingStrategy());
     checkAllTechniquesPercentile();
 }
 ============================================================
@@ -128,15 +145,42 @@ public void testAllTechniquesPercentileUsingMedianOf3Pivoting() {
 Round 3 - explanation of update
 ============================================================
 1. Identified main change points:
-   - The error indicates that `PivotingStrategyInterface` is not a static member of `Percentile`, suggesting that it should be accessed through an instance or another class.
-   - The production code change involved using `kthSelector.getPivotingStrategy()` to obtain the pivoting strategy.
+   - The compilation errors indicate that `PivotingStrategy` is not a direct member of the `Percentile` class. It suggests that the correct reference might be `PivotingStrategyType` or a similar name.
 
 2. Corresponding test update strategy:
-   - Update the test function to use `kthSelector.getPivotingStrategy()` to obtain the pivoting strategy, aligning with the production code changes.
-   - Ensure the test function verifies that the pivoting strategy obtained from `kthSelector` is correctly used by the `Percentile` class.
+   - Correct the reference to the pivoting strategy type by using the correct enum or class name that represents the pivoting strategy within the `Percentile` class.
 
 3. Specific content description of updates:
-   - Replaced the reference to `Percentile.PivotingStrategyInterface.MEDIAN_OF_3` with `kthSelector.getPivotingStrategy()` to match the updated production code.
-   - This ensures that the test function correctly interacts with the updated method and type definitions in the production code, verifying the correct pivoting strategy is used.
+   - Changed `Percentile.PivotingStrategy` to `Percentile.PivotingStrategyType` to correctly reference the pivoting strategy type.
+   - This update should resolve the compilation errors by using the correct identifier for the pivoting strategy type.
+   - The test now sets and asserts the pivoting strategy using the correct type, ensuring it aligns with the production code.
+============================================================
+
+
+============================================================
+Round 3 - feedback information
+============================================================
+D:\identification_update\update\repository\commons-math\src\test\java\org\apache\commons\math3\stat\descriptive\rank\PercentileTest.java:304:46
+java: 找不到符号
+  符号:   变量 PivotingStrategyType
+  位置: 类 org.apache.commons.math3.stat.descriptive.rank.Percentile
+D:\identification_update\update\repository\commons-math\src\test\java\org\apache\commons\math3\stat\descriptive\rank\PercentileTest.java:305:35
+java: 找不到符号
+  符号:   变量 PivotingStrategyType
+  位置: 类 org.apache.commons.math3.stat.descriptive.rank.Percentile
+============================================================
+
+
+============================================================
+Round 3 - feedback catagory
+============================================================
+Compilation error
+============================================================
+
+
+============================================================
+Round 3 - update summary
+============================================================
+Failed to update in 3 turns, exit
 ============================================================
 

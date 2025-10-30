@@ -1,0 +1,13 @@
+diff --git a/mailbox/elasticsearch/src/main/java/org/apache/james/mailbox/elasticsearch/events/ElasticSearchListeningMessageSearchIndex.java b/mailbox/elasticsearch/src/main/java/org/apache/james/mailbox/elasticsearch/events/ElasticSearchListeningMessageSearchIndex.java
+index e23882c2b93..ddb016ed104 100644
+--- a/mailbox/elasticsearch/src/main/java/org/apache/james/mailbox/elasticsearch/events/ElasticSearchListeningMessageSearchIndex.java
++++ b/mailbox/elasticsearch/src/main/java/org/apache/james/mailbox/elasticsearch/events/ElasticSearchListeningMessageSearchIndex.java
+@@ -233,7 +233,7 @@ public Mono<Flags> retrieveIndexedFlags(Mailbox mailbox, MessageUid uid) {
+             .filter(GetResponse::isExists)
+             .map(GetResponse::getSourceAsMap)
+             .map(this::extractFlags)
+-            .switchIfEmpty(Mono.error(new IndexNotFoundException(
++            .switchIfEmpty(Mono.error(() -> new IndexNotFoundException(
+                 String.format("Index for message %s in mailbox %s not found", uid.toString(), mailbox.getMailboxId().serialize()))));
+     }
+ 

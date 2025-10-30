@@ -1,0 +1,44 @@
+diff --git a/mailbox/store/src/test/java/org/apache/james/mailbox/store/StoreRightManagerTest.java b/mailbox/store/src/test/java/org/apache/james/mailbox/store/StoreRightManagerTest.java
+index 0000000..1111111 100644
+--- a/mailbox/store/src/test/java/org/apache/james/mailbox/store/StoreRightManagerTest.java
++++ b/mailbox/store/src/test/java/org/apache/james/mailbox/store/StoreRightManagerTest.java
+     MailboxMapper mockedMailboxMapper;
+ 
+     @BeforeEach
+-    void setup() throws MailboxException {
++    void setup() {
+         aliceSession = MailboxSessionUtil.create(MailboxFixture.ALICE);
+         MailboxSessionMapperFactory mockedMapperFactory = mock(MailboxSessionMapperFactory.class);
+         mockedMailboxMapper = mock(MailboxMapper.class);
+@@ -84,10 +84,10 @@
+     }
+ 
+     @Test
+-    void hasRightShouldThrowMailboxNotFoundExceptionWhenMailboxDoesNotExist() throws MailboxException {
++    void hasRightShouldThrowMailboxNotFoundExceptionWhenMailboxDoesNotExist() {
+         MailboxPath mailboxPath = MailboxPath.forUser(MailboxFixture.ALICE, "unexisting mailbox");
+-        when(mockedMailboxMapper.findMailboxByPathBlocking(mailboxPath))
+-            .thenThrow(new MailboxNotFoundException(""));
++        when(mockedMailboxMapper.findMailboxByPath(mailboxPath))
++            .thenReturn(Mono.error(new MailboxNotFoundException("")));
+ 
+         assertThatThrownBy(() ->
+             storeRightManager.hasRight(mailboxPath, Right.Read, aliceSession))
+@@ -95,7 +95,7 @@
+     }
+ 
+     @Test
+-    void hasRightShouldReturnTrueWhenTheUserOwnTheMailbox() throws MailboxException {
++    void hasRightShouldReturnTrueWhenTheUserOwnTheMailbox() {
+         Mailbox mailbox = new Mailbox(MailboxPath.forUser(ALICE, MailboxConstants.INBOX), UID_VALIDITY, MAILBOX_ID);
+ 
+         assertThat(storeRightManager.hasRight(mailbox, Right.Write, aliceSession))
+@@ -115,7 +115,7 @@
+     }
+ 
+     @Test
+-    void hasRightShouldReturnFalseWhenTheUserDoesNotOwnTheMailboxAndHasNoRightOnIt() throws MailboxException {
++    void hasRightShouldReturnFalseWhenTheUserDoesNotOwnTheMailboxAndHasNoRightOnIt() {
+         Mailbox mailbox = new Mailbox(MailboxPath.forUser(BOB, MailboxConstants.INBOX), UID_VALIDITY, MAILBOX_ID);
+ 
+         assertThat(storeRightManager.hasRight(mailbox, Right.Write, aliceSession))

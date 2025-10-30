@@ -1,0 +1,21 @@
+    public void testSubscription() {
+        KafkaConsumer<byte[], byte[]> consumer = newConsumer(groupId);
+
+        consumer.subscribe(singletonList(topic));
+        assertEquals(singleton(topic), consumer.subscription());
+        assertTrue(consumer.assignment().isEmpty());
+
+        consumer.subscribe(Collections.<String>emptyList());
+        assertTrue(consumer.subscription().isEmpty());
+        assertTrue(consumer.assignment().isEmpty());
+
+        consumer.assign(singletonList(tp0));
+        assertTrue(consumer.subscription().isEmpty());
+        assertEquals(singleton(tp0), consumer.assignment());
+
+        consumer.unsubscribe();
+        assertTrue(consumer.subscription().isEmpty());
+        assertTrue(consumer.assignment().isEmpty());
+
+        consumer.close();
+    }

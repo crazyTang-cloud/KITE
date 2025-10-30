@@ -1,0 +1,44 @@
+diff --git a/pact/pact-runtime/src/main/java/eu/stratosphere/pact/runtime/task/ReduceTask.java b/pact/pact-runtime/src/main/java/eu/stratosphere/pact/runtime/task/ReduceTask.java
+index bf9725c79fd84..88113a896397f 100644
+--- a/pact/pact-runtime/src/main/java/eu/stratosphere/pact/runtime/task/ReduceTask.java
++++ b/pact/pact-runtime/src/main/java/eu/stratosphere/pact/runtime/task/ReduceTask.java
+@@ -93,7 +93,7 @@ public class ReduceTask extends AbstractTask {
+ 	private TaskConfig config;
+ 	
+ 	// cancel flag
+-	private volatile boolean taskCanceled;
++	private volatile boolean taskCanceled = false;
+ 
+ 	// ------------------------------------------------------------------------
+ 	
+@@ -148,7 +148,9 @@ public void invoke() throws Exception
+ 			
+ 			// run stub implementation
+ 			this.callStubWithGroups(sortedInputProvider.getIterator(), output);
++
+ 			if (this.taskCanceled) {
++				// task was canceled. Exit immediately.
+ 				return;
+ 			}
+ 	
+@@ -159,9 +161,9 @@ public void invoke() throws Exception
+ 		catch (Exception ex) {
+ 			// drop, if the task was canceled
+ 			if (!this.taskCanceled) {
+-				LOG.error("Unexpected ERROR in PACT code: " + this.getEnvironment().getTaskName() + " ("
++				LOG.error("Unexpected ERROR in PACT user code: " + this.getEnvironment().getTaskName() + " ("
+ 					+ (this.getEnvironment().getIndexInSubtaskGroup() + 1) + "/"
+-					+ this.getEnvironment().getCurrentNumberOfSubtasks() + ")", ex);
++					+ this.getEnvironment().getCurrentNumberOfSubtasks() + ")");
+ 				throw ex;
+ 			}
+ 		}
+@@ -195,7 +197,7 @@ public void invoke() throws Exception
+ 	public void cancel() throws Exception
+ 	{
+ 		this.taskCanceled = true;
+-		LOG.debug("Cancelling PACT code: " + this.getEnvironment().getTaskName() + " ("
++		LOG.info("Cancelling PACT code: " + this.getEnvironment().getTaskName() + " ("
+ 			+ (this.getEnvironment().getIndexInSubtaskGroup() + 1) + "/"
+ 			+ this.getEnvironment().getCurrentNumberOfSubtasks() + ")");
+ 	}

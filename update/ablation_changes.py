@@ -5,7 +5,6 @@ from utils.sample import Sample
 from utils.identification_message import IdentificationMessage
 from utils.error_message import ErrorMessage
 from utils.AST_change_info import ASTChangeAnalysis
-from utils.AST import JavaStructureAPI
 from utils.replace_method import replace_test_function_regex
 from utils.environment import Environment
 from utils.diff_generator import generate_function_diff
@@ -56,7 +55,7 @@ class TestUpdateOrchestrator:
 
         self.updater = TestFunctionUpdaterV2(
             api_key=os.getenv('OPENAI_API_KEY'),
-            model_name="gpt-4o-ca",
+            model_name="gpt-4o-2024-05-13",
             temperature=0,
         )
 
@@ -315,13 +314,13 @@ class TestUpdateOrchestrator:
 
         if situation_description == "Compilation error":
             prompt = f"The modified test function encountered compilation errors: {error_info}\n" \
-                     f"Please re-attempt updating the test function according to the feedback compilation errors, ensuring it can pass the test\n"
+                     f"Message above includes error_info、error line and related lines. Please re-attempt updating the test function according to the feedback compilation errors, ensuring it can pass the test\n"
         elif situation_description == "Test Runtime failure":
             prompt = f"The modified test function encountered runtime errors: {error_info}\n" \
-                     f"Please re-attempt updating the test function according to the feedback failure information, ensuring it can pass the test\n"
+                     f"Message above includes error_info、error line and related lines. Please re-attempt updating the test function according to the feedback failure information, ensuring it can pass the test\n"
         elif situation_description == "Coverage insufficient":
             prompt = f"The modified test function has insufficient coverage: {error_info}\n" \
-                     f"Please refine the test function better to make coverage score higher, while ensuring it can still pass the test\n"
+                     f"Message above includes error_info、error line and related lines. Please refine the test function better to make coverage score higher, while ensuring it can still pass the test\n"
         else:
             exit("Invalid situation feedback ?, exiting program")
 

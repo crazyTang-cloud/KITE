@@ -1,0 +1,148 @@
+
+============================================================
+Round 0 - outdated test method
+============================================================
+@Test
+	public void saveOrder_shouldSaveARevisedOrder() throws Exception {
+		Order originalOrder = orderService.getOrder(111);
+		assertTrue(originalOrder.isCurrent());
+		final Patient patient = originalOrder.getPatient();
+		List<Order> originalActiveOrders = orderService.getActiveOrders(patient, null, null, null);
+		final int originalOrderCount = originalActiveOrders.size();
+		assertTrue(originalActiveOrders.contains(originalOrder));
+		Order revisedOrder = originalOrder.cloneForRevision();
+		revisedOrder.setEncounter(encounterService.getEncounter(5));
+		revisedOrder.setInstructions("Take after a meal");
+		revisedOrder.setStartDate(new Date());
+		revisedOrder.setOrderer(providerService.getProvider(1));
+		revisedOrder.setEncounter(encounterService.getEncounter(3));
+		orderService.saveOrder(revisedOrder, null);
+		
+		//If the time is too close, the original order may be returned because it
+		//dateStopped will be exactly the same as the asOfDate(now) to the millisecond
+		Thread.sleep(1);
+		List<Order> activeOrders = orderService.getActiveOrders(patient, null, null, null);
+		assertEquals(originalOrderCount, activeOrders.size());
+		assertFalse(originalOrder.isCurrent());
+	}
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+@Test
+	public void saveOrder_shouldSaveARevisedOrder() throws Exception {
+		Order originalOrder = orderService.getOrder(111);
+		assertTrue(originalOrder.isCurrent());
+		final Patient patient = originalOrder.getPatient();
+		List<Order> originalActiveOrders = orderService.getActiveOrders(patient, null, null, null);
+		final int originalOrderCount = originalActiveOrders.size();
+		assertTrue(originalActiveOrders.contains(originalOrder));
+		Order revisedOrder = originalOrder.cloneForRevision();
+		revisedOrder.setEncounter(encounterService.getEncounter(5));
+		revisedOrder.setInstructions("Take after a meal");
+		revisedOrder.setStartDate(new Date());
+		revisedOrder.setOrderer(providerService.getProvider(1));
+		revisedOrder.setEncounter(encounterService.getEncounter(3));
+		revisedOrder.setOrderType(originalOrder.getOrderType()); // Ensure order type is set
+		orderService.saveOrder(revisedOrder, null);
+		
+		//If the time is too close, the original order may be returned because it
+		//dateStopped will be exactly the same as the asOfDate(now) to the millisecond
+		Thread.sleep(1);
+		List<Order> activeOrders = orderService.getActiveOrders(patient, null, null, null);
+		assertEquals(originalOrderCount, activeOrders.size());
+		assertFalse(originalOrder.isCurrent());
+	}
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+1. Identified main change points:
+   - A new validation was added to ensure that the order type class matches the order class.
+   
+2. Corresponding test update strategy:
+   - Ensure that the revised order has its order type explicitly set to match the original order's type. This is necessary to pass the new validation check in the production code.
+
+3. Specific content description of updates:
+   - Added a line to set the order type of the revised order to match the original order's order type. This ensures that the new validation logic in the production function is satisfied during the test execution.
+============================================================
+
+
+============================================================
+Round 1 - feedback information
+============================================================
+1
+D:\identification_update\update\repository\openmrs-core\api\src\test\java\org\openmrs\api\OrderServiceTest.java:1072:21
+java: 找不到符号
+  符号:   方法 setStartDate(java.util.Date)
+  位置: 类型为org.openmrs.Order的变量 revisedOrder
+============================================================
+
+
+============================================================
+Round 1 - feedback_catagory
+============================================================
+Compilation error
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 2 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 2 - updated test method
+============================================================
+@Test
+	public void saveOrder_shouldSaveARevisedOrder() throws Exception {
+		Order originalOrder = orderService.getOrder(111);
+		assertTrue(originalOrder.isCurrent());
+		final Patient patient = originalOrder.getPatient();
+		List<Order> originalActiveOrders = orderService.getActiveOrders(patient, null, null, null);
+		final int originalOrderCount = originalActiveOrders.size();
+		assertTrue(originalActiveOrders.contains(originalOrder));
+		Order revisedOrder = originalOrder.cloneForRevision();
+		revisedOrder.setEncounter(encounterService.getEncounter(5));
+		revisedOrder.setInstructions("Take after a meal");
+		revisedOrder.setAction(Order.Action.REVISE); // Ensure action is set to REVISE
+		revisedOrder.setOrderer(providerService.getProvider(1));
+		revisedOrder.setEncounter(encounterService.getEncounter(3));
+		revisedOrder.setOrderType(originalOrder.getOrderType()); // Ensure order type is set
+		orderService.saveOrder(revisedOrder, null);
+		
+		//If the time is too close, the original order may be returned because it
+		//dateStopped will be exactly the same as the asOfDate(now) to the millisecond
+		Thread.sleep(1);
+		List<Order> activeOrders = orderService.getActiveOrders(patient, null, null, null);
+		assertEquals(originalOrderCount, activeOrders.size());
+		assertFalse(originalOrder.isCurrent());
+	}
+============================================================
+
+
+============================================================
+Round 2 - explanation of update
+============================================================
+1. Identified main change points:
+   - The `setStartDate` method is not available for the `Order` class, causing a compilation error.
+   - The production function requires the `Order.Action.REVISE` to be explicitly set for revised orders.
+
+2. Corresponding test update strategy:
+   - Removed the call to `setStartDate` since it is not valid for the `Order` class.
+   - Added a line to explicitly set the action of the revised order to `Order.Action.REVISE` to ensure the revised order is correctly identified and validated by the production function.
+
+3. Specific content description of updates:
+   - Removed the invalid `setStartDate` method call from the test function.
+   - Added `revisedOrder.setAction(Order.Action.REVISE)` to ensure the revised order is properly configured for the production function's validation logic.
+============================================================
+

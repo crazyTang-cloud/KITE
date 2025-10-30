@@ -1,0 +1,84 @@
+diff --git a/src/test/java/org/apache/commons/lang3/StreamsTest.java b/src/test/java/org/apache/commons/lang3/StreamsTest.java
+index 0000000..1111111 100644
+--- a/src/test/java/org/apache/commons/lang3/StreamsTest.java
++++ b/src/test/java/org/apache/commons/lang3/StreamsTest.java
+         try {
+             Functions.stream(input).map((s) -> Integer.valueOf(s)).collect(Collectors.toList());
+             fail("Expected Exception");
+-        } catch (NumberFormatException nfe) {
++        } catch (final NumberFormatException nfe) {
+             assertEquals("For input string: \"4 \"", nfe.getMessage());
+         }
+     }
+@@ -56,7 +56,7 @@
+     @Test
+     
+ 
+-    protected <T extends Throwable> FailableConsumer<String, T> asIntConsumer(T pThrowable) {
++    protected <T extends Throwable> FailableConsumer<String, T> asIntConsumer(final T pThrowable) {
+         return (s) -> {
+             final Integer i = Integer.valueOf(s);
+             if (i.intValue() == 4) {
+@@ -73,7 +73,7 @@
+         try {
+             Functions.stream(input).forEach(asIntConsumer(ise));
+             fail("Expected Exception");
+-        } catch (IllegalArgumentException e) {
++        } catch (final IllegalArgumentException e) {
+             assertSame(ise, e);
+         }
+         output.clear();
+@@ -81,7 +81,7 @@
+         try {
+             Functions.stream(input).forEach(asIntConsumer(oome));
+             fail("Expected Exception");
+-        } catch (Throwable t) {
++        } catch (final Throwable t) {
+             assertSame(oome, t);
+         }
+         output.clear();
+@@ -89,7 +89,7 @@
+         try {
+             Functions.stream(input).forEach(asIntConsumer(se));
+             fail("Expected Exception");
+-        } catch (UndeclaredThrowableException ute) {
++        } catch (final UndeclaredThrowableException ute) {
+             assertSame(se, ute.getCause());
+         }
+     }
+@@ -113,7 +113,7 @@
+         }
+     }
+ 
+-    protected <T extends Throwable> FailablePredicate<Integer, T> asIntPredicate(T pThrowable) {
++    protected <T extends Throwable> FailablePredicate<Integer, T> asIntPredicate(final T pThrowable) {
+         return (i) -> {
+             if (i.intValue() == 5) {
+                 if (pThrowable != null) {
+@@ -141,7 +141,7 @@
+                     .filter(asIntPredicate(iae))
+                     .collect(Collectors.toList());
+             fail("Expected Exception");
+-        } catch (IllegalArgumentException e) {
++        } catch (final IllegalArgumentException e) {
+             assertSame(iae, e);
+         }
+ 
+@@ -153,7 +153,7 @@
+                     .filter(asIntPredicate(oome))
+                     .collect(Collectors.toList());
+             fail("Expected Exception");
+-        } catch (Throwable t) {
++        } catch (final Throwable t) {
+             assertSame(oome, t);
+         }
+ 
+@@ -165,7 +165,7 @@
+                     .filter(asIntPredicate(se))
+                     .collect(Collectors.toList());
+             fail("Expected Exception");
+-        } catch (UndeclaredThrowableException t) {
++        } catch (final UndeclaredThrowableException t) {
+             assertSame(se, t.getCause());
+         }
+     }

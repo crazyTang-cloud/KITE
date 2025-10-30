@@ -1,0 +1,516 @@
+diff --git a/api/src/test/java/org/openmrs/api/impl/ConceptServiceImplTest.java b/api/src/test/java/org/openmrs/api/impl/ConceptServiceImplTest.java
+index 0000000..1111111 100644
+--- a/api/src/test/java/org/openmrs/api/impl/ConceptServiceImplTest.java
++++ b/api/src/test/java/org/openmrs/api/impl/ConceptServiceImplTest.java
+ 	 * @throws Exception
+ 	 */
+ 	@Before
+-	public void runBeforeAllTests() throws Exception {
++	public void runBeforeAllTests() {
+ 		conceptService = Context.getConceptService();
+ 	}
+ 	
+@@ -71,7 +71,7 @@
+ 	 * @see ConceptServiceImpl#saveConcept(Concept)
+ 	 */
+ 	@Test
+-	public void saveConcept_shouldReturnTheConceptWithNewConceptIDIfCreatingNewConcept() throws Exception {
++	public void saveConcept_shouldReturnTheConceptWithNewConceptIDIfCreatingNewConcept() {
+ 		Concept c = new Concept();
+ 		ConceptName fullySpecifiedName = new ConceptName("requires one name min", new Locale("fr", "CA"));
+ 		c.addName(fullySpecifiedName);
+@@ -88,7 +88,7 @@
+ 	 */
+ 	
+ 	@Test
+-	public void saveConcept_shouldReturnTheConceptWithSameConceptIDIfUpdatingExistingConcept() throws Exception {
++	public void saveConcept_shouldReturnTheConceptWithSameConceptIDIfUpdatingExistingConcept() {
+ 		Concept c = new Concept();
+ 		ConceptName fullySpecifiedName = new ConceptName("requires one name min", new Locale("fr", "CA"));
+ 		c.addName(fullySpecifiedName);
+@@ -111,7 +111,7 @@
+ 	 * @see ConceptServiceImpl#saveConcept(Concept)
+ 	 */
+ 	@Test
+-	public void saveConcept_shouldNotSetDefaultPreferredNameToShortOrIndexTerms() throws Exception {
++	public void saveConcept_shouldNotSetDefaultPreferredNameToShortOrIndexTerms() {
+ 		Locale loc = new Locale("fr", "CA");
+ 		ConceptName shortName = new ConceptName("short name", loc);
+ 		shortName.setConceptNameType(ConceptNameType.SHORT); //be explicit for test case
+@@ -119,7 +119,7 @@
+ 		indexTerm.setConceptNameType(ConceptNameType.INDEX_TERM); //synonyms are id'd by a null type
+ 		
+ 		Concept c = new Concept();
+-		HashSet<ConceptName> allNames = new HashSet<ConceptName>(4);
++		HashSet<ConceptName> allNames = new HashSet<>(4);
+ 		allNames.add(indexTerm);
+ 		allNames.add(shortName);
+ 		c.setNames(allNames);
+@@ -144,7 +144,7 @@
+ 	 *           is a synonym in the locale.
+ 	 */
+ 	@Test
+-	public void saveConcept_shouldSetDefaultPreferredNameToFullySpecifiedFirst() throws Exception {
++	public void saveConcept_shouldSetDefaultPreferredNameToFullySpecifiedFirst() {
+ 		Locale loc = new Locale("fr", "CA");
+ 		ConceptName fullySpecifiedName = new ConceptName("fully specified", loc);
+ 		fullySpecifiedName.setConceptNameType(ConceptNameType.FULLY_SPECIFIED); //be explicit for test case
+@@ -180,7 +180,7 @@
+ 	 *           specified name in the locale. The default second choice is a synonym in the locale.
+ 	 */
+ 	@Test
+-	public void saveConcept_shouldSetDefaultPreferredNameToASynonymSecond() throws Exception {
++	public void saveConcept_shouldSetDefaultPreferredNameToASynonymSecond() {
+ 		Locale loc = new Locale("fr", "CA");
+ 		Locale otherLocale = new Locale("en", "US");
+ 		//Create a fully specified name, but for another locale
+@@ -195,7 +195,7 @@
+ 		indexTerm.setConceptNameType(ConceptNameType.INDEX_TERM); //synonyms are id'd by a null type
+ 		
+ 		Concept c = new Concept();
+-		HashSet<ConceptName> allNames = new HashSet<ConceptName>(4);
++		HashSet<ConceptName> allNames = new HashSet<>(4);
+ 		allNames.add(indexTerm);
+ 		allNames.add(fullySpecifiedName);
+ 		allNames.add(synonym);
+@@ -217,7 +217,7 @@
+ 	}
+ 	
+ 	@Test
+-	public void saveConcept_shouldTrimWhitespacesInConceptName() throws Exception {
++	public void saveConcept_shouldTrimWhitespacesInConceptName() {
+ 		//Given
+ 		Concept concept = new Concept();
+ 		String nameWithSpaces = "  jwm  ";
+@@ -236,7 +236,7 @@
+ 	 * @see ConceptServiceImpl#saveConcept(Concept)
+ 	 */
+ 	@Test
+-	public void saveConcept_shouldForceSetFlagIfSetMembersExist() throws Exception {
++	public void saveConcept_shouldForceSetFlagIfSetMembersExist() {
+ 		//Given
+ 		Concept concept = new Concept();
+ 		concept.addName(new ConceptName("Concept", new Locale("en", "US")));
+@@ -261,7 +261,7 @@
+ 	 * @see ConceptServiceImpl#purgeConcept(Concept)
+ 	 */
+ 	@Test
+-	public void purgeConcept_shouldPurgeTheConceptIfNotBeingUsedByAnObs() throws Exception {
++	public void purgeConcept_shouldPurgeTheConceptIfNotBeingUsedByAnObs() {
+ 		int conceptId = 88;
+ 		conceptService.purgeConcept(conceptService.getConcept(conceptId));
+ 		assertNull(conceptService.getConcept(conceptId));
+@@ -271,7 +271,7 @@
+ 	 * @see ConceptServiceImpl#retireConcept(Concept,String)
+ 	 */
+ 	@Test
+-	public void retireConcept_shouldFailIfNoReasonIsGiven() throws Exception {
++	public void retireConcept_shouldFailIfNoReasonIsGiven() {
+ 		Concept concept = conceptService.getConcept(3);
+ 		expectedException.expect(IllegalArgumentException.class);
+ 		conceptService.retireConcept(concept, "");
+@@ -281,7 +281,7 @@
+ 	 * @see ConceptServiceImpl#retireConcept(Concept,String)
+ 	 */
+ 	@Test
+-	public void retireConcept_shouldRetireTheGivenConcept() throws Exception {
++	public void retireConcept_shouldRetireTheGivenConcept() {
+ 		String retireReason = "dummy reason";
+ 		Concept concept = conceptService.getConcept(3);
+ 		assertFalse(concept.getRetired());
+@@ -294,7 +294,7 @@
+ 	 * @see ConceptServiceImpl#purgeDrug(Drug)
+ 	 */
+ 	@Test
+-	public void purgeDrug_shouldPurgeTheGivenDrug() throws Exception {
++	public void purgeDrug_shouldPurgeTheGivenDrug() {
+ 		int drugId = 2;
+ 		conceptService.purgeDrug(conceptService.getDrug(drugId));
+ 		assertNull(conceptService.getDrug(drugId));
+@@ -304,7 +304,7 @@
+ 	 * @see ConceptServiceImpl#getAllDrugs()
+ 	 */
+ 	@Test
+-	public void getAllDrugs_shouldReturnAListOfAllDrugs() throws Exception {
++	public void getAllDrugs_shouldReturnAListOfAllDrugs() {
+ 		int resultWhenTrue = 4;
+ 		List<Drug> allDrugs = conceptService.getAllDrugs();
+ 		assertEquals(resultWhenTrue, allDrugs.size());
+@@ -314,7 +314,7 @@
+ 	 * @see ConceptServiceImpl#getAllDrugs(boolean)
+ 	 */
+ 	@Test
+-	public void getAllDrugs_shouldReturnAllDrugsIncludingRetiredOnesIfGivenTrue() throws Exception {
++	public void getAllDrugs_shouldReturnAllDrugsIncludingRetiredOnesIfGivenTrue() {
+ 		int resultWhenTrue = 4;
+ 		List<Drug> allDrugs = conceptService.getAllDrugs(true);
+ 		assertEquals(resultWhenTrue, allDrugs.size());
+@@ -324,7 +324,7 @@
+ 	 * @see ConceptServiceImpl#getAllDrugs(boolean)
+ 	 */
+ 	@Test
+-	public void getAllDrugs_shouldReturnAllDrugsExcludingRetiredOnesIfGivenFalse() throws Exception {
++	public void getAllDrugs_shouldReturnAllDrugsExcludingRetiredOnesIfGivenFalse() {
+ 		int resultWhenTrue = 2;
+ 		List<Drug> allDrugs = conceptService.getAllDrugs(false);
+ 		assertEquals(resultWhenTrue, allDrugs.size());
+@@ -335,7 +335,7 @@
+ 	 *      Integer)
+ 	 */
+ 	@Test
+-	public void getDrugs_shouldReturnListOfMatchingDrugs() throws Exception {
++	public void getDrugs_shouldReturnListOfMatchingDrugs() {
+ 		String drugName = "ASPIRIN";
+ 		String drugUuid = "05ec820a-d297-44e3-be6e-698531d9dd3f";
+ 		Concept concept = conceptService.getConceptByUuid(drugUuid);
+@@ -347,7 +347,7 @@
+ 	 * @see ConceptServiceImpl#getDrug(String)
+ 	 */
+ 	@Test
+-	public void getDrug_shouldReturnTheMatchingDrugObject() throws Exception {
++	public void getDrug_shouldReturnTheMatchingDrugObject() {
+ 		String drugName = "ASPIRIN";
+ 		String drugUuid = "05ec820a-d297-44e3-be6e-698531d9dd3f";
+ 		Drug drug = conceptService.getDrugByUuid(drugUuid);
+@@ -358,7 +358,7 @@
+ 	 * @see ConceptServiceImpl#getDrug(String)
+ 	 */
+ 	@Test
+-	public void getDrug_shouldReturnNullIfNoMatchingDrugIsFound() throws Exception {
++	public void getDrug_shouldReturnNullIfNoMatchingDrugIsFound() {
+ 		int drugIdNotPresent = 1234;
+ 		assertNull(conceptService.getDrug(drugIdNotPresent));
+ 	}
+@@ -367,7 +367,7 @@
+ 	 * @see ConcepTServiceImpl#retireDrug(Drug, String)
+ 	 */
+ 	@Test
+-	public void retireDrug_shouldRetireTheGivenDrug() throws Exception {
++	public void retireDrug_shouldRetireTheGivenDrug() {
+ 		String uuidOfDrugToCheck = "05ec820a-d297-44e3-be6e-698531d9dd3f";
+ 		Drug drug = conceptService.getDrugByUuid(uuidOfDrugToCheck);
+ 		conceptService.retireDrug(drug, "some dummy reason");
+@@ -378,7 +378,7 @@
+ 	 * @see ConcepTServiceImpl#unretireDrug(Drug)
+ 	 */
+ 	@Test
+-	public void unretireDrug_shouldMarkDrugAsNotRetired() throws Exception {
++	public void unretireDrug_shouldMarkDrugAsNotRetired() {
+ 		String uuidOfDrugToCheck = "7e2323fa-0fa0-461f-9b59-6765997d849e";
+ 		Drug drug = conceptService.getDrugByUuid(uuidOfDrugToCheck);
+ 		conceptService.unretireDrug(drug);
+@@ -389,7 +389,7 @@
+ 	 * @see ConcepTServiceImpl#unretireDrug(Drug)
+ 	 */
+ 	@Test
+-	public void unretireDrug_shouldNotChangeAttributesOfDrugThatIsAlreadyNotRetired() throws Exception {
++	public void unretireDrug_shouldNotChangeAttributesOfDrugThatIsAlreadyNotRetired() {
+ 		String uuidOfDrugToCheck = "3cfcf118-931c-46f7-8ff6-7b876f0d4202";
+ 		Drug drug = conceptService.getDrugByUuid(uuidOfDrugToCheck);
+ 		assertFalse(drug.getRetired());
+@@ -401,7 +401,7 @@
+ 	 * @see ConceptServiceImpl#getAllConceptClasses()
+ 	 */
+ 	@Test
+-	public void getAllConceptClasses_shouldReturnAListOfAllConceptClasses() throws Exception {
++	public void getAllConceptClasses_shouldReturnAListOfAllConceptClasses() {
+ 		int resultSize = 20;
+ 		List<ConceptClass> conceptClasses = conceptService.getAllConceptClasses();
+ 		assertEquals(resultSize, conceptClasses.size());
+@@ -411,7 +411,7 @@
+ 	 * @see ConceptServiceImpl#getAllConceptClasses(boolean)
+ 	 */
+ 	@Test
+-	public void getAllConceptClasses_shouldReturnAllConceptClassesIncludingRetiredOnesWhenGivenTrue() throws Exception {
++	public void getAllConceptClasses_shouldReturnAllConceptClassesIncludingRetiredOnesWhenGivenTrue() {
+ 		int resultSizeWhenTrue = 20;
+ 		List<ConceptClass> conceptClasses = conceptService.getAllConceptClasses(true);
+ 		assertEquals(resultSizeWhenTrue, conceptClasses.size());
+@@ -421,7 +421,7 @@
+ 	 * @see ConceptServiceImpl#getAllConceptClasses(boolean)
+ 	 */
+ 	@Test
+-	public void getAllConceptClasses_shouldReturnAllConceptClassesExcludingRetiredOnesWhenGivenFalse() throws Exception {
++	public void getAllConceptClasses_shouldReturnAllConceptClassesExcludingRetiredOnesWhenGivenFalse() {
+ 		int resultSizeWhenFalse = 20;
+ 		List<ConceptClass> conceptClasses = conceptService.getAllConceptClasses(false);
+ 		assertEquals(resultSizeWhenFalse, conceptClasses.size());
+@@ -431,7 +431,7 @@
+ 	 * @see ConceptServiceImpl#saveConceptClass(ConceptClass)
+ 	 */
+ 	@Test
+-	public void saveConceptClass_shouldSaveTheGivenConceptClass() throws Exception {
++	public void saveConceptClass_shouldSaveTheGivenConceptClass() {
+ 		int unusedConceptClassId = 123;
+ 		ConceptClass conceptClass = new ConceptClass(unusedConceptClassId);
+ 		conceptClass.setName("name");
+@@ -444,7 +444,7 @@
+ 	 * @see ConceptServiceImpl#purgeConceptClass(ConceptClass)
+ 	 */
+ 	@Test
+-	public void purgeConceptClass_shouldDeleteTheGivenConceptClass() throws Exception {
++	public void purgeConceptClass_shouldDeleteTheGivenConceptClass() {
+ 		int conceptClassId = 1;
+ 		ConceptClass cc = conceptService.getConceptClass(conceptClassId);
+ 		assertNotNull(cc);
+@@ -456,7 +456,7 @@
+ 	 * @see ConceptServiceImpl#getAllConceptDatatypes()
+ 	 */
+ 	@Test
+-	public void getAllConceptDatatypes_shouldGiveAListOfAllConceptDataypes() throws Exception {
++	public void getAllConceptDatatypes_shouldGiveAListOfAllConceptDataypes() {
+ 		int resultSize = 12;
+ 		String uuid = "8d4a4488-c2cc-11de-8d13-0010c6dffd0f";
+ 		List<ConceptDatatype> conceptDatatypes = conceptService.getAllConceptDatatypes();
+@@ -468,7 +468,7 @@
+ 	 * @see ConceptServiceImpl#getAllConceptDatatypes(boolean)
+ 	 */
+ 	@Test
+-	public void getAllConceptDatatypes_shouldReturnAllConceptDataypesIncludingRetiredOnesWhenGivenTrue() throws Exception {
++	public void getAllConceptDatatypes_shouldReturnAllConceptDataypesIncludingRetiredOnesWhenGivenTrue() {
+ 		int resultSize = 12;
+ 		String uuid = "8d4a4488-c2cc-11de-8d13-0010c6dffd0f";
+ 		List<ConceptDatatype> conceptDatatypes = conceptService.getAllConceptDatatypes(true);
+@@ -480,7 +480,7 @@
+ 	 * @see ConceptServiceImpl#getAllConceptDatatypes(boolean)
+ 	 */
+ 	@Test
+-	public void getAllConceptDatatypes_shouldReturnAllConceptDataypesExcludingRetiredOnesWhenGivenFalse() throws Exception {
++	public void getAllConceptDatatypes_shouldReturnAllConceptDataypesExcludingRetiredOnesWhenGivenFalse() {
+ 		int resultSize = 12;
+ 		String uuid = "8d4a4488-c2cc-11de-8d13-0010c6dffd0f";
+ 		List<ConceptDatatype> conceptDatatypes = conceptService.getAllConceptDatatypes(false);
+@@ -492,7 +492,7 @@
+ 	 * @see ConceptServiceImpl#getSetsContainingConcept(Concept)
+ 	 */
+ 	@Test
+-	public void getSetsContainingConcept_shouldGiveAListOfConceptSetContainingTheGivenConcept() throws Exception {
++	public void getSetsContainingConcept_shouldGiveAListOfConceptSetContainingTheGivenConcept() {
+ 		Concept concept = conceptService.getConcept(18);
+ 		List<ConceptSet> conceptSets = conceptService.getSetsContainingConcept(concept);
+ 		assertNotNull(conceptSets);
+@@ -503,7 +503,7 @@
+ 	 * @see ConceptServiceImpl#getSetsContainingConcept(Concept)
+ 	 */
+ 	@Test
+-	public void getSetsContainingConcept_shouldGiveAnEmptyListIfNoMatchingConceptSetIsFound() throws Exception {
++	public void getSetsContainingConcept_shouldGiveAnEmptyListIfNoMatchingConceptSetIsFound() {
+ 		String uuid = "0cbe2ed3-cd5f-4f46-9459-26127c9265ab";
+ 		Concept concept = conceptService.getConceptByUuid(uuid);
+ 		List<ConceptSet> conceptSets = conceptService.getSetsContainingConcept(concept);
+@@ -514,7 +514,7 @@
+ 	 * @see ConceptServiceImpl#getSetsContainingConcept(Concept)
+ 	 */
+ 	@Test
+-	public void getSetsContainingConcept_shouldGiveAnEmptyListIfConceptIdIsNull() throws Exception {
++	public void getSetsContainingConcept_shouldGiveAnEmptyListIfConceptIdIsNull() {
+ 		List<ConceptSet> conceptSets = conceptService.getSetsContainingConcept(new Concept());
+ 		assertEquals(conceptSets, Collections.emptyList());
+ 	}
+@@ -523,7 +523,7 @@
+ 	 * @see ConceptServiceImpl#getConcepts(String, Locale, boolean)
+ 	 */
+ 	@Test
+-	public void getConcepts_shouldGiveAListOfConceptSearchResultForTheMatchingConcepts() throws Exception {
++	public void getConcepts_shouldGiveAListOfConceptSearchResultForTheMatchingConcepts() {
+ 		Locale locale = new Locale("en", "GB");
+ 		String phrase = "CD4 COUNT";
+ 		List<ConceptSearchResult> res = conceptService.getConcepts(phrase, locale, true);
+@@ -534,7 +534,7 @@
+ 	 * @see ConceptServiceImpl#getDrugByIngredients(Concept)
+ 	 */
+ 	@Test
+-	public void getDrugsByIngredient_shouldRaiseExceptionIfNoConceptIsGiven() throws Exception {
++	public void getDrugsByIngredient_shouldRaiseExceptionIfNoConceptIsGiven() {
+ 		expectedException.expect(IllegalArgumentException.class);
+ 		expectedException.expectMessage("ingredient is required");
+ 		conceptService.getDrugsByIngredient(null);
+@@ -544,7 +544,7 @@
+ 	 * @see ConceptServiceImpl#getAllConceptProposals(boolean)
+ 	 */
+ 	@Test
+-	public void getAllConceptProposals_shouldReturnAllConceptProposalsIncludingRetiredOnesWhenGivenTrue() throws Exception {
++	public void getAllConceptProposals_shouldReturnAllConceptProposalsIncludingRetiredOnesWhenGivenTrue() {
+ 		int matchedConceptProposals = 2;
+ 		List<ConceptProposal> conceptProposals = conceptService.getAllConceptProposals(true);
+ 		assertEquals(matchedConceptProposals, conceptProposals.size());
+@@ -554,7 +554,7 @@
+ 	 * @see ConceptServiceImpl#getAllConceptProposals(boolean)
+ 	 */
+ 	@Test
+-	public void getAllConceptProposals_shouldReturnAllConceptProposalsExcludingRetiredOnesWhenGivenFalse() throws Exception {
++	public void getAllConceptProposals_shouldReturnAllConceptProposalsExcludingRetiredOnesWhenGivenFalse() {
+ 		int matchedConceptProposals = 1;
+ 		List<ConceptProposal> conceptProposals = conceptService.getAllConceptProposals(false);
+ 		assertEquals(matchedConceptProposals, conceptProposals.size());
+@@ -564,7 +564,7 @@
+ 	 * @see ConceptServiceImpl#purgeConceptProposal(ConceptProposal)
+ 	 */
+ 	@Test
+-	public void purgeConceptProposal_shouldPurgeTheGivenConceptProposal() throws Exception {
++	public void purgeConceptProposal_shouldPurgeTheGivenConceptProposal() {
+ 		int conceptProposalId = 2;
+ 		conceptService.purgeConceptProposal(conceptService.getConceptProposal(conceptProposalId));
+ 		assertNull(conceptService.getConceptProposal(conceptProposalId));
+@@ -574,7 +574,7 @@
+ 	 * @see ConceptServiceImpl#getPrevConcept(Concept)
+ 	 */
+ 	@Test
+-	public void getPrevConcept_shouldReturnTheConceptPreviousToTheGivenConcept() throws Exception {
++	public void getPrevConcept_shouldReturnTheConceptPreviousToTheGivenConcept() {
+ 		Integer conceptId = 4;
+ 		Integer prevConceptId = 3;
+ 		Concept returnedConcept = conceptService.getPrevConcept(conceptService.getConcept(conceptId));
+@@ -585,7 +585,7 @@
+ 	 * @see ConceptServiceImpl#getNextConcept(Concept)
+ 	 */
+ 	@Test
+-	public void getNextConcept_shouldReturnTheConceptNextToTheGivenConcept() throws Exception {
++	public void getNextConcept_shouldReturnTheConceptNextToTheGivenConcept() {
+ 		Integer conceptId = 3;
+ 		Integer nextConceptId = 4;
+ 		Concept returnedConcept = conceptService.getNextConcept(conceptService.getConcept(conceptId));
+@@ -596,7 +596,7 @@
+ 	 * @see ConceptServiceImpl#getConceptsWithDrugsInFormulary()
+ 	 */
+ 	@Test
+-	public void getConceptsWithDrugsInFormulary_shouldGiveAListOfAllMatchingConcepts() throws Exception {
++	public void getConceptsWithDrugsInFormulary_shouldGiveAListOfAllMatchingConcepts() {
+ 		int matchingConcepts = 2;
+ 		List<Concept> concepts = conceptService.getConceptsWithDrugsInFormulary();
+ 		assertEquals(matchingConcepts, concepts.size());
+@@ -606,7 +606,7 @@
+ 	 * @see ConceptService#getConceptsByAnswer(Concept)
+ 	 */
+ 	@Test
+-	public void getConceptsByAnswer_shouldReturnAnEmptyListIfConceptIdIsNull() throws Exception {
++	public void getConceptsByAnswer_shouldReturnAnEmptyListIfConceptIdIsNull() {
+ 		List<Concept> concepts = conceptService.getConceptsByAnswer(new Concept());
+ 		assertEquals(concepts, Collections.emptyList());
+ 	}
+@@ -615,7 +615,7 @@
+ 	 * @see ConceptServiceImpl#getMaxConceptId()
+ 	 */
+ 	@Test
+-	public void getMaxConceptId_shouldGiveTheMaximumConceptId() throws Exception {
++	public void getMaxConceptId_shouldGiveTheMaximumConceptId() {
+ 		int maxConceptId = 5497;
+ 		assertEquals(new Integer(maxConceptId), conceptService.getMaxConceptId());
+ 	}
+@@ -624,7 +624,7 @@
+ 	 * @see ConceptServiceImpl#getLocalesOfConceptNames()
+ 	 */
+ 	@Test
+-	public void getLocalesOfConceptNames_shouldReturnAListOfMatchingLocales() throws Exception {
++	public void getLocalesOfConceptNames_shouldReturnAListOfMatchingLocales() {
+ 		Locale localeToSearch = new Locale("en", "GB");
+ 		Set<Locale> locales = conceptService.getLocalesOfConceptNames();
+ 		assertTrue(locales.contains(localeToSearch));
+@@ -634,7 +634,7 @@
+ 	 * @see ConceptServiceImpl#getAllConceptSources(boolean)
+ 	 */
+ 	@Test
+-	public void getAllConceptSources_shouldReturnAllConceptSourcesIncludingRetiredOnesWhenGivenTrue() throws Exception {
++	public void getAllConceptSources_shouldReturnAllConceptSourcesIncludingRetiredOnesWhenGivenTrue() {
+ 		int conceptSourcesInDataset = 5;
+ 		List<ConceptSource> conceptSources = conceptService.getAllConceptSources(true);
+ 		assertEquals(conceptSourcesInDataset, conceptSources.size());
+@@ -644,7 +644,7 @@
+ 	 * @see ConceptServiceImpl#getAllConceptSources(boolean)
+ 	 */
+ 	@Test
+-	public void getAllConceptSources_shouldReturnAllConceptSourcesExcludingRetiredOnesWhenGivenFalse() throws Exception {
++	public void getAllConceptSources_shouldReturnAllConceptSourcesExcludingRetiredOnesWhenGivenFalse() {
+ 		int conceptSourcesInDataset = 3;
+ 		List<ConceptSource> conceptSources = conceptService.getAllConceptSources(false);
+ 		assertEquals(conceptSourcesInDataset, conceptSources.size());
+@@ -654,7 +654,7 @@
+ 	 * @see ConceptServiceImpl#getAllConceptNameTags()
+ 	 */
+ 	@Test
+-	public void getAllConceptNameTags_shouldReturnAListOfAllConceptNameTags() throws Exception {
++	public void getAllConceptNameTags_shouldReturnAListOfAllConceptNameTags() {
+ 		int conceptNameTagsInDataset = 15;
+ 		List<ConceptNameTag> conceptNameTags = conceptService.getAllConceptNameTags();
+ 		assertEquals(conceptNameTagsInDataset, conceptNameTags.size());
+@@ -664,7 +664,7 @@
+ 	 * @see ConceptServiceImpl#purgeConceptSource(ConceptSource)
+ 	 */
+ 	@Test
+-	public void purgeConceptSource_shouldPurgetTheGivenConceptSource() throws Exception {
++	public void purgeConceptSource_shouldPurgetTheGivenConceptSource() {
+ 		Integer conceptSourceId = 1;
+ 		ConceptSource conceptSource = conceptService.getConceptSource(conceptSourceId);
+ 		conceptService.purgeConceptSource(conceptSource);
+@@ -675,7 +675,7 @@
+ 	 * @see ConceptServiceImpl#purgeConceptMapType(ConceptMapType)
+ 	 */
+ 	@Test
+-	public void purgeConceptMapType_shouldDeleteTheSpecifiedConceptMapTypeFromTheDatabase() throws Exception {
++	public void purgeConceptMapType_shouldDeleteTheSpecifiedConceptMapTypeFromTheDatabase() {
+ 		Integer conceptMapTypeId = 8;
+ 		ConceptMapType mapType = conceptService.getConceptMapType(conceptMapTypeId);
+ 		assertNotNull(mapType);
+@@ -687,7 +687,7 @@
+ 	 * @see ConceptServiceImpl#purgeConceptReferenceTerm(ConceptReferenceTerm)
+ 	 */
+ 	@Test
+-	public void purgeConceptReferenceTerm_shouldPurgeTheGivenConceptReferenceTerm() throws Exception {
++	public void purgeConceptReferenceTerm_shouldPurgeTheGivenConceptReferenceTerm() {
+ 		Integer conceptReferenceTermId = 11;
+ 		ConceptReferenceTerm refTerm = conceptService.getConceptReferenceTerm(conceptReferenceTermId);
+ 		conceptService.purgeConceptReferenceTerm(refTerm);
+@@ -698,7 +698,7 @@
+ 	 * @see ConceptServiceImpl#getConceptReferenceTermByName(String, ConceptSource)
+ 	 */
+ 	@Test
+-	public void getConceptReferenceTermByName_shouldReturnNullIfNoConceptReferenceTermIsFound() throws Exception {
++	public void getConceptReferenceTermByName_shouldReturnNullIfNoConceptReferenceTermIsFound() {
+ 		assertNull(conceptService.getConceptReferenceTermByName(null, new ConceptSource()));
+ 	}
+ 	
+@@ -706,7 +706,7 @@
+ 	 * @see ConceptServiceImpl#purgeConceptReferenceTerm(ConceptReferenceTerm)
+ 	 */
+ 	@Test
+-	public void purgeConceptReferenceTerm_shouldFailIfGivenConceptReferenceTermIsInUse() throws Exception {
++	public void purgeConceptReferenceTerm_shouldFailIfGivenConceptReferenceTermIsInUse() {
+ 		ConceptReferenceTerm refTerm = conceptService.getConceptReferenceTerm(1);
+ 		assertNotNull(refTerm);
+ 		expectedException.expect(APIException.class);
+@@ -718,7 +718,7 @@
+ 	 * @see ConceptServiceImpl#findConceptAnswers(String, Locale, Concept)
+ 	 */
+ 	@Test
+-	public void findConceptAnswers_shouldReturnAListOfAllMatchingConceptSearchResults() throws Exception {
++	public void findConceptAnswers_shouldReturnAListOfAllMatchingConceptSearchResults() {
+ 		Locale locale = new Locale("en", "GB");
+ 		String phrase = "CD4 COUNT";
+ 		int conceptId = 5497;
+@@ -731,7 +731,7 @@
+ 	 * @see ConceptServiceImpl#getOrderableConcepts(String, List, boolean, Integer, Integer)
+ 	 */
+ 	@Test
+-	public void getOrderableConcepts_shouldReturnAnEmptyListIfNoConceptSearchResultIsFound() throws Exception {
++	public void getOrderableConcepts_shouldReturnAnEmptyListIfNoConceptSearchResultIsFound() {
+ 		Integer someStartLength = 0;
+ 		Integer someEndLength = 10;
+ 		List<ConceptSearchResult> result = conceptService.getOrderableConcepts("some phrase", null, true, someStartLength,
+@@ -743,7 +743,7 @@
+ 	 * @see ConceptServiceImpl#mapConceptProposalToConcept(ConceptProposal, Concept, Locale)
+ 	 */
+ 	@Test
+-	public void mapConceptProposalToConcept_shouldThrowAPIExceptionWhenMappingToNullConcept() throws Exception {
++	public void mapConceptProposalToConcept_shouldThrowAPIExceptionWhenMappingToNullConcept() {
+ 		ConceptProposal cp = conceptService.getConceptProposal(2);
+ 		Locale locale = new Locale("en", "GB");
+ 		expectedException.expect(APIException.class);
+@@ -754,7 +754,7 @@
+ 	 * @see ConceptServiceImpl#getCountOfDrugs(String, Concept, boolean, boolean, boolean)
+ 	 */
+ 	@Test
+-	public void getCountOfDrugs_shouldReturnTheTotalNumberOfMatchingNumbers() throws Exception {
++	public void getCountOfDrugs_shouldReturnTheTotalNumberOfMatchingNumbers() {
+ 		String phrase = "Triomune-30";
+ 		int conceptId = 792;
+ 		assertEquals(new Integer(1),

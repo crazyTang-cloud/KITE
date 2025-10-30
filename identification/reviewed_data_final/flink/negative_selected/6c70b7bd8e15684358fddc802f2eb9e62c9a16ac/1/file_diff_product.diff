@@ -1,0 +1,30 @@
+diff --git a/flink-runtime/src/main/java/org/apache/flink/runtime/jobmaster/slotpool/SlotPool.java b/flink-runtime/src/main/java/org/apache/flink/runtime/jobmaster/slotpool/SlotPool.java
+index 3e8b788239547..6040b41833695 100644
+--- a/flink-runtime/src/main/java/org/apache/flink/runtime/jobmaster/slotpool/SlotPool.java
++++ b/flink-runtime/src/main/java/org/apache/flink/runtime/jobmaster/slotpool/SlotPool.java
+@@ -1041,6 +1041,7 @@ else if (availableSlots.tryRemove(allocationID)) {
+ 	 */
+ 	@Override
+ 	public CompletableFuture<Acknowledge> registerTaskManager(final ResourceID resourceID) {
++		log.debug("Register new TaskExecutor {}.", resourceID);
+ 		registeredTaskManagers.add(resourceID);
+ 
+ 		return CompletableFuture.completedFuture(Acknowledge.get());
+@@ -1119,8 +1120,15 @@ private void checkIdleSlot() {
+ 				freeSlotFuture.whenCompleteAsync(
+ 					(Acknowledge ignored, Throwable throwable) -> {
+ 						if (throwable != null) {
+-							log.info("Releasing idle slot {} failed.", allocationID, throwable);
+-							tryFulfillSlotRequestOrMakeAvailable(expiredSlot);
++							if (registeredTaskManagers.contains(expiredSlot.getTaskManagerId())) {
++								log.debug("Releasing slot {} of registered TaskExecutor {} failed. " +
++									"Trying to fulfill a different slot request.", allocationID, expiredSlot.getTaskManagerId(),
++									throwable);
++								tryFulfillSlotRequestOrMakeAvailable(expiredSlot);
++							} else {
++								log.debug("Releasing slot {} failed and owning TaskExecutor {} is no " +
++									"longer registered. Discarding slot.", allocationID, expiredSlot.getTaskManagerId());
++							}
+ 						}
+ 					},
+ 					getMainThreadExecutor());

@@ -1,0 +1,142 @@
+diff --git a/flink-runtime-web/src/test/java/org/apache/flink/runtime/webmonitor/StackTraceSampleCoordinatorTest.java b/flink-runtime-web/src/test/java/org/apache/flink/runtime/webmonitor/StackTraceSampleCoordinatorTest.java
+index 0000000..1111111 100644
+--- a/flink-runtime-web/src/test/java/org/apache/flink/runtime/webmonitor/StackTraceSampleCoordinatorTest.java
++++ b/flink-runtime-web/src/test/java/org/apache/flink/runtime/webmonitor/StackTraceSampleCoordinatorTest.java
+ import org.apache.flink.api.common.time.Time;
+ import org.apache.flink.configuration.Configuration;
+ import org.apache.flink.runtime.akka.AkkaUtils;
+-import org.apache.flink.runtime.concurrent.CompletableFuture;
+-import org.apache.flink.runtime.concurrent.Future;
+ import org.apache.flink.runtime.concurrent.impl.FlinkCompletableFuture;
+ import org.apache.flink.runtime.execution.ExecutionState;
+ import org.apache.flink.runtime.executiongraph.Execution;
+@@ -31,6 +29,7 @@
+ import org.apache.flink.runtime.jobgraph.JobVertexID;
+ import org.apache.flink.runtime.messages.StackTraceSampleMessages.TriggerStackTraceSample;
+ import org.apache.flink.runtime.messages.StackTraceSampleResponse;
++import org.apache.flink.util.TestLogger;
+ 
+ import akka.actor.ActorSystem;
+ import org.junit.AfterClass;
+@@ -41,6 +40,7 @@
+ import java.util.ArrayList;
+ import java.util.List;
+ import java.util.Map;
++import java.util.concurrent.CompletableFuture;
+ import java.util.concurrent.ExecutionException;
+ import java.util.concurrent.ScheduledExecutorService;
+ import java.util.concurrent.ScheduledThreadPoolExecutor;
+@@ -62,7 +62,7 @@
+ /**
+  * Test for the {@link StackTraceSampleCoordinator}.
+  */
+-public class StackTraceSampleCoordinatorTest {
++public class StackTraceSampleCoordinatorTest extends TestLogger {
+ 
+ 	private static ActorSystem system;
+ 
+@@ -99,7 +99,7 @@
+ 		Time delayBetweenSamples = Time.milliseconds(100L);
+ 		int maxStackTraceDepth = 0;
+ 
+-		Future<StackTraceSample> sampleFuture = coord.triggerStackTraceSample(
++		CompletableFuture<StackTraceSample> sampleFuture = coord.triggerStackTraceSample(
+ 				vertices, numSamples, delayBetweenSamples, maxStackTraceDepth);
+ 
+ 		// Verify messages have been sent
+@@ -169,7 +169,7 @@
+ 				mockExecutionVertex(new ExecutionAttemptID(), ExecutionState.DEPLOYING, true)
+ 		};
+ 
+-		Future<StackTraceSample> sampleFuture = coord.triggerStackTraceSample(
++		CompletableFuture<StackTraceSample> sampleFuture = coord.triggerStackTraceSample(
+ 			vertices,
+ 			1,
+ 			Time.milliseconds(100L),
+@@ -194,7 +194,7 @@
+ 				mockExecutionVertex(new ExecutionAttemptID(), ExecutionState.RUNNING, false)
+ 		};
+ 
+-		Future<StackTraceSample> sampleFuture = coord.triggerStackTraceSample(
++		CompletableFuture<StackTraceSample> sampleFuture = coord.triggerStackTraceSample(
+ 			vertices,
+ 			1,
+ 			Time.milliseconds(100L),
+@@ -225,7 +225,7 @@
+ 				mockExecutionVertex(new ExecutionAttemptID(), ExecutionState.RUNNING, true),
+ 		};
+ 
+-		Future<StackTraceSample> sampleFuture = coord.triggerStackTraceSample(
++		CompletableFuture<StackTraceSample> sampleFuture = coord.triggerStackTraceSample(
+ 				vertices, 1, Time.milliseconds(100L), 0);
+ 
+ 		assertFalse(sampleFuture.isDone());
+@@ -247,7 +247,7 @@
+ 				mockExecutionVertex(new ExecutionAttemptID(), ExecutionState.RUNNING, true),
+ 		};
+ 
+-		Future<StackTraceSample> sampleFuture = coord.triggerStackTraceSample(
++		CompletableFuture<StackTraceSample> sampleFuture = coord.triggerStackTraceSample(
+ 				vertices, 1, Time.milliseconds(100L), 0);
+ 
+ 		assertFalse(sampleFuture.isDone());
+@@ -268,7 +268,7 @@
+ 				mockExecutionVertex(new ExecutionAttemptID(), ExecutionState.RUNNING, true),
+ 		};
+ 
+-		Future<StackTraceSample> sampleFuture = coord.triggerStackTraceSample(
++		CompletableFuture<StackTraceSample> sampleFuture = coord.triggerStackTraceSample(
+ 				vertices, 1, Time.milliseconds(100L), 0);
+ 
+ 		assertFalse(sampleFuture.isDone());
+@@ -302,7 +302,7 @@
+ 				mockExecutionVertex(new ExecutionAttemptID(), ExecutionState.RUNNING, true),
+ 		};
+ 
+-		List<Future<StackTraceSample>> sampleFutures = new ArrayList<>();
++		List<CompletableFuture<StackTraceSample>> sampleFutures = new ArrayList<>();
+ 
+ 		// Trigger
+ 		sampleFutures.add(coord.triggerStackTraceSample(
+@@ -311,7 +311,7 @@
+ 		sampleFutures.add(coord.triggerStackTraceSample(
+ 				vertices, 1, Time.milliseconds(100L), 0));
+ 
+-		for (Future<StackTraceSample> future : sampleFutures) {
++		for (CompletableFuture<StackTraceSample> future : sampleFutures) {
+ 			assertFalse(future.isDone());
+ 		}
+ 
+@@ -319,12 +319,12 @@
+ 		coord.shutDown();
+ 
+ 		// Verify all completed
+-		for (Future<StackTraceSample> future : sampleFutures) {
++		for (CompletableFuture<StackTraceSample> future : sampleFutures) {
+ 			assertTrue(future.isDone());
+ 		}
+ 
+ 		// Verify new trigger returns failed future
+-		Future<StackTraceSample> future = coord.triggerStackTraceSample(
++		CompletableFuture<StackTraceSample> future = coord.triggerStackTraceSample(
+ 				vertices, 1, Time.milliseconds(100L), 0);
+ 
+ 		assertTrue(future.isDone());
+@@ -352,7 +352,7 @@
+ 			.thenReturn(
+ 				sendSuccess ?
+ 					FlinkCompletableFuture.completed(mock(StackTraceSampleResponse.class)) :
+-					FlinkCompletableFuture.<StackTraceSampleResponse>completedExceptionally(new Exception("Send failed")));
++					FlinkCompletableFuture.completedExceptionally(new Exception("Send failed")));
+ 
+ 		ExecutionVertex vertex = mock(ExecutionVertex.class);
+ 		when(vertex.getJobvertexId()).thenReturn(new JobVertexID());
+@@ -367,7 +367,7 @@
+ 		ScheduledExecutorService scheduledExecutorService,
+ 		int timeout) {
+ 
+-		final CompletableFuture<StackTraceSampleResponse> future = new FlinkCompletableFuture<>();
++		final FlinkCompletableFuture<StackTraceSampleResponse> future = new FlinkCompletableFuture<>();
+ 
+ 		Execution exec = mock(Execution.class);
+ 		when(exec.getAttemptId()).thenReturn(executionId);

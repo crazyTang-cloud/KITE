@@ -1,0 +1,6 @@
+    public void testAllTechniquesPercentileUsingMedianOf3Pivoting() {
+        kthSelector = new KthSelector(new MedianOf3PivotingStrategy());
+        Assert.assertEquals(MedianOf3PivotingStrategy.class,
+                            getUnivariateStatistic().getPivotingStrategy().getClass());
+        checkAllTechniquesPercentile();
+    }

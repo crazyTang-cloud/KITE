@@ -1,0 +1,5 @@
+    public void testNonInvertible() {
+        QRDecomposition qr =
+            new QRDecomposition(MatrixUtils.createRealMatrix(testData3x3Singular));
+        qr.getSolver().getInverse();
+    }

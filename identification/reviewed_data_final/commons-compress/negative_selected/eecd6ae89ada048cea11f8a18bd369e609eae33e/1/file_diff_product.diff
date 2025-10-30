@@ -1,0 +1,103 @@
+diff --git a/src/main/java/org/apache/commons/compress/compressors/snappy/FramedSnappyCompressorInputStream.java b/src/main/java/org/apache/commons/compress/compressors/snappy/FramedSnappyCompressorInputStream.java
+index b2864bccdfd..c1d07b5a5ec 100644
+--- a/src/main/java/org/apache/commons/compress/compressors/snappy/FramedSnappyCompressorInputStream.java
++++ b/src/main/java/org/apache/commons/compress/compressors/snappy/FramedSnappyCompressorInputStream.java
+@@ -65,7 +65,7 @@ public class FramedSnappyCompressorInputStream extends CompressorInputStream
+     private final CountingInputStream countingStream;
+ 
+     /** The underlying stream to read compressed data from */
+-    private final PushbackInputStream in;
++    private final PushbackInputStream inputStream;
+ 
+     /** The dialect to expect */
+     private final FramedSnappyDialect dialect;
+@@ -131,7 +131,7 @@ public FramedSnappyCompressorInputStream(final InputStream in,
+             throw new IllegalArgumentException("blockSize must be bigger than 0");
+         }
+         countingStream = new CountingInputStream(in);
+-        this.in = new PushbackInputStream(countingStream, 1);
++        this.inputStream = new PushbackInputStream(countingStream, 1);
+         this.blockSize = blockSize;
+         this.dialect = dialect;
+         if (dialect.hasStreamIdentifier()) {
+@@ -154,7 +154,7 @@ public void close() throws IOException {
+                 currentCompressedChunk = null;
+             }
+         } finally {
+-            in.close();
++            inputStream.close();
+         }
+     }
+ 
+@@ -180,7 +180,7 @@ public int read(final byte[] b, final int off, final int len) throws IOException
+     public int available() throws IOException {
+         if (inUncompressedChunk) {
+             return Math.min(uncompressedBytesRemaining,
+-                            in.available());
++                            inputStream.available());
+         } else if (currentCompressedChunk != null) {
+             return currentCompressedChunk.available();
+         }
+@@ -209,7 +209,7 @@ private int readOnce(final byte[] b, final int off, final int len) throws IOExce
+             if (amount == 0) {
+                 return -1;
+             }
+-            read = in.read(b, off, amount);
++            read = inputStream.read(b, off, amount);
+             if (read != -1) {
+                 uncompressedBytesRemaining -= read;
+                 count(read);
+@@ -237,7 +237,7 @@ private void readNextBlock() throws IOException {
+         if (type == -1) {
+             endReached = true;
+         } else if (type == STREAM_IDENTIFIER_TYPE) {
+-            in.unread(type);
++            inputStream.unread(type);
+             unreadBytes++;
+             pushedBackBytes(1);
+             readStreamIdentifier();
+@@ -269,7 +269,7 @@ private void readNextBlock() throws IOException {
+                 expectedChecksum = -1;
+             }
+             currentCompressedChunk =
+-                new SnappyCompressorInputStream(new BoundedInputStream(in, size), blockSize);
++                new SnappyCompressorInputStream(new BoundedInputStream(inputStream, size), blockSize);
+             // constructor reads uncompressed size
+             count(currentCompressedChunk.getBytesRead());
+         } else {
+@@ -281,7 +281,7 @@ private void readNextBlock() throws IOException {
+ 
+     private long readCrc() throws IOException {
+         final byte[] b = new byte[4];
+-        final int read = IOUtils.readFully(in, b);
++        final int read = IOUtils.readFully(inputStream, b);
+         count(read);
+         if (read != 4) {
+             throw new IOException("Premature end of stream");
+@@ -306,7 +306,7 @@ private void skipBlock() throws IOException {
+         if (size < 0) {
+             throw new IOException("Found illegal chunk with negative size");
+         }
+-        final long read = IOUtils.skip(in, size);
++        final long read = IOUtils.skip(inputStream, size);
+         count(read);
+         if (read != size) {
+             throw new IOException("Premature end of stream");
+@@ -315,7 +315,7 @@ private void skipBlock() throws IOException {
+ 
+     private void readStreamIdentifier() throws IOException {
+         final byte[] b = new byte[10];
+-        final int read = IOUtils.readFully(in, b);
++        final int read = IOUtils.readFully(inputStream, b);
+         count(read);
+         if (10 != read || !matches(b, 10)) {
+             throw new IOException("Not a framed Snappy stream");
+@@ -323,7 +323,7 @@ private void readStreamIdentifier() throws IOException {
+     }
+ 
+     private int readOneByte() throws IOException {
+-        final int b = in.read();
++        final int b = inputStream.read();
+         if (b != -1) {
+             count(1);
+             return b & 0xFF;

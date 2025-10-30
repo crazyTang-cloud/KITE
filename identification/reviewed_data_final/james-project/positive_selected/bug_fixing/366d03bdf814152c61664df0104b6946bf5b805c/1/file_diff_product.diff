@@ -1,0 +1,31 @@
+diff --git a/server/protocols/jmap/src/main/java/org/apache/james/jmap/model/Mailbox.java b/server/protocols/jmap/src/main/java/org/apache/james/jmap/model/Mailbox.java
+index 05a339f6500..bd3485c2439 100644
+--- a/server/protocols/jmap/src/main/java/org/apache/james/jmap/model/Mailbox.java
++++ b/server/protocols/jmap/src/main/java/org/apache/james/jmap/model/Mailbox.java
+@@ -43,7 +43,7 @@ public static class Builder {
+         private String id;
+         private String name;
+         private String parentId;
+-        private Role role;
++        private Optional<Role> role;
+         private int sortOrder;
+         private boolean mustBeOnlyMailbox;
+         private boolean mayReadItems;
+@@ -77,7 +77,7 @@ public Builder parentId(String parentId) {
+             return this;
+         }
+ 
+-        public Builder role(Role role) {
++        public Builder role(Optional<Role> role) {
+             this.role = role;
+             return this;
+         }
+@@ -148,7 +148,7 @@ public Mailbox build() {
+             Preconditions.checkState(sortOrder >= 0, "'sortOrder' must be positive");
+             Preconditions.checkState(sortOrder < MAX_SORT_ORDER, "'sortOrder' must be lesser than " + MAX_SORT_ORDER);
+ 
+-            return new Mailbox(id, name, Optional.ofNullable(parentId), Optional.ofNullable(role), sortOrder, mustBeOnlyMailbox, mayReadItems, mayAddItems, mayRemoveItems, mayCreateChild, mayRename, mayDelete,
++            return new Mailbox(id, name, Optional.ofNullable(parentId), role, sortOrder, mustBeOnlyMailbox, mayReadItems, mayAddItems, mayRemoveItems, mayCreateChild, mayRename, mayDelete,
+                     totalMessages, unreadMessages, totalThreads, unreadThreads);
+         }
+     }

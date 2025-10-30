@@ -1,0 +1,314 @@
+diff --git a/httpclient-cache/src/main/java/org/apache/http/impl/client/cache/CacheEntry.java b/httpclient-cache/src/main/java/org/apache/http/impl/client/cache/CacheEntry.java
+index 6a08e700d1..c9cc6fa96a 100644
+--- a/httpclient-cache/src/main/java/org/apache/http/impl/client/cache/CacheEntry.java
++++ b/httpclient-cache/src/main/java/org/apache/http/impl/client/cache/CacheEntry.java
+@@ -106,23 +106,22 @@ public CacheEntry(Date requestDate, Date responseDate, ProtocolVersion version,
+     /**
+      * Constructor used to create a copy of an existing entry, while adding another variant URI to it.
+      *
+-     * @param toCopy CacheEntry to be duplicated
++     * @param entry CacheEntry to be duplicated
+      * @param variantURI URI to add
+      */
+-    private CacheEntry(CacheEntry toCopy, String variantURI){
+-        this(toCopy.getRequestDate(),
+-             toCopy.getResponseDate(),
+-             toCopy.getProtocolVersion(),
+-             toCopy.getAllHeaders(),
+-             toCopy.body,
+-             toCopy.getStatusCode(),
+-             toCopy.getReasonPhrase());
+-
+-        this.variantURIs.addAll(toCopy.getVariantURIs());
++    private CacheEntry(CacheEntry entry, String variantURI){
++        this(entry.getRequestDate(),
++                entry.getResponseDate(),
++                entry.getProtocolVersion(),
++                entry.getAllHeaders(),
++                entry.body,
++                entry.getStatusCode(),
++                entry.getReasonPhrase());
++        this.variantURIs.addAll(entry.getVariantURIs());
+         this.variantURIs.add(variantURI);
+     }
+ 
+-    public CacheEntry addVariantURI(String variantURI){
++    public CacheEntry copyWithVariant(String variantURI){
+         return new CacheEntry(this,variantURI);
+     }
+ 
+@@ -162,7 +161,83 @@ public Header[] getHeaders(String name) {
+         return responseHeaders.getHeaders(name);
+     }
+ 
+-    protected Date getDateValue() {
++    public long getCurrentAgeSecs() {
++        return getCorrectedInitialAgeSecs() + getResidentTimeSecs();
++    }
++
++    public long getFreshnessLifetimeSecs() {
++        long maxage = getMaxAge();
++        if (maxage > -1)
++            return maxage;
++
++        Date dateValue = getDateValue();
++        if (dateValue == null)
++            return 0L;
++
++        Date expiry = getExpirationDate();
++        if (expiry == null)
++            return 0;
++        long diff = expiry.getTime() - dateValue.getTime();
++        return (diff / 1000);
++    }
++
++    public boolean isResponseFresh() {
++        return (getCurrentAgeSecs() < getFreshnessLifetimeSecs());
++    }
++
++    /**
++     *
++     * @return boolean indicating whether ETag or Last-Modified responseHeaders
++     *         are present
++     */
++    public boolean isRevalidatable() {
++        return getFirstHeader(HeaderConstants.ETAG) != null
++                || getFirstHeader(HeaderConstants.LAST_MODIFIED) != null;
++
++    }
++
++    public boolean modifiedSince(HttpRequest request) {
++        Header unmodHeader = request.getFirstHeader(HeaderConstants.IF_UNMODIFIED_SINCE);
++
++        if (unmodHeader == null) {
++            return false;
++        }
++
++        try {
++            Date unmodifiedSinceDate = DateUtils.parseDate(unmodHeader.getValue());
++            Date lastModifiedDate = DateUtils.parseDate(getFirstHeader(
++                    HeaderConstants.LAST_MODIFIED).getValue());
++
++            if (unmodifiedSinceDate.before(lastModifiedDate)) {
++                return true;
++            }
++        } catch (DateParseException e) {
++            return false;
++        }
++
++        return false;
++    }
++
++    /**
++     *
++     * @return boolean indicating whether any Vary responseHeaders are present
++     */
++    public boolean hasVariants() {
++        return (getFirstHeader(HeaderConstants.VARY) != null);
++    }
++
++    public Set<String> getVariantURIs() {
++        return Collections.unmodifiableSet(this.variantURIs);
++    }
++
++    public boolean mustRevalidate() {
++        return hasCacheControlDirective("must-revalidate");
++    }
++    public boolean proxyRevalidate() {
++        return hasCacheControlDirective("proxy-revalidate");
++    }
++
++    Date getDateValue() {
+         Header dateHdr = getFirstHeader(HTTP.DATE_HEADER);
+         if (dateHdr == null)
+             return null;
+@@ -174,7 +249,7 @@ protected Date getDateValue() {
+         return null;
+     }
+ 
+-    protected long getContentLengthValue() {
++    long getContentLengthValue() {
+         Header cl = getFirstHeader(HTTP.CONTENT_LEN);
+         if (cl == null)
+             return -1;
+@@ -192,11 +267,11 @@ protected long getContentLengthValue() {
+      *
+      * @return boolean indicating whether actual length matches Content-Length
+      */
+-    protected boolean contentLengthHeaderMatchesActualLength() {
++    boolean contentLengthHeaderMatchesActualLength() {
+         return getContentLengthValue() == body.getContentLength();
+     }
+ 
+-    protected long getApparentAgeSecs() {
++    long getApparentAgeSecs() {
+         Date dateValue = getDateValue();
+         if (dateValue == null)
+             return MAX_AGE;
+@@ -206,7 +281,7 @@ protected long getApparentAgeSecs() {
+         return (diff / 1000);
+     }
+ 
+-    protected long getAgeValue() {
++    long getAgeValue() {
+         long ageValue = 0;
+         for (Header hdr : getHeaders(HeaderConstants.AGE)) {
+             long hdrAge;
+@@ -223,35 +298,31 @@ protected long getAgeValue() {
+         return ageValue;
+     }
+ 
+-    protected long getCorrectedReceivedAgeSecs() {
++    long getCorrectedReceivedAgeSecs() {
+         long apparentAge = getApparentAgeSecs();
+         long ageValue = getAgeValue();
+         return (apparentAge > ageValue) ? apparentAge : ageValue;
+     }
+ 
+-    protected long getResponseDelaySecs() {
++    long getResponseDelaySecs() {
+         long diff = responseDate.getTime() - requestDate.getTime();
+         return (diff / 1000L);
+     }
+ 
+-    protected long getCorrectedInitialAgeSecs() {
++    long getCorrectedInitialAgeSecs() {
+         return getCorrectedReceivedAgeSecs() + getResponseDelaySecs();
+     }
+ 
+-    protected Date getCurrentDate() {
++    Date getCurrentDate() {
+         return new Date();
+     }
+ 
+-    protected long getResidentTimeSecs() {
++    long getResidentTimeSecs() {
+         long diff = getCurrentDate().getTime() - responseDate.getTime();
+         return (diff / 1000L);
+     }
+ 
+-    public long getCurrentAgeSecs() {
+-        return getCorrectedInitialAgeSecs() + getResidentTimeSecs();
+-    }
+-
+-    protected long getMaxAge() {
++    long getMaxAge() {
+         long maxage = -1;
+         for (Header hdr : getHeaders(HeaderConstants.CACHE_CONTROL)) {
+             for (HeaderElement elt : hdr.getElements()) {
+@@ -272,7 +343,7 @@ protected long getMaxAge() {
+         return maxage;
+     }
+ 
+-    protected Date getExpirationDate() {
++    Date getExpirationDate() {
+         Header expiresHeader = getFirstHeader(HeaderConstants.EXPIRES);
+         if (expiresHeader == null)
+             return null;
+@@ -284,67 +355,17 @@ protected Date getExpirationDate() {
+         return null;
+     }
+ 
+-    public long getFreshnessLifetimeSecs() {
+-        long maxage = getMaxAge();
+-        if (maxage > -1)
+-            return maxage;
+-
+-        Date dateValue = getDateValue();
+-        if (dateValue == null)
+-            return 0L;
+-
+-        Date expiry = getExpirationDate();
+-        if (expiry == null)
+-            return 0;
+-        long diff = expiry.getTime() - dateValue.getTime();
+-        return (diff / 1000);
+-    }
+-
+-    public boolean isResponseFresh() {
+-        return (getCurrentAgeSecs() < getFreshnessLifetimeSecs());
+-    }
+-
+-    /**
+-     *
+-     * @return boolean indicating whether ETag or Last-Modified responseHeaders
+-     *         are present
+-     */
+-    public boolean isRevalidatable() {
+-        return getFirstHeader(HeaderConstants.ETAG) != null
+-                || getFirstHeader(HeaderConstants.LAST_MODIFIED) != null;
+-
+-    }
+-
+-    public boolean modifiedSince(HttpRequest request) {
+-        Header unmodHeader = request.getFirstHeader(HeaderConstants.IF_UNMODIFIED_SINCE);
+-
+-        if (unmodHeader == null) {
+-            return false;
+-        }
+-
+-        try {
+-            Date unmodifiedSinceDate = DateUtils.parseDate(unmodHeader.getValue());
+-            Date lastModifiedDate = DateUtils.parseDate(getFirstHeader(
+-                    HeaderConstants.LAST_MODIFIED).getValue());
+-
+-            if (unmodifiedSinceDate.before(lastModifiedDate)) {
+-                return true;
++    boolean hasCacheControlDirective(String directive) {
++        for(Header h : responseHeaders.getHeaders("Cache-Control")) {
++            for(HeaderElement elt : h.getElements()) {
++                if (directive.equalsIgnoreCase(elt.getName())) {
++                    return true;
++                }
+             }
+-        } catch (DateParseException e) {
+-            return false;
+         }
+-
+         return false;
+     }
+ 
+-    /**
+-     *
+-     * @return boolean indicating whether any Vary responseHeaders are present
+-     */
+-    public boolean hasVariants() {
+-        return (getFirstHeader(HeaderConstants.VARY) != null);
+-    }
+-
+     private void writeObject(ObjectOutputStream out) throws IOException {
+ 
+         // write CacheEntry
+@@ -382,32 +403,10 @@ private void readObject(ObjectInputStream in) throws IOException, ClassNotFoundE
+         this.responseHeaders.setHeaders(headers);
+     }
+ 
+-    public Set<String> getVariantURIs() {
+-        return Collections.unmodifiableSet(this.variantURIs);
+-    }
+-
+     @Override
+     public String toString() {
+         return "[request date=" + requestDate + "; response date=" + responseDate
+                 + "; status=" + status + "]";
+     }
+ 
+-    protected boolean hasCacheControlDirective(String directive) {
+-        for(Header h : responseHeaders.getHeaders("Cache-Control")) {
+-            for(HeaderElement elt : h.getElements()) {
+-                if (directive.equalsIgnoreCase(elt.getName())) {
+-                    return true;
+-                }
+-            }
+-        }
+-        return false;
+-    }
+-
+-    public boolean mustRevalidate() {
+-        return hasCacheControlDirective("must-revalidate");
+-    }
+-    public boolean proxyRevalidate() {
+-        return hasCacheControlDirective("proxy-revalidate");
+-    }
+-
+ }

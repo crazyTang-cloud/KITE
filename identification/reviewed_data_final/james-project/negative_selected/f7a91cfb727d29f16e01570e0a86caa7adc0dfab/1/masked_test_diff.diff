@@ -1,0 +1,14 @@
+diff --git a/event-bus/distributed/src/test/java/org/apache/james/events/RabbitMQEventBusTest.java b/event-bus/distributed/src/test/java/org/apache/james/events/RabbitMQEventBusTest.java
+index 0000000..1111111 100644
+--- a/event-bus/distributed/src/test/java/org/apache/james/events/RabbitMQEventBusTest.java
++++ b/event-bus/distributed/src/test/java/org/apache/james/events/RabbitMQEventBusTest.java
+         eventBus2.stop();
+         eventBus3.stop();
+         eventBusWithKeyHandlerNotStarted.stop();
+-        ALL_GROUPS.stream()
++        Stream.concat(
++            ALL_GROUPS.stream(),
++            Stream.of(GroupRegistrationHandler.GROUP))
+             .map(TEST_NAMING_STRATEGY::workQueue)
+             .forEach(queueName -> rabbitMQExtension.getSender().delete(QueueSpecification.queue(queueName.asString())).block());
+         rabbitMQExtension.getSender()

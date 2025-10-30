@@ -1,0 +1,95 @@
+diff --git a/flink-runtime/src/main/java/org/apache/flink/runtime/instance/InstanceManager.java b/flink-runtime/src/main/java/org/apache/flink/runtime/instance/InstanceManager.java
+index 0a6b4d051c77e..03213e448cf9b 100644
+--- a/flink-runtime/src/main/java/org/apache/flink/runtime/instance/InstanceManager.java
++++ b/flink-runtime/src/main/java/org/apache/flink/runtime/instance/InstanceManager.java
+@@ -30,7 +30,6 @@
+ import akka.actor.ActorRef;
+ import org.slf4j.Logger;
+ import org.slf4j.LoggerFactory;
+-import scala.Option;
+ 
+ /**
+  * Simple manager that keeps track of which TaskManager are available and alive.
+@@ -143,7 +142,7 @@ public InstanceID registerTaskManager(
+ 			InstanceConnectionInfo connectionInfo,
+ 			HardwareDescription resources,
+ 			int numberOfSlots,
+-			Option<UUID> leaderSessionID){
++			UUID leaderSessionID){
+ 		synchronized(this.lock){
+ 			if (this.isShutdown) {
+ 				throw new IllegalStateException("InstanceManager is shut down.");
+@@ -177,8 +176,14 @@ public InstanceID registerTaskManager(
+ 			totalNumberOfAliveTaskSlots += numberOfSlots;
+ 
+ 			if (LOG.isInfoEnabled()) {
+-				LOG.info(String.format("Registered TaskManager at %s (%s) as %s. Current number of registered hosts is %d.",
+-						connectionInfo.getHostname(), taskManager.path(), id, registeredHostsById.size()));
++				LOG.info(String.format("Registered TaskManager at %s (%s) as %s. " +
++								"Current number of registered hosts is %d. " +
++								"Current number of alive task slots is %d.",
++						connectionInfo.getHostname(),
++						taskManager.path(),
++						id,
++						registeredHostsById.size(),
++						totalNumberOfAliveTaskSlots));
+ 			}
+ 
+ 			host.reportHeartBeat();
+@@ -190,13 +195,22 @@ public InstanceID registerTaskManager(
+ 		}
+ 	}
+ 
+-	public void unregisterTaskManager(ActorRef taskManager){
++	/**
++	 * Unregisters the TaskManager with the given {@link ActorRef}. Unregistering means to mark
++	 * the given instance as dead and notify {@link InstanceListener} about the dead instance.
++	 *
++	 * @param taskManager TaskManager which is about to be marked dead.
++	 */
++	public void unregisterTaskManager(ActorRef taskManager, boolean terminated){
+ 		Instance host = registeredHostsByConnection.get(taskManager);
+ 
+ 		if(host != null){
+ 			registeredHostsByConnection.remove(taskManager);
+ 			registeredHostsById.remove(host.getId());
+-			deadHosts.add(taskManager);
++
++			if (terminated) {
++				deadHosts.add(taskManager);
++			}
+ 
+ 			host.markDead();
+ 
+@@ -204,12 +218,30 @@ public void unregisterTaskManager(ActorRef taskManager){
+ 
+ 			notifyDeadInstance(host);
+ 
+-			LOG.info("Unregistered task manager " + taskManager.path().address() + ". Number of " +
++			LOG.info("Unregistered task manager " + taskManager.path() + ". Number of " +
+ 					"registered task managers " + getNumberOfRegisteredTaskManagers() + ". Number" +
+ 					" of available slots " + getTotalNumberOfSlots() + ".");
+ 		}
+ 	}
+ 
++	/**
++	 * Unregisters all currently registered TaskManagers from the InstanceManager.
++	 */
++	public void unregisterAllTaskManagers() {
++		for(Instance instance: registeredHostsById.values()) {
++			deadHosts.add(instance.getActorGateway().actor());
++
++			instance.markDead();
++
++			totalNumberOfAliveTaskSlots -= instance.getTotalNumberOfSlots();
++
++			notifyDeadInstance(instance);
++		}
++
++		registeredHostsById.clear();
++		registeredHostsByConnection.clear();
++	}
++
+ 	public boolean isRegistered(ActorRef taskManager) {
+ 		return registeredHostsByConnection.containsKey(taskManager);
+ 	}

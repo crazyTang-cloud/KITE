@@ -1,0 +1,127 @@
+	public void testLibraryCacheManagerJobCleanup() throws IOException, InterruptedException {
+
+		JobID jobId1 = new JobID();
+		JobID jobId2 = new JobID();
+		List<BlobKey> keys1 = new ArrayList<>();
+		List<BlobKey> keys2 = new ArrayList<>();
+		BlobServer server = null;
+		BlobCache cache = null;
+		BlobLibraryCacheManager libCache = null;
+
+		final byte[] buf = new byte[128];
+
+		try {
+			Configuration config = new Configuration();
+			config.setString(BlobServerOptions.STORAGE_DIRECTORY,
+				temporaryFolder.newFolder().getAbsolutePath());
+			config.setLong(BlobServerOptions.CLEANUP_INTERVAL, 1L);
+
+			server = new BlobServer(config, new VoidBlobStore());
+			InetSocketAddress serverAddress = new InetSocketAddress("localhost", server.getPort());
+			BlobClient bc = new BlobClient(serverAddress, config);
+			cache = new BlobCache(serverAddress, config, new VoidBlobStore());
+
+			keys1.add(bc.put(jobId1, buf));
+			buf[0] += 1;
+			keys1.add(bc.put(jobId1, buf));
+			keys2.add(bc.put(jobId2, buf));
+
+			bc.close();
+
+			libCache = new BlobLibraryCacheManager(cache);
+			cache.registerJob(jobId1);
+			cache.registerJob(jobId2);
+
+			assertEquals(0, libCache.getNumberOfManagedJobs());
+			assertEquals(0, libCache.getNumberOfReferenceHolders(jobId1));
+			checkFileCountForJob(2, jobId1, server);
+			checkFileCountForJob(0, jobId1, cache);
+			checkFileCountForJob(1, jobId2, server);
+			checkFileCountForJob(0, jobId2, cache);
+
+			libCache.registerJob(jobId1, keys1, Collections.<URL>emptyList());
+			ClassLoader classLoader1 = libCache.getClassLoader(jobId1);
+
+			assertEquals(1, libCache.getNumberOfManagedJobs());
+			assertEquals(1, libCache.getNumberOfReferenceHolders(jobId1));
+			assertEquals(0, libCache.getNumberOfReferenceHolders(jobId2));
+			assertEquals(2, checkFilesExist(jobId1, keys1, cache, true));
+			checkFileCountForJob(2, jobId1, server);
+			checkFileCountForJob(2, jobId1, cache);
+			assertEquals(0, checkFilesExist(jobId2, keys2, cache, false));
+			checkFileCountForJob(1, jobId2, server);
+			checkFileCountForJob(0, jobId2, cache);
+
+			libCache.registerJob(jobId2, keys2, Collections.<URL>emptyList());
+			ClassLoader classLoader2 = libCache.getClassLoader(jobId2);
+			assertNotEquals(classLoader1, classLoader2);
+
+			try {
+				libCache.registerJob(jobId2, keys1, Collections.<URL>emptyList());
+				fail("Should fail with an IllegalStateException");
+			}
+			catch (IllegalStateException e) {
+				// that's what we want
+			}
+
+			try {
+				libCache.registerJob(
+					jobId2, keys2,
+					Collections.singletonList(new URL("file:///tmp/does-not-exist")));
+				fail("Should fail with an IllegalStateException");
+			}
+			catch (IllegalStateException e) {
+				// that's what we want
+			}
+
+			assertEquals(2, libCache.getNumberOfManagedJobs());
+			assertEquals(1, libCache.getNumberOfReferenceHolders(jobId1));
+			assertEquals(1, libCache.getNumberOfReferenceHolders(jobId2));
+			assertEquals(2, checkFilesExist(jobId1, keys1, cache, true));
+			checkFileCountForJob(2, jobId1, server);
+			checkFileCountForJob(2, jobId1, cache);
+			assertEquals(1, checkFilesExist(jobId2, keys2, cache, true));
+			checkFileCountForJob(1, jobId2, server);
+			checkFileCountForJob(1, jobId2, cache);
+
+			libCache.unregisterJob(jobId1);
+
+			assertEquals(1, libCache.getNumberOfManagedJobs());
+			assertEquals(0, libCache.getNumberOfReferenceHolders(jobId1));
+			assertEquals(1, libCache.getNumberOfReferenceHolders(jobId2));
+			assertEquals(2, checkFilesExist(jobId1, keys1, cache, true));
+			checkFileCountForJob(2, jobId1, server);
+			checkFileCountForJob(2, jobId1, cache);
+			assertEquals(1, checkFilesExist(jobId2, keys2, cache, true));
+			checkFileCountForJob(1, jobId2, server);
+			checkFileCountForJob(1, jobId2, cache);
+
+			libCache.unregisterJob(jobId2);
+
+			assertEquals(0, libCache.getNumberOfManagedJobs());
+			assertEquals(0, libCache.getNumberOfReferenceHolders(jobId1));
+			assertEquals(0, libCache.getNumberOfReferenceHolders(jobId2));
+			assertEquals(2, checkFilesExist(jobId1, keys1, cache, true));
+			checkFileCountForJob(2, jobId1, server);
+			checkFileCountForJob(2, jobId1, cache);
+			assertEquals(1, checkFilesExist(jobId2, keys2, cache, true));
+			checkFileCountForJob(1, jobId2, server);
+			checkFileCountForJob(1, jobId2, cache);
+
+			// only BlobCache#releaseJob() calls clean up files (tested in BlobCacheCleanupTest etc.
+		}
+		finally {
+			if (libCache != null) {
+				libCache.shutdown();
+			}
+
+			// should have been closed by the libraryCacheManager, but just in case
+			if (cache != null) {
+				cache.close();
+			}
+
+			if (server != null) {
+				server.close();
+			}
+		}
+	}

@@ -1,0 +1,36 @@
+diff --git a/mailbox/cassandra/src/test/java/org/apache/james/mailbox/cassandra/mail/CassandraModSeqProviderTest.java b/mailbox/cassandra/src/test/java/org/apache/james/mailbox/cassandra/mail/CassandraModSeqProviderTest.java
+index 0000000..1111111 100644
+--- a/mailbox/cassandra/src/test/java/org/apache/james/mailbox/cassandra/mail/CassandraModSeqProviderTest.java
++++ b/mailbox/cassandra/src/test/java/org/apache/james/mailbox/cassandra/mail/CassandraModSeqProviderTest.java
+ import org.apache.james.backends.cassandra.CassandraRestartExtension;
+ import org.apache.james.backends.cassandra.init.configuration.CassandraConfiguration;
+ import org.apache.james.core.Username;
++import org.apache.james.mailbox.ModSeq;
+ import org.apache.james.mailbox.cassandra.ids.CassandraId;
+ import org.apache.james.mailbox.cassandra.modules.CassandraModSeqModule;
+ import org.apache.james.mailbox.model.Mailbox;
+@@ -64,12 +65,12 @@
+     @Test
+     void highestModSeqShouldRetrieveValueStoredNextModSeq() throws Exception {
+         int nbEntries = 100;
+-        long result = modSeqProvider.highestModSeq(null, mailbox);
++        ModSeq result = modSeqProvider.highestModSeq(null, mailbox);
+         assertThat(result).isEqualTo(0);
+         LongStream.range(0, nbEntries)
+             .forEach(Throwing.longConsumer(value -> {
+-                        long uid = modSeqProvider.nextModSeq(null, mailbox);
+-                        assertThat(uid).isEqualTo(modSeqProvider.highestModSeq(null, mailbox));
++                    ModSeq modSeq = modSeqProvider.nextModSeq(null, mailbox);
++                    assertThat(modSeq).isEqualTo(modSeqProvider.highestModSeq(null, mailbox));
+                 })
+             );
+     }
+@@ -81,7 +82,7 @@
+     void nextModSeqShouldGenerateUniqueValuesWhenParallelCalls() throws ExecutionException, InterruptedException {
+         int nbEntries = 10;
+ 
+-        ConcurrentSkipListSet<Long> modSeqs = new ConcurrentSkipListSet<>();
++        ConcurrentSkipListSet<ModSeq> modSeqs = new ConcurrentSkipListSet<>();
+         ConcurrentTestRunner.builder()
+             .operation(
+                 (threadNumber, step) -> modSeqs.add(modSeqProvider.nextModSeq(null, mailbox)))

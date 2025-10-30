@@ -1,0 +1,203 @@
+diff --git a/httpclient/src/test/java/org/apache/http/impl/client/TestDefaultRedirectStrategy.java b/httpclient/src/test/java/org/apache/http/impl/client/TestDefaultRedirectStrategy.java
+index 0000000..1111111 100644
+--- a/httpclient/src/test/java/org/apache/http/impl/client/TestDefaultRedirectStrategy.java
++++ b/httpclient/src/test/java/org/apache/http/impl/client/TestDefaultRedirectStrategy.java
+ import org.apache.http.client.methods.HttpPut;
+ import org.apache.http.client.methods.HttpTrace;
+ import org.apache.http.client.methods.HttpUriRequest;
+-import org.apache.http.client.protocol.ClientContext;
++import org.apache.http.client.protocol.HttpClientContext;
+ import org.apache.http.entity.BasicHttpEntity;
+ import org.apache.http.message.BasicHttpResponse;
+ import org.apache.http.protocol.BasicHttpContext;
+-import org.apache.http.protocol.ExecutionContext;
+ import org.apache.http.protocol.HttpContext;
++import org.apache.http.protocol.HttpCoreContext;
+ import org.junit.Assert;
+ import org.junit.Test;
+ 
+@@ -68,7 +68,7 @@
+     @Test
+     public void testIsRedirectedMovedTemporary() throws Exception {
+         final DefaultRedirectStrategy redirectStrategy = new DefaultRedirectStrategy();
+-        final HttpContext context = new BasicHttpContext();
++        final HttpClientContext context = HttpClientContext.create();
+         final HttpGet httpget = new HttpGet("http://localhost/");
+         final HttpResponse response = new BasicHttpResponse(HttpVersion.HTTP_1_1,
+                 HttpStatus.SC_MOVED_TEMPORARILY, "Redirect");
+@@ -81,7 +81,7 @@
+     @Test
+     public void testIsRedirectedMovedTemporaryNoLocation() throws Exception {
+         final DefaultRedirectStrategy redirectStrategy = new DefaultRedirectStrategy();
+-        final HttpContext context = new BasicHttpContext();
++        final HttpClientContext context = HttpClientContext.create();
+         final HttpGet httpget = new HttpGet("http://localhost/");
+         final HttpResponse response = new BasicHttpResponse(HttpVersion.HTTP_1_1,
+                 HttpStatus.SC_MOVED_TEMPORARILY, "Redirect");
+@@ -91,7 +91,7 @@
+     @Test
+     public void testIsRedirectedMovedPermanently() throws Exception {
+         final DefaultRedirectStrategy redirectStrategy = new DefaultRedirectStrategy();
+-        final HttpContext context = new BasicHttpContext();
++        final HttpClientContext context = HttpClientContext.create();
+         final HttpGet httpget = new HttpGet("http://localhost/");
+         final HttpResponse response = new BasicHttpResponse(HttpVersion.HTTP_1_1,
+                 HttpStatus.SC_MOVED_PERMANENTLY, "Redirect");
+@@ -103,7 +103,7 @@
+     @Test
+     public void testIsRedirectedTemporaryRedirect() throws Exception {
+         final DefaultRedirectStrategy redirectStrategy = new DefaultRedirectStrategy();
+-        final HttpContext context = new BasicHttpContext();
++        final HttpClientContext context = HttpClientContext.create();
+         final HttpGet httpget = new HttpGet("http://localhost/");
+         final HttpResponse response = new BasicHttpResponse(HttpVersion.HTTP_1_1,
+                 HttpStatus.SC_TEMPORARY_REDIRECT, "Redirect");
+@@ -115,7 +115,7 @@
+     @Test
+     public void testIsRedirectedSeeOther() throws Exception {
+         final DefaultRedirectStrategy redirectStrategy = new DefaultRedirectStrategy();
+-        final HttpContext context = new BasicHttpContext();
++        final HttpClientContext context = HttpClientContext.create();
+         final HttpGet httpget = new HttpGet("http://localhost/");
+         final HttpResponse response = new BasicHttpResponse(HttpVersion.HTTP_1_1,
+                 HttpStatus.SC_SEE_OTHER, "Redirect");
+@@ -127,7 +127,7 @@
+     @Test
+     public void testIsRedirectedUnknownStatus() throws Exception {
+         final DefaultRedirectStrategy redirectStrategy = new DefaultRedirectStrategy();
+-        final HttpContext context = new BasicHttpContext();
++        final HttpClientContext context = HttpClientContext.create();
+         final HttpGet httpget = new HttpGet("http://localhost/");
+         final HttpResponse response = new BasicHttpResponse(HttpVersion.HTTP_1_1, 333, "Redirect");
+         Assert.assertFalse(redirectStrategy.isRedirected(httpget, response, context));
+@@ -138,7 +138,7 @@
+     @Test
+     public void testIsRedirectedInvalidInput() throws Exception {
+         final DefaultRedirectStrategy redirectStrategy = new DefaultRedirectStrategy();
+-        final HttpContext context = new BasicHttpContext();
++        final HttpClientContext context = HttpClientContext.create();
+         final HttpGet httpget = new HttpGet("http://localhost/");
+         final HttpResponse response = new BasicHttpResponse(HttpVersion.HTTP_1_1,
+                 HttpStatus.SC_SEE_OTHER, "Redirect");
+@@ -157,7 +157,7 @@
+     @Test
+     public void testGetLocationUri() throws Exception {
+         final DefaultRedirectStrategy redirectStrategy = new DefaultRedirectStrategy();
+-        final HttpContext context = new BasicHttpContext();
++        final HttpClientContext context = HttpClientContext.create();
+         final HttpGet httpget = new HttpGet("http://localhost/");
+         final HttpResponse response = new BasicHttpResponse(HttpVersion.HTTP_1_1,
+                 HttpStatus.SC_MOVED_TEMPORARILY, "Redirect");
+@@ -169,7 +169,7 @@
+     @Test(expected=ProtocolException.class)
+     public void testGetLocationUriMissingHeader() throws Exception {
+         final DefaultRedirectStrategy redirectStrategy = new DefaultRedirectStrategy();
+-        final HttpContext context = new BasicHttpContext();
++        final HttpClientContext context = HttpClientContext.create();
+         final HttpGet httpget = new HttpGet("http://localhost/");
+         final HttpResponse response = new BasicHttpResponse(HttpVersion.HTTP_1_1,
+                 HttpStatus.SC_MOVED_TEMPORARILY, "Redirect");
+@@ -179,7 +179,7 @@
+     @Test(expected=ProtocolException.class)
+     public void testGetLocationUriInvalidLocation() throws Exception {
+         final DefaultRedirectStrategy redirectStrategy = new DefaultRedirectStrategy();
+-        final HttpContext context = new BasicHttpContext();
++        final HttpClientContext context = HttpClientContext.create();
+         final HttpGet httpget = new HttpGet("http://localhost/");
+         final HttpResponse response = new BasicHttpResponse(HttpVersion.HTTP_1_1,
+                 HttpStatus.SC_MOVED_TEMPORARILY, "Redirect");
+@@ -190,8 +190,8 @@
+     @Test
+     public void testGetLocationUriRelative() throws Exception {
+         final DefaultRedirectStrategy redirectStrategy = new DefaultRedirectStrategy();
+-        final HttpContext context = new BasicHttpContext();
+-        context.setAttribute(ExecutionContext.HTTP_TARGET_HOST, new HttpHost("localhost"));
++        final HttpClientContext context = HttpClientContext.create();
++        context.setAttribute(HttpCoreContext.HTTP_TARGET_HOST, new HttpHost("localhost"));
+         final HttpGet httpget = new HttpGet("http://localhost/");
+         final HttpResponse response = new BasicHttpResponse(HttpVersion.HTTP_1_1,
+                 HttpStatus.SC_MOVED_TEMPORARILY, "Redirect");
+@@ -203,7 +203,7 @@
+     @Test(expected=IllegalStateException.class)
+     public void testGetLocationUriRelativeMissingTargetHost() throws Exception {
+         final DefaultRedirectStrategy redirectStrategy = new DefaultRedirectStrategy();
+-        final HttpContext context = new BasicHttpContext();
++        final HttpClientContext context = HttpClientContext.create();
+         final HttpGet httpget = new HttpGet("http://localhost/");
+         final HttpResponse response = new BasicHttpResponse(HttpVersion.HTTP_1_1,
+                 HttpStatus.SC_MOVED_TEMPORARILY, "Redirect");
+@@ -215,8 +215,8 @@
+     @Test
+     public void testGetLocationUriRelativeWithFragment() throws Exception {
+         final DefaultRedirectStrategy redirectStrategy = new DefaultRedirectStrategy();
+-        final HttpContext context = new BasicHttpContext();
+-        context.setAttribute(ExecutionContext.HTTP_TARGET_HOST, new HttpHost("localhost"));
++        final HttpClientContext context = HttpClientContext.create();
++        context.setAttribute(HttpCoreContext.HTTP_TARGET_HOST, new HttpHost("localhost"));
+         final HttpGet httpget = new HttpGet("http://localhost/");
+         final HttpResponse response = new BasicHttpResponse(HttpVersion.HTTP_1_1,
+                 HttpStatus.SC_MOVED_TEMPORARILY, "Redirect");
+@@ -231,8 +231,8 @@
+     @Test
+     public void testGetLocationUriNormalized() throws Exception {
+         final DefaultRedirectStrategy redirectStrategy = new DefaultRedirectStrategy();
+-        final HttpContext context = new BasicHttpContext();
+-        context.setAttribute(ExecutionContext.HTTP_TARGET_HOST, new HttpHost("localhost"));
++        final HttpClientContext context = HttpClientContext.create();
++        context.setAttribute(HttpCoreContext.HTTP_TARGET_HOST, new HttpHost("localhost"));
+         final HttpGet httpget = new HttpGet("http://localhost/");
+         final HttpResponse response = new BasicHttpResponse(HttpVersion.HTTP_1_1,
+                 HttpStatus.SC_MOVED_TEMPORARILY, "Redirect");
+@@ -244,10 +244,10 @@
+     @Test(expected=ProtocolException.class)
+     public void testGetLocationUriRelativeLocationNotAllowed() throws Exception {
+         final DefaultRedirectStrategy redirectStrategy = new DefaultRedirectStrategy();
+-        final HttpContext context = new BasicHttpContext();
+-        context.setAttribute(ExecutionContext.HTTP_TARGET_HOST, new HttpHost("localhost"));
++        final HttpClientContext context = HttpClientContext.create();
++        context.setAttribute(HttpCoreContext.HTTP_TARGET_HOST, new HttpHost("localhost"));
+         final RequestConfig config = RequestConfig.custom().setRelativeRedirectsAllowed(false).build();
+-        context.setAttribute(ClientContext.REQUEST_CONFIG, config);
++        context.setRequestConfig(config);
+ 
+         final HttpGet httpget = new HttpGet("http://localhost/");
+         final HttpResponse response = new BasicHttpResponse(HttpVersion.HTTP_1_1,
+@@ -259,11 +259,11 @@
+     @Test
+     public void testGetLocationUriAllowCircularRedirects() throws Exception {
+         final DefaultRedirectStrategy redirectStrategy = new DefaultRedirectStrategy();
+-        final HttpContext context = new BasicHttpContext();
+-        context.setAttribute(ExecutionContext.HTTP_TARGET_HOST, new HttpHost("localhost"));
++        final HttpClientContext context = HttpClientContext.create();
++        context.setAttribute(HttpCoreContext.HTTP_TARGET_HOST, new HttpHost("localhost"));
+         final HttpGet httpget = new HttpGet("http://localhost/");
+         final RequestConfig config = RequestConfig.custom().setCircularRedirectsAllowed(true).build();
+-        context.setAttribute(ClientContext.REQUEST_CONFIG, config);
++        context.setRequestConfig(config);
+         final HttpResponse response = new BasicHttpResponse(HttpVersion.HTTP_1_1,
+                 HttpStatus.SC_MOVED_TEMPORARILY, "Redirect");
+         response.addHeader("Location", "http://localhost/stuff");
+@@ -287,11 +287,11 @@
+     @Test(expected=ProtocolException.class)
+     public void testGetLocationUriDisallowCircularRedirects() throws Exception {
+         final DefaultRedirectStrategy redirectStrategy = new DefaultRedirectStrategy();
+-        final HttpContext context = new BasicHttpContext();
+-        context.setAttribute(ExecutionContext.HTTP_TARGET_HOST, new HttpHost("localhost"));
++        final HttpClientContext context = HttpClientContext.create();
++        context.setAttribute(HttpCoreContext.HTTP_TARGET_HOST, new HttpHost("localhost"));
+         final HttpGet httpget = new HttpGet("http://localhost/");
+         final RequestConfig config = RequestConfig.custom().setCircularRedirectsAllowed(false).build();
+-        context.setAttribute(ClientContext.REQUEST_CONFIG, config);
++        context.setRequestConfig(config);
+         final HttpResponse response = new BasicHttpResponse(HttpVersion.HTTP_1_1,
+                 HttpStatus.SC_MOVED_TEMPORARILY, "Redirect");
+         response.addHeader("Location", "http://localhost/stuff");
+@@ -303,7 +303,7 @@
+     @Test
+     public void testGetLocationUriInvalidInput() throws Exception {
+         final DefaultRedirectStrategy redirectStrategy = new DefaultRedirectStrategy();
+-        final HttpContext context = new BasicHttpContext();
++        final HttpClientContext context = HttpClientContext.create();
+         final HttpGet httpget = new HttpGet("http://localhost/");
+         final HttpResponse response = new BasicHttpResponse(HttpVersion.HTTP_1_1,
+                 HttpStatus.SC_MOVED_TEMPORARILY, "Redirect");

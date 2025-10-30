@@ -1,0 +1,34 @@
+diff --git a/biojava-structure/src/test/java/org/biojava/nbio/structure/chem/TestDownloadChemCompProvider.java b/biojava-structure/src/test/java/org/biojava/nbio/structure/chem/TestDownloadChemCompProvider.java
+index 0000000..1111111 100644
+--- a/biojava-structure/src/test/java/org/biojava/nbio/structure/chem/TestDownloadChemCompProvider.java
++++ b/biojava-structure/src/test/java/org/biojava/nbio/structure/chem/TestDownloadChemCompProvider.java
+ import java.io.FileOutputStream;
+ import java.io.IOException;
+ import java.io.PrintWriter;
++import java.util.regex.Matcher;
+ import java.util.zip.GZIPOutputStream;
+ 
+ public class TestDownloadChemCompProvider {
+@@ -109,6 +110,22 @@
+ 	}
+ 
+ 	@Test
++	public void testPathUrlTemplateRegex() {
++		String[] shouldMatch = {"{ccd_id}", "{ccd_id:1_2}", "{ccd_id:1}", "{ccd_id:-1}", "abcde{ccd_id}abcde", "abcde{ccd_id:1_2}abcde", "abcde{ccd_id:-1}abcde"};
++		String[] expectedCaptures = {null, "1_2", "1", "-1", null, "1_2", "-1"};
++		for (int i=0; i<shouldMatch.length; i++) {
++			Matcher m = DownloadChemCompProvider.CCD_ID_TEMPLATE_REGEX.matcher(shouldMatch[i]);
++			assertTrue("String '"+shouldMatch[i]+"' should match the regex",m.find());
++			assertEquals(expectedCaptures[i], m.group(1));
++		}
++		String[] shouldntMatch = {"{ccd_id:}", "{ccd_id:-1_2}", "{ccd_id:x1}", "{ccd_id:1_-2}"};
++		for (String testStr : shouldntMatch) {
++			Matcher m = DownloadChemCompProvider.CCD_ID_TEMPLATE_REGEX.matcher(testStr);
++			assertFalse("String '"+testStr+"' should not match the regex",m.find());
++		}
++	}
++
++	@Test
+ 	
+ 
+ }

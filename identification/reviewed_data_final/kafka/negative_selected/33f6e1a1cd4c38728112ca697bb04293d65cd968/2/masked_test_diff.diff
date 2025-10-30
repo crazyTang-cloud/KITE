@@ -1,0 +1,24 @@
+diff --git a/streams/src/test/java/org/apache/kafka/streams/processor/internals/StreamTaskTest.java b/streams/src/test/java/org/apache/kafka/streams/processor/internals/StreamTaskTest.java
+index 0000000..1111111 100644
+--- a/streams/src/test/java/org/apache/kafka/streams/processor/internals/StreamTaskTest.java
++++ b/streams/src/test/java/org/apache/kafka/streams/processor/internals/StreamTaskTest.java
+     }
+ 
+     @Test
++    public void shouldNotThrowFromStateManagerCloseInCloseDirty() {
++        stateManager.close();
++        EasyMock.expectLastCall().andThrow(new RuntimeException("KABOOM!")).anyTimes();
++        EasyMock.replay(stateManager);
++
++        task = createOptimizedStatefulTask(createConfig(false, "100"), consumer);
++        task.initializeIfNeeded();
++
++        task.closeDirty();
++
++        EasyMock.verify(stateManager);
++    }
++
++    @Test
+     public void shouldThrowIfClosingOnIllegalState() {
+         EasyMock.expect(stateManager.changelogPartitions()).andReturn(Collections.emptySet()).anyTimes();
+         EasyMock.replay(stateManager);

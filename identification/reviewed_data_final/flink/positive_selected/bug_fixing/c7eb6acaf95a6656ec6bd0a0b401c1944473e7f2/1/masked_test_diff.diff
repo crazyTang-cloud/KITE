@@ -1,0 +1,21 @@
+diff --git a/flink-runtime/src/test/java/org/apache/flink/runtime/jobmaster/slotpool/SlotSharingManagerTest.java b/flink-runtime/src/test/java/org/apache/flink/runtime/jobmaster/slotpool/SlotSharingManagerTest.java
+index 0000000..1111111 100644
+--- a/flink-runtime/src/test/java/org/apache/flink/runtime/jobmaster/slotpool/SlotSharingManagerTest.java
++++ b/flink-runtime/src/test/java/org/apache/flink/runtime/jobmaster/slotpool/SlotSharingManagerTest.java
+ 		assertFalse(singleTaskSlotFuture.isDone());
+ 
+ 		FlinkException testException = new FlinkException("Test exception");
+-		assertTrue(singleTaskSlot.release(testException));
++		singleTaskSlot.release(testException);
+ 
+ 		// check that we fail the single task slot future
+ 		assertTrue(singleTaskSlotFuture.isCompletedExceptionally());
+@@ -173,7 +173,7 @@
+ 		// the root slot has still one child
+ 		assertTrue(slotSharingManager.contains(rootSlotRequestId));
+ 
+-		assertTrue(multiTaskSlot.release(testException));
++		multiTaskSlot.release(testException);
+ 
+ 		assertEquals(allocatedSlotRequestId, releasedSlotFuture.get());
+ 		assertFalse(slotSharingManager.contains(rootSlotRequestId));

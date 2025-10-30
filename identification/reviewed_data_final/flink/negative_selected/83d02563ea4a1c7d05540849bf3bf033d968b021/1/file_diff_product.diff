@@ -1,0 +1,46 @@
+diff --git a/flink-clients/src/main/java/org/apache/flink/client/program/PackagedProgram.java b/flink-clients/src/main/java/org/apache/flink/client/program/PackagedProgram.java
+index 4d54f6b22289d..b70a83c6b17c3 100644
+--- a/flink-clients/src/main/java/org/apache/flink/client/program/PackagedProgram.java
++++ b/flink-clients/src/main/java/org/apache/flink/client/program/PackagedProgram.java
+@@ -46,6 +46,7 @@
+ import org.apache.flink.api.common.ProgramDescription;
+ import org.apache.flink.util.InstantiationUtil;
+ import org.apache.flink.api.java.ExecutionEnvironment;
++import org.apache.flink.api.java.ExecutionEnvironmentFactory;
+ import org.apache.flink.compiler.PactCompiler;
+ import org.apache.flink.compiler.dag.DataSinkNode;
+ import org.apache.flink.compiler.plandump.PlanJSONDumpGenerator;
+@@ -261,7 +262,7 @@ else if (isUsingInteractiveMode()) {
+ 			PreviewPlanEnvironment env = new PreviewPlanEnvironment();
+ 			env.setAsContext();
+ 			try {
+-				ContextEnvironment.disableLocalExecution();
++				ContextEnvironment.enableLocalExecution(false);
+ 				invokeInteractiveModeForExecution();
+ 			}
+ 			catch (ProgramInvocationException e) {
+@@ -275,6 +276,9 @@ else if (isUsingInteractiveMode()) {
+ 					throw new ProgramInvocationException("The program caused an error: ", t);
+ 				}
+ 			}
++			finally {
++				ContextEnvironment.enableLocalExecution(true);
++			}
+ 			
+ 			if (env.previewPlan != null) {
+ 				previewPlan =  env.previewPlan;
+@@ -705,7 +709,13 @@ public String getExecutionPlan() throws Exception {
+ 		}
+ 		
+ 		public void setAsContext() {
+-			initializeContextEnvironment(this);
++			ExecutionEnvironmentFactory factory = new ExecutionEnvironmentFactory() {
++				@Override
++				public ExecutionEnvironment createExecutionEnvironment() {
++					return PreviewPlanEnvironment.this;
++				}
++			};
++			initializeContextEnvironment(factory);
+ 		}
+ 
+ 		public Plan getPlan() {

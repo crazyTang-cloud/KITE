@@ -7,10 +7,14 @@ logger = logging.getLogger(__name__)
 class Sample:
     def __init__(self, base_dir:str,repo_base:str, project_name:str, commit_id:str, sample_id:str):
         self.base_dir = Path(base_dir)
+        self.repo_base = repo_base
         self.project_name = project_name
         self.commit_id = commit_id
         self.sample_id = sample_id
+        # for out dataset
         self.sample_path = self.base_dir / project_name /"positive_selected" / "bug_fixing"/ commit_id / sample_id
+        # for reaccept dataset
+        # self.sample_path = self.base_dir / project_name / commit_id / sample_id
         self.check_data_exist()
         self.old_product = self.read_content(self.sample_path / "old_product.java")
         self.new_product = self.read_content(self.sample_path / "new_product.java")
@@ -36,6 +40,9 @@ class Sample:
         return self.sample_path.exists() and self.sample_path.is_dir()
 
     def read_content(self, file_path : Path , encoding='utf-8') -> str:
+        if not file_path.exists():
+            logger.warning(f"File does not exist in this sample: {file_path}")
+            return ""
         try:
             return file_path.read_text(encoding=encoding)
         except Exception as e:
@@ -45,7 +52,6 @@ class Sample:
         required_files = [
             self.sample_path / "old_product.java",
             self.sample_path / "new_product.java",
-            self.sample_path / "method_diff_product.diff",
             self.sample_path / "old_test.java",
             self.sample_path / "new_test.java" ,
             self.sample_path / "setting.json",

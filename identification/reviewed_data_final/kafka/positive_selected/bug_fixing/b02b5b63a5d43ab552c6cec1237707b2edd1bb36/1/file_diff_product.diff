@@ -1,0 +1,23 @@
+diff --git a/clients/src/main/java/org/apache/kafka/clients/Metadata.java b/clients/src/main/java/org/apache/kafka/clients/Metadata.java
+index 4d1efdf989ea8..9dc9b87291ade 100644
+--- a/clients/src/main/java/org/apache/kafka/clients/Metadata.java
++++ b/clients/src/main/java/org/apache/kafka/clients/Metadata.java
+@@ -177,8 +177,7 @@ public synchronized boolean updateLastSeenEpochIfNewer(TopicPartition topicParti
+     }
+ 
+ 
+-    // Visible for testing
+-    Optional<Integer> lastSeenLeaderEpoch(TopicPartition topicPartition) {
++    public Optional<Integer> lastSeenLeaderEpoch(TopicPartition topicPartition) {
+         return Optional.ofNullable(lastSeenLeaderEpochs.get(topicPartition));
+     }
+ 
+@@ -221,7 +220,7 @@ public synchronized boolean updateRequested() {
+     /**
+      * Return the cached partition info if it exists and a newer leader epoch isn't known about.
+      */
+-    public synchronized Optional<PartitionInfo> partitionInfoIfCurrent(TopicPartition topicPartition) {
++    public synchronized Optional<MetadataCache.PartitionInfoAndEpoch> partitionInfoIfCurrent(TopicPartition topicPartition) {
+         Integer epoch = lastSeenLeaderEpochs.get(topicPartition);
+         if (epoch == null) {
+             // old cluster format (no epochs)

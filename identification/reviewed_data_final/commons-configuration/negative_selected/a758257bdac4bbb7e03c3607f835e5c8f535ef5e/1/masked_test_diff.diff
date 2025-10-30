@@ -1,0 +1,29 @@
+diff --git a/src/test/java/org/apache/commons/configuration2/spring/TestConfigurationPropertiesFactoryBean.java b/src/test/java/org/apache/commons/configuration2/spring/TestConfigurationPropertiesFactoryBean.java
+index 0000000..1111111 100644
+--- a/src/test/java/org/apache/commons/configuration2/spring/TestConfigurationPropertiesFactoryBean.java
++++ b/src/test/java/org/apache/commons/configuration2/spring/TestConfigurationPropertiesFactoryBean.java
+                 new PropertiesConfigurationLayout();
+         layout.load(two, new StringReader(properties));
+ 
+-        configurationFactory.setConfigurations(new Configuration[] {
+-                one, two
+-        });
++        configurationFactory.setConfigurations(one, two);
+         configurationFactory.afterPropertiesSet();
+         final Properties props = configurationFactory.getObject();
+         Assert.assertEquals("foo", props.getProperty("bar"));
+@@ -81,12 +79,8 @@
+     @Test
+     public void testLoadResources() throws Exception
+     {
+-        configurationFactory.setLocations(new Resource[] {
+-                new ClassPathResource("testConfigurationFactoryBean.file")
+-        });
+-        configurationFactory.setConfigurations(new Configuration[] {
+-                new BaseConfiguration()
+-        });
++        configurationFactory.setLocations(new ClassPathResource("testConfigurationFactoryBean.file"));
++        configurationFactory.setConfigurations(new BaseConfiguration());
+         configurationFactory.afterPropertiesSet();
+ 
+         final Properties props = configurationFactory.getObject();

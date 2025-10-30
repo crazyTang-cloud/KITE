@@ -1,0 +1,50 @@
+diff --git a/basex-core/src/test/java/org/basex/test/query/func/FNClientTest.java b/basex-core/src/test/java/org/basex/test/query/func/FNClientTest.java
+index 0000000..1111111 100644
+--- a/basex-core/src/test/java/org/basex/test/query/func/FNClientTest.java
++++ b/basex-core/src/test/java/org/basex/test/query/func/FNClientTest.java
+   @Test
+   public void connect() {
+     query(conn());
+-    query(EXISTS.args(" " + conn()));
++    query(EXISTS.args(' ' + conn()));
+     // BXCL0001: connection errors
+     error(_CLIENT_CONNECT.args(Text.LOCALHOST, 9999, Text.ADMIN, ""), Err.BXCL_CONN);
+     error(_CLIENT_CONNECT.args("xxx", 9999, Text.ADMIN, Text.ADMIN), Err.BXCL_CONN);
+@@ -55,8 +55,8 @@
+   public void execute() {
+     contains(_CLIENT_EXECUTE.args(conn(), new ShowUsers()), Text.USERHEAD[0]);
+     query("let $a := " + conn() + ", $b := " + conn() + " return (" +
+-        _CLIENT_EXECUTE.args("$a", new XQuery("1")) + "," +
+-        _CLIENT_EXECUTE.args("$b", new XQuery("2")) + ")", "1 2");
++        _CLIENT_EXECUTE.args("$a", new XQuery("1")) + ',' +
++        _CLIENT_EXECUTE.args("$b", new XQuery("2")) + ')', "1 2");
+     // BXCL0004: connection errors
+     error(_CLIENT_EXECUTE.args(conn(), "x"), Err.BXCL_COMMAND);
+   }
+@@ -67,7 +67,7 @@
+     // check if the info string is not empty
+     query("let $a := " + conn() + " return (" +
+         _CLIENT_EXECUTE.args("$a", "xquery 123") + " and " +
+-        _CLIENT_INFO.args("$a") + ")", "true");
++        _CLIENT_INFO.args("$a") + ')', "true");
+   }
+ 
+   /** Test method. */
+@@ -75,7 +75,7 @@
+   public void query() {
+     contains(_CLIENT_EXECUTE.args(conn(), new ShowUsers()), Text.USERHEAD[0]);
+     query("let $a := " + conn() + ", $b := " + conn() + " return " +
+-        _CLIENT_QUERY.args("$a", "1") + "+" + _CLIENT_QUERY.args("$b", "2"), "3");
++        _CLIENT_QUERY.args("$a", "1") + '+' + _CLIENT_QUERY.args("$b", "2"), "3");
+     query(_CLIENT_QUERY.args(conn(), "\"$a*2\"", " { 'a':1 }"), "2");
+     // query errors
+     error(_CLIENT_QUERY.args(conn(), "x"), Err.NOCTX);
+@@ -88,7 +88,7 @@
+     final Object[][] types = XdmInfoTest.TYPES;
+     for(final Object[] type : types) {
+       if(type == null || type.length < 3) continue;
+-      query(_CLIENT_QUERY.args(conn(), " " + "\"" + type[1] + "\""), type[2]);
++      query(_CLIENT_QUERY.args(conn(), " \"" + type[1] + '"'), type[2]);
+     }
+   }
+ 

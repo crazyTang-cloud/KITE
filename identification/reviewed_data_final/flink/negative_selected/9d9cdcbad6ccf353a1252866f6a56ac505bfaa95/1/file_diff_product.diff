@@ -1,0 +1,22 @@
+diff --git a/flink-streaming-java/src/main/java/org/apache/flink/streaming/api/functions/sink/TwoPhaseCommitSinkFunction.java b/flink-streaming-java/src/main/java/org/apache/flink/streaming/api/functions/sink/TwoPhaseCommitSinkFunction.java
+index 77f74fea84f46..18f74b6b477ff 100644
+--- a/flink-streaming-java/src/main/java/org/apache/flink/streaming/api/functions/sink/TwoPhaseCommitSinkFunction.java
++++ b/flink-streaming-java/src/main/java/org/apache/flink/streaming/api/functions/sink/TwoPhaseCommitSinkFunction.java
+@@ -222,7 +222,7 @@ public final void notifyCheckpointComplete(long checkpointId) throws Exception {
+ 	}
+ 
+ 	@Override
+-	public final void snapshotState(FunctionSnapshotContext context) throws Exception {
++	public void snapshotState(FunctionSnapshotContext context) throws Exception {
+ 		// this is like the pre-commit of a 2-phase-commit transaction
+ 		// we are ready to commit and remember the transaction
+ 
+@@ -246,7 +246,7 @@ public final void snapshotState(FunctionSnapshotContext context) throws Exceptio
+ 	}
+ 
+ 	@Override
+-	public final void initializeState(FunctionInitializationContext context) throws Exception {
++	public void initializeState(FunctionInitializationContext context) throws Exception {
+ 		// when we are restoring state with pendingCommitTransactions, we don't really know whether the
+ 		// transactions were already committed, or whether there was a failure between
+ 		// completing the checkpoint on the master, and notifying the writer here.

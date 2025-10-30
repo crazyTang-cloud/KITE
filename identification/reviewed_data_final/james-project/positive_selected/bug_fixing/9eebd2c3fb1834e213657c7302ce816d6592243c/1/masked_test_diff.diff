@@ -1,0 +1,290 @@
+diff --git a/server/mailet/mailets/src/test/java/org/apache/james/transport/mailets/redirect/RedirectMailetInitParametersTest.java b/server/mailet/mailets/src/test/java/org/apache/james/transport/mailets/redirect/RedirectMailetInitParametersTest.java
+index 0000000..1111111 100644
+--- a/server/mailet/mailets/src/test/java/org/apache/james/transport/mailets/redirect/RedirectMailetInitParametersTest.java
++++ b/server/mailet/mailets/src/test/java/org/apache/james/transport/mailets/redirect/RedirectMailetInitParametersTest.java
+ package org.apache.james.transport.mailets.redirect;
+ 
+ import static org.assertj.core.api.Assertions.assertThat;
++import static org.assertj.guava.api.Assertions.assertThat;
+ 
+ import javax.mail.MessagingException;
+ 
+@@ -28,6 +29,8 @@
+ import org.apache.mailet.base.test.FakeMailetConfig;
+ import org.junit.Before;
+ import org.junit.Test;
++
++import com.google.common.base.Optional;
+ 
+ public class RedirectMailetInitParametersTest {
+ 
+@@ -329,12 +332,12 @@
+         mailet.init(mailetConfig);
+         InitParameters testee = RedirectMailetInitParameters.from(mailet);
+ 
+-        String recipients = testee.getRecipients();
+-        assertThat(recipients).isEqualTo("user@james.org, user2@james.org");
+-    }
+-
+-    @Test
+-    public void getRecipientsShouldReturnNullWhenEmpty() throws Exception {
++        Optional<String> recipients = testee.getRecipients();
++        assertThat(recipients).contains("user@james.org, user2@james.org");
++    }
++
++    @Test
++    public void getRecipientsShouldReturnAbsentWhenEmpty() throws Exception {
+         FakeMailetConfig mailetConfig = FakeMailetConfig.builder()
+                 .mailetName("mailet")
+                 .setProperty("recipients", "")
+@@ -342,20 +345,20 @@
+         mailet.init(mailetConfig);
+         InitParameters testee = RedirectMailetInitParameters.from(mailet);
+ 
+-        String recipients = testee.getRecipients();
+-        assertThat(recipients).isNull();
+-    }
+-
+-    @Test
+-    public void getRecipientsShouldReturnNullWhenNotSet() throws Exception {
+-        FakeMailetConfig mailetConfig = FakeMailetConfig.builder()
+-                .mailetName("mailet")
+-                .build();
+-        mailet.init(mailetConfig);
+-        InitParameters testee = RedirectMailetInitParameters.from(mailet);
+-
+-        String recipients = testee.getRecipients();
+-        assertThat(recipients).isNull();
++        Optional<String> recipients = testee.getRecipients();
++        assertThat(recipients).isAbsent();
++    }
++
++    @Test
++    public void getRecipientsShouldReturnAbsentWhenNotSet() throws Exception {
++        FakeMailetConfig mailetConfig = FakeMailetConfig.builder()
++                .mailetName("mailet")
++                .build();
++        mailet.init(mailetConfig);
++        InitParameters testee = RedirectMailetInitParameters.from(mailet);
++
++        Optional<String> recipients = testee.getRecipients();
++        assertThat(recipients).isAbsent();
+     }
+ 
+     @Test
+@@ -367,12 +370,12 @@
+         mailet.init(mailetConfig);
+         InitParameters testee = RedirectMailetInitParameters.from(mailet);
+ 
+-        String to = testee.getTo();
+-        assertThat(to).isEqualTo("user@james.org, user2@james.org");
+-    }
+-
+-    @Test
+-    public void getToShouldReturnNullWhenEmpty() throws Exception {
++        Optional<String> to = testee.getTo();
++        assertThat(to).contains("user@james.org, user2@james.org");
++    }
++
++    @Test
++    public void getToShouldReturnAbsentWhenEmpty() throws Exception {
+         FakeMailetConfig mailetConfig = FakeMailetConfig.builder()
+                 .mailetName("mailet")
+                 .setProperty("to", "")
+@@ -380,20 +383,20 @@
+         mailet.init(mailetConfig);
+         InitParameters testee = RedirectMailetInitParameters.from(mailet);
+ 
+-        String to = testee.getTo();
+-        assertThat(to).isNull();
+-    }
+-
+-    @Test
+-    public void getToShouldReturnNullWhenNotSet() throws Exception {
+-        FakeMailetConfig mailetConfig = FakeMailetConfig.builder()
+-                .mailetName("mailet")
+-                .build();
+-        mailet.init(mailetConfig);
+-        InitParameters testee = RedirectMailetInitParameters.from(mailet);
+-
+-        String to = testee.getTo();
+-        assertThat(to).isNull();
++        Optional<String> to = testee.getTo();
++        assertThat(to).isAbsent();
++    }
++
++    @Test
++    public void getToShouldReturnAbsentWhenNotSet() throws Exception {
++        FakeMailetConfig mailetConfig = FakeMailetConfig.builder()
++                .mailetName("mailet")
++                .build();
++        mailet.init(mailetConfig);
++        InitParameters testee = RedirectMailetInitParameters.from(mailet);
++
++        Optional<String> to = testee.getTo();
++        assertThat(to).isAbsent();
+     }
+ 
+     @Test
+@@ -405,12 +408,12 @@
+         mailet.init(mailetConfig);
+         InitParameters testee = RedirectMailetInitParameters.from(mailet);
+ 
+-        String reversePath = testee.getReversePath();
+-        assertThat(reversePath).isEqualTo("user@james.org, user2@james.org");
+-    }
+-
+-    @Test
+-    public void getReversePathShouldReturnNullWhenEmpty() throws Exception {
++        Optional<String> reversePath = testee.getReversePath();
++        assertThat(reversePath).contains("user@james.org, user2@james.org");
++    }
++
++    @Test
++    public void getReversePathShouldReturnAbsentWhenEmpty() throws Exception {
+         FakeMailetConfig mailetConfig = FakeMailetConfig.builder()
+                 .mailetName("mailet")
+                 .setProperty("reversePath", "")
+@@ -418,20 +421,20 @@
+         mailet.init(mailetConfig);
+         InitParameters testee = RedirectMailetInitParameters.from(mailet);
+ 
+-        String reversePath = testee.getReversePath();
+-        assertThat(reversePath).isNull();
+-    }
+-
+-    @Test
+-    public void getReversePathShouldReturnNullWhenNotSet() throws Exception {
+-        FakeMailetConfig mailetConfig = FakeMailetConfig.builder()
+-                .mailetName("mailet")
+-                .build();
+-        mailet.init(mailetConfig);
+-        InitParameters testee = RedirectMailetInitParameters.from(mailet);
+-
+-        String reversePath = testee.getReversePath();
+-        assertThat(reversePath).isNull();
++        Optional<String> reversePath = testee.getReversePath();
++        assertThat(reversePath).isAbsent();
++    }
++
++    @Test
++    public void getReversePathShouldReturnAbsentWhenNotSet() throws Exception {
++        FakeMailetConfig mailetConfig = FakeMailetConfig.builder()
++                .mailetName("mailet")
++                .build();
++        mailet.init(mailetConfig);
++        InitParameters testee = RedirectMailetInitParameters.from(mailet);
++
++        Optional<String> reversePath = testee.getReversePath();
++        assertThat(reversePath).isAbsent();
+     }
+ 
+     @Test
+@@ -443,12 +446,12 @@
+         mailet.init(mailetConfig);
+         InitParameters testee = RedirectMailetInitParameters.from(mailet);
+ 
+-        String sender = testee.getSender();
+-        assertThat(sender).isEqualTo("user@james.org, user2@james.org");
+-    }
+-
+-    @Test
+-    public void getSenderShouldReturnNullWhenEmpty() throws Exception {
++        Optional<String> sender = testee.getSender();
++        assertThat(sender).contains("user@james.org, user2@james.org");
++    }
++
++    @Test
++    public void getSenderShouldReturnAbsentWhenEmpty() throws Exception {
+         FakeMailetConfig mailetConfig = FakeMailetConfig.builder()
+                 .mailetName("mailet")
+                 .setProperty("sender", "")
+@@ -456,20 +459,20 @@
+         mailet.init(mailetConfig);
+         InitParameters testee = RedirectMailetInitParameters.from(mailet);
+ 
+-        String sender = testee.getSender();
+-        assertThat(sender).isNull();
+-    }
+-
+-    @Test
+-    public void getSenderShouldReturnNullWhenNotSet() throws Exception {
+-        FakeMailetConfig mailetConfig = FakeMailetConfig.builder()
+-                .mailetName("mailet")
+-                .build();
+-        mailet.init(mailetConfig);
+-        InitParameters testee = RedirectMailetInitParameters.from(mailet);
+-
+-        String sender = testee.getSender();
+-        assertThat(sender).isNull();
++        Optional<String> sender = testee.getSender();
++        assertThat(sender).isAbsent();
++    }
++
++    @Test
++    public void getSenderShouldReturnAbsentWhenNotSet() throws Exception {
++        FakeMailetConfig mailetConfig = FakeMailetConfig.builder()
++                .mailetName("mailet")
++                .build();
++        mailet.init(mailetConfig);
++        InitParameters testee = RedirectMailetInitParameters.from(mailet);
++
++        Optional<String> sender = testee.getSender();
++        assertThat(sender).isAbsent();
+     }
+ 
+     @Test
+@@ -481,15 +484,15 @@
+         mailet.init(mailetConfig);
+         InitParameters testee = RedirectMailetInitParameters.from(mailet);
+ 
+-        String replyTo = testee.getReplyTo();
+-        assertThat(replyTo).isEqualTo("user@james.org, user2@james.org");
++        Optional<String> replyTo = testee.getReplyTo();
++        assertThat(replyTo).contains("user@james.org, user2@james.org");
+     }
+ 
+     @Test
+     
+ 
+     @Test
+-    public void getReplyToShouldReturnNullWhenEmpty() throws Exception {
++    public void getReplyToShouldReturnAbsentWhenEmpty() throws Exception {
+         FakeMailetConfig mailetConfig = FakeMailetConfig.builder()
+                 .mailetName("mailet")
+                 .setProperty("replyTo", "")
+@@ -497,20 +500,20 @@
+         mailet.init(mailetConfig);
+         InitParameters testee = RedirectMailetInitParameters.from(mailet);
+ 
+-        String replyTo = testee.getReplyTo();
+-        assertThat(replyTo).isNull();
+-    }
+-
+-    @Test
+-    public void getReplyToShouldReturnNullWhenNotSet() throws Exception {
+-        FakeMailetConfig mailetConfig = FakeMailetConfig.builder()
+-                .mailetName("mailet")
+-                .build();
+-        mailet.init(mailetConfig);
+-        InitParameters testee = RedirectMailetInitParameters.from(mailet);
+-
+-        String replyTo = testee.getReplyTo();
+-        assertThat(replyTo).isNull();
++        Optional<String> replyTo = testee.getReplyTo();
++        assertThat(replyTo).isAbsent();
++    }
++
++    @Test
++    public void getReplyToShouldReturnAbsentWhenNotSet() throws Exception {
++        FakeMailetConfig mailetConfig = FakeMailetConfig.builder()
++                .mailetName("mailet")
++                .build();
++        mailet.init(mailetConfig);
++        InitParameters testee = RedirectMailetInitParameters.from(mailet);
++
++        Optional<String> replyTo = testee.getReplyTo();
++        assertThat(replyTo).isAbsent();
+     }
+ 
+     @Test

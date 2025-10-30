@@ -1,0 +1,160 @@
+diff --git a/src/test/java/org/mockito/internal/util/reflection/FieldInitializerTest.java b/src/test/java/org/mockito/internal/util/reflection/FieldInitializerTest.java
+index 0000000..1111111 100644
+--- a/src/test/java/org/mockito/internal/util/reflection/FieldInitializerTest.java
++++ b/src/test/java/org/mockito/internal/util/reflection/FieldInitializerTest.java
+ import org.mockito.InjectMocks;
+ import org.mockito.exceptions.base.MockitoException;
+ import org.mockito.internal.util.reflection.FieldInitializer.ConstructorArgumentResolver;
+-
+-
+ 
+ public class FieldInitializerTest {
+ 
+@@ -31,13 +29,14 @@
+     private Interface interfaceType;
+     private InnerClassType innerClassType;
+     private AbstractStaticClass instantiatedAbstractType = new ConcreteStaticClass();
+-    private Interface instantiatedInterfaceType =  new ConcreteStaticClass();
++    private Interface instantiatedInterfaceType = new ConcreteStaticClass();
+     private InnerClassType instantiatedInnerClassType = new InnerClassType();
+ 
+     @Test
+     public void should_keep_same_instance_if_field_initialized() throws Exception {
+         final StaticClass backupInstance = alreadyInstantiated;
+-        FieldInitializer fieldInitializer = new FieldInitializer(this, field("alreadyInstantiated"));
++        FieldInitializer fieldInitializer =
++                new FieldInitializer(this, field("alreadyInstantiated"));
+         FieldInitializationReport report = fieldInitializer.initialize();
+ 
+         assertSame(backupInstance, report.fieldInstance());
+@@ -60,7 +59,8 @@
+ 
+     @Test
+     public void should_instantiate_field_with_private_default_constructor() throws Exception {
+-        FieldInitializer fieldInitializer = new FieldInitializer(this, field("privateDefaultConstructor"));
++        FieldInitializer fieldInitializer =
++                new FieldInitializer(this, field("privateDefaultConstructor"));
+         FieldInitializationReport report = fieldInitializer.initialize();
+ 
+         assertNotNull(report.fieldInstance());
+@@ -70,13 +70,16 @@
+ 
+     @Test(expected = MockitoException.class)
+     public void should_fail_to_instantiate_field_if_no_default_constructor() throws Exception {
+-        FieldInitializer fieldInitializer = new FieldInitializer(this, field("noDefaultConstructor"));
++        FieldInitializer fieldInitializer =
++                new FieldInitializer(this, field("noDefaultConstructor"));
+         fieldInitializer.initialize();
+     }
+ 
+     @Test
+-    public void should_fail_to_instantiate_field_if_default_constructor_throws_exception() throws Exception {
+-        FieldInitializer fieldInitializer = new FieldInitializer(this, field("throwingExDefaultConstructor"));
++    public void should_fail_to_instantiate_field_if_default_constructor_throws_exception()
++            throws Exception {
++        FieldInitializer fieldInitializer =
++                new FieldInitializer(this, field("throwingExDefaultConstructor"));
+         try {
+             fieldInitializer.initialize();
+             fail();
+@@ -110,7 +113,7 @@
+     @Test(expected = MockitoException.class)
+     public void should_fail_for_local_type_field() throws Exception {
+         // when
+-        class LocalType { }
++        class LocalType {}
+ 
+         class TheTestWithLocalType {
+             @InjectMocks LocalType field;
+@@ -119,13 +122,14 @@
+         TheTestWithLocalType testWithLocalType = new TheTestWithLocalType();
+ 
+         // when
+-        new FieldInitializer(testWithLocalType, testWithLocalType.getClass().getDeclaredField("field"));
++        new FieldInitializer(
++                testWithLocalType, testWithLocalType.getClass().getDeclaredField("field"));
+     }
+ 
+     @Test
+     public void should_not_fail_if_local_type_field_is_instantiated() throws Exception {
+         // when
+-        class LocalType { }
++        class LocalType {}
+ 
+         class TheTestWithLocalType {
+             @InjectMocks LocalType field = new LocalType();
+@@ -134,7 +138,8 @@
+         TheTestWithLocalType testWithLocalType = new TheTestWithLocalType();
+ 
+         // when
+-        new FieldInitializer(testWithLocalType, testWithLocalType.getClass().getDeclaredField("field"));
++        new FieldInitializer(
++                testWithLocalType, testWithLocalType.getClass().getDeclaredField("field"));
+     }
+ 
+     @Test(expected = MockitoException.class)
+@@ -149,8 +154,12 @@
+ 
+     @Test
+     public void can_instantiate_class_with_parameterized_constructor() throws Exception {
+-        ConstructorArgumentResolver resolver = given(mock(ConstructorArgumentResolver.class).resolveTypeInstances(any(Class.class)))
+-                        .willReturn(new Object[]{null}).getMock();
++        ConstructorArgumentResolver resolver =
++                given(
++                                mock(ConstructorArgumentResolver.class)
++                                        .resolveTypeInstances(any(Class.class)))
++                        .willReturn(new Object[] {null})
++                        .getMock();
+ 
+         new FieldInitializer(this, field("noDefaultConstructor"), resolver).initialize();
+ 
+@@ -161,19 +170,18 @@
+         return this.getClass().getDeclaredField(fieldName);
+     }
+ 
+-    static class StaticClass {
+-    }
++    static class StaticClass {}
+ 
+     static class StaticClassWithDefaultConstructor {
+-        StaticClassWithDefaultConstructor() { }
++        StaticClassWithDefaultConstructor() {}
+     }
+ 
+     static class StaticClassWithPrivateDefaultConstructor {
+-        private StaticClassWithPrivateDefaultConstructor() { }
++        private StaticClassWithPrivateDefaultConstructor() {}
+     }
+ 
+     static class StaticClassWithoutDefaultConstructor {
+-        private StaticClassWithoutDefaultConstructor(String param) { }
++        private StaticClassWithoutDefaultConstructor(String param) {}
+     }
+ 
+     static class StaticClassThrowingExceptionDefaultConstructor {
+@@ -182,19 +190,15 @@
+         }
+     }
+ 
+-    static abstract class AbstractStaticClass {
++    abstract static class AbstractStaticClass {
+         public AbstractStaticClass() {}
+     }
+ 
+-    interface Interface {
+-
+-    }
+-
+-    static class ConcreteStaticClass extends AbstractStaticClass implements Interface {
+-    }
++    interface Interface {}
++
++    static class ConcreteStaticClass extends AbstractStaticClass implements Interface {}
+ 
+     class InnerClassType {
+-        InnerClassType() { }
+-    }
+-
++        InnerClassType() {}
++    }
+ }

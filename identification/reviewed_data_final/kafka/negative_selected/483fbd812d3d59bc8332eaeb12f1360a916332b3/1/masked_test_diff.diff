@@ -1,0 +1,16 @@
+diff --git a/streams/src/test/java/org/apache/kafka/streams/processor/internals/AbstractProcessorContextTest.java b/streams/src/test/java/org/apache/kafka/streams/processor/internals/AbstractProcessorContextTest.java
+index 0000000..1111111 100644
+--- a/streams/src/test/java/org/apache/kafka/streams/processor/internals/AbstractProcessorContextTest.java
++++ b/streams/src/test/java/org/apache/kafka/streams/processor/internals/AbstractProcessorContextTest.java
+     
+ 
+     @Test
++    public void shouldNotThrowNullPointerExceptionOnTopicIfRecordContextTopicIsNull() {
++        context.setRecordContext(new ProcessorRecordContext(0, 0, 0, null, null));
++        assertThat(context.topic(), nullValue());
++    }
++
++    @Test
+     public void shouldReturnTopicFromRecordContext() {
+         assertThat(context.topic(), equalTo(recordContext.topic()));
+     }

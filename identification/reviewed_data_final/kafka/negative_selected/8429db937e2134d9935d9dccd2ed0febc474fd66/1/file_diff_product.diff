@@ -1,0 +1,28 @@
+diff --git a/clients/src/main/java/org/apache/kafka/clients/consumer/RangeAssignor.java b/clients/src/main/java/org/apache/kafka/clients/consumer/RangeAssignor.java
+index f23151c105d86..16c1d77c429a7 100644
+--- a/clients/src/main/java/org/apache/kafka/clients/consumer/RangeAssignor.java
++++ b/clients/src/main/java/org/apache/kafka/clients/consumer/RangeAssignor.java
+@@ -45,14 +45,6 @@ public String name() {
+         return "range";
+     }
+ 
+-    private List<TopicPartition> partitions(String topic,
+-                                            int numPartitions) {
+-        List<TopicPartition> partitions = new ArrayList<>();
+-        for (int i = 0; i < numPartitions; i++)
+-            partitions.add(new TopicPartition(topic, i));
+-        return partitions;
+-    }
+-
+     private Map<String, List<String>> consumersPerTopic(Map<String, List<String>> consumerMetadata) {
+         Map<String, List<String>> res = new HashMap<>();
+         for (Map.Entry<String, List<String>> subscriptionEntry : consumerMetadata.entrySet()) {
+@@ -84,7 +76,7 @@ public Map<String, List<TopicPartition>> assign(Map<String, Integer> partitionsP
+             int numPartitionsPerConsumer = numPartitionsForTopic / consumersForTopic.size();
+             int consumersWithExtraPartition = numPartitionsForTopic % consumersForTopic.size();
+ 
+-            List<TopicPartition> partitions = partitions(topic, numPartitionsForTopic);
++            List<TopicPartition> partitions = AbstractPartitionAssignor.partitions(topic, numPartitionsForTopic);
+             for (int i = 0, n = consumersForTopic.size(); i < n; i++) {
+                 int start = numPartitionsPerConsumer * i + Math.min(i, consumersWithExtraPartition);
+                 int length = numPartitionsPerConsumer + (i + 1 > consumersWithExtraPartition ? 0 : 1);

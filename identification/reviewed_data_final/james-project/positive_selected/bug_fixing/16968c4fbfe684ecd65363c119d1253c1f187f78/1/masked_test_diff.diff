@@ -1,0 +1,102 @@
+diff --git a/mailbox/tika/src/test/java/org/apache/james/mailbox/tika/TikaTextExtractorTest.java b/mailbox/tika/src/test/java/org/apache/james/mailbox/tika/TikaTextExtractorTest.java
+index 0000000..1111111 100644
+--- a/mailbox/tika/src/test/java/org/apache/james/mailbox/tika/TikaTextExtractorTest.java
++++ b/mailbox/tika/src/test/java/org/apache/james/mailbox/tika/TikaTextExtractorTest.java
+ 
+     @Test
+     public void textualContentShouldReturnNullWhenInputStreamIsEmpty() throws Exception {
+-        assertThat(textExtractor.extractContent(IOUtils.toInputStream(""), "text/plain", "Text.txt").getTextualContent())
++        assertThat(textExtractor.extractContent(IOUtils.toInputStream(""), "text/plain").getTextualContent())
+             .isNull();
+     }
+ 
+@@ -70,7 +70,7 @@
+     public void textTest() throws Exception {
+         InputStream inputStream = ClassLoader.getSystemResourceAsStream("documents/Text.txt");
+         assertThat(inputStream).isNotNull();
+-        assertThat(textExtractor.extractContent(inputStream, "text/plain", "Text.txt").getTextualContent())
++        assertThat(textExtractor.extractContent(inputStream, "text/plain").getTextualContent())
+             .isEqualTo("This is some awesome text text.\n\n\n");
+     }
+ 
+@@ -78,7 +78,7 @@
+     public void textMicrosoftWorldTest() throws Exception {
+         InputStream inputStream = ClassLoader.getSystemResourceAsStream("documents/writter.docx");
+         assertThat(inputStream).isNotNull();
+-        assertThat(textExtractor.extractContent(inputStream, "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "writter.docx").getTextualContent())
++        assertThat(textExtractor.extractContent(inputStream, "application/vnd.openxmlformats-officedocument.wordprocessingml.document").getTextualContent())
+             .isEqualTo("This is an awesome document on libroffice writter !\n");
+     }
+ 
+@@ -86,7 +86,7 @@
+     public void textOdtTest() throws Exception {
+         InputStream inputStream = ClassLoader.getSystemResourceAsStream("documents/writter.odt");
+         assertThat(inputStream).isNotNull();
+-        assertThat(textExtractor.extractContent(inputStream, "application/vnd.oasis.opendocument.text", "writter.odt").getTextualContent())
++        assertThat(textExtractor.extractContent(inputStream, "application/vnd.oasis.opendocument.text").getTextualContent())
+             .isEqualTo("This is an awesome document on libroffice writter !\n");
+     }
+ 
+@@ -94,7 +94,7 @@
+     public void documentWithBadDeclaredMetadataShouldBeWellHandled() throws Exception {
+         InputStream inputStream = ClassLoader.getSystemResourceAsStream("documents/fake.txt");
+         assertThat(inputStream).isNotNull();
+-        assertThat(textExtractor.extractContent(inputStream, "application/vnd.oasis.opendocument.text", "writter.odt").getTextualContent())
++        assertThat(textExtractor.extractContent(inputStream, "application/vnd.oasis.opendocument.text").getTextualContent())
+             .isEqualTo("This is an awesome document on libroffice writter !\n");
+     }
+     
+@@ -105,7 +105,7 @@
+     public void slideOdpTest() throws Exception {
+         InputStream inputStream = ClassLoader.getSystemResourceAsStream("documents/slides.odp");
+         assertThat(inputStream).isNotNull();
+-        assertThat(textExtractor.extractContent(inputStream, "application/vnd.oasis.opendocument.presentation", "slides.odp").getTextualContent())
++        assertThat(textExtractor.extractContent(inputStream, "application/vnd.oasis.opendocument.presentation").getTextualContent())
+             .isEqualTo("James is awesome\n\nIt manages attachments so well !\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n");
+     }
+     
+@@ -113,7 +113,7 @@
+     public void pdfTest() throws Exception {
+         InputStream inputStream = ClassLoader.getSystemResourceAsStream("documents/PDF.pdf");
+         assertThat(inputStream).isNotNull();
+-        assertThat(textExtractor.extractContent(inputStream, "application/pdf", "PDF.pdf").getTextualContent())
++        assertThat(textExtractor.extractContent(inputStream, "application/pdf").getTextualContent())
+             .isEqualTo("This is an awesome document on libroffice writter !\n\n\n");
+     }
+     
+@@ -121,7 +121,7 @@
+     public void odsTest() throws Exception {
+         InputStream inputStream = ClassLoader.getSystemResourceAsStream("documents/calc.ods");
+         assertThat(inputStream).isNotNull();
+-        assertThat(textExtractor.extractContent(inputStream, "application/vnd.oasis.opendocument.spreadsheet", "calc.ods").getTextualContent())
++        assertThat(textExtractor.extractContent(inputStream, "application/vnd.oasis.opendocument.spreadsheet").getTextualContent())
+             .isEqualTo("This is an aesome LibreOffice document !\n" +
+                 "\n" +
+                 "\n" +
+@@ -136,7 +136,7 @@
+     public void excelTest() throws Exception {
+         InputStream inputStream = ClassLoader.getSystemResourceAsStream("documents/calc.xlsx");
+         assertThat(inputStream).isNotNull();
+-        assertThat(textExtractor.extractContent(inputStream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "calc.xlsx").getTextualContent())
++        assertThat(textExtractor.extractContent(inputStream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet").getTextualContent())
+             .isEqualTo("Feuille1\n" +
+                 "\tThis is an aesome LibreOffice document !\n" +
+                 "\n" +
+@@ -161,7 +161,7 @@
+         });
+ 
+         InputStream inputStream = null;
+-        textExtractor.extractContent(inputStream, "text/plain", "fake.txt");
++        textExtractor.extractContent(inputStream, "text/plain");
+     }
+ 
+     @Test
+@@ -178,7 +178,7 @@
+         });
+ 
+         InputStream inputStream = null;
+-        textExtractor.extractContent(inputStream, "text/plain", "fake.txt");
++        textExtractor.extractContent(inputStream, "text/plain");
+     }
+ 
+     @Test

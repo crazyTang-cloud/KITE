@@ -1,0 +1,21 @@
+diff --git a/clients/src/main/java/org/apache/kafka/common/security/JaasUtils.java b/clients/src/main/java/org/apache/kafka/common/security/JaasUtils.java
+index 10e591d5374cb..e326156023b8c 100644
+--- a/clients/src/main/java/org/apache/kafka/common/security/JaasUtils.java
++++ b/clients/src/main/java/org/apache/kafka/common/security/JaasUtils.java
+@@ -55,8 +55,14 @@ public static Configuration jaasConfig(LoginType loginType, Map<String, ?> confi
+         if (jaasConfigArgs != null) {
+             if (loginType == LoginType.SERVER)
+                 throw new IllegalArgumentException("JAAS config property not supported for server");
+-            else
+-                return new JaasConfig(loginType, jaasConfigArgs.value());
++            else {
++                JaasConfig jaasConfig = new JaasConfig(loginType, jaasConfigArgs.value());
++                AppConfigurationEntry[] clientModules = jaasConfig.getAppConfigurationEntry(LoginType.CLIENT.contextName());
++                int numModules = clientModules == null ? 0 : clientModules.length;
++                if (numModules != 1)
++                    throw new IllegalArgumentException("JAAS config property contains " + numModules + " login modules, should be one module");
++                return jaasConfig;
++            }
+         } else
+             return defaultJaasConfig(loginType);
+     }

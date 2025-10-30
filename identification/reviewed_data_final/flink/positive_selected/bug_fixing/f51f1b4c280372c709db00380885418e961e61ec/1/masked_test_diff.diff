@@ -1,0 +1,57 @@
+diff --git a/stratosphere-runtime/src/test/java/eu/stratosphere/pact/runtime/sort/NormalizedKeySorterTest.java b/stratosphere-runtime/src/test/java/eu/stratosphere/pact/runtime/sort/NormalizedKeySorterTest.java
+index 0000000..1111111 100644
+--- a/stratosphere-runtime/src/test/java/eu/stratosphere/pact/runtime/sort/NormalizedKeySorterTest.java
++++ b/stratosphere-runtime/src/test/java/eu/stratosphere/pact/runtime/sort/NormalizedKeySorterTest.java
+ 		int i = 0;
+ 		while (i < num) {
+ 			generator.next(record);
+-			sorter.getRecord(readTarget, i++);
++			readTarget = sorter.getRecord(readTarget, i++);
+ 			
+ 			Key rk = readTarget.getField(0, Key.class);
+ 			Key gk = record.getField(0, Key.class);
+@@ -141,7 +141,7 @@
+ 		MutableObjectIterator<Record> iter = sorter.getIterator();
+ 		Record readTarget = new Record();
+ 		
+-		while (iter.next(readTarget)) {
++		while ((readTarget = iter.next(readTarget)) != null) {
+ 			generator.next(record);
+ 			
+ 			Key rk = readTarget.getField(0, Key.class);
+@@ -198,7 +198,7 @@
+ 		int i = num - 1;
+ 		while (i >= 0) {
+ 			generator.next(record);
+-			sorter.getRecord(readTarget, i--);
++			readTarget = sorter.getRecord(readTarget, i--);
+ 			
+ 			Key rk = readTarget.getField(0, Key.class);
+ 			Key gk = record.getField(0, Key.class);
+@@ -291,7 +291,7 @@
+ 		iter.next(readTarget);
+ 		readTarget.getFieldInto(0, last);
+ 		
+-		while (iter.next(readTarget)) {
++		while ((readTarget = iter.next(readTarget)) != null) {
+ 			readTarget.getFieldInto(0, current);
+ 			
+ 			final int cmp = last.compareTo(current);
+@@ -339,7 +339,7 @@
+ 		iter.next(readTarget);
+ 		readTarget.getFieldInto(1, last);
+ 		
+-		while (iter.next(readTarget)) {
++		while ((readTarget = iter.next(readTarget)) != null) {
+ 			readTarget.getFieldInto(1, current);
+ 			
+ 			final int cmp = last.compareTo(current);
+@@ -387,7 +387,7 @@
+ 		iter.next(readTarget);
+ 		readTarget.getFieldInto(1, last);
+ 		
+-		while (iter.next(readTarget)) {
++		while ((readTarget = iter.next(readTarget)) != null) {
+ 			readTarget.getFieldInto(1, current);
+ 			
+ 			final int cmp = last.compareTo(current);

@@ -1,0 +1,38 @@
+diff --git a/src/test/java/org/apache/commons/compress/archivers/examples/ExpanderTest.java b/src/test/java/org/apache/commons/compress/archivers/examples/ExpanderTest.java
+index 0000000..1111111 100644
+--- a/src/test/java/org/apache/commons/compress/archivers/examples/ExpanderTest.java
++++ b/src/test/java/org/apache/commons/compress/archivers/examples/ExpanderTest.java
+ import org.apache.commons.compress.archivers.zip.ZipFile;
+ import org.apache.commons.compress.utils.IOUtils;
+ import org.junit.Assert;
++import org.junit.Assume;
+ import org.junit.Rule;
+ import org.junit.Test;
+ import org.junit.rules.ExpectedException;
+@@ -123,6 +124,26 @@
+         setupZip("../foo");
+         try (ZipFile f = new ZipFile(archive)) {
+             new Expander().expand(f, resultDir);
++        }
++    }
++
++    @Test
++    public void fileCantEscapeDoubleDotPathWithSimilarSibling() throws IOException, ArchiveException {
++        String sibling = resultDir.getName() + "x";
++        File s = new File(resultDir.getParentFile(), sibling);
++        Assume.assumeFalse(s.exists());
++        s.mkdirs();
++        Assume.assumeTrue(s.exists());
++        s.deleteOnExit();
++        try {
++            thrown.expect(IOException.class);
++            thrown.expectMessage("expanding ../" + sibling + "/a would create file outside of");
++            setupZip("../" + sibling + "/a");
++            try (ZipFile f = new ZipFile(archive)) {
++                new Expander().expand(f, resultDir);
++            }
++        } finally {
++            tryHardToDelete(s);
+         }
+     }
+ 

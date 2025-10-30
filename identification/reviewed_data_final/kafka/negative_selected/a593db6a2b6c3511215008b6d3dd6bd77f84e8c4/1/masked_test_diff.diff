@@ -1,0 +1,12 @@
+diff --git a/connect/runtime/src/test/java/org/apache/kafka/connect/runtime/WorkerSinkTaskTest.java b/connect/runtime/src/test/java/org/apache/kafka/connect/runtime/WorkerSinkTaskTest.java
+index 0000000..1111111 100644
+--- a/connect/runtime/src/test/java/org/apache/kafka/connect/runtime/WorkerSinkTaskTest.java
++++ b/connect/runtime/src/test/java/org/apache/kafka/connect/runtime/WorkerSinkTaskTest.java
+ 
+         sinkTask.preCommit(workerCurrentOffsets);
+         EasyMock.expectLastCall().andReturn(taskOffsets);
++        // Expect extra invalid topic partition to be filtered, which causes the consumer assignment to be logged
++        EasyMock.expect(consumer.assignment()).andReturn(workerCurrentOffsets.keySet());
+         final Capture<OffsetCommitCallback> callback = EasyMock.newCapture();
+         consumer.commitAsync(EasyMock.eq(committableOffsets), EasyMock.capture(callback));
+         EasyMock.expectLastCall().andAnswer(new IAnswer<Void>() {

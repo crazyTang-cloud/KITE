@@ -1,0 +1,201 @@
+diff --git a/dubbo-common/src/test/java/org/apache/dubbo/common/URLTest.java b/dubbo-common/src/test/java/org/apache/dubbo/common/URLTest.java
+index 0000000..1111111 100644
+--- a/dubbo-common/src/test/java/org/apache/dubbo/common/URLTest.java
++++ b/dubbo-common/src/test/java/org/apache/dubbo/common/URLTest.java
+         assertEquals(0, url.getPort());
+         assertEquals("context/path", url.getPath());
+         assertEquals(2, url.getParameters().size());
+-        assertEquals("1.0.0", url.getParameter("version"));
++        assertEquals("1.0.0", url.getVersion());
+         assertEquals("morgan", url.getParameter("application"));
+ 
+         url = URL.valueOf("context/path?version=1.0.0&application=morgan");
+@@ -63,7 +63,7 @@
+         assertEquals(0, url.getPort());
+         assertEquals("path", url.getPath());
+         assertEquals(2, url.getParameters().size());
+-        assertEquals("1.0.0", url.getParameter("version"));
++        assertEquals("1.0.0", url.getVersion());
+         assertEquals("morgan", url.getParameter("application"));
+     }
+ 
+@@ -132,7 +132,7 @@
+         assertEquals(20880, url.getPort());
+         assertEquals("context/path", url.getPath());
+         assertEquals(2, url.getParameters().size());
+-        assertEquals("1.0.0", url.getParameter("version"));
++        assertEquals("1.0.0", url.getVersion());
+         assertEquals("morgan", url.getParameter("application"));
+     }
+ 
+@@ -260,7 +260,7 @@
+         assertEquals(20880, url.getPort());
+         assertNull(url.getPath());
+         assertEquals(1, url.getParameters().size());
+-        assertEquals("1.0.0", url.getParameter("version"));
++        assertEquals("1.0.0", url.getVersion());
+ 
+         url = URL.valueOf("dubbo://admin:hello1234@10.20.130.230:20880/context/path?version=1.0.0&application=morgan");
+         assertURLStrDecoder(url);
+@@ -272,10 +272,10 @@
+         assertEquals(20880, url.getPort());
+         assertEquals("context/path", url.getPath());
+         assertEquals(2, url.getParameters().size());
+-        assertEquals("1.0.0", url.getParameter("version"));
+-        assertEquals("morgan", url.getParameter("application"));
+-
+-        url = URL.valueOf("dubbo://admin:hello1234@10.20.130.230:20880/context/path?version=1.0.0&application=morgan&noValue");
++        assertEquals("1.0.0", url.getVersion());
++        assertEquals("morgan", url.getParameter("application"));
++
++        url = URL.valueOf("dubbo://admin:hello1234@10.20.130.230:20880/context/path?version=1.0.0&application=morgan&noValue=");
+         assertURLStrDecoder(url);
+         assertEquals("dubbo", url.getProtocol());
+         assertEquals("admin", url.getUsername());
+@@ -285,7 +285,7 @@
+         assertEquals(20880, url.getPort());
+         assertEquals("context/path", url.getPath());
+         assertEquals(3, url.getParameters().size());
+-        assertEquals("1.0.0", url.getParameter("version"));
++        assertEquals("1.0.0", url.getVersion());
+         assertEquals("morgan", url.getParameter("application"));
+         assertEquals("noValue", url.getParameter("noValue"));
+     }
+@@ -301,7 +301,7 @@
+ 
+     @Test
+     public void test_noValueKey() throws Exception {
+-        URL url = URL.valueOf("http://1.2.3.4:8080/path?k0&k1=v1");
++        URL url = URL.valueOf("http://1.2.3.4:8080/path?k0=&k1=v1");
+ 
+         assertURLStrDecoder(url);
+         assertTrue(url.hasParameter("k0"));
+@@ -395,7 +395,7 @@
+         assertEquals(20880, url.getPort());
+         assertEquals("context/path", url.getPath());
+         assertEquals(2, url.getParameters().size());
+-        assertEquals("1.0.0", url.getParameter("version"));
++        assertEquals("1.0.0", url.getVersion());
+         assertEquals("morgan", url.getParameter("application"));
+ 
+         url = url.setPort(1);
+@@ -409,7 +409,7 @@
+         assertEquals(1, url.getPort());
+         assertEquals("context/path", url.getPath());
+         assertEquals(2, url.getParameters().size());
+-        assertEquals("1.0.0", url.getParameter("version"));
++        assertEquals("1.0.0", url.getVersion());
+         assertEquals("morgan", url.getParameter("application"));
+ 
+         url = url.setPath("path");
+@@ -423,7 +423,7 @@
+         assertEquals(1, url.getPort());
+         assertEquals("path", url.getPath());
+         assertEquals(2, url.getParameters().size());
+-        assertEquals("1.0.0", url.getParameter("version"));
++        assertEquals("1.0.0", url.getVersion());
+         assertEquals("morgan", url.getParameter("application"));
+ 
+         url = url.setProtocol("protocol");
+@@ -437,7 +437,7 @@
+         assertEquals(1, url.getPort());
+         assertEquals("path", url.getPath());
+         assertEquals(2, url.getParameters().size());
+-        assertEquals("1.0.0", url.getParameter("version"));
++        assertEquals("1.0.0", url.getVersion());
+         assertEquals("morgan", url.getParameter("application"));
+ 
+         url = url.setUsername("username");
+@@ -451,7 +451,7 @@
+         assertEquals(1, url.getPort());
+         assertEquals("path", url.getPath());
+         assertEquals(2, url.getParameters().size());
+-        assertEquals("1.0.0", url.getParameter("version"));
++        assertEquals("1.0.0", url.getVersion());
+         assertEquals("morgan", url.getParameter("application"));
+ 
+         url = url.setPassword("password");
+@@ -465,7 +465,7 @@
+         assertEquals(1, url.getPort());
+         assertEquals("path", url.getPath());
+         assertEquals(2, url.getParameters().size());
+-        assertEquals("1.0.0", url.getParameter("version"));
++        assertEquals("1.0.0", url.getVersion());
+         assertEquals("morgan", url.getParameter("application"));
+     }
+ 
+@@ -487,7 +487,7 @@
+         assertEquals("morgan", url.getParameter("application"));
+         assertEquals("v1", url.getParameter("k1"));
+         assertEquals("v2", url.getParameter("k2"));
+-        assertNull(url.getParameter("version"));
++        assertNull(url.getVersion());
+ 
+         url = URL.valueOf("dubbo://admin:hello1234@10.20.130.230:20880/context/path?version=1.0.0&application=morgan&k1=v1&k2=v2");
+         url = url.removeParameters("version", "application", "NotExistedKey");
+@@ -502,7 +502,7 @@
+         assertEquals(2, url.getParameters().size());
+         assertEquals("v1", url.getParameter("k1"));
+         assertEquals("v2", url.getParameter("k2"));
+-        assertNull(url.getParameter("version"));
++        assertNull(url.getVersion());
+         assertNull(url.getParameter("application"));
+ 
+         url = URL.valueOf("dubbo://admin:hello1234@10.20.130.230:20880/context/path?version=1.0.0&application=morgan&k1=v1&k2=v2");
+@@ -518,7 +518,7 @@
+         assertEquals(2, url.getParameters().size());
+         assertEquals("v1", url.getParameter("k1"));
+         assertEquals("v2", url.getParameter("k2"));
+-        assertNull(url.getParameter("version"));
++        assertNull(url.getVersion());
+         assertNull(url.getParameter("application"));
+     }
+ 
+@@ -761,7 +761,7 @@
+         assertEquals(20880, url.getPort());
+         assertEquals("context/path", url.getPath());
+         assertEquals(2, url.getParameters().size());
+-        assertEquals("1.0.0", url.getParameter("version"));
++        assertEquals("1.0.0", url.getVersion());
+         assertEquals("morgan", url.getParameter("application"));
+     }
+ 
+@@ -779,7 +779,7 @@
+         assertEquals(20880, url.getPort());
+         assertEquals("context/path", url.getPath());
+         assertEquals(2, url.getParameters().size());
+-        assertEquals("1.0.0", url.getParameter("version"));
++        assertEquals("1.0.0", url.getVersion());
+         assertEquals("morgan", url.getParameter("application"));
+     }
+ 
+@@ -793,7 +793,7 @@
+         assertEquals(0, url.getPort());
+         assertEquals("context/path", url.getPath());
+         assertEquals(2, url.getParameters().size());
+-        assertEquals("1.0.0", url.getParameter("version"));
++        assertEquals("1.0.0", url.getVersion());
+         assertEquals("morgan", url.getParameter("application"));
+     }
+ 
+@@ -889,4 +889,20 @@
+         assertEquals(Integer.valueOf(1), url.getParameter("i", Integer.class));
+         assertEquals(Boolean.FALSE, url.getParameter("b", Boolean.class));
+     }
++
++    @Test
++    public void testEquals() {
++        URL url1 = URL.valueOf("10.20.130.230:20880/context/path?interface=org.apache.dubbo.test.interfaceName&group=group&version=1.0.0");
++        URL url2 = URL.valueOf("10.20.130.230:20880/context/path?interface=org.apache.dubbo.test.interfaceName&group=group&version=1.0.0");
++        Assertions.assertEquals(url1, url2);
++
++        URL url3 = URL.valueOf("10.20.130.230:20881/context/path?interface=org.apache.dubbo.test.interfaceName&group=group&version=1.0.0");
++        Assertions.assertNotEquals(url1, url3);
++
++        URL url4 = URL.valueOf("10.20.130.230:20880/context/path?interface=org.apache.dubbo.test.interfaceName&weight=10&group=group&version=1.0.0");
++        Assertions.assertNotEquals(url1, url4);
++
++        URL url5 = URL.valueOf("10.20.130.230:20880/context/path?interface=org.apache.dubbo.test.interfaceName&weight=10&group=group&version=1.0.0");
++        Assertions.assertEquals(url4, url5);
++    }
+ }

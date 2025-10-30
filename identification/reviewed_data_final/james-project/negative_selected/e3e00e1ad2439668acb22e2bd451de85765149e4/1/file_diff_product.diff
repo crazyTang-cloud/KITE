@@ -1,0 +1,49 @@
+diff --git a/backends-common/elasticsearch/src/main/java/org/apache/james/backends/es/ElasticSearchIndexer.java b/backends-common/elasticsearch/src/main/java/org/apache/james/backends/es/ElasticSearchIndexer.java
+index 2716e89a050..d162a0c56a0 100644
+--- a/backends-common/elasticsearch/src/main/java/org/apache/james/backends/es/ElasticSearchIndexer.java
++++ b/backends-common/elasticsearch/src/main/java/org/apache/james/backends/es/ElasticSearchIndexer.java
+@@ -88,14 +88,14 @@ public String toString() {
+     
+     private final Client client;
+     private final DeleteByQueryPerformer deleteByQueryPerformer;
+-    private final IndexName indexName;
++    private final AliasName aliasName;
+     private final TypeName typeName;
+ 
+     @Inject
+-    public ElasticSearchIndexer(Client client, DeleteByQueryPerformer deleteByQueryPerformer, IndexName indexName, TypeName typeName) {
++    public ElasticSearchIndexer(Client client, DeleteByQueryPerformer deleteByQueryPerformer, AliasName aliasName, TypeName typeName) {
+         this.client = client;
+         this.deleteByQueryPerformer = deleteByQueryPerformer;
+-        this.indexName = indexName;
++        this.aliasName = aliasName;
+         this.typeName = typeName;
+     }
+     
+@@ -104,7 +104,7 @@ public IndexResponse indexMessage(String id, String content) {
+         if (LOGGER.isDebugEnabled()) {
+             LOGGER.debug("Indexing {}: {}", id, StringUtils.left(content, DEBUG_MAX_LENGTH_CONTENT));
+         }
+-        return client.prepareIndex(indexName.getValue(), typeName.getValue(), id)
++        return client.prepareIndex(aliasName.getValue(), typeName.getValue(), id)
+             .setSource(content)
+             .get();
+     }
+@@ -115,7 +115,7 @@ public Optional<BulkResponse> updateMessages(List<UpdatedRepresentation> updated
+             BulkRequestBuilder bulkRequestBuilder = client.prepareBulk();
+             updatedDocumentParts.forEach(updatedDocumentPart -> bulkRequestBuilder.add(
+                 client.prepareUpdate(
+-                    indexName.getValue(),
++                    aliasName.getValue(),
+                     typeName.getValue(),
+                     updatedDocumentPart.getId())
+                 .setDoc(updatedDocumentPart.getUpdatedDocumentPart())));
+@@ -131,7 +131,7 @@ public Optional<BulkResponse> deleteMessages(List<String> ids) {
+             BulkRequestBuilder bulkRequestBuilder = client.prepareBulk();
+             ids.forEach(id -> bulkRequestBuilder.add(
+                 client.prepareDelete(
+-                    indexName.getValue(),
++                    aliasName.getValue(),
+                     typeName.getValue(),
+                     id)));
+             return Optional.of(bulkRequestBuilder.get());

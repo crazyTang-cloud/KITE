@@ -1,0 +1,44 @@
+diff --git a/src/main/java/org/mockito/internal/verification/checkers/NumberOfInvocationsInOrderChecker.java b/src/main/java/org/mockito/internal/verification/checkers/NumberOfInvocationsInOrderChecker.java
+index 5063955968..c9a769546d 100644
+--- a/src/main/java/org/mockito/internal/verification/checkers/NumberOfInvocationsInOrderChecker.java
++++ b/src/main/java/org/mockito/internal/verification/checkers/NumberOfInvocationsInOrderChecker.java
+@@ -7,10 +7,10 @@
+ 
+ import static org.mockito.exceptions.Reporter.tooLittleActualInvocationsInOrder;
+ import static org.mockito.exceptions.Reporter.tooManyActualInvocationsInOrder;
++import static org.mockito.internal.invocation.InvocationMarker.markVerifiedInOrder;
+ 
+ import java.util.List;
+ 
+-import org.mockito.internal.invocation.InvocationMarker;
+ import org.mockito.internal.invocation.InvocationMatcher;
+ import org.mockito.internal.invocation.InvocationsFinder;
+ import org.mockito.internal.reporting.Discrepancy;
+@@ -19,10 +19,8 @@
+ import org.mockito.invocation.Location;
+ 
+ public class NumberOfInvocationsInOrderChecker {
+-    
+   
+     private final InvocationsFinder finder;
+-    private final InvocationMarker invocationMarker = new InvocationMarker();
+     
+     public NumberOfInvocationsInOrderChecker() {
+         this(new InvocationsFinder());
+@@ -30,7 +28,6 @@ public NumberOfInvocationsInOrderChecker() {
+     
+     NumberOfInvocationsInOrderChecker(InvocationsFinder finder) {
+         this.finder = finder;
+-       
+     }
+     
+     public void check(List<Invocation> invocations, InvocationMatcher wanted, int wantedCount, InOrderContext context) {
+@@ -47,6 +44,6 @@ public void check(List<Invocation> invocations, InvocationMatcher wanted, int wa
+             throw tooManyActualInvocationsInOrder(wantedCount, actualCount, wanted, firstUndesired);
+         }
+         
+-        invocationMarker.markVerifiedInOrder(chunk, wanted, context);
++        markVerifiedInOrder(chunk, wanted, context);
+     }
+ }
+\ No newline at end of file

@@ -1,0 +1,81 @@
+diff --git a/flink-streaming-java/src/test/java/org/apache/flink/streaming/runtime/tasks/StreamTaskTest.java b/flink-streaming-java/src/test/java/org/apache/flink/streaming/runtime/tasks/StreamTaskTest.java
+index 0000000..1111111 100644
+--- a/flink-streaming-java/src/test/java/org/apache/flink/streaming/runtime/tasks/StreamTaskTest.java
++++ b/flink-streaming-java/src/test/java/org/apache/flink/streaming/runtime/tasks/StreamTaskTest.java
+ import org.apache.flink.runtime.broadcast.BroadcastVariableManager;
+ import org.apache.flink.runtime.checkpoint.CheckpointMetaData;
+ import org.apache.flink.runtime.checkpoint.CheckpointMetrics;
++import org.apache.flink.runtime.checkpoint.CheckpointOptions;
+ import org.apache.flink.runtime.checkpoint.SubtaskState;
+ import org.apache.flink.runtime.clusterframework.types.AllocationID;
+ import org.apache.flink.runtime.deployment.InputGateDeploymentDescriptor;
+@@ -316,18 +317,18 @@
+ 
+ 		when(operatorSnapshotResult3.getOperatorStateRawFuture()).thenReturn(failingFuture);
+ 
+-		when(streamOperator1.snapshotState(anyLong(), anyLong())).thenReturn(operatorSnapshotResult1);
+-		when(streamOperator2.snapshotState(anyLong(), anyLong())).thenReturn(operatorSnapshotResult2);
+-		when(streamOperator3.snapshotState(anyLong(), anyLong())).thenReturn(operatorSnapshotResult3);
++		when(streamOperator1.snapshotState(anyLong(), anyLong(), any(CheckpointOptions.class))).thenReturn(operatorSnapshotResult1);
++		when(streamOperator2.snapshotState(anyLong(), anyLong(), any(CheckpointOptions.class))).thenReturn(operatorSnapshotResult2);
++		when(streamOperator3.snapshotState(anyLong(), anyLong(), any(CheckpointOptions.class))).thenReturn(operatorSnapshotResult3);
+ 
+ 		// mock the legacy state snapshot
+ 		StreamStateHandle streamStateHandle1 = mock(StreamStateHandle.class);
+ 		StreamStateHandle streamStateHandle2 = mock(StreamStateHandle.class);
+ 		StreamStateHandle streamStateHandle3 = mock(StreamStateHandle.class);
+ 
+-		when(streamOperator1.snapshotLegacyOperatorState(anyLong(), anyLong())).thenReturn(streamStateHandle1);
+-		when(streamOperator2.snapshotLegacyOperatorState(anyLong(), anyLong())).thenReturn(streamStateHandle2);
+-		when(streamOperator3.snapshotLegacyOperatorState(anyLong(), anyLong())).thenReturn(streamStateHandle3);
++		when(streamOperator1.snapshotLegacyOperatorState(anyLong(), anyLong(), any(CheckpointOptions.class))).thenReturn(streamStateHandle1);
++		when(streamOperator2.snapshotLegacyOperatorState(anyLong(), anyLong(), any(CheckpointOptions.class))).thenReturn(streamStateHandle2);
++		when(streamOperator3.snapshotLegacyOperatorState(anyLong(), anyLong(), any(CheckpointOptions.class))).thenReturn(streamStateHandle3);
+ 
+ 		StreamOperator<?>[] streamOperators = {streamOperator1, streamOperator2, streamOperator3};
+ 
+@@ -341,7 +342,7 @@
+ 		Whitebox.setInternalState(streamTask, "asyncOperationsThreadPool", new DirectExecutorService());
+ 		Whitebox.setInternalState(streamTask, "configuration", new StreamConfig(new Configuration()));
+ 
+-		streamTask.triggerCheckpoint(checkpointMetaData);
++		streamTask.triggerCheckpoint(checkpointMetaData, CheckpointOptions.forFullCheckpoint());
+ 
+ 		verify(streamTask).handleAsyncException(anyString(), any(Throwable.class));
+ 
+@@ -404,7 +405,7 @@
+ 			new DoneFuture<>(managedOperatorStateHandle),
+ 			new DoneFuture<>(rawOperatorStateHandle));
+ 
+-		when(streamOperator.snapshotState(anyLong(), anyLong())).thenReturn(operatorSnapshotResult);
++		when(streamOperator.snapshotState(anyLong(), anyLong(), any(CheckpointOptions.class))).thenReturn(operatorSnapshotResult);
+ 
+ 		StreamOperator<?>[] streamOperators = {streamOperator};
+ 
+@@ -431,7 +432,7 @@
+ 		Whitebox.setInternalState(streamTask, "configuration", new StreamConfig(new Configuration()));
+ 		Whitebox.setInternalState(streamTask, "stateBackend", mockStateBackend);
+ 
+-		streamTask.triggerCheckpoint(checkpointMetaData);
++		streamTask.triggerCheckpoint(checkpointMetaData, CheckpointOptions.forFullCheckpoint());
+ 
+ 		acknowledgeCheckpointLatch.await();
+ 
+@@ -520,7 +521,7 @@
+ 			new DoneFuture<>(managedOperatorStateHandle),
+ 			new DoneFuture<>(rawOperatorStateHandle));
+ 
+-		when(streamOperator.snapshotState(anyLong(), anyLong())).thenReturn(operatorSnapshotResult);
++		when(streamOperator.snapshotState(anyLong(), anyLong(), any(CheckpointOptions.class))).thenReturn(operatorSnapshotResult);
+ 
+ 		StreamOperator<?>[] streamOperators = {streamOperator};
+ 
+@@ -549,7 +550,7 @@
+ 		Whitebox.setInternalState(streamTask, "configuration", new StreamConfig(new Configuration()));
+ 		Whitebox.setInternalState(streamTask, "stateBackend", mockStateBackend);
+ 
+-		streamTask.triggerCheckpoint(checkpointMetaData);
++		streamTask.triggerCheckpoint(checkpointMetaData, CheckpointOptions.forFullCheckpoint());
+ 
+ 		createSubtask.await();
+ 

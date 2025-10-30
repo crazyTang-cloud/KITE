@@ -1,0 +1,82 @@
+diff --git a/server/container/guice/guice-common/src/test/java/org/apache/james/PeriodicalHealthChecksConfigurationTest.java b/server/container/guice/guice-common/src/test/java/org/apache/james/PeriodicalHealthChecksConfigurationTest.java
+index 0000000..1111111 100644
+--- a/server/container/guice/guice-common/src/test/java/org/apache/james/PeriodicalHealthChecksConfigurationTest.java
++++ b/server/container/guice/guice-common/src/test/java/org/apache/james/PeriodicalHealthChecksConfigurationTest.java
+ import static org.assertj.core.api.Assertions.assertThatThrownBy;
+ 
+ import java.time.Duration;
+-import java.time.format.DateTimeParseException;
+ 
+ import org.apache.commons.configuration2.PropertiesConfiguration;
++import org.apache.james.util.DurationParser;
+ import org.junit.jupiter.api.Test;
+ 
+ import nl.jqno.equalsverifier.EqualsVerifier;
+@@ -34,7 +34,7 @@
+ public class PeriodicalHealthChecksConfigurationTest {
+ 
+     private static final String HEALTH_CHECK_PERIOD = "healthcheck.period";
+-    private static final String PERIOD = "PT5s";
++    private static final String PERIOD = "5s";
+     private static final String EMPTY_STRING = "";
+     private static final String RANDOM_STRING = "abcdsfsfs";
+ 
+@@ -55,15 +55,15 @@
+     @Test
+     void builderShouldThrowWhenPeriodHasIncorrectFormat() {
+         assertThatThrownBy(() -> PeriodicalHealthChecksConfiguration.builder()
+-            .period(Duration.parse(RANDOM_STRING))
++            .period(DurationParser.parse(RANDOM_STRING))
+             .build())
+-            .isInstanceOf(DateTimeParseException.class);
++            .isInstanceOf(NumberFormatException.class);
+     }
+ 
+     @Test
+     void builderShouldThrowWhenPeriodIsNegative() {
+         assertThatThrownBy(() -> PeriodicalHealthChecksConfiguration.builder()
+-            .period(Duration.parse("-" + PERIOD))
++            .period(DurationParser.parse("-" + PERIOD))
+             .build())
+             .isInstanceOf(IllegalArgumentException.class);
+     }
+@@ -79,10 +79,10 @@
+     @Test
+     void builderShouldReturnCorrectConfiguration() {
+         PeriodicalHealthChecksConfiguration configuration = PeriodicalHealthChecksConfiguration.builder()
+-            .period(Duration.parse(PERIOD))
++            .period(DurationParser.parse(PERIOD))
+             .build();
+ 
+-        assertThat(configuration.getPeriod()).isEqualTo(Duration.parse(PERIOD));
++        assertThat(configuration.getPeriod()).isEqualTo(DurationParser.parse(PERIOD));
+     }
+ 
+     @Test
+@@ -91,7 +91,7 @@
+         configuration.addProperty(HEALTH_CHECK_PERIOD, EMPTY_STRING);
+ 
+         assertThatThrownBy(() -> PeriodicalHealthChecksConfiguration.from(configuration))
+-            .isInstanceOf(DateTimeParseException.class);
++            .isInstanceOf(NumberFormatException.class);
+     }
+ 
+     @Test
+@@ -113,7 +113,7 @@
+         configuration.addProperty(HEALTH_CHECK_PERIOD, RANDOM_STRING);
+ 
+         assertThatThrownBy(() -> PeriodicalHealthChecksConfiguration.from(configuration))
+-            .isInstanceOf(DateTimeParseException.class);
++            .isInstanceOf(NumberFormatException.class);
+     }
+ 
+     @Test
+@@ -122,7 +122,7 @@
+         configuration.addProperty(HEALTH_CHECK_PERIOD, PERIOD);
+ 
+         assertThat(PeriodicalHealthChecksConfiguration.from(configuration)).isEqualTo(PeriodicalHealthChecksConfiguration.builder()
+-            .period(Duration.parse(PERIOD))
++            .period(DurationParser.parse(PERIOD))
+             .build());
+     }
+ }

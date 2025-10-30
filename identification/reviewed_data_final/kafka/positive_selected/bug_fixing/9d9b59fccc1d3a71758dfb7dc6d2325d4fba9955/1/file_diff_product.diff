@@ -1,0 +1,41 @@
+diff --git a/streams/src/main/java/org/apache/kafka/streams/processor/internals/TaskManager.java b/streams/src/main/java/org/apache/kafka/streams/processor/internals/TaskManager.java
+index 192962347e1df..b6775d47e2ae7 100644
+--- a/streams/src/main/java/org/apache/kafka/streams/processor/internals/TaskManager.java
++++ b/streams/src/main/java/org/apache/kafka/streams/processor/internals/TaskManager.java
+@@ -810,14 +810,16 @@ private void commitOffsetsOrTransaction(final Map<TaskId, Map<TopicPartition, Of
+     /**
+      * @throws TaskMigratedException if the task producer got fenced (EOS only)
+      */
+-    int process(final long now) {
+-        int processed = 0;
++    int process(final int maxNumRecords, final long now) {
++        int totalProcessed = 0;
+ 
+         for (final Task task : activeTaskIterable()) {
+             try {
+-                if (task.process(now)) {
++                int processed = 0;
++                while (processed < maxNumRecords && task.process(now)) {
+                     processed++;
+                 }
++                totalProcessed += processed;
+             } catch (final TaskMigratedException e) {
+                 log.info("Failed to process stream task {} since it got migrated to another thread already. " +
+                              "Will trigger a new rebalance and close all tasks as zombies together.", task.id());
+@@ -828,7 +830,7 @@ int process(final long now) {
+             }
+         }
+ 
+-        return processed;
++        return totalProcessed;
+     }
+ 
+     /**
+@@ -854,6 +856,7 @@ int punctuate() {
+                 throw e;
+             }
+         }
++
+         return punctuated;
+     }
+ 

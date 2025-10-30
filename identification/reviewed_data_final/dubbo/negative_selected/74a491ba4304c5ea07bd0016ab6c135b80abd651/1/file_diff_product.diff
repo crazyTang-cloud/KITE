@@ -1,0 +1,69 @@
+diff --git a/dubbo-common/src/main/java/org/apache/dubbo/common/utils/NetUtils.java b/dubbo-common/src/main/java/org/apache/dubbo/common/utils/NetUtils.java
+index 3119e5c189a0..e5b85ecd5774 100644
+--- a/dubbo-common/src/main/java/org/apache/dubbo/common/utils/NetUtils.java
++++ b/dubbo-common/src/main/java/org/apache/dubbo/common/utils/NetUtils.java
+@@ -128,28 +128,23 @@ static boolean isValidV4Address(InetAddress address) {
+             return false;
+         }
+         String name = address.getHostAddress();
+-        return (name != null
++        boolean result = (name != null
+                 && IP_PATTERN.matcher(name).matches()
+                 && !Constants.ANYHOST_VALUE.equals(name)
+                 && !Constants.LOCALHOST_VALUE.equals(name));
++        return result;
+     }
+ 
+     /**
+-     * Check if an ipv6 address is reachable.
++     * Check if an ipv6 address
+      *
+-     * @param address the given address
+      * @return true if it is reachable
+      */
+-    static boolean isValidV6Address(Inet6Address address) {
++    static boolean isPreferIPV6Address() {
+         boolean preferIpv6 = Boolean.getBoolean("java.net.preferIPv6Addresses");
+         if (!preferIpv6) {
+             return false;
+         }
+-        try {
+-            return address.isReachable(100);
+-        } catch (IOException e) {
+-            // ignore
+-        }
+         return false;
+     }
+ 
+@@ -234,7 +229,7 @@ public static InetAddress getLocalAddress() {
+     private static Optional<InetAddress> toValidAddress(InetAddress address) {
+         if (address instanceof Inet6Address) {
+             Inet6Address v6Address = (Inet6Address) address;
+-            if (isValidV6Address(v6Address)) {
++            if (isPreferIPV6Address()) {
+                 return Optional.ofNullable(normalizeV6Address(v6Address));
+             }
+         }
+@@ -264,12 +259,21 @@ private static InetAddress getLocalAddress0() {
+             while (interfaces.hasMoreElements()) {
+                 try {
+                     NetworkInterface network = interfaces.nextElement();
++                    if (network.isLoopback() || network.isVirtual() || !network.isUp()) {
++                        continue;
++                    }
+                     Enumeration<InetAddress> addresses = network.getInetAddresses();
+                     while (addresses.hasMoreElements()) {
+                         try {
+                             Optional<InetAddress> addressOp = toValidAddress(addresses.nextElement());
+                             if (addressOp.isPresent()) {
+-                                return addressOp.get();
++                                try {
++                                    if(addressOp.get().isReachable(100)){
++                                        return addressOp.get();
++                                    }
++                                } catch (IOException e) {
++                                    // ignore
++                                }
+                             }
+                         } catch (Throwable e) {
+                             logger.warn(e);

@@ -81,7 +81,7 @@ class TestFunctionUpdater:
 
         logging.basicConfig(level=logging.INFO)
         self.logger = logging.getLogger(__name__)
-        self.encoding = tiktoken.encoding_for_model("gpt-4o")
+        self.encoding = tiktoken.encoding_for_model("gpt-4o-2024-05-13")
         self.tokens = 0
 
     def _create_system_message(self) -> str:
@@ -119,7 +119,7 @@ class TestFunctionUpdater:
 - **ValueError**: Input validation logic changes, need to adjust test data
 
 ## Output Requirements:
-- Test code section must be pure code, without any comment explanations
+- Test code section must be pure code, without any comment explanations, without @Test annotations
 - Maintain original test naming style and structure, preserve indentation structure and hierarchy
 - Explanation section should detail the reasons and strategies for updates
 """

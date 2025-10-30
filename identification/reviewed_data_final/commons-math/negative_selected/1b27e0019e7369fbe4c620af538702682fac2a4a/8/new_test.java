@@ -1,0 +1,18 @@
+    public void testGetSetRowVectorLarge() {
+        int n = 3 * BlockFieldMatrix.BLOCK_SIZE;
+        FieldMatrix<Fraction> m = new BlockFieldMatrix<Fraction>(FractionField.getInstance(), n, n);
+        FieldVector<Fraction> sub = new ArrayFieldVector<Fraction>(n, new Fraction(1));
+
+        m.setRowVector(2, sub);
+        for (int i = 0; i < n; ++i) {
+            for (int j = 0; j < n; ++j) {
+                if (i != 2) {
+                    assertEquals(new Fraction(0), m.getEntry(i, j));
+                } else {
+                    assertEquals(new Fraction(1), m.getEntry(i, j));
+                }
+            }
+        }
+        assertEquals(sub, m.getRowVector(2));
+
+    }

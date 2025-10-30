@@ -1,0 +1,87 @@
+diff --git a/src/main/java/org/apache/commons/configuration/builder/combined/CombinedConfigurationBuilder.java b/src/main/java/org/apache/commons/configuration/builder/combined/CombinedConfigurationBuilder.java
+index 340af747d1..4965d18422 100644
+--- a/src/main/java/org/apache/commons/configuration/builder/combined/CombinedConfigurationBuilder.java
++++ b/src/main/java/org/apache/commons/configuration/builder/combined/CombinedConfigurationBuilder.java
+@@ -27,10 +27,12 @@
+ import java.util.Map;
+ import java.util.Set;
+ 
++import org.apache.commons.beanutils.PropertyUtils;
+ import org.apache.commons.configuration.CombinedConfiguration;
+ import org.apache.commons.configuration.Configuration;
+ import org.apache.commons.configuration.ConfigurationException;
+ import org.apache.commons.configuration.ConfigurationLookup;
++import org.apache.commons.configuration.ConfigurationRuntimeException;
+ import org.apache.commons.configuration.FileSystem;
+ import org.apache.commons.configuration.HierarchicalConfiguration;
+ import org.apache.commons.configuration.SubnodeConfiguration;
+@@ -991,6 +993,8 @@ protected ConfigurationBuilderProvider providerForTag(String tagName)
+      */
+     protected void initChildBuilderParameters(BuilderParameters params)
+     {
++        initDefaultChildParameters(params);
++
+         if (params instanceof BasicBuilderParameters)
+         {
+             initChildBasicParameters((BasicBuilderParameters) params);
+@@ -1115,6 +1119,29 @@ private void initDefaultBasePath() throws ConfigurationException
+         }
+     }
+ 
++    /**
++     * Copies all matching default parameters for child configuration sources to
++     * the passed in parameters object. This implementation iterates over all
++     * default parameters object of the current combined builder parameters. If
++     * the passed in object is assignment compatible with one of these objects,
++     * all properties are copied.
++     *
++     * @param params the parameters to be initialized
++     * @throws ConfigurationRuntimeException if an error occurs when copying
++     *         properties
++     */
++    private void initDefaultChildParameters(BuilderParameters params)
++    {
++        for (BuilderParameters p : currentParameters
++                .getDefaultChildParameters())
++        {
++            if (p.getClass().isInstance(params))
++            {
++                copyProperties(params, p);
++            }
++        }
++    }
++
+     /**
+      * Initializes basic builder parameters for a child configuration with
+      * default settings set for this builder. This implementation ensures that
+@@ -1298,6 +1325,30 @@ private static void initNodeCombinerListNodes(CombinedConfiguration cc,
+         }
+     }
+ 
++    /**
++     * Copies all properties from one parameters object to another one. This
++     * method copies all data contained in the parameters map. In addition,
++     * properties with get and set methods are also copied.
++     *
++     * @param dest the destination parameters object
++     * @param src the source parameters object
++     * @throws ConfigurationRuntimeException if an error occurs
++     */
++    private static void copyProperties(BuilderParameters dest,
++            BuilderParameters src)
++    {
++        try
++        {
++            PropertyUtils.copyProperties(dest, src.getParameters());
++            PropertyUtils.copyProperties(dest, src);
++        }
++        catch (Exception e)
++        {
++            // Handle all reflection-related exceptions the same way
++            throw new ConfigurationRuntimeException(e);
++        }
++    }
++
+     /**
+      * Creates the map with the default configuration builder providers.
+      *

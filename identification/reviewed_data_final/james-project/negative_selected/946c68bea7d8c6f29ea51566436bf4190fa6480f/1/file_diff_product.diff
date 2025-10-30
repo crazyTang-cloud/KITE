@@ -1,0 +1,38 @@
+diff --git a/server/mailet/mailets/src/main/java/org/apache/james/transport/mailets/ToSenderDomainRepository.java b/server/mailet/mailets/src/main/java/org/apache/james/transport/mailets/ToSenderDomainRepository.java
+index f86beccc0f1..5992f855931 100644
+--- a/server/mailet/mailets/src/main/java/org/apache/james/transport/mailets/ToSenderDomainRepository.java
++++ b/server/mailet/mailets/src/main/java/org/apache/james/transport/mailets/ToSenderDomainRepository.java
+@@ -26,6 +26,7 @@
+ 
+ import org.apache.james.mailrepository.api.MailRepository;
+ import org.apache.james.mailrepository.api.MailRepositoryStore;
++import org.apache.james.mailrepository.api.MailRepositoryUrl;
+ import org.apache.mailet.Mail;
+ import org.apache.mailet.base.GenericMailet;
+ import org.slf4j.Logger;
+@@ -85,14 +86,14 @@ public void init() throws MessagingException {
+ 
+     @Override
+     public void service(Mail mail) throws MessagingException {
+-        String repositoryUrl = urlPrefix + mail.getSender().getDomain().asString();
++        MailRepositoryUrl repositoryUrl = MailRepositoryUrl.from(urlPrefix + mail.getSender().getDomain().asString());
+         store(mail, repositoryUrl);
+         if (!passThrough) {
+             mail.setState(Mail.GHOST);
+         }
+     }
+ 
+-    private void store(Mail mail, String url) throws MessagingException {
++    private void store(Mail mail, MailRepositoryUrl url) throws MessagingException {
+         try {
+             Optional<MailRepository> mailRepository = retrieveRepository(url);
+             if (!mailRepository.isPresent()) {
+@@ -106,7 +107,7 @@ private void store(Mail mail, String url) throws MessagingException {
+         }
+     }
+ 
+-    private Optional<MailRepository> retrieveRepository(String url) throws MailRepositoryStore.MailRepositoryStoreException {
++    private Optional<MailRepository> retrieveRepository(MailRepositoryUrl url) throws MailRepositoryStore.MailRepositoryStoreException {
+         if (allowRepositoryCreation) {
+             return Optional.of(mailRepositoryStore.select(url));
+         } else {

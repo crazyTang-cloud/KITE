@@ -1,0 +1,16 @@
+diff --git a/server/protocols/jmap-draft/src/main/java/org/apache/james/jmap/draft/methods/SetMessagesUpdateProcessor.java b/server/protocols/jmap-draft/src/main/java/org/apache/james/jmap/draft/methods/SetMessagesUpdateProcessor.java
+index c6f4039f019..35ba365d4f5 100644
+--- a/server/protocols/jmap-draft/src/main/java/org/apache/james/jmap/draft/methods/SetMessagesUpdateProcessor.java
++++ b/server/protocols/jmap-draft/src/main/java/org/apache/james/jmap/draft/methods/SetMessagesUpdateProcessor.java
+@@ -198,8 +198,9 @@ private void sendMessageWhenOutboxInTargetMailboxIds(MessageId messageId, Update
+     void assertUserCanSendFrom(Username connectedUser, Optional<Username> fromUser) throws MailboxSendingNotAllowedException {
+         if (!fromUser.filter(from -> canSendFrom.userCanSendFrom(connectedUser, from))
+             .isPresent()) {
+-            String allowedSender = connectedUser.asString();
+-            throw new MailboxSendingNotAllowedException(allowedSender);
++            throw new MailboxSendingNotAllowedException(connectedUser, fromUser);
++        } else {
++            LOGGER.debug("{} is allowed to send a mail using {} identity", connectedUser.asString(), fromUser);
+         }
+     }
+ 

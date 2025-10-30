@@ -1,0 +1,26 @@
+diff --git a/api/src/main/java/org/openmrs/api/db/hibernate/HibernatePersonDAO.java b/api/src/main/java/org/openmrs/api/db/hibernate/HibernatePersonDAO.java
+index 0a599315f327..7af36c9d49de 100644
+--- a/api/src/main/java/org/openmrs/api/db/hibernate/HibernatePersonDAO.java
++++ b/api/src/main/java/org/openmrs/api/db/hibernate/HibernatePersonDAO.java
+@@ -26,6 +26,7 @@
+ import org.hibernate.SQLQuery;
+ import org.hibernate.SessionFactory;
+ import org.hibernate.criterion.Disjunction;
++import org.hibernate.criterion.MatchMode;
+ import org.hibernate.criterion.Order;
+ import org.hibernate.criterion.Restrictions;
+ import org.hibernate.type.StringType;
+@@ -265,10 +266,12 @@ public List<Person> getPeople(String searchString, Boolean dead, Boolean voided)
+ 		}
+ 		
+ 		Disjunction disjunction = Restrictions.disjunction();
++		MatchMode matchMode = personSearchCriteria.getAttributeMatchMode();
++		
+ 		for (String value : values) {
+ 			if (value != null && value.length() > 0) {
+ 				disjunction.add(personSearchCriteria.prepareCriterionForName(value, voided)).add(
+-				    personSearchCriteria.prepareCriterionForAttribute(value, voided));
++				    personSearchCriteria.prepareCriterionForAttribute(value, voided, matchMode));
+ 			}
+ 		}
+ 		criteria.add(disjunction);

@@ -1,0 +1,4 @@
+    public void testIsEqualCollectionToSelf() {
+        assertTrue(CollectionUtils.isEqualCollection(collectionA, collectionA));
+        assertTrue(CollectionUtils.isEqualCollection(collectionB, collectionB));
+    }

@@ -1,0 +1,21 @@
+diff --git a/server/mailet/mailets/src/test/java/org/apache/james/transport/mailets/delivery/SieveMailetTest.java b/server/mailet/mailets/src/test/java/org/apache/james/transport/mailets/delivery/SieveMailetTest.java
+index 0000000..1111111 100644
+--- a/server/mailet/mailets/src/test/java/org/apache/james/transport/mailets/delivery/SieveMailetTest.java
++++ b/server/mailet/mailets/src/test/java/org/apache/james/transport/mailets/delivery/SieveMailetTest.java
+         mailboxManager = mock(MailboxManager.class);
+         fakeMailContext = FakeMailContext.defaultContext();
+         fakeMailetConfig = new FakeMailetConfig("sieveMailet", fakeMailContext);
+-        sieveMailet = new SieveMailet(usersRepository, mailboxManager, resourceLocator, "INBOX");
++
++        sieveMailet = SieveMailet.builder()
++            .userRepository(usersRepository)
++            .mailboxManager(mailboxManager)
++            .resourceLocator(resourceLocator)
++            .folder("INBOX")
++            .deliveryHeader("DELIVERY_HEADER")
++            .resetReturnPath(true)
++            .consume(true)
++            .build();
+     }
+ 
+     @Test

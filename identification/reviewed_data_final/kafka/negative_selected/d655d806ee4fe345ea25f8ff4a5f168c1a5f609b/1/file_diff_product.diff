@@ -1,0 +1,33 @@
+diff --git a/connect/runtime/src/main/java/org/apache/kafka/connect/runtime/WorkerSinkTask.java b/connect/runtime/src/main/java/org/apache/kafka/connect/runtime/WorkerSinkTask.java
+index 43ad6a19c4ad1..c4567a3693b6d 100644
+--- a/connect/runtime/src/main/java/org/apache/kafka/connect/runtime/WorkerSinkTask.java
++++ b/connect/runtime/src/main/java/org/apache/kafka/connect/runtime/WorkerSinkTask.java
+@@ -155,7 +155,6 @@ public void execute() {
+ 
+     protected void iteration() {
+         final long offsetCommitIntervalMs = workerConfig.getLong(WorkerConfig.OFFSET_COMMIT_INTERVAL_MS_CONFIG);
+-        final long commitTimeoutMs = commitStarted + workerConfig.getLong(WorkerConfig.OFFSET_COMMIT_TIMEOUT_MS_CONFIG);
+ 
+         try {
+             long now = time.milliseconds();
+@@ -167,6 +166,8 @@ protected void iteration() {
+                 context.clearCommitRequest();
+             }
+ 
++            final long commitTimeoutMs = commitStarted + workerConfig.getLong(WorkerConfig.OFFSET_COMMIT_TIMEOUT_MS_CONFIG);
++
+             // Check for timed out commits
+             if (committing && now >= commitTimeoutMs) {
+                 log.warn("Commit of {} offsets timed out", this);
+@@ -250,6 +251,11 @@ protected void poll(long timeoutMs) {
+         deliverMessages();
+     }
+ 
++    // Visible for testing
++    boolean isCommitting() {
++        return committing;
++    }
++
+     private void doCommitSync(Map<TopicPartition, OffsetAndMetadata> offsets, int seqno) {
+         try {
+             consumer.commitSync(offsets);

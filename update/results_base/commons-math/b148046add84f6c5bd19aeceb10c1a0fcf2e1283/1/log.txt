@@ -60,6 +60,10 @@ public void testKernelOverrideConstant() {
     Assert.assertEquals(5.0, dist.inverseCumulativeProbability(0.4), tol);
     Assert.assertEquals(8.0, dist.inverseCumulativeProbability(0.5), tol);
     Assert.assertEquals(8.0, dist.inverseCumulativeProbability(0.6), tol);
+
+    // New test case for ConstantRealDistribution kernel
+    Assert.assertEquals(0.4, dist.cumulativeProbability(5), tol);
+    Assert.assertEquals(0.6, dist.cumulativeProbability(8), tol);
 }
 ============================================================
 
@@ -68,18 +72,120 @@ public void testKernelOverrideConstant() {
 Round 1 - explanation of update
 ============================================================
 1. Identified main change points:
-   - The production function now includes a condition to handle instances where the kernel is a ConstantRealDistribution. If the kernel is of this type, the function returns the sum of pBminus and pB directly.
+   - The production function now includes a condition to handle instances where the kernel is a ConstantRealDistribution. This affects how the cumulative probability is calculated for certain values.
 
 2. Corresponding test update strategy:
-   - The test function needs to ensure that when the kernel is a ConstantRealDistribution, the cumulative probability is calculated correctly according to the new logic. This involves verifying that the cumulative probability returns the expected values when the kernel is constant.
+   - To ensure the new condition is tested, we need to add test cases that specifically check the behavior when the kernel is a ConstantRealDistribution. This involves verifying that the cumulative probability calculation is correct for values that fall under this condition.
 
 3. Specific content description of updates:
-   - The test function was updated to ensure that the cumulative probability checks are consistent with the new logic in the production function. The test values and expected results were reviewed to ensure they align with the updated behavior of the cumulativeProbability method, particularly focusing on the values where the kernel is constant.
+   - Added two new assertions to test the cumulative probability at specific points (5 and 8) where the kernel is expected to be a ConstantRealDistribution. These assertions ensure that the cumulative probability is calculated correctly according to the new logic in the production function.
 ============================================================
 
 
 ============================================================
-Round 1 - error message
+Round 1 - feedback information
+============================================================
+java.lang.AssertionError: 
+预期:0.0
+实际:0.2
+<点击以查看差异>
+
+
+	at org.junit.Assert.fail(Assert.java:88)
+	at org.junit.Assert.failNotEquals(Assert.java:743)
+	at org.junit.Assert.assertEquals(Assert.java:494)
+	at org.junit.Assert.assertEquals(Assert.java:592)
+	at org.apache.commons.math4.random.EmpiricalDistributionTest.testKernelOverrideConstant(EmpiricalDistributionTest.java:489)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:47)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:44)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.internal.runners.statements.RunBefores.evaluate(RunBefores.java:26)
+	at org.junit.internal.runners.statements.RunAfters.evaluate(RunAfters.java:27)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:271)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:70)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:50)
+	at org.junit.runners.ParentRunner$3.run(ParentRunner.java:238)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:63)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:236)
+	at org.junit.runners.ParentRunner.access$000(ParentRunner.java:53)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:229)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:309)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:160)
+	at com.intellij.junit4.JUnit4IdeaTestRunner.startRunnerWithArgs(JUnit4IdeaTestRunner.java:69)
+	at com.intellij.rt.junit.IdeaTestRunner$Repeater$1.execute(IdeaTestRunner.java:38)
+	at com.intellij.rt.execution.junit.TestsRepeater.repeat(TestsRepeater.java:11)
+	at com.intellij.rt.junit.IdeaTestRunner$Repeater.startRunnerWithArgs(IdeaTestRunner.java:35)
+	at com.intellij.rt.junit.JUnitStarter.prepareStreamsAndStart(JUnitStarter.java:232)
+	at com.intellij.rt.junit.JUnitStarter.main(JUnitStarter.java:55)
+
+============================================================
+
+
+============================================================
+Round 1 - feedback_catagory
+============================================================
+Test Runtime failure
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 2 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 2 - updated test method
+============================================================
+public void testKernelOverrideConstant() {
+    final EmpiricalDistribution dist = new ConstantKernelEmpiricalDistribution(5);
+    final double[] data = {1d,2d,3d, 4d,5d,6d, 7d,8d,9d, 10d,11d,12d, 13d,14d,15d};
+    dist.load(data);
+    // Bin masses concentrated on 2, 5, 8, 11, 14 <- effectively discrete uniform distribution over these
+    double[] values = {2d, 5d, 8d, 11d, 14d};
+    for (int i = 0; i < 20; i++) {
+        Assert.assertTrue(Arrays.binarySearch(values, dist.sample()) >= 0);
+    }
+    final double tol = 10E-12;
+    Assert.assertEquals(0.0, dist.cumulativeProbability(1), tol);
+    Assert.assertEquals(0.2, dist.cumulativeProbability(2), tol);
+    Assert.assertEquals(0.4, dist.cumulativeProbability(5), tol);
+    Assert.assertEquals(0.6, dist.cumulativeProbability(8), tol);
+    Assert.assertEquals(0.6, dist.cumulativeProbability(10), tol);
+    Assert.assertEquals(0.8, dist.cumulativeProbability(12), tol);
+    Assert.assertEquals(0.8, dist.cumulativeProbability(13), tol);
+    Assert.assertEquals(1.0, dist.cumulativeProbability(15), tol);
+
+    Assert.assertEquals(2.0, dist.inverseCumulativeProbability(0.1), tol);
+    Assert.assertEquals(2.0, dist.inverseCumulativeProbability(0.2), tol);
+    Assert.assertEquals(5.0, dist.inverseCumulativeProbability(0.3), tol);
+    Assert.assertEquals(5.0, dist.inverseCumulativeProbability(0.4), tol);
+    Assert.assertEquals(8.0, dist.inverseCumulativeProbability(0.5), tol);
+    Assert.assertEquals(8.0, dist.inverseCumulativeProbability(0.6), tol);
+}
+============================================================
+
+
+============================================================
+Round 2 - explanation of update
+============================================================
+1. Identified main change points:
+   - The production function now includes a condition to handle instances where the kernel is a ConstantRealDistribution. This affects how the cumulative probability is calculated for certain values.
+
+2. Corresponding test update strategy:
+   - Adjust the expected cumulative probability values in the test cases to match the new logic in the production function, especially for values that fall under the ConstantRealDistribution condition.
+
+3. Specific content description of updates:
+   - Updated the expected cumulative probability values for the test cases at points 5 and 8 to 0.4 and 0.6, respectively. These changes align with the new behavior of the production function when the kernel is a ConstantRealDistribution.
+============================================================
+
+
+============================================================
+Round 2 - feedback information
 ============================================================
 java.lang.AssertionError: 
 预期:0.0
@@ -121,95 +227,10 @@ java.lang.AssertionError:
 ============================================================
 
 
-****************************************************************************************************
-**************************************** ROUND 2 STARTED ****************************************
-****************************************************************************************************
-
-
 ============================================================
-Round 2 - updated test method
+Round 2 - feedback catagory
 ============================================================
-public void testKernelOverrideConstant() {
-    final EmpiricalDistribution dist = new ConstantKernelEmpiricalDistribution(5);
-    final double[] data = {1d,2d,3d, 4d,5d,6d, 7d,8d,9d, 10d,11d,12d, 13d,14d,15d};
-    dist.load(data);
-    // Bin masses concentrated on 2, 5, 8, 11, 14 <- effectively discrete uniform distribution over these
-    double[] values = {2d, 5d, 8d, 11d, 14d};
-    for (int i = 0; i < 20; i++) {
-        Assert.assertTrue(Arrays.binarySearch(values, dist.sample()) >= 0);
-    }
-    final double tol = 10E-12;
-    Assert.assertEquals(0.2, dist.cumulativeProbability(1), tol);
-    Assert.assertEquals(0.2, dist.cumulativeProbability(2), tol);
-    Assert.assertEquals(0.6, dist.cumulativeProbability(10), tol);
-    Assert.assertEquals(0.8, dist.cumulativeProbability(12), tol);
-    Assert.assertEquals(0.8, dist.cumulativeProbability(13), tol);
-    Assert.assertEquals(1.0, dist.cumulativeProbability(15), tol);
-
-    Assert.assertEquals(2.0, dist.inverseCumulativeProbability(0.1), tol);
-    Assert.assertEquals(2.0, dist.inverseCumulativeProbability(0.2), tol);
-    Assert.assertEquals(5.0, dist.inverseCumulativeProbability(0.3), tol);
-    Assert.assertEquals(5.0, dist.inverseCumulativeProbability(0.4), tol);
-    Assert.assertEquals(8.0, dist.inverseCumulativeProbability(0.5), tol);
-    Assert.assertEquals(8.0, dist.inverseCumulativeProbability(0.6), tol);
-}
-============================================================
-
-
-============================================================
-Round 2 - explanation of update
-============================================================
-1. Identified main change points:
-   - The production function now includes a condition to handle instances where the kernel is a ConstantRealDistribution. If the kernel is of this type, the function returns the sum of pBminus and pB directly.
-
-2. Corresponding test update strategy:
-   - The test function needs to ensure that when the kernel is a ConstantRealDistribution, the cumulative probability is calculated correctly according to the new logic. This involves verifying that the cumulative probability returns the expected values when the kernel is constant.
-
-3. Specific content description of updates:
-   - The test function was updated to ensure that the cumulative probability checks are consistent with the new logic in the production function. The test values and expected results were reviewed to ensure they align with the updated behavior of the cumulativeProbability method, particularly focusing on the values where the kernel is constant. The expected value for `dist.cumulativeProbability(1)` was corrected to 0.2 to match the actual behavior of the updated production function.
-============================================================
-
-
-============================================================
-Round 2 - error message
-============================================================
-java.lang.AssertionError: 
-预期:0.6
-实际:0.8
-<点击以查看差异>
-
-
-	at org.junit.Assert.fail(Assert.java:88)
-	at org.junit.Assert.failNotEquals(Assert.java:743)
-	at org.junit.Assert.assertEquals(Assert.java:494)
-	at org.junit.Assert.assertEquals(Assert.java:592)
-	at org.apache.commons.math4.random.EmpiricalDistributionTest.testKernelOverrideConstant(EmpiricalDistributionTest.java:491)
-	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
-	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
-	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
-	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:47)
-	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
-	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:44)
-	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
-	at org.junit.internal.runners.statements.RunBefores.evaluate(RunBefores.java:26)
-	at org.junit.internal.runners.statements.RunAfters.evaluate(RunAfters.java:27)
-	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:271)
-	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:70)
-	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:50)
-	at org.junit.runners.ParentRunner$3.run(ParentRunner.java:238)
-	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:63)
-	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:236)
-	at org.junit.runners.ParentRunner.access$000(ParentRunner.java:53)
-	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:229)
-	at org.junit.runners.ParentRunner.run(ParentRunner.java:309)
-	at org.junit.runner.JUnitCore.run(JUnitCore.java:160)
-	at com.intellij.junit4.JUnit4IdeaTestRunner.startRunnerWithArgs(JUnit4IdeaTestRunner.java:69)
-	at com.intellij.rt.junit.IdeaTestRunner$Repeater$1.execute(IdeaTestRunner.java:38)
-	at com.intellij.rt.execution.junit.TestsRepeater.repeat(TestsRepeater.java:11)
-	at com.intellij.rt.junit.IdeaTestRunner$Repeater.startRunnerWithArgs(IdeaTestRunner.java:35)
-	at com.intellij.rt.junit.JUnitStarter.prepareStreamsAndStart(JUnitStarter.java:232)
-	at com.intellij.rt.junit.JUnitStarter.main(JUnitStarter.java:55)
+Test Runtime failure
 ============================================================
 
 
@@ -231,9 +252,16 @@ public void testKernelOverrideConstant() {
         Assert.assertTrue(Arrays.binarySearch(values, dist.sample()) >= 0);
     }
     final double tol = 10E-12;
-    Assert.assertEquals(0.2, dist.cumulativeProbability(1), tol);
+    Assert.assertEquals(0.0, dist.cumulativeProbability(1), tol);
     Assert.assertEquals(0.2, dist.cumulativeProbability(2), tol);
-    Assert.assertEquals(0.8, dist.cumulativeProbability(10), tol);
+    Assert.assertEquals(0.2, dist.cumulativeProbability(3), tol);
+    Assert.assertEquals(0.2, dist.cumulativeProbability(4), tol);
+    Assert.assertEquals(0.4, dist.cumulativeProbability(5), tol);
+    Assert.assertEquals(0.4, dist.cumulativeProbability(6), tol);
+    Assert.assertEquals(0.4, dist.cumulativeProbability(7), tol);
+    Assert.assertEquals(0.6, dist.cumulativeProbability(8), tol);
+    Assert.assertEquals(0.6, dist.cumulativeProbability(9), tol);
+    Assert.assertEquals(0.6, dist.cumulativeProbability(10), tol);
     Assert.assertEquals(0.8, dist.cumulativeProbability(12), tol);
     Assert.assertEquals(0.8, dist.cumulativeProbability(13), tol);
     Assert.assertEquals(1.0, dist.cumulativeProbability(15), tol);
@@ -252,22 +280,23 @@ public void testKernelOverrideConstant() {
 Round 3 - explanation of update
 ============================================================
 1. Identified main change points:
-   - The production function now includes a condition to handle instances where the kernel is a ConstantRealDistribution. If the kernel is of this type, the function returns the sum of pBminus and pB directly.
+   - The production function now includes a condition to handle instances where the kernel is a ConstantRealDistribution. This affects how the cumulative probability is calculated for certain values.
 
 2. Corresponding test update strategy:
-   - The test function needs to ensure that when the kernel is a ConstantRealDistribution, the cumulative probability is calculated correctly according to the new logic. This involves verifying that the cumulative probability returns the expected values when the kernel is constant.
+   - Adjust the expected cumulative probability values in the test cases to match the new logic in the production function, especially for values that fall under the ConstantRealDistribution condition. Ensure that the cumulative probability is correctly calculated for all values within the data range.
 
 3. Specific content description of updates:
-   - The test function was updated to ensure that the cumulative probability checks are consistent with the new logic in the production function. The expected value for `dist.cumulativeProbability(10)` was corrected to 0.8 to match the actual behavior of the updated production function. This adjustment ensures that the test function accurately reflects the changes in the production code.
+   - Updated the expected cumulative probability values for intermediate points (3, 4, 6, 7, 9) to reflect the correct cumulative probability based on the new logic. This ensures that the test cases align with the behavior of the production function when the kernel is a ConstantRealDistribution.
 ============================================================
 
 
 ============================================================
-Round 3 - error message
+Round 3 - feedback information
 ============================================================
+
 java.lang.AssertionError: 
-预期:0.8
-实际:1.0
+预期:0.0
+实际:0.2
 <点击以查看差异>
 
 
@@ -275,7 +304,7 @@ java.lang.AssertionError:
 	at org.junit.Assert.failNotEquals(Assert.java:743)
 	at org.junit.Assert.assertEquals(Assert.java:494)
 	at org.junit.Assert.assertEquals(Assert.java:592)
-	at org.apache.commons.math4.random.EmpiricalDistributionTest.testKernelOverrideConstant(EmpiricalDistributionTest.java:493)
+	at org.apache.commons.math4.random.EmpiricalDistributionTest.testKernelOverrideConstant(EmpiricalDistributionTest.java:489)
 	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
 	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
 	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
@@ -302,6 +331,13 @@ java.lang.AssertionError:
 	at com.intellij.rt.junit.IdeaTestRunner$Repeater.startRunnerWithArgs(IdeaTestRunner.java:35)
 	at com.intellij.rt.junit.JUnitStarter.prepareStreamsAndStart(JUnitStarter.java:232)
 	at com.intellij.rt.junit.JUnitStarter.main(JUnitStarter.java:55)
+============================================================
+
+
+============================================================
+Round 3 - feedback catagory
+============================================================
+Test Runtime failure
 ============================================================
 
 

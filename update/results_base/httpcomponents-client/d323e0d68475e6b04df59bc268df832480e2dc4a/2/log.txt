@@ -1,4 +1,5 @@
 
+
 ============================================================
 Round 0 - outdated test method
 ============================================================
@@ -18,11 +19,9 @@ Round 0 - outdated test method
 Round 1 - updated test method
 ============================================================
 public void testResidentTimeSecondsIsTimeSinceResponseTime() {
-    final Instant now = Instant.now();
-    final Instant sixSecondsAgo = now.minusSeconds(6);
-
-    final HttpCacheEntry entry = HttpTestUtils.makeCacheEntry(now, sixSecondsAgo);
-    assertEquals(TimeValue.ofSeconds(6), impl.getResidentTime(entry, now));
+    final Instant nowInstant = Instant.now();
+    final HttpCacheEntry entry = HttpTestUtils.makeCacheEntry(nowInstant, nowInstant.minusSeconds(6));
+    assertEquals(TimeValue.ofSeconds(6), impl.getResidentTime(entry, nowInstant));
 }
 ============================================================
 
@@ -31,17 +30,15 @@ public void testResidentTimeSecondsIsTimeSinceResponseTime() {
 Round 1 - explanation of update
 ============================================================
 1. Identified main change points:
-   - The production function now uses `Instant` instead of `Date` for time representation.
-   - The calculation of the time difference has been updated to use `Duration.between()` and `getSeconds()`.
+   - The production function `getResidentTime` now uses `Instant` instead of `Date` for the `now` parameter and calculates the difference using `Duration.between` instead of manually computing the difference in milliseconds.
 
 2. Corresponding test update strategy:
-   - Update the test function to use `Instant` for time variables to match the production function changes.
-   - Ensure the test setup and assertions reflect the new method of calculating time differences.
+   - Update the test to use `Instant` for time representation, ensuring compatibility with the updated production function.
+   - Adjust the creation of the `HttpCacheEntry` to use `Instant` for both the current time and the response time.
 
 3. Specific content description of updates:
-   - Changed the type of `now` and `sixSecondsAgo` from `Date` to `Instant` to align with the updated production function.
-   - Updated the creation of `HttpCacheEntry` to use `Instant` values.
-   - Modified the call to `getResidentTime` to pass `Instant` instead of converting it to `Date`.
-   - The assertion remains the same as the logic of calculating the difference in seconds is preserved.
+   - Replaced `DateUtils.toDate(now)` with `nowInstant` to match the new `Instant` parameter type.
+   - Updated the `HttpCacheEntry` creation to use `Instant` values, specifically using `nowInstant` and `nowInstant.minusSeconds(6)` to simulate a response time 6 seconds ago.
+   - Ensured the assertion remains the same, as the expected behavior (6 seconds difference) has not changed.
 ============================================================
 

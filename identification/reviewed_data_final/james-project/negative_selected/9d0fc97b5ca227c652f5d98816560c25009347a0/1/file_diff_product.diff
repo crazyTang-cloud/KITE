@@ -1,0 +1,27 @@
+diff --git a/server/protocols/jmap/src/main/java/org/apache/james/jmap/model/Message.java b/server/protocols/jmap/src/main/java/org/apache/james/jmap/model/Message.java
+index 593756065d6..4799b3fa6a9 100644
+--- a/server/protocols/jmap/src/main/java/org/apache/james/jmap/model/Message.java
++++ b/server/protocols/jmap/src/main/java/org/apache/james/jmap/model/Message.java
+@@ -222,7 +222,7 @@ public Message build() {
+             ImmutableList<Attachment> attachments = this.attachments.build();
+             ImmutableMap<BlobId, SubMessage> attachedMessages = this.attachedMessages.build();
+             Preconditions.checkState(areAttachedMessagesKeysInAttachments(attachments, attachedMessages), "'attachedMessages' keys must be in 'attachements'");
+-            boolean hasAttachment = !attachments.isEmpty();
++            boolean hasAttachment = hasAttachment(attachments);
+ 
+             return new Message(id, blobId, threadId, mailboxIds, Optional.ofNullable(inReplyToMessageId), isUnread, isFlagged, isAnswered, isDraft, hasAttachment, headers, Optional.ofNullable(from),
+                     to.build(), cc.build(), bcc.build(), replyTo.build(), subject, date, size, preview, Optional.ofNullable(textBody), Optional.ofNullable(htmlBody), attachments, attachedMessages);
+@@ -242,6 +242,13 @@ private static Predicate<BlobId> inAttachments(ImmutableList<Attachment> attachm
+         };
+     }
+ 
++    private static boolean hasAttachment(List<Attachment> attachments) {
++        return attachments.stream()
++                .filter(attachment -> !attachment.isIsInline())
++                .findAny()
++                .isPresent();
++    }
++
+     private final MessageId id;
+     private final BlobId blobId;
+     private final String threadId;

@@ -1,0 +1,4 @@
+    public void shouldExtractEndTimeFromBinary() {
+        final Bytes serialized = WindowKeySchema.toStoreKeyBinary(windowedKey, 0, stateSerdes);
+        assertEquals(0, WindowKeySchema.extractStoreSequence(serialized.get()));
+    }

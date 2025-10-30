@@ -1,0 +1,58 @@
+diff --git a/streams/src/test/java/org/apache/kafka/streams/processor/TopologyBuilderTest.java b/streams/src/test/java/org/apache/kafka/streams/processor/TopologyBuilderTest.java
+index 0000000..1111111 100644
+--- a/streams/src/test/java/org/apache/kafka/streams/processor/TopologyBuilderTest.java
++++ b/streams/src/test/java/org/apache/kafka/streams/processor/TopologyBuilderTest.java
+         builder.addSource("source-1", "topic-1");
+         builder.addSource("source-2", "topic-2");
+         builder.addSource("source-3", "topic-3");
+-
+-        assertEquals(3, builder.sourceTopics().size());
++        builder.addInternalTopic("topic-3");
++
++        Set<String> expected = new HashSet<String>();
++        expected.add("topic-1");
++        expected.add("topic-2");
++        expected.add("X-topic-3");
++
++        assertEquals(expected, builder.sourceTopics("X"));
+     }
+ 
+     @Test(expected = TopologyBuilderException.class)
+@@ -184,13 +190,13 @@
+ 
+         StateStoreSupplier supplier = new MockStateStoreSupplier("store-1", false);
+         builder.addStateStore(supplier);
+-        suppliers = builder.build(null).stateStoreSuppliers();
++        suppliers = builder.build("X", null).stateStoreSuppliers();
+         assertEquals(0, suppliers.size());
+ 
+         builder.addSource("source-1", "topic-1");
+         builder.addProcessor("processor-1", new MockProcessorSupplier(), "source-1");
+         builder.connectProcessorAndStateStores("processor-1", "store-1");
+-        suppliers = builder.build(null).stateStoreSuppliers();
++        suppliers = builder.build("X", null).stateStoreSuppliers();
+         assertEquals(1, suppliers.size());
+         assertEquals(supplier.name(), suppliers.get(0).name());
+     }
+@@ -212,7 +218,7 @@
+ 
+         builder.addProcessor("processor-3", new MockProcessorSupplier(), "source-3", "source-4");
+ 
+-        Map<Integer, TopicsInfo> topicGroups = builder.topicGroups();
++        Map<Integer, TopicsInfo> topicGroups = builder.topicGroups("X");
+ 
+         Map<Integer, TopicsInfo> expectedTopicGroups = new HashMap<>();
+         expectedTopicGroups.put(0, new TopicsInfo(Collections.<String>emptySet(), mkSet("topic-1", "topic-1x", "topic-2"), Collections.<String>emptySet(), Collections.<String>emptySet()));
+@@ -244,9 +250,9 @@
+         builder.addProcessor("processor-2", new MockProcessorSupplier(), "source-2", "processor-1");
+         builder.addProcessor("processor-3", new MockProcessorSupplier(), "source-3", "source-4");
+ 
+-        ProcessorTopology topology0 = builder.build(0);
+-        ProcessorTopology topology1 = builder.build(1);
+-        ProcessorTopology topology2 = builder.build(2);
++        ProcessorTopology topology0 = builder.build("X", 0);
++        ProcessorTopology topology1 = builder.build("X", 1);
++        ProcessorTopology topology2 = builder.build("X", 2);
+ 
+         assertEquals(mkSet("source-1", "source-2", "processor-1", "processor-2"), nodeNames(topology0.processors()));
+         assertEquals(mkSet("source-3", "source-4", "processor-3"), nodeNames(topology1.processors()));

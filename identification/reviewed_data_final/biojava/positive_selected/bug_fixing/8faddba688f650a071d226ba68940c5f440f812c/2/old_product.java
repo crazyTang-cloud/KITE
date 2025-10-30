@@ -1,0 +1,10 @@
+    public static QuantityFeature createErrorProbabilities(final Fastq fastq)
+    {
+        if (fastq == null)
+        {
+            throw new IllegalArgumentException("fastq must not be null");
+        }
+        QuantityFeature errorProbabilities = new QuantityFeature<AbstractSequence<NucleotideCompound>, NucleotideCompound>("errorProbabilities", "sequencing");
+        errorProbabilities.setQuantities(toList(errorProbabilities(fastq)));
+        return errorProbabilities;
+    }

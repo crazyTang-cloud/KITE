@@ -1,0 +1,331 @@
+================================================================================
+JAVA FILE CHANGE AST NODE SIMPLIFIED REPORT
+================================================================================
+Old commit: 8818deca146c5295cc30e2ad5bafb60d3cfb8494
+New commit: 2f888dceb5bdb71589beaaddf47d66a20fda689d
+Files with AST changes: 17
+
+
+============================================================
+File: api/src/main/java/org/openmrs/api/ConceptService.java
+============================================================
+Status: Modified file
+Package: org.openmrs.api
+Class: ConceptService
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 0 members
+
+Changed AST nodes:
+  METHODS:
+    public boolean isConceptNameSearchCaseSensitive() [ADD]
+    public boolean isConceptNameDuplicate(ConceptName name) [ADD]
+
+============================================================
+File: api/src/main/java/org/openmrs/api/context/Context.java
+============================================================
+Status: Modified file
+Package: org.openmrs.api.context
+Class: Context
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 0 members
+
+Changed AST nodes:
+  METHODS:
+    public static void updateSearchIndexForObject(Object object) [ADD]
+    public static void updateSearchIndexForType(Class type) [ADD]
+    public static void updateSearchIndexInBackground() [ADD]
+
+============================================================
+File: api/src/main/java/org/openmrs/api/db/ConceptDAO.java
+============================================================
+Status: Modified file
+Package: org.openmrs.api.db
+Class: ConceptDAO
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 1 members
+
+Changed AST nodes:
+  METHODS:
+    public boolean isConceptNameDuplicate(ConceptName name) [ADD]
+    public void updateConceptWord(Concept concept) [DELETE]
+
+============================================================
+File: api/src/main/java/org/openmrs/api/db/ContextDAO.java
+============================================================
+Status: Modified file
+Package: org.openmrs.api.db
+Class: ContextDAO
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 0 members
+
+Changed AST nodes:
+  METHODS:
+    public void updateSearchIndexForType(Class type) [ADD]
+    public void updateSearchIndexInBackground() [ADD]
+    public void updateSearchIndexForObject(Object object) [ADD]
+
+============================================================
+File: api/src/main/java/org/openmrs/api/db/hibernate/HibernateConceptDAO.java
+============================================================
+Status: Modified file
+Package: org.openmrs.api.db.hibernate
+Class: HibernateConceptDAO
+
+Change statistics:
+  Added[ADD]: 4 members
+  Deleted[DELETE]: 2 members
+
+Changed AST nodes:
+  METHODS:
+    private String newRequirePartialWordsSearchPhrase(String phrase) [ADD]
+    public boolean isConceptNameDuplicate(ConceptName name) [ADD]
+    private String transformToIds(List items) [ADD]
+    private void deleteConceptWord(Concept concept) [DELETE]
+    private String newNamesQuery(Locale locale, String name, boolean keywords) [ADD]
+    public void updateConceptWord(Concept concept) [DELETE]
+
+============================================================
+File: api/src/main/java/org/openmrs/api/db/hibernate/HibernateContextDAO.java
+============================================================
+Status: Modified file
+Package: org.openmrs.api.db.hibernate
+Class: HibernateContextDAO
+
+Change statistics:
+  Added[ADD]: 3 members
+  Deleted[DELETE]: 0 members
+
+Changed AST nodes:
+  METHODS:
+    public void updateSearchIndexForType(Class type) [ADD]
+    public void updateSearchIndexInBackground() [ADD]
+    public void updateSearchIndexForObject(Object object) [ADD]
+
+============================================================
+File: api/src/main/java/org/openmrs/api/db/hibernate/search/CriteriaQueryBuilder.java
+============================================================
+Status: New file
+Package: org.openmrs.api.db.hibernate.search
+Class: CriteriaQueryBuilder
+
+Change statistics:
+  Added[ADD]: 7 members
+  Deleted[DELETE]: 0 members
+
+Changed AST nodes:
+  FIELDS:
+    private final Criteria criteria [ADD]
+  CONSTRUCTORS:
+    public CriteriaQueryBuilder(Session session) [ADD]
+  METHODS:
+    public List list() [ADD]
+    public long resultSize() [ADD]
+    public T uniqueResult() [ADD]
+    public abstract void prepareCriteria(Criteria criteria) [ADD]
+    public ListPart listPart(Long firstResult, Long maxResults) [ADD]
+
+============================================================
+File: api/src/main/java/org/openmrs/api/db/hibernate/search/HibernateQuery.java
+============================================================
+Status: New file
+Package: org.openmrs.api.db.hibernate.search
+Class: HibernateQuery
+
+Change statistics:
+  Added[ADD]: 10 members
+  Deleted[DELETE]: 0 members
+
+Changed AST nodes:
+  FIELDS:
+    private final Session session [ADD]
+    private final TypeToken type [ADD]
+  CONSTRUCTORS:
+    public HibernateQuery(Session session) [ADD]
+  METHODS:
+    public ListPart listPart(Integer firstResult, Integer maxResults) [ADD]
+    public abstract ListPart listPart(Long firstResult, Long maxResults) [ADD]
+    public abstract T uniqueResult() [ADD]
+    protected Class getType() [ADD]
+    public abstract List list() [ADD]
+    public abstract long resultSize() [ADD]
+    protected Session getSession() [ADD]
+
+============================================================
+File: api/src/main/java/org/openmrs/api/db/hibernate/search/LuceneQueryBuilder.java
+============================================================
+Status: New file
+Package: org.openmrs.api.db.hibernate.search
+Class: LuceneQueryBuilder
+
+Change statistics:
+  Added[ADD]: 15 members
+  Deleted[DELETE]: 0 members
+
+Changed AST nodes:
+  FIELDS:
+    private final FullTextQuery fullTextQuery [ADD]
+  CONSTRUCTORS:
+    public LuceneQueryBuilder(Session session) [ADD]
+  METHODS:
+    public ListPart listPartProjection(Long firstResult, Long maxResults, String fields) [ADD]
+    public List list() [ADD]
+    protected QueryBuilder newQueryBuilder() [ADD]
+    protected FullTextSession getFullTextSession() [ADD]
+    protected QueryParser newQueryParser() [ADD]
+    public ListPart listPartProjection(Integer firstResult, Integer maxResults, String fields) [ADD]
+    public ListPart listPart(Long firstResult, Long maxResults) [ADD]
+    public long resultSize() [ADD]
+    public List listProjection(String fields) [ADD]
+    public T uniqueResult() [ADD]
+    private void applyPartialResults(FullTextQuery fullTextQuery, Long firstResult, Long maxResults) [ADD]
+    protected void prepareFullTextQuery(FullTextQuery fullTextQuery) [ADD]
+    protected abstract Query prepareQuery() [ADD]
+
+============================================================
+File: api/src/main/java/org/openmrs/api/db/hibernate/search/bridge/ConceptNameClassBridge.java
+============================================================
+Status: New file
+Package: org.openmrs.api.db.hibernate.search.bridge
+Class: ConceptNameClassBridge
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 0 members
+
+Changed AST nodes:
+  METHODS:
+    protected void addField(String fieldName, String fieldValue, Document document, LuceneOptions luceneOptions) [ADD]
+    public void set(String name, Object value, Document document, LuceneOptions luceneOptions) [ADD]
+
+============================================================
+File: api/src/main/java/org/openmrs/api/db/hibernate/search/bridge/LocaleFieldBridge.java
+============================================================
+Status: New file
+Package: org.openmrs.api.db.hibernate.search.bridge
+Class: LocaleFieldBridge
+
+Change statistics:
+  Added[ADD]: 1 members
+  Deleted[DELETE]: 0 members
+
+Changed AST nodes:
+  METHODS:
+    public String objectToString(Object object) [ADD]
+
+============================================================
+File: api/src/main/java/org/openmrs/api/impl/ConceptServiceImpl.java
+============================================================
+Status: Modified file
+Package: org.openmrs.api.impl
+Class: ConceptServiceImpl
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 0 members
+
+Changed AST nodes:
+  METHODS:
+    public boolean isConceptNameSearchCaseSensitive() [ADD]
+    public boolean isConceptNameDuplicate(ConceptName name) [ADD]
+
+============================================================
+File: api/src/main/java/org/openmrs/collection/CollectionPart.java
+============================================================
+Status: New file
+Package: org.openmrs.collection
+Class: CollectionPart
+
+Change statistics:
+  Added[ADD]: 10 members
+  Deleted[DELETE]: 0 members
+
+Changed AST nodes:
+  FIELDS:
+    private final Long totalElements [ADD]
+    private final Long maxElements [ADD]
+    private final Long firstElement [ADD]
+    private final Boolean totalElementsExact [ADD]
+  CONSTRUCTORS:
+    public CollectionPart(Collection collection, Long firstElement, Long maxElements, Long totalElements, Boolean totalElementsExact) [ADD]
+  METHODS:
+    public boolean isTotalElementsExact() [ADD]
+    public Long getFirstElement() [ADD]
+    public Long getTotalElements() [ADD]
+    public Long getMaxElements() [ADD]
+    public abstract Collection getCollection() [ADD]
+
+============================================================
+File: api/src/main/java/org/openmrs/collection/ListPart.java
+============================================================
+Status: New file
+Package: org.openmrs.collection
+Class: ListPart
+
+Change statistics:
+  Added[ADD]: 5 members
+  Deleted[DELETE]: 0 members
+
+Changed AST nodes:
+  FIELDS:
+    private final List list [ADD]
+  CONSTRUCTORS:
+    public ListPart(List list, Long firstElement, Long maxElements, Long totalElements, Boolean totalElementsExact) [ADD]
+  METHODS:
+    public Collection getCollection() [ADD]
+    public List getList() [ADD]
+    public static ListPart newListPart(List list, Long firstElement, Long maxElements, Long totalElements, Boolean totalElementsExact) [ADD]
+
+============================================================
+File: api/src/test/java/org/openmrs/api/ConceptServiceTest.java
+============================================================
+Status: Modified file
+Package: org.openmrs.api
+Class: ConceptServiceTest
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 0 members
+
+Changed AST nodes:
+  METHODS:
+    public void executeDataSet(IDataSet dataset) [ADD]
+    public void updateSearchIndex() [ADD]
+
+============================================================
+File: api/src/test/java/org/openmrs/api/db/ConceptDAOTest.java
+============================================================
+Status: Modified file
+Package: org.openmrs.api.db
+Class: ConceptDAOTest
+
+Change statistics:
+  Added[ADD]: 0 members
+  Deleted[DELETE]: 1 members
+
+Changed AST nodes:
+  METHODS:
+    public void updateConceptWord_shouldUpdateConceptWithWords() [DELETE]
+
+============================================================
+File: api/src/test/java/org/openmrs/test/BaseContextSensitiveTest.java
+============================================================
+Status: Modified file
+Package: org.openmrs.test
+Class: BaseContextSensitiveTest
+
+Change statistics:
+  Added[ADD]: 2 members
+  Deleted[DELETE]: 0 members
+
+Changed AST nodes:
+  METHODS:
+    public Class getIndexedTypes() [ADD]
+    public void updateSearchIndex() [ADD]

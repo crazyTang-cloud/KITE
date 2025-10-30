@@ -1,0 +1,166 @@
+diff --git a/streams/src/test/java/org/apache/kafka/streams/processor/internals/metrics/ThreadMetricsTest.java b/streams/src/test/java/org/apache/kafka/streams/processor/internals/metrics/ThreadMetricsTest.java
+index 0000000..1111111 100644
+--- a/streams/src/test/java/org/apache/kafka/streams/processor/internals/metrics/ThreadMetricsTest.java
++++ b/streams/src/test/java/org/apache/kafka/streams/processor/internals/metrics/ThreadMetricsTest.java
+ @PrepareForTest(StreamsMetricsImpl.class)
+ public class ThreadMetricsTest {
+ 
++    private static final String THREAD_ID = "thread-id";
+     private static final String THREAD_LEVEL_GROUP = "stream-metrics";
+     private static final String TASK_LEVEL_GROUP = "stream-task-metrics";
+ 
+@@ -57,15 +58,15 @@
+         final String totalDescription = "The total number of newly created tasks";
+         final String rateDescription = "The average per-second number of newly created tasks";
+         mockStatic(StreamsMetricsImpl.class);
+-        expect(streamsMetrics.threadLevelSensor(operation, RecordingLevel.INFO)).andReturn(dummySensor);
+-        expect(streamsMetrics.threadLevelTagMap()).andReturn(dummyTagMap);
+-        StreamsMetricsImpl.addInvocationRateAndCountToSensor(
+-            dummySensor, THREAD_LEVEL_GROUP, dummyTagMap, operation, totalDescription, rateDescription);
+-
+-        replayAll();
+-        replay(StreamsMetricsImpl.class);
+-
+-        final Sensor sensor = ThreadMetrics.createTaskSensor(streamsMetrics);
++        expect(streamsMetrics.threadLevelSensor(THREAD_ID, operation, RecordingLevel.INFO)).andReturn(dummySensor);
++        expect(streamsMetrics.threadLevelTagMap(THREAD_ID)).andReturn(dummyTagMap);
++        StreamsMetricsImpl.addInvocationRateAndCountToSensor(
++            dummySensor, THREAD_LEVEL_GROUP, dummyTagMap, operation, totalDescription, rateDescription);
++
++        replayAll();
++        replay(StreamsMetricsImpl.class);
++
++        final Sensor sensor = ThreadMetrics.createTaskSensor(THREAD_ID, streamsMetrics);
+ 
+         verifyAll();
+         verify(StreamsMetricsImpl.class);
+@@ -79,15 +80,15 @@
+         final String totalDescription = "The total number of closed tasks";
+         final String rateDescription = "The average per-second number of closed tasks";
+         mockStatic(StreamsMetricsImpl.class);
+-        expect(streamsMetrics.threadLevelSensor(operation, RecordingLevel.INFO)).andReturn(dummySensor);
+-        expect(streamsMetrics.threadLevelTagMap()).andReturn(dummyTagMap);
+-        StreamsMetricsImpl.addInvocationRateAndCountToSensor(
+-            dummySensor, THREAD_LEVEL_GROUP, dummyTagMap, operation, totalDescription, rateDescription);
+-
+-        replayAll();
+-        replay(StreamsMetricsImpl.class);
+-
+-        final Sensor sensor = ThreadMetrics.closeTaskSensor(streamsMetrics);
++        expect(streamsMetrics.threadLevelSensor(THREAD_ID, operation, RecordingLevel.INFO)).andReturn(dummySensor);
++        expect(streamsMetrics.threadLevelTagMap(THREAD_ID)).andReturn(dummyTagMap);
++        StreamsMetricsImpl.addInvocationRateAndCountToSensor(
++            dummySensor, THREAD_LEVEL_GROUP, dummyTagMap, operation, totalDescription, rateDescription);
++
++        replayAll();
++        replay(StreamsMetricsImpl.class);
++
++        final Sensor sensor = ThreadMetrics.closeTaskSensor(THREAD_ID, streamsMetrics);
+ 
+         verifyAll();
+         verify(StreamsMetricsImpl.class);
+@@ -102,8 +103,8 @@
+         final String totalDescription = "The total number of commit calls";
+         final String rateDescription = "The average per-second number of commit calls";
+         mockStatic(StreamsMetricsImpl.class);
+-        expect(streamsMetrics.threadLevelSensor(operation, RecordingLevel.INFO)).andReturn(dummySensor);
+-        expect(streamsMetrics.threadLevelTagMap()).andReturn(dummyTagMap);
++        expect(streamsMetrics.threadLevelSensor(THREAD_ID, operation, RecordingLevel.INFO)).andReturn(dummySensor);
++        expect(streamsMetrics.threadLevelTagMap(THREAD_ID)).andReturn(dummyTagMap);
+         StreamsMetricsImpl.addInvocationRateAndCountToSensor(
+             dummySensor, THREAD_LEVEL_GROUP, dummyTagMap, operation, totalDescription, rateDescription);
+         StreamsMetricsImpl.addAvgAndMaxToSensor(
+@@ -112,7 +113,7 @@
+         replayAll();
+         replay(StreamsMetricsImpl.class);
+ 
+-        final Sensor sensor = ThreadMetrics.commitSensor(streamsMetrics);
++        final Sensor sensor = ThreadMetrics.commitSensor(THREAD_ID, streamsMetrics);
+ 
+         verifyAll();
+         verify(StreamsMetricsImpl.class);
+@@ -130,8 +131,8 @@
+         final String totalDescription = "The total number of process calls";
+         final String rateDescription = "The average per-second number of process calls";
+         mockStatic(StreamsMetricsImpl.class);
+-        expect(streamsMetrics.threadLevelSensor(operation, RecordingLevel.INFO)).andReturn(dummySensor);
+-        expect(streamsMetrics.threadLevelTagMap()).andReturn(dummyTagMap);
++        expect(streamsMetrics.threadLevelSensor(THREAD_ID, operation, RecordingLevel.INFO)).andReturn(dummySensor);
++        expect(streamsMetrics.threadLevelTagMap(THREAD_ID)).andReturn(dummyTagMap);
+         StreamsMetricsImpl.addInvocationRateAndCountToSensor(
+             dummySensor, THREAD_LEVEL_GROUP, dummyTagMap, operation, totalDescription, rateDescription);
+         StreamsMetricsImpl.addAvgAndMaxToSensor(
+@@ -140,7 +141,7 @@
+         replayAll();
+         replay(StreamsMetricsImpl.class);
+ 
+-        final Sensor sensor = ThreadMetrics.processSensor(streamsMetrics);
++        final Sensor sensor = ThreadMetrics.processSensor(THREAD_ID, streamsMetrics);
+ 
+         verifyAll();
+         verify(StreamsMetricsImpl.class);
+@@ -155,8 +156,8 @@
+         final String totalDescription = "The total number of punctuate calls";
+         final String rateDescription = "The average per-second number of punctuate calls";
+         mockStatic(StreamsMetricsImpl.class);
+-        expect(streamsMetrics.threadLevelSensor(operation, RecordingLevel.INFO)).andReturn(dummySensor);
+-        expect(streamsMetrics.threadLevelTagMap()).andReturn(dummyTagMap);
++        expect(streamsMetrics.threadLevelSensor(THREAD_ID, operation, RecordingLevel.INFO)).andReturn(dummySensor);
++        expect(streamsMetrics.threadLevelTagMap(THREAD_ID)).andReturn(dummyTagMap);
+         StreamsMetricsImpl.addInvocationRateAndCountToSensor(
+             dummySensor, THREAD_LEVEL_GROUP, dummyTagMap, operation, totalDescription, rateDescription);
+         StreamsMetricsImpl.addAvgAndMaxToSensor(
+@@ -165,7 +166,7 @@
+         replayAll();
+         replay(StreamsMetricsImpl.class);
+ 
+-        final Sensor sensor = ThreadMetrics.punctuateSensor(streamsMetrics);
++        final Sensor sensor = ThreadMetrics.punctuateSensor(THREAD_ID, streamsMetrics);
+ 
+         verifyAll();
+         verify(StreamsMetricsImpl.class);
+@@ -179,15 +180,15 @@
+         final String totalDescription = "The total number of skipped records";
+         final String rateDescription = "The average per-second number of skipped records";
+         mockStatic(StreamsMetricsImpl.class);
+-        expect(streamsMetrics.threadLevelSensor(operation, RecordingLevel.INFO)).andReturn(dummySensor);
+-        expect(streamsMetrics.threadLevelTagMap()).andReturn(dummyTagMap);
+-        StreamsMetricsImpl.addInvocationRateAndCountToSensor(
+-            dummySensor, THREAD_LEVEL_GROUP, dummyTagMap, operation, totalDescription, rateDescription);
+-
+-        replayAll();
+-        replay(StreamsMetricsImpl.class);
+-
+-        final Sensor sensor = ThreadMetrics.skipRecordSensor(streamsMetrics);
++        expect(streamsMetrics.threadLevelSensor(THREAD_ID, operation, RecordingLevel.INFO)).andReturn(dummySensor);
++        expect(streamsMetrics.threadLevelTagMap(THREAD_ID)).andReturn(dummyTagMap);
++        StreamsMetricsImpl.addInvocationRateAndCountToSensor(
++            dummySensor, THREAD_LEVEL_GROUP, dummyTagMap, operation, totalDescription, rateDescription);
++
++        replayAll();
++        replay(StreamsMetricsImpl.class);
++
++        final Sensor sensor = ThreadMetrics.skipRecordSensor(THREAD_ID, streamsMetrics);
+ 
+         verifyAll();
+         verify(StreamsMetricsImpl.class);
+@@ -202,8 +203,8 @@
+         final String totalDescription = "The total number of commit calls over all tasks";
+         final String rateDescription = "The average per-second number of commit calls over all tasks";
+         mockStatic(StreamsMetricsImpl.class);
+-        expect(streamsMetrics.threadLevelSensor(operation, RecordingLevel.DEBUG)).andReturn(dummySensor);
+-        expect(streamsMetrics.threadLevelTagMap(TASK_ID_TAG, ROLLUP_VALUE)).andReturn(dummyTagMap);
++        expect(streamsMetrics.threadLevelSensor(THREAD_ID, operation, RecordingLevel.DEBUG)).andReturn(dummySensor);
++        expect(streamsMetrics.threadLevelTagMap(THREAD_ID, TASK_ID_TAG, ROLLUP_VALUE)).andReturn(dummyTagMap);
+         StreamsMetricsImpl.addInvocationRateAndCountToSensor(
+             dummySensor, TASK_LEVEL_GROUP, dummyTagMap, operation, totalDescription, rateDescription);
+         StreamsMetricsImpl.addAvgAndMaxToSensor(
+@@ -212,7 +213,7 @@
+         replayAll();
+         replay(StreamsMetricsImpl.class);
+ 
+-        final Sensor sensor = ThreadMetrics.commitOverTasksSensor(streamsMetrics);
++        final Sensor sensor = ThreadMetrics.commitOverTasksSensor(THREAD_ID, streamsMetrics);
+ 
+         verifyAll();
+         verify(StreamsMetricsImpl.class);

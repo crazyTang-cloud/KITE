@@ -1,0 +1,84 @@
+diff --git a/streams/src/test/java/org/apache/kafka/streams/processor/internals/assignment/TaskAssignorTest.java b/streams/src/test/java/org/apache/kafka/streams/processor/internals/assignment/TaskAssignorTest.java
+index 0000000..1111111 100644
+--- a/streams/src/test/java/org/apache/kafka/streams/processor/internals/assignment/TaskAssignorTest.java
++++ b/streams/src/test/java/org/apache/kafka/streams/processor/internals/assignment/TaskAssignorTest.java
+         // 1 standby replicas.
+         numActiveTasks = 0;
+         numAssignedTasks = 0;
+-        assignments = TaskAssignor.assign(states, tasks, 1);
++        assignments = TaskAssignor.assign(states, tasks, 1, "TaskAssignorTest-TestAssignWithStandby");
+         for (ClientState<Integer> assignment : assignments.values()) {
+             numActiveTasks += assignment.activeTasks.size();
+             numAssignedTasks += assignment.assignedTasks.size();
+@@ -67,7 +67,7 @@
+         tasks = mkSet(0, 1, 2, 3, 4, 5, 6, 7);
+ 
+         // 1 standby replicas.
+-        assignments = TaskAssignor.assign(states, tasks, 1);
++        assignments = TaskAssignor.assign(states, tasks, 1, "TaskAssignorTest-TestAssignWithStandby");
+         numActiveTasks = 0;
+         numAssignedTasks = 0;
+         for (ClientState<Integer> assignment : assignments.values()) {
+@@ -85,7 +85,7 @@
+         tasks = mkSet(0, 1, 2, 3);
+ 
+         // 1 standby replicas.
+-        assignments = TaskAssignor.assign(states, tasks, 1);
++        assignments = TaskAssignor.assign(states, tasks, 1, "TaskAssignorTest-TestAssignWithStandby");
+         numActiveTasks = 0;
+         numAssignedTasks = 0;
+         for (ClientState<Integer> assignment : assignments.values()) {
+@@ -103,7 +103,7 @@
+         tasks = mkSet(0, 1);
+ 
+         // 1 standby replicas.
+-        assignments = TaskAssignor.assign(states, tasks, 1);
++        assignments = TaskAssignor.assign(states, tasks, 1, "TaskAssignorTest-TestAssignWithStandby");
+         numActiveTasks = 0;
+         numAssignedTasks = 0;
+         for (ClientState<Integer> assignment : assignments.values()) {
+@@ -118,7 +118,7 @@
+         assertEquals(tasks.size() * 2, numAssignedTasks);
+ 
+         // 2 standby replicas.
+-        assignments = TaskAssignor.assign(states, tasks, 2);
++        assignments = TaskAssignor.assign(states, tasks, 2, "TaskAssignorTest-TestAssignWithStandby");
+         numActiveTasks = 0;
+         numAssignedTasks = 0;
+         for (ClientState<Integer> assignment : assignments.values()) {
+@@ -132,7 +132,7 @@
+         assertEquals(tasks.size() * 3, numAssignedTasks);
+ 
+         // 3 standby replicas.
+-        assignments = TaskAssignor.assign(states, tasks, 3);
++        assignments = TaskAssignor.assign(states, tasks, 3, "TaskAssignorTest-TestAssignWithStandby");
+         numActiveTasks = 0;
+         numAssignedTasks = 0;
+         for (ClientState<Integer> assignment : assignments.values()) {
+@@ -165,7 +165,7 @@
+             state.prevAssignedTasks.add(task);
+             states.put(i++, state);
+         }
+-        assignments = TaskAssignor.assign(states, mkSet(0, 1, 2, 3, 4, 5), 0);
++        assignments = TaskAssignor.assign(states, mkSet(0, 1, 2, 3, 4, 5), 0, "TaskAssignorTest-TestStickiness");
+         for (int client : states.keySet()) {
+             Set<Integer> oldActive = states.get(client).prevActiveTasks;
+             Set<Integer> oldAssigned = states.get(client).prevAssignedTasks;
+@@ -189,7 +189,7 @@
+             }
+             states.put(i++, state);
+         }
+-        assignments = TaskAssignor.assign(states, mkSet(0, 1, 2, 3), 0);
++        assignments = TaskAssignor.assign(states, mkSet(0, 1, 2, 3), 0, "TaskAssignorTest-TestStickiness");
+         for (int client : states.keySet()) {
+             Set<Integer> oldActive = states.get(client).prevActiveTasks;
+             Set<Integer> oldAssigned = states.get(client).prevAssignedTasks;
+@@ -211,7 +211,7 @@
+             state.prevAssignedTasks.addAll(taskSet);
+             states.put(i++, state);
+         }
+-        assignments = TaskAssignor.assign(states, mkSet(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11), 0);
++        assignments = TaskAssignor.assign(states, mkSet(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11), 0, "TaskAssignorTest-TestStickiness");
+         for (int client : states.keySet()) {
+             Set<Integer> oldActive = states.get(client).prevActiveTasks;
+             Set<Integer> oldAssigned = states.get(client).prevAssignedTasks;

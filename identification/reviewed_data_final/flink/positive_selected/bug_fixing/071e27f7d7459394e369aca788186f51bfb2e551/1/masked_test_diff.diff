@@ -1,0 +1,36 @@
+diff --git a/flink-runtime/src/test/java/org/apache/flink/runtime/blob/BlobUtilsTest.java b/flink-runtime/src/test/java/org/apache/flink/runtime/blob/BlobUtilsTest.java
+index 0000000..1111111 100644
+--- a/flink-runtime/src/test/java/org/apache/flink/runtime/blob/BlobUtilsTest.java
++++ b/flink-runtime/src/test/java/org/apache/flink/runtime/blob/BlobUtilsTest.java
+ 
+ import static org.junit.Assert.assertTrue;
+ import static org.junit.Assume.assumeTrue;
+-import static org.mockito.Mockito.mock;
+ 
++/**
++ * Tests for {@link BlobUtils}.
++ */
+ public class BlobUtilsTest extends TestLogger {
+ 
+-	private final static String CANNOT_CREATE_THIS = "cannot-create-this";
++	private static final String CANNOT_CREATE_THIS = "cannot-create-this";
+ 
+ 	private File blobUtilsTestDirectory;
+ 
+@@ -68,12 +70,12 @@
+ 		BlobUtils.initLocalStorageDirectory(new File(blobUtilsTestDirectory, CANNOT_CREATE_THIS).getAbsolutePath());
+ 	}
+ 
+-	@Test(expected = Exception.class)
++	@Test(expected = IOException.class)
+ 	
+ 
+-	@Test(expected = Exception.class)
+-	public void testExceptionOnCreateCacheDirectoryFailureForJob() {
++	@Test(expected = IOException.class)
++	public void testExceptionOnCreateCacheDirectoryFailureForJob() throws IOException {
+ 		// Should throw an Exception
+-		BlobUtils.getStorageLocation(new File(blobUtilsTestDirectory, CANNOT_CREATE_THIS), new JobID(), mock(BlobKey.class));
++		BlobUtils.getStorageLocation(new File(blobUtilsTestDirectory, CANNOT_CREATE_THIS), new JobID(), new BlobKey());
+ 	}
+ }

@@ -33,15 +33,15 @@ public void testMayReturnStaleWhileRevalidatingIsFalseWhenDirectiveIsAbsent() {
 Round 1 - explanation of update
 ============================================================
 1. Identified main change points:
-   - The production function signature changed to include a new parameter `ResponseCacheControl responseCacheControl`.
-   - The method `getStaleness` now requires `responseCacheControl` as an argument.
+   - The production function signature changed to include an additional parameter `ResponseCacheControl responseCacheControl` instead of parsing it within the function.
+   - The method `getStaleness` now takes `responseCacheControl` as an additional parameter.
 
 2. Corresponding test update strategy:
-   - Update the test function to accommodate the new parameter by parsing the `ResponseCacheControl` from the `HttpCacheEntry`.
-   - Ensure the test function calls the updated production function with the correct parameters.
+   - Update the test function to create and pass a `ResponseCacheControl` object to the `mayReturnStaleWhileRevalidating` method.
+   - Ensure that the test still verifies the behavior when the "stale-while-revalidate" directive is absent.
 
 3. Specific content description of updates:
-   - Added a line to parse `ResponseCacheControl` from the `HttpCacheEntry` using `CacheControlHeaderParser.INSTANCE.parse(entry)`.
-   - Updated the call to `mayReturnStaleWhileRevalidating` to include the new `responseCacheControl` parameter.
+   - Added a line to parse the `ResponseCacheControl` from the `HttpCacheEntry` using `CacheControlHeaderParser.INSTANCE.parse(entry)`.
+   - Updated the call to `mayReturnStaleWhileRevalidating` to include the newly created `responseCacheControl` object as the first argument.
 ============================================================
 

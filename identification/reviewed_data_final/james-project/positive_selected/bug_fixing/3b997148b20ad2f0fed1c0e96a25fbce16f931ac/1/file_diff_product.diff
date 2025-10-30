@@ -1,0 +1,72 @@
+diff --git a/server/container/util/src/main/java/org/apache/james/util/scanner/SpamAssassinInvoker.java b/server/container/util/src/main/java/org/apache/james/util/scanner/SpamAssassinInvoker.java
+index 3e6f856eb73..22a14315e2d 100644
+--- a/server/container/util/src/main/java/org/apache/james/util/scanner/SpamAssassinInvoker.java
++++ b/server/container/util/src/main/java/org/apache/james/util/scanner/SpamAssassinInvoker.java
+@@ -27,6 +27,7 @@
+ import java.io.PrintWriter;
+ import java.net.Socket;
+ import java.net.UnknownHostException;
++import java.util.Arrays;
+ import java.util.List;
+ 
+ import javax.mail.MessagingException;
+@@ -83,16 +84,30 @@ public SpamAssassinInvoker(String spamdHost, int spamdPort) {
+      * @throws MessagingException
+      *             if an error on scanning is detected
+      */
++    public SpamAssassinResult scanMail(MimeMessage message, String user) throws MessagingException {
++        return scanMailWithAdditionalHeaders(message,
++            "User: " + user);
++    }
++
+     public SpamAssassinResult scanMail(MimeMessage message) throws MessagingException {
++        return scanMailWithAdditionalHeaders(message);
++    }
++
++    public SpamAssassinResult scanMailWithAdditionalHeaders(MimeMessage message, String... additionalHeaders) throws MessagingException {
+         try (Socket socket = new Socket(spamdHost, spamdPort);
+-                OutputStream out = socket.getOutputStream();
+-                PrintWriter writer = new PrintWriter(out);
+-                BufferedReader in = new BufferedReader(new InputStreamReader(socket.getInputStream()))) {
++             OutputStream out = socket.getOutputStream();
++             PrintWriter writer = new PrintWriter(out);
++             BufferedReader in = new BufferedReader(new InputStreamReader(socket.getInputStream()))) {
+ 
+             writer.write("CHECK SPAMC/1.2");
+             writer.write(CRLF);
+-            writer.write("User: alice@angels.org");
+-            writer.write(CRLF);
++
++            Arrays.stream(additionalHeaders)
++                .forEach(header -> {
++                    writer.write(header);
++                    writer.write(CRLF);
++                });
++
+             writer.write(CRLF);
+             writer.flush();
+ 
+@@ -153,7 +168,7 @@ private boolean isSpam(String line) {
+      * @throws MessagingException
+      *             if an error occured during learning.
+      */
+-    public boolean learnAsSpam(InputStream message) throws MessagingException {
++    public boolean learnAsSpam(InputStream message, String user) throws MessagingException {
+         try (Socket socket = new Socket(spamdHost, spamdPort);
+                 OutputStream out = socket.getOutputStream();
+                 PrintWriter writer = new PrintWriter(out);
+@@ -164,12 +179,12 @@ public boolean learnAsSpam(InputStream message) throws MessagingException {
+             writer.write(CRLF);
+             writer.write("Content-length: " + byteArray.length);
+             writer.write(CRLF);
+-            writer.write("User: alice@angels.org");
+-            writer.write(CRLF);
+             writer.write("Message-class: spam");
+             writer.write(CRLF);
+             writer.write("Set: local, remote");
+             writer.write(CRLF);
++            writer.write("User: " + user);
++            writer.write(CRLF);
+             writer.write(CRLF);
+             writer.flush();
+ 

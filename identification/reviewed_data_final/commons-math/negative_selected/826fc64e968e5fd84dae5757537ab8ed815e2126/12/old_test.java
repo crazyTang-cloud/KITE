@@ -1,0 +1,4 @@
+    public void testScalarAdd() {
+        RealMatrix m = new BlockRealMatrix(testData);
+        assertClose(new BlockRealMatrix(testDataPlus2), m.scalarAdd(2d), entryTolerance);
+    }

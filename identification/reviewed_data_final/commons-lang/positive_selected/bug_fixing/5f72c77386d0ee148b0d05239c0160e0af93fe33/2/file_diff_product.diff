@@ -1,0 +1,43 @@
+diff --git a/src/main/java/org/apache/commons/lang3/SystemProperties.java b/src/main/java/org/apache/commons/lang3/SystemProperties.java
+index 7b1e2745f89..d7a31430701 100644
+--- a/src/main/java/org/apache/commons/lang3/SystemProperties.java
++++ b/src/main/java/org/apache/commons/lang3/SystemProperties.java
+@@ -2335,7 +2335,7 @@ public static String getJavaSpecificationVersion() {
+      * @return the current value from the system properties map.
+      * @since 3.15.0
+      */
+-    public static String getJavaSpecificationVersion(final Supplier<String> defaultValue) {
++    public static String getJavaSpecificationVersion(final String defaultValue) {
+         return getProperty(JAVA_SPECIFICATION_VERSION, defaultValue);
+     }
+ 
+@@ -3734,6 +3734,20 @@ static String getProperty(final String property, final Supplier<String> defaultI
+         }
+     }
+ 
++    /**
++     * Gets a System property, defaulting to {@code null} if the property cannot be read.
++     * <p>
++     * If a {@link SecurityException} is caught, the return value is {@code null}.
++     * </p>
++     *
++     * @param property        the system property name.
++     * @param defaultIfAbsent use this value when the property is empty or throws SecurityException.
++     * @return the system property value or {@code null} if a security problem occurs
++     */
++    static String getProperty(final String property, final String defaultIfAbsent) {
++        return getProperty(property, () -> defaultIfAbsent);
++    }
++
+     /**
+      * Gets the current value from the system properties map.
+      * <p>
+@@ -3986,7 +4000,7 @@ public static String getUserName() {
+      * @return the current value from the system properties map.
+      * @since 3.15.0
+      */
+-    public static String getUserName(final Supplier<String> defaultValue) {
++    public static String getUserName(final String defaultValue) {
+         return getProperty(USER_NAME, defaultValue);
+     }
+ 

@@ -1,0 +1,43 @@
+
+============================================================
+Round 0 - outdated test method
+============================================================
+@Test
+	@Verifies(value = "should return all unvoided visits if includeEnded is set to true", method = "getVisits(Collection<VisitType>,Collection<Patient>,Collection<Location>,Collection<Concept>,Date,Date,Date,Date,boolean,boolean)")
+	public void getVisits_shouldReturnAllUnvoidedVisitsIfIncludeEndedIsSetToTrue() throws Exception {
+		executeDataSet(VISITS_WITH_DATES_XML);
+		Assert.assertEquals(13, dao.getVisits(null, null, null, null, null, null, null, null, true, false).size());
+	}
+============================================================
+
+
+****************************************************************************************************
+**************************************** ROUND 1 STARTED ****************************************
+****************************************************************************************************
+
+
+============================================================
+Round 1 - updated test method
+============================================================
+@Test
+	@Verifies(value = "should return all unvoided visits if includeEnded is set to true", method = "getVisits(Collection<VisitType>,Collection<Patient>,Collection<Location>,Collection<Concept>,Date,Date,Date,Date,Map<VisitAttributeType,Object>,boolean)")
+	public void getVisits_shouldReturnAllUnvoidedVisitsIfIncludeEndedIsSetToTrue() throws Exception {
+		executeDataSet(VISITS_WITH_DATES_XML);
+		Assert.assertEquals(13, dao.getVisits(null, null, null, null, null, null, null, null, new HashMap<VisitAttributeType, Object>(), true).size());
+	}
+============================================================
+
+
+============================================================
+Round 1 - explanation of update
+============================================================
+1. Identified main change points:
+   - The production function signature was updated to include a new parameter: `Map<VisitAttributeType, Object> attributeValues`.
+   
+2. Corresponding test update strategy:
+   - The test function needs to be updated to accommodate the new parameter in the method call. This ensures that the test function aligns with the updated production function signature and can properly test the new functionality.
+
+3. Specific content description of updates:
+   - Added a new parameter `new HashMap<VisitAttributeType, Object>()` to the `dao.getVisits` method call within the test function. This change ensures that the test function now matches the updated production function signature and can pass the necessary parameters during execution.
+============================================================
+

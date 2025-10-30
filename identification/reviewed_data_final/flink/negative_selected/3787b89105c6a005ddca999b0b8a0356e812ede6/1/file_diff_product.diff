@@ -1,0 +1,22 @@
+diff --git a/flink-core/src/main/java/org/apache/flink/api/common/typeutils/base/EnumSerializer.java b/flink-core/src/main/java/org/apache/flink/api/common/typeutils/base/EnumSerializer.java
+index c40fefc1694fe..652a55b890618 100644
+--- a/flink-core/src/main/java/org/apache/flink/api/common/typeutils/base/EnumSerializer.java
++++ b/flink-core/src/main/java/org/apache/flink/api/common/typeutils/base/EnumSerializer.java
+@@ -178,7 +178,7 @@ public EnumSerializerConfigSnapshot<T> snapshotConfiguration() {
+ 
+ 	@SuppressWarnings("unchecked")
+ 	@Override
+-	public CompatibilityResult<T> ensureCompatibility(TypeSerializerConfigSnapshot configSnapshot) {
++	public CompatibilityResult<T> ensureCompatibility(TypeSerializerConfigSnapshot<?> configSnapshot) {
+ 		if (configSnapshot instanceof EnumSerializerConfigSnapshot) {
+ 			final EnumSerializerConfigSnapshot<T> config = (EnumSerializerConfigSnapshot<T>) configSnapshot;
+ 
+@@ -281,7 +281,7 @@ public void read(DataInputView in) throws IOException {
+ 							+ getTypeClass().getName() + " no longer exists.", e);
+ 					}
+ 				}
+-			} else if (getReadVersion() == VERSION) {
++			} else if (getReadVersion() >= VERSION) {
+ 				int numEnumConstants = in.readInt();
+ 
+ 				this.enumConstants = new ArrayList<>(numEnumConstants);

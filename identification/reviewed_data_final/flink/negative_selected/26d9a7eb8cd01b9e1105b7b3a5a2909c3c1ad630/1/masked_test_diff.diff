@@ -1,0 +1,41 @@
+diff --git a/flink-java/src/test/java/org/apache/flink/api/java/utils/ParameterToolTest.java b/flink-java/src/test/java/org/apache/flink/api/java/utils/ParameterToolTest.java
+index 0000000..1111111 100644
+--- a/flink-java/src/test/java/org/apache/flink/api/java/utils/ParameterToolTest.java
++++ b/flink-java/src/test/java/org/apache/flink/api/java/utils/ParameterToolTest.java
+ 
+ 	// ----- Parser tests -----------------
+ 
+-	@Test(expected = RuntimeException.class)
+-	public void testIllegalArgs() {
+-		ParameterTool.fromArgs(new String[]{"berlin"});
++	@Test
++	public void testThrowExceptionIfParameterIsNotPrefixed() {
++		exception.expect(IllegalArgumentException.class);
++		exception.expectMessage("Error parsing arguments '[a]' on 'a'. Please prefix keys with -- or -.");
++
++		ParameterTool.fromArgs(new String[]{"a"});
+ 	}
+ 
+ 	@Test
+@@ -100,13 +103,19 @@
+ 		Assert.assertTrue(parameter.has("f"));
+ 	}
+ 
+-	@Test(expected = IllegalArgumentException.class)
++	@Test
+ 	public void testEmptyVal() {
++		exception.expect(IllegalArgumentException.class);
++		exception.expectMessage("The input [--a, -b, --] contains an empty argument");
++
+ 		ParameterTool.fromArgs(new String[]{"--a", "-b", "--"});
+ 	}
+ 
+-	@Test(expected = IllegalArgumentException.class)
++	@Test
+ 	public void testEmptyValShort() {
++		exception.expect(IllegalArgumentException.class);
++		exception.expectMessage("The input [--a, -b, -] contains an empty argument");
++
+ 		ParameterTool.fromArgs(new String[]{"--a", "-b", "-"});
+ 	}
+ 

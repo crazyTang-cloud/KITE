@@ -1,0 +1,41 @@
+diff --git a/flink-runtime/src/test/java/org/apache/flink/runtime/jobmaster/JobMasterTest.java b/flink-runtime/src/test/java/org/apache/flink/runtime/jobmaster/JobMasterTest.java
+index 0000000..1111111 100644
+--- a/flink-runtime/src/test/java/org/apache/flink/runtime/jobmaster/JobMasterTest.java
++++ b/flink-runtime/src/test/java/org/apache/flink/runtime/jobmaster/JobMasterTest.java
+ import org.apache.flink.runtime.jobmanager.OnCompletionActions;
+ import org.apache.flink.runtime.jobmanager.PartitionProducerDisposedException;
+ import org.apache.flink.runtime.jobmaster.factories.UnregisteredJobManagerJobMetricGroupFactory;
++import org.apache.flink.runtime.jobmaster.slotpool.DefaultSchedulerFactory;
+ import org.apache.flink.runtime.jobmaster.slotpool.DefaultSlotPoolFactory;
+ import org.apache.flink.runtime.leaderretrieval.SettableLeaderRetrievalService;
+ import org.apache.flink.runtime.messages.Acknowledge;
+@@ -274,7 +275,8 @@
+ 				jmResourceId,
+ 				jobGraph,
+ 				haServices,
+-				DefaultSlotPoolFactory.fromConfiguration(configuration, rpcService1),
++				DefaultSlotPoolFactory.fromConfiguration(configuration),
++				DefaultSchedulerFactory.fromConfiguration(configuration),
+ 				jobManagerSharedServices,
+ 				heartbeatServices,
+ 				UnregisteredJobManagerJobMetricGroupFactory.INSTANCE,
+@@ -1270,7 +1272,8 @@
+ 			jmResourceId,
+ 			jobGraph,
+ 			haServices,
+-			DefaultSlotPoolFactory.fromConfiguration(configuration, rpcService),
++			DefaultSlotPoolFactory.fromConfiguration(configuration),
++			DefaultSchedulerFactory.fromConfiguration(configuration),
+ 			new TestingJobManagerSharedServicesBuilder().build(),
+ 			heartbeatServices,
+ 			UnregisteredJobManagerJobMetricGroupFactory.INSTANCE,
+@@ -1618,7 +1621,8 @@
+ 			jmResourceId,
+ 			jobGraph,
+ 			highAvailabilityServices,
+-			DefaultSlotPoolFactory.fromConfiguration(configuration, rpcService),
++			DefaultSlotPoolFactory.fromConfiguration(configuration),
++			DefaultSchedulerFactory.fromConfiguration(configuration),
+ 			jobManagerSharedServices,
+ 			heartbeatServices,
+ 			UnregisteredJobManagerJobMetricGroupFactory.INSTANCE,

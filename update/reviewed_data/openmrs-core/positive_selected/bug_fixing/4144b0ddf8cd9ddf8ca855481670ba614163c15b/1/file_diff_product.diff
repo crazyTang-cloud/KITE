@@ -1,0 +1,32 @@
+diff --git a/api/src/main/java/org/openmrs/api/impl/OrderServiceImpl.java b/api/src/main/java/org/openmrs/api/impl/OrderServiceImpl.java
+index 5a44dc3c9761..9fc9ae0be79b 100644
+--- a/api/src/main/java/org/openmrs/api/impl/OrderServiceImpl.java
++++ b/api/src/main/java/org/openmrs/api/impl/OrderServiceImpl.java
+@@ -36,7 +36,6 @@
+ import org.openmrs.api.context.Context;
+ import org.openmrs.api.db.OrderDAO;
+ import org.openmrs.util.OpenmrsUtil;
+-import org.openmrs.validator.ValidateUtil;
+ import org.springframework.transaction.annotation.Propagation;
+ import org.springframework.transaction.annotation.Transactional;
+ import org.springframework.util.StringUtils;
+@@ -470,7 +469,6 @@ public OrderFrequency saveOrderFrequency(OrderFrequency orderFrequency) throws A
+ 			}
+ 		}
+ 		
+-		ValidateUtil.validate(orderFrequency);
+ 		return dao.saveOrderFrequency(orderFrequency);
+ 	}
+ 	
+@@ -495,6 +493,11 @@ public OrderFrequency unretireOrderFrequency(OrderFrequency orderFrequency) {
+ 	 */
+ 	@Override
+ 	public void purgeOrderFrequency(OrderFrequency orderFrequency) {
++		
++		if (dao.isOrderFrequencyInUse(orderFrequency)) {
++			throw new APIException("This order frequency cannot be deleted because it is already in use");
++		}
++		
+ 		dao.purgeOrderFrequency(orderFrequency);
+ 	}
+ }

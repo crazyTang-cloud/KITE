@@ -1,0 +1,49 @@
+diff --git a/clients/src/main/java/org/apache/kafka/common/network/Selector.java b/clients/src/main/java/org/apache/kafka/common/network/Selector.java
+index 5dbe83bee783c..da3de8098be68 100644
+--- a/clients/src/main/java/org/apache/kafka/common/network/Selector.java
++++ b/clients/src/main/java/org/apache/kafka/common/network/Selector.java
+@@ -327,14 +327,16 @@ public void poll(long timeout) throws IOException {
+             pollSelectionKeys(immediatelyConnectedKeys, true, endSelect);
+         }
+ 
+-        addToCompletedReceives();
+-
+         long endIo = time.nanoseconds();
+         this.sensors.ioTime.record(endIo - endSelect, time.milliseconds());
+ 
+         // we use the time at the end of select to ensure that we don't close any connections that
+         // have just been processed in pollSelectionKeys
+         maybeCloseOldestConnection(endSelect);
++
++        // Add to completedReceives after closing expired connections to avoid removing
++        // channels with completed receives until all staged receives are completed.
++        addToCompletedReceives();
+     }
+ 
+     private void pollSelectionKeys(Iterable<SelectionKey> selectionKeys,
+@@ -563,11 +565,7 @@ private void close(KafkaChannel channel, boolean processOutstanding) {
+         // are tracked to ensure that requests are processed one-by-one by the broker to preserve ordering.
+         Deque<NetworkReceive> deque = this.stagedReceives.get(channel);
+         if (processOutstanding && deque != null && !deque.isEmpty()) {
+-            if (!channel.isMute()) {
+-                addToCompletedReceives(channel, deque);
+-                if (deque.isEmpty())
+-                    this.stagedReceives.remove(channel);
+-            }
++            // stagedReceives will be moved to completedReceives later along with receives from other channels
+             closingChannels.put(channel.id(), channel);
+         } else
+             doClose(channel, processOutstanding);
+@@ -697,6 +695,12 @@ public Set<SelectionKey> keys() {
+         return new HashSet<>(nioSelector.keys());
+     }
+ 
++    // only for testing
++    int numStagedReceives(KafkaChannel channel) {
++        Deque<NetworkReceive> deque = stagedReceives.get(channel);
++        return deque == null ? 0 : deque.size();
++    }
++
+     private class SelectorMetrics {
+         private final Metrics metrics;
+         private final String metricGrpPrefix;

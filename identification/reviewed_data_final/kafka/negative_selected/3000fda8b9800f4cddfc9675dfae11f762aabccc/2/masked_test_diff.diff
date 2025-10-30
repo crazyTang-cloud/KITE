@@ -1,0 +1,50 @@
+diff --git a/connect/api/src/test/java/org/apache/kafka/connect/header/ConnectHeadersTest.java b/connect/api/src/test/java/org/apache/kafka/connect/header/ConnectHeadersTest.java
+index 0000000..1111111 100644
+--- a/connect/api/src/test/java/org/apache/kafka/connect/header/ConnectHeadersTest.java
++++ b/connect/api/src/test/java/org/apache/kafka/connect/header/ConnectHeadersTest.java
+     }
+ 
+     @Test
++    public void shouldRetainLatestWhenEmpty() {
++        headers.retainLatest(other);
++        headers.retainLatest(key);
++        headers.retainLatest();
++        assertTrue(headers.isEmpty());
++    }
++
++    @Test
+     public void shouldAddMultipleHeadersWithSameKeyAndRetainLatest() {
+         populate(headers);
+ 
+@@ -180,6 +188,12 @@
+     }
+ 
+     @Test
++    public void shouldRemoveAllHeadersWithSameKeyWhenEmpty() {
++        headers.remove(key);
++        assertNoHeaderWithKey(key);
++    }
++
++    @Test
+     
+ 
+     @Test
+@@ -196,6 +210,13 @@
+         assertNoHeaderWithKey(key);
+         assertNoHeaderWithKey(other);
+         assertEquals(0, headers.size());
++        assertTrue(headers.isEmpty());
++    }
++
++    @Test
++    public void shouldTransformHeadersWhenEmpty() {
++        headers.apply(appendToKey("-suffix"));
++        headers.apply(key, appendToKey("-suffix"));
+         assertTrue(headers.isEmpty());
+     }
+ 
+@@ -532,4 +553,4 @@
+         assertSame(schema, header.schema());
+         assertSame(value, header.value());
+     }
+-}+}

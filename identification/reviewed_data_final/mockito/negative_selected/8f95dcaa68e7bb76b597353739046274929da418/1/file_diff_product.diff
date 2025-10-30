@@ -1,0 +1,33 @@
+diff --git a/src/main/java/org/mockito/internal/stubbing/answers/Returns.java b/src/main/java/org/mockito/internal/stubbing/answers/Returns.java
+index da3eae2539..d4d97cbacd 100644
+--- a/src/main/java/org/mockito/internal/stubbing/answers/Returns.java
++++ b/src/main/java/org/mockito/internal/stubbing/answers/Returns.java
+@@ -9,6 +9,7 @@
+ 
+ import java.io.Serializable;
+ 
++import org.mockito.internal.util.KotlinInlineClassUtil;
+ import org.mockito.invocation.InvocationOnMock;
+ import org.mockito.stubbing.Answer;
+ import org.mockito.stubbing.ValidableAnswer;
+@@ -24,7 +25,7 @@ public Returns(Object value) {
+ 
+     @Override
+     public Object answer(InvocationOnMock invocation) throws Throwable {
+-        return value;
++        return KotlinInlineClassUtil.unboxUnderlyingValueIfNeeded(invocation, value);
+     }
+ 
+     @Override
+@@ -39,7 +40,10 @@ public void validateFor(InvocationOnMock invocation) {
+                     invocationInfo.printMethodReturnType(), "null", invocationInfo.getMethodName());
+         }
+ 
+-        if (!returnsNull() && !invocationInfo.isValidReturnType(returnType())) {
++        if (!returnsNull()
++                && !invocationInfo.isValidReturnType(returnType())
++                && !KotlinInlineClassUtil.isInlineClassWithAssignableUnderlyingType(
++                        returnType(), invocationInfo.getMethod().getReturnType())) {
+             throw wrongTypeOfReturnValue(
+                     invocationInfo.printMethodReturnType(),
+                     printReturnType(),

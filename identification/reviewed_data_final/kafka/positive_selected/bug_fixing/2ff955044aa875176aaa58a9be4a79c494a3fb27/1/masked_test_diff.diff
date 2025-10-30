@@ -1,0 +1,146 @@
+diff --git a/clients/src/test/java/org/apache/kafka/clients/consumer/internals/FetcherTest.java b/clients/src/test/java/org/apache/kafka/clients/consumer/internals/FetcherTest.java
+index 0000000..1111111 100644
+--- a/clients/src/test/java/org/apache/kafka/clients/consumer/internals/FetcherTest.java
++++ b/clients/src/test/java/org/apache/kafka/clients/consumer/internals/FetcherTest.java
+         subscriptions.seek(tp, 0);
+ 
+         // normal fetch
+-        fetcher.sendFetches(cluster);
++        fetcher.sendFetches();
+         client.prepareResponse(fetchResponse(this.records.buffer(), Errors.NONE.code(), 100L, 0));
+         consumerClient.poll(0);
+         records = fetcher.fetchedRecords().get(tp);
+@@ -158,7 +158,7 @@
+         client.prepareResponse(matchesOffset(tp, 1), fetchResponse(this.records.buffer(), Errors.NONE.code(), 100L, 0));
+         client.prepareResponse(matchesOffset(tp, 4), fetchResponse(this.nextRecords.buffer(), Errors.NONE.code(), 100L, 0));
+ 
+-        fetcher.sendFetches(cluster);
++        fetcher.sendFetches();
+         consumerClient.poll(0);
+         records = fetcher.fetchedRecords().get(tp);
+         assertEquals(2, records.size());
+@@ -166,14 +166,14 @@
+         assertEquals(1, records.get(0).offset());
+         assertEquals(2, records.get(1).offset());
+ 
+-        fetcher.sendFetches(cluster);
++        fetcher.sendFetches();
+         consumerClient.poll(0);
+         records = fetcher.fetchedRecords().get(tp);
+         assertEquals(1, records.size());
+         assertEquals(4L, (long) subscriptions.position(tp));
+         assertEquals(3, records.get(0).offset());
+ 
+-        fetcher.sendFetches(cluster);
++        fetcher.sendFetches();
+         consumerClient.poll(0);
+         records = fetcher.fetchedRecords().get(tp);
+         assertEquals(2, records.size());
+@@ -198,7 +198,7 @@
+         subscriptions.seek(tp, 0);
+ 
+         // normal fetch
+-        fetcher.sendFetches(cluster);
++        fetcher.sendFetches();
+         client.prepareResponse(fetchResponse(records.buffer(), Errors.NONE.code(), 100L, 0));
+         consumerClient.poll(0);
+         consumerRecords = fetcher.fetchedRecords().get(tp);
+@@ -223,7 +223,7 @@
+         records.close();
+ 
+         // resize the limit of the buffer to pretend it is only fetch-size large
+-        fetcher.sendFetches(cluster);
++        fetcher.sendFetches();
+         client.prepareResponse(fetchResponse((ByteBuffer) records.buffer().limit(this.fetchSize), Errors.NONE.code(), 100L, 0));
+         consumerClient.poll(0);
+         fetcher.fetchedRecords();
+@@ -235,7 +235,7 @@
+         subscriptions.seek(tp, 0);
+ 
+         // resize the limit of the buffer to pretend it is only fetch-size large
+-        fetcher.sendFetches(cluster);
++        fetcher.sendFetches();
+         client.prepareResponse(fetchResponse(this.records.buffer(), Errors.TOPIC_AUTHORIZATION_FAILED.code(), 100L, 0));
+         consumerClient.poll(0);
+         try {
+@@ -254,7 +254,7 @@
+         subscriptions.assignFromUser(Arrays.asList(tp));
+         subscriptions.seek(tp, 0);
+ 
+-        fetcher.sendFetches(cluster);
++        fetcher.sendFetches();
+         subscriptions.pause(tp);
+ 
+         client.prepareResponse(fetchResponse(this.records.buffer(), Errors.NONE.code(), 100L, 0));
+@@ -268,7 +268,7 @@
+         subscriptions.seek(tp, 0);
+ 
+         subscriptions.pause(tp);
+-        fetcher.sendFetches(cluster);
++        fetcher.sendFetches();
+         assertTrue(client.requests().isEmpty());
+     }
+ 
+@@ -277,7 +277,7 @@
+         subscriptions.assignFromUser(Arrays.asList(tp));
+         subscriptions.seek(tp, 0);
+ 
+-        fetcher.sendFetches(cluster);
++        fetcher.sendFetches();
+         client.prepareResponse(fetchResponse(this.records.buffer(), Errors.NOT_LEADER_FOR_PARTITION.code(), 100L, 0));
+         consumerClient.poll(0);
+         assertEquals(0, fetcher.fetchedRecords().size());
+@@ -289,7 +289,7 @@
+         subscriptions.assignFromUser(Arrays.asList(tp));
+         subscriptions.seek(tp, 0);
+ 
+-        fetcher.sendFetches(cluster);
++        fetcher.sendFetches();
+         client.prepareResponse(fetchResponse(this.records.buffer(), Errors.UNKNOWN_TOPIC_OR_PARTITION.code(), 100L, 0));
+         consumerClient.poll(0);
+         assertEquals(0, fetcher.fetchedRecords().size());
+@@ -301,7 +301,7 @@
+         subscriptions.assignFromUser(Arrays.asList(tp));
+         subscriptions.seek(tp, 0);
+ 
+-        fetcher.sendFetches(cluster);
++        fetcher.sendFetches();
+         client.prepareResponse(fetchResponse(this.records.buffer(), Errors.OFFSET_OUT_OF_RANGE.code(), 100L, 0));
+         consumerClient.poll(0);
+         assertTrue(subscriptions.isOffsetResetNeeded(tp));
+@@ -314,7 +314,7 @@
+         subscriptionsNoAutoReset.assignFromUser(Arrays.asList(tp));
+         subscriptionsNoAutoReset.seek(tp, 0);
+ 
+-        fetcherNoAutoReset.sendFetches(cluster);
++        fetcherNoAutoReset.sendFetches();
+         client.prepareResponse(fetchResponse(this.records.buffer(), Errors.OFFSET_OUT_OF_RANGE.code(), 100L, 0));
+         consumerClient.poll(0);
+         assertFalse(subscriptionsNoAutoReset.isOffsetResetNeeded(tp));
+@@ -327,7 +327,7 @@
+         subscriptionsNoAutoReset.assignFromUser(Arrays.asList(tp));
+         subscriptionsNoAutoReset.seek(tp, 0);
+ 
+-        fetcherNoAutoReset.sendFetches(cluster);
++        fetcherNoAutoReset.sendFetches();
+         client.prepareResponse(fetchResponse(this.records.buffer(), Errors.OFFSET_OUT_OF_RANGE.code(), 100L, 0));
+         consumerClient.poll(0);
+         assertFalse(subscriptionsNoAutoReset.isOffsetResetNeeded(tp));
+@@ -346,7 +346,7 @@
+         subscriptions.assignFromUser(Arrays.asList(tp));
+         subscriptions.seek(tp, 0);
+ 
+-        fetcher.sendFetches(cluster);
++        fetcher.sendFetches();
+         client.prepareResponse(fetchResponse(this.records.buffer(), Errors.NONE.code(), 100L, 0), true);
+         consumerClient.poll(0);
+         assertEquals(0, fetcher.fetchedRecords().size());
+@@ -505,7 +505,7 @@
+                 }
+                 this.records.close();
+             }
+-            fetcher.sendFetches(cluster);
++            fetcher.sendFetches();
+             client.prepareResponse(fetchResponse(this.records.buffer(), Errors.NONE.code(), 100L, 100 * i));
+             consumerClient.poll(0);
+             records = fetcher.fetchedRecords().get(tp);

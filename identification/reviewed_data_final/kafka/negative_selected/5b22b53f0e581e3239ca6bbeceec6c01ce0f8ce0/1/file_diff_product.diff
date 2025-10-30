@@ -1,0 +1,81 @@
+diff --git a/clients/src/main/java/org/apache/kafka/clients/producer/internals/BufferPool.java b/clients/src/main/java/org/apache/kafka/clients/producer/internals/BufferPool.java
+index 077215c0f3589..92d59d9b82568 100644
+--- a/clients/src/main/java/org/apache/kafka/clients/producer/internals/BufferPool.java
++++ b/clients/src/main/java/org/apache/kafka/clients/producer/internals/BufferPool.java
+@@ -41,7 +41,7 @@
+  * buffers are deallocated.
+  * </ol>
+  */
+-public final class BufferPool {
++public class BufferPool {
+ 
+     private final long totalMemory;
+     private final int poolableSize;
+@@ -65,8 +65,8 @@ public final class BufferPool {
+     public BufferPool(long memory, int poolableSize, Metrics metrics, Time time, String metricGrpName) {
+         this.poolableSize = poolableSize;
+         this.lock = new ReentrantLock();
+-        this.free = new ArrayDeque<ByteBuffer>();
+-        this.waiters = new ArrayDeque<Condition>();
++        this.free = new ArrayDeque<>();
++        this.waiters = new ArrayDeque<>();
+         this.totalMemory = memory;
+         this.availableMemory = memory;
+         this.metrics = metrics;
+@@ -104,14 +104,14 @@ public ByteBuffer allocate(int size, long maxTimeToBlockMs) throws InterruptedEx
+ 
+             // now check if the request is immediately satisfiable with the
+             // memory on hand or if we need to block
+-            int freeListSize = this.free.size() * this.poolableSize;
++            int freeListSize = freeSize() * this.poolableSize;
+             if (this.availableMemory + freeListSize >= size) {
+                 // we have enough unallocated or pooled memory to immediately
+                 // satisfy the request
+                 freeUp(size);
+                 this.availableMemory -= size;
+                 lock.unlock();
+-                return ByteBuffer.allocate(size);
++                return allocateByteBuffer(size);
+             } else {
+                 // we are out of memory and will have to block
+                 int accumulated = 0;
+@@ -174,7 +174,7 @@ public ByteBuffer allocate(int size, long maxTimeToBlockMs) throws InterruptedEx
+                 // unlock and return the buffer
+                 lock.unlock();
+                 if (buffer == null)
+-                    return ByteBuffer.allocate(size);
++                    return allocateByteBuffer(size);
+                 else
+                     return buffer;
+             }
+@@ -184,6 +184,11 @@ public ByteBuffer allocate(int size, long maxTimeToBlockMs) throws InterruptedEx
+         }
+     }
+ 
++    // Protected for testing.
++    protected ByteBuffer allocateByteBuffer(int size) {
++        return ByteBuffer.allocate(size);
++    }
++
+     /**
+      * Attempt to ensure we have at least the requested number of bytes of memory for allocation by deallocating pooled
+      * buffers (if needed)
+@@ -228,12 +233,17 @@ public void deallocate(ByteBuffer buffer) {
+     public long availableMemory() {
+         lock.lock();
+         try {
+-            return this.availableMemory + this.free.size() * this.poolableSize;
++            return this.availableMemory + freeSize() * (long) this.poolableSize;
+         } finally {
+             lock.unlock();
+         }
+     }
+ 
++    // Protected for testing.
++    protected int freeSize() {
++        return this.free.size();
++    }
++
+     /**
+      * Get the unallocated memory (not in the free list or in use)
+      */

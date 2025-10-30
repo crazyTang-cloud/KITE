@@ -1,4 +1,5 @@
 
+
 ============================================================
 Round 0 - outdated test method
 ============================================================
@@ -36,7 +37,6 @@ Round 0 - outdated test method
 Round 1 - updated test method
 ============================================================
 public void testAuthChallengeStateOneOptions() throws Exception {
-    final HttpHost host = new HttpHost("localhost", 80);
     final HttpRequest request = new BasicHttpRequest("GET", "/");
     this.authState.setState(AuthProtocolState.CHALLENGED);
     final LinkedList<AuthScheme> authOptions = new LinkedList<>();
@@ -44,18 +44,18 @@ public void testAuthChallengeStateOneOptions() throws Exception {
     this.authState.update(authOptions);
 
     Mockito.when(this.authScheme.generateAuthResponse(
-            Mockito.eq(host),
+            Mockito.any(HttpHost.class),
             Mockito.any(HttpRequest.class),
             Mockito.any(HttpContext.class))).thenReturn("stuff");
 
-    this.httpAuthenticator.addAuthResponse(host, ChallengeType.TARGET, request, authState, context);
+    this.httpAuthenticator.addAuthResponse(new HttpHost("localhost"), ChallengeType.TARGET, request, authState, context);
 
     Assert.assertSame(this.authScheme, this.authState.getAuthScheme());
     Assert.assertNull(this.authState.getAuthOptions());
 
     Assert.assertTrue(request.containsHeader(HttpHeaders.AUTHORIZATION));
 
-    Mockito.verify(this.authScheme).generateAuthResponse(host, request, this.context);
+    Mockito.verify(this.authScheme).generateAuthResponse(Mockito.any(HttpHost.class), Mockito.eq(request), Mockito.eq(this.context));
 }
 ============================================================
 
@@ -64,20 +64,22 @@ public void testAuthChallengeStateOneOptions() throws Exception {
 Round 1 - explanation of update
 ============================================================
 1. Identified main change points:
-   - The `addAuthResponse` method now requires `HttpHost` and `ChallengeType` as additional parameters.
-   - The `AuthOption` class is replaced by `AuthScheme` in the `authOptions` queue.
-   - The method `doAuth` is replaced by `generateAuthResponse`, which returns a `String` instead of a `Header`.
+   - The `addAuthResponse` method signature changed to include `HttpHost` and `ChallengeType` parameters.
+   - The `AuthOption` class was replaced with `AuthScheme` in the `authOptions` queue.
+   - The method `doAuth` was replaced with `generateAuthResponse` in the `AuthScheme` class.
+   - The header type is determined by `ChallengeType`.
 
 2. Corresponding test update strategy:
-   - Update the test to include the new parameters `HttpHost` and `ChallengeType`.
-   - Modify the setup of `authOptions` to use `AuthScheme` directly.
-   - Adjust the mock setup and verification to use `generateAuthResponse` instead of `authenticate`.
+   - Update the test to reflect the new method signature by adding `HttpHost` and `ChallengeType` parameters.
+   - Replace `AuthOption` with `AuthScheme` in the test setup.
+   - Mock the `generateAuthResponse` method instead of `authenticate`.
+   - Adjust the verification to ensure the correct method is called with the correct parameters.
 
 3. Specific content description of updates:
-   - Added `HttpHost host` and `ChallengeType.TARGET` as arguments in the call to `addAuthResponse`.
+   - Added `new HttpHost("localhost")` and `ChallengeType.TARGET` as arguments to the `addAuthResponse` method call.
    - Changed the type of `authOptions` from `AuthOption` to `AuthScheme`.
-   - Updated the mock setup to use `generateAuthResponse` with the new parameters.
-   - Removed the assertion for credentials as they are no longer part of the `authState` update process.
-   - Updated the verification to check the call to `generateAuthResponse` instead of `authenticate`.
+   - Updated the mock setup to use `generateAuthResponse` instead of `authenticate`.
+   - Modified the verification to check the call to `generateAuthResponse` with the correct parameters.
+   - Removed assertions related to `Credentials` as they are no longer relevant.
 ============================================================
 

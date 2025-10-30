@@ -1,0 +1,78 @@
+diff --git a/basex-core/src/test/java/org/basex/query/expr/PackageAPITest.java b/basex-core/src/test/java/org/basex/query/expr/PackageAPITest.java
+index 0000000..1111111 100644
+--- a/basex-core/src/test/java/org/basex/query/expr/PackageAPITest.java
++++ b/basex-core/src/test/java/org/basex/query/expr/PackageAPITest.java
+ import static org.basex.query.QueryError.*;
+ import static org.basex.util.Token.*;
+ import static org.junit.Assert.*;
++
++import java.util.*;
+ 
+ import org.basex.core.*;
+ import org.basex.core.cmd.*;
+ import org.basex.io.*;
+ import org.basex.query.*;
+ import org.basex.query.util.pkg.*;
++import org.basex.query.util.pkg.Pkg;
+ import org.basex.util.*;
+-import org.basex.util.hash.*;
+ import org.junit.*;
+ import org.junit.Test;
+ 
+@@ -57,29 +59,29 @@
+   @Test
+   public void repoInit() {
+     // check namespace dictionary
+-    final TokenObjMap<TokenSet> nsDict = context.repo.nsDict();
+-    final TokenMap pkgDict = context.repo.pkgDict();
++    final HashMap<String, HashSet<String>> nsDict = context.repo.nsDict();
++    final HashMap<String, Pkg> pkgDict = context.repo.pkgDict();
+ 
+     assertEquals(3, nsDict.size());
+-    assertTrue(nsDict.contains(token("ns1")));
+-    assertTrue(nsDict.contains(token("ns2")));
+-    assertTrue(nsDict.contains(token("ns3")));
+-    TokenSet ts = nsDict.get(token("ns1"));
++    assertTrue(nsDict.containsKey("ns1"));
++    assertTrue(nsDict.containsKey("ns2"));
++    assertTrue(nsDict.containsKey("ns3"));
++    HashSet<String> ts = nsDict.get("ns1");
+     assertEquals(ts.size(), 2);
+-    assertTrue(ts.contains(token(PKG1ID)));
+-    assertTrue(ts.contains(token(PKG2ID)));
+-    ts = nsDict.get(token("ns2"));
++    assertTrue(ts.contains(PKG1ID));
++    assertTrue(ts.contains(PKG2ID));
++    ts = nsDict.get("ns2");
+     assertEquals(ts.size(), 1);
+-    assertTrue(ts.contains(token(PKG1ID)));
+-    ts = nsDict.get(token("ns3"));
++    assertTrue(ts.contains(PKG1ID));
++    ts = nsDict.get("ns3");
+     assertEquals(ts.size(), 1);
+-    assertTrue(ts.contains(token(PKG2ID)));
++    assertTrue(ts.contains(PKG2ID));
+     // check package dictionary
+     assertEquals(pkgDict.size(), 2);
+-    assertTrue(pkgDict.contains(token(PKG1ID)));
+-    assertTrue(pkgDict.contains(token(PKG2ID)));
+-    assertEquals("pkg1", string(pkgDict.get(token(PKG1ID))));
+-    assertEquals("pkg2", string(pkgDict.get(token(PKG2ID))));
++    assertTrue(pkgDict.containsKey(PKG1ID));
++    assertTrue(pkgDict.containsKey(PKG2ID));
++    assertEquals("pkg1", pkgDict.get(PKG1ID).dir());
++    assertEquals("pkg2", pkgDict.get(PKG2ID).dir());
+   }
+ 
+   /** Test for missing mandatory attributes. */
+@@ -315,9 +317,7 @@
+    */
+   private static IOContent desc(final String name, final String abbrev, final String version,
+       final String cont) {
+-
+-    return new IOContent(concat(Util.inf(HEADER, name, abbrev, version),
+-        token(cont), FOOTER));
++    return new IOContent(concat(Util.inf(HEADER, name, abbrev, version), token(cont), FOOTER));
+   }
+ 
+   /**

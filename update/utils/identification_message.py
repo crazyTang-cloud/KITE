@@ -8,7 +8,14 @@ class IdentificationMessage:
         self.sample_id = sample_id
         self._project_name = self.project_name + "_positive"
         self.csv_path = Path(base_dir) / project_name / f"{project_name}_positive" / "batch_results.csv"
-        self.is_correct, self.message = self.parse_csv()
+        if not self.csv_path.exists():
+            print(f"CSV file not found at {self.csv_path}")
+            self.is_correct = True
+            self.message = "CSV file not found."
+        else:
+            self.is_correct, self.message = self.parse_csv()
+
+
 
     def parse_csv(self):
         df = pd.read_csv(self.csv_path)

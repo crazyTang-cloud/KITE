@@ -1,0 +1,53 @@
+diff --git a/mailbox/store/src/main/java/org/apache/james/mailbox/store/mail/MessageUtils.java b/mailbox/store/src/main/java/org/apache/james/mailbox/store/mail/MessageUtils.java
+index 38a46f53d25..55dcf8acc94 100644
+--- a/mailbox/store/src/main/java/org/apache/james/mailbox/store/mail/MessageUtils.java
++++ b/mailbox/store/src/main/java/org/apache/james/mailbox/store/mail/MessageUtils.java
+@@ -21,7 +21,6 @@
+ 
+ import java.util.Iterator;
+ import java.util.List;
+-import java.util.Optional;
+ 
+ import javax.mail.Flags;
+ 
+@@ -43,25 +42,10 @@ public class MessageUtils {
+     public MessageUtils(UidProvider uidProvider, ModSeqProvider modSeqProvider) {
+         Preconditions.checkNotNull(uidProvider);
+         Preconditions.checkNotNull(modSeqProvider);
++
+         this.uidProvider = uidProvider;
+         this.modSeqProvider = modSeqProvider;
+     }
+-    
+-    public ModSeq getHighestModSeq(Mailbox mailbox) throws MailboxException {
+-        return modSeqProvider.highestModSeq(mailbox);
+-    }
+-
+-    public Optional<MessageUid> getLastUid(Mailbox mailbox) throws MailboxException {
+-        return uidProvider.lastUid(mailbox);
+-    }
+-
+-    public MessageUid nextUid(Mailbox mailbox) throws MailboxException {
+-        return uidProvider.nextUid(mailbox);
+-    }
+-
+-    public ModSeq nextModSeq(Mailbox mailbox) throws MailboxException {
+-        return modSeqProvider.nextModSeq(mailbox);
+-    }
+ 
+     public void enrichMessage(Mailbox mailbox, MailboxMessage message) throws MailboxException { 
+         message.setUid(nextUid(mailbox));
+@@ -96,6 +80,13 @@ public MessageChangedFlags updateFlags(Mailbox mailbox, FlagsUpdateCalculator fl
+         return new MessageChangedFlags(updatedFlags.build().iterator(), changedFlags.build());
+     }
+ 
++    MessageUid nextUid(Mailbox mailbox) throws MailboxException {
++        return uidProvider.nextUid(mailbox);
++    }
++
++    ModSeq nextModSeq(Mailbox mailbox) throws MailboxException {
++        return modSeqProvider.nextModSeq(mailbox);
++    }
+     
+     public static class MessageChangedFlags {
+         private final Iterator<UpdatedFlags> updatedFlags;
