@@ -1,0 +1,50 @@
+diff --git a/basex-core/src/main/java/org/basex/query/func/FNDb.java b/basex-core/src/main/java/org/basex/query/func/FNDb.java
+index ad0fa17e4c..8cc2dc744b 100644
+--- a/basex-core/src/main/java/org/basex/query/func/FNDb.java
++++ b/basex-core/src/main/java/org/basex/query/func/FNDb.java
+@@ -572,7 +572,8 @@ private Item add(final QueryContext ctx) throws QueryException {
+     final Data data = checkData(ctx);
+     final byte[] path = expr.length < 3 ? Token.EMPTY : token(path(2, ctx));
+     final NewInput input = checkInput(checkItem(expr[1], ctx), path);
+-    ctx.updates.add(new DBAdd(data, input, ctx, info), ctx);
++    final Options opts = checkOptions(3, Q_OPTIONS, new Options(), ctx);
++    ctx.updates.add(new DBAdd(data, input, opts, ctx, info), ctx);
+     return null;
+   }
+ 
+@@ -586,6 +587,7 @@ private Item replace(final QueryContext ctx) throws QueryException {
+     final Data data = checkData(ctx);
+     final String path = path(1, ctx);
+     final NewInput input = checkInput(checkItem(expr[2], ctx), token(path));
++    final Options opts = checkOptions(3, Q_OPTIONS, new Options(), ctx);
+ 
+     // remove old documents
+     final Resources res = data.resources;
+@@ -601,7 +603,7 @@ private Item replace(final QueryContext ctx) throws QueryException {
+         if(bin.isDir()) throw BXDB_DIR.get(info, path);
+         ctx.updates.add(new DBStore(data, path, input, info), ctx);
+       } else {
+-        ctx.updates.add(new DBAdd(data, input, ctx, info), ctx);
++        ctx.updates.add(new DBAdd(data, input, opts, ctx, info), ctx);
+       }
+     }
+     return null;
+@@ -692,7 +694,7 @@ private Item create(final QueryContext ctx) throws QueryException {
+     }
+ 
+     final Options opts = checkOptions(3, Q_OPTIONS, new Options(), ctx);
+-    ctx.updates.add(new DBCreate(info, name, inputs, opts, ctx), ctx);
++    ctx.updates.add(new DBCreate(name, inputs, opts, ctx, info), ctx);
+     return null;
+   }
+ 
+@@ -926,8 +928,7 @@ private NewInput checkInput(final Item in, final byte[] path) throws QueryExcept
+         name = nd.baseURI();
+         final Data d = nd.data();
+         // adopt path if node is part of disk database. otherwise, only adopt file name
+-        final int i = d == null || d.inMemory() ? lastIndexOf(name, '/') :
+-          indexOf(name, '/');
++        final int i = d == null || d.inMemory() ? lastIndexOf(name, '/') : indexOf(name, '/');
+         if(i != -1) name = substring(name, i + 1);
+         if(name.length == 0) throw RESINV.get(info, name);
+       }

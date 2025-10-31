@@ -45,7 +45,9 @@ Systematically evaluate the independent contribution of each information source 
 │                                                                 │
 │  Result: reviewed_data/                                         │
 │    ├─ <project>/positive_selected/bug_fixing/                   │
-│    │   └─ Doubly-confirmed outdated test samples                │
+│    │   └─ Doubly-confirmed outdated test samples (pre-filtered) │
+│    │   └─ NOTE: This is PRE-FILTERED data, before environment   │
+│    │             validation. Final dataset is in processed_data/ │
 │    └─ Each sample contains:                                     │
 │        ├─ old_product.java           (production before)        │
 │        ├─ new_product.java           (production after)         │
@@ -92,7 +94,10 @@ Systematically evaluate the independent contribution of each information source 
 └─────────────────────────┬───────────────────────────────────────┘
                           ↓
 ┌─────────────────────────────────────────────────────────────────┐
-│  Output: processed_data/ (Final Experimental Dataset)           │
+│  Output: processed_data/ (Final Experimental Dataset)          │
+│  └─ 274 samples after strict environment validation & filtering │
+│     (NOTE: This is the final validated dataset, distinct from  │
+│      reviewed_data/ which contains pre-filtered samples)        │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
@@ -102,7 +107,9 @@ Systematically evaluate the independent contribution of each information source 
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│  Input Data: processed_data/ (Validated Final Dataset)          │
+│  Input Data: processed_data/ (Validated Final Dataset)           │
+│  └─ 274 samples: Final filtered dataset after environment        │
+│     validation (distinct from reviewed_data/)                     │
 └─────────────────────────┬───────────────────────────────────────┘
                           ↓
 ┌──────────────────────────────────────────────────────────────────┐
@@ -209,8 +216,9 @@ update/
 │   └── command_demo.txt             # Usage example commands
 │
 ├── identification_results/          # Input: Prediction results from identification
-├── reviewed_data/                   # Input: GT POSITIVE ∩ LLM POSITIVE samples
-├── processed_data/                  # Output: Final validated dataset
+├── reviewed_data/                   # Input: GT POSITIVE ∩ LLM POSITIVE samples (pre-filtered)
+├── processed_data/                  # Output: Final validated dataset (274 samples after environment validation)
+│                                     # NOTE: This is the final experimental dataset, distinct from reviewed_data/
 ├── repository/                      # Git repository clones
 │
 ├── results_base/                    # Output: Control group (Reaccept) result logs
@@ -252,7 +260,9 @@ update/
 
 **Output after Sampling + Environment Validation**:
 
-- `processed_data/` - Final validated dataset (including Reaccept test set)
+- `processed_data/` - **Final validated dataset with 274 samples** (including Reaccept test set)
+  - This is the **final experimental dataset** after strict three-stage validation
+  - **Distinct from `reviewed_data/`**: `reviewed_data/` contains pre-filtered samples, while `processed_data/` contains only samples that passed all environment validation steps
 - `utils/commit_AST_changes/` - All interface change info for each sample's commit
 - `utils/file_import_changes/` - Import change info and import analysis
 
