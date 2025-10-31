@@ -13,14 +13,14 @@ The complete workflow is organized into **four main stages**:
 ```
 ┌─────────────────────────────────────────────────────────────────────┐
 │  1️⃣  AUTOMATED MINING                                               │
-│     ├─ method_extractor_positive.py   → Co-change pairs (positive) │
-│     └─ method_extractor_negative.py   → Non-co-change pairs (neg.) │
+│     ├─ method_extractor_positive.py   → Co-change pairs (positive)  │
+│     └─ method_extractor_negative.py   → Non-co-change pairs (neg.)  │
 └──────────────────────────────┬──────────────────────────────────────┘
                                ↓
 ┌─────────────────────────────────────────────────────────────────────┐
 │  2️⃣  MANUAL EVALUATION                                              │
-│     ├─ empirical_study.py / _en.py    → UI-based review            │
-│     └─ get_kappa_score.py             → Inter-rater reliability    │
+│     ├─ empirical_study.py / _en.py    → UI-based review             │
+│     └─ get_kappa_score.py             → Inter-rater reliability     │
 └──────────────────────────────┬──────────────────────────────────────┘
                                ↓
 ┌─────────────────────────────────────────────────────────────────────┐

@@ -28,14 +28,14 @@ Systematically evaluate the independent contribution of each information source 
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│  Input Data Sources                                              │
+│  Input Data Sources                                             │
 ├─────────────────────────────────────────────────────────────────┤
-│  1. identification/reviewed_data_final/                        │
-│     ├─ Annotated dataset from build_dataset                   │
-│     └─ All samples (POSITIVE and NEGATIVE)                     │
+│  1. identification/reviewed_data_final/                         │
+│     ├─ Annotated dataset from build_dataset                     │
+│     └─ All samples (POSITIVE and NEGATIVE)                      │
 │                                                                 │
-│  2. identification/identification_results_new/                 │
-│     └─ LLM prediction results for each sample                  │
+│  2. identification/identification_results_new/                  │
+│     └─ LLM prediction results for each sample                   │
 └─────────────────────────┬───────────────────────────────────────┘
                           ↓
 ┌─────────────────────────────────────────────────────────────────┐
@@ -44,55 +44,55 @@ Systematically evaluate the independent contribution of each information source 
 │  Filtering Rule: Ground Truth POSITIVE ∩ LLM Predicted POSITIVE │
 │                                                                 │
 │  Result: reviewed_data/                                         │
-│    ├─ <project>/positive_selected/bug_fixing/                  │
-│    │   └─ Doubly-confirmed outdated test samples               │
-│    └─ Each sample contains:                                    │
-│        ├─ old_product.java           (production before)       │
-│        ├─ new_product.java           (production after)        │
-│        ├─ method_diff_product.diff   (production diff)         │
-│        ├─ old_test.java              (test before)             │
-│        ├─ new_test.java              (test after)              │
-│        ├─ setting.json               (sample metadata)         │
-│        └─ ...                                                  │
+│    ├─ <project>/positive_selected/bug_fixing/                   │
+│    │   └─ Doubly-confirmed outdated test samples                │
+│    └─ Each sample contains:                                     │
+│        ├─ old_product.java           (production before)        │
+│        ├─ new_product.java           (production after)         │
+│        ├─ method_diff_product.diff   (production diff)          │
+│        ├─ old_test.java              (test before)              │
+│        ├─ new_test.java              (test after)               │
+│        ├─ setting.json               (sample metadata)          │
+│        └─ ...                                                   │
 │                                                                 │
-│  Additional Data Source (Merged):                              │
-│    └─ reaccept_test_data/ (103 Reaccept benchmark samples)     │
+│  Additional Data Source (Merged):                               │
+│    └─ reaccept_test_data/ (103 Reaccept benchmark samples)      │
 └─────────────────────────┬───────────────────────────────────────┘
                           ↓
 ┌─────────────────────────────────────────────────────────────────┐
-│  Environment Validation & Filtering (main.py - Interactive)      │
+│  Environment Validation & Filtering (main.py - Interactive)     │
 ├─────────────────────────────────────────────────────────────────┤
 │  【Validation Criteria】                                         │
 │  ✅ Step 1: Switch to parent_commit (before production change)  │
-│      └─ Run old_test → must PASS                               │
+│      └─ Run old_test → must PASS                                │
 │                                                                 │
 │  ❌ Step 2: Switch to commit_id + revert test function          │
-│      (when commit_id==test_commit_id)                          │
-│      (restore/simulate unchanged test after production change) │
-│      └─ Run old_test → must FAIL/ERROR/outdated                │
-│         (prove test is indeed outdated)                        │
+│      (when commit_id==test_commit_id)                           │
+│      (restore/simulate unchanged test after production change)  │
+│      └─ Run old_test → must FAIL/ERROR/outdated                 │
+│         (prove test is indeed outdated)                         │
 │                                                                 │
 │  ✅ Step 3: Switch to test_commit_id (after test change)        │
-│      └─ Run new_test → must PASS (verify fixability)           │
+│      └─ Run new_test → must PASS (verify fixability)            │
 │                                                                 │
 │  【Information Collection】                                      │
-│  ├─ Error Message: Test failure stack & error info from Step 2 │
-│  ├─ Error Line Number: Locate specific failure code position   │
-│  ├─ Dependency Analysis: Using Soot & Sootup                   │
-│  │   ├─ Line-level dependency analysis of error lines          │
-│  │   └─ Method-level dependency analysis of test function      │
-│  ├─ accessible or dependent Interface Change Analysis:         │
-│  │   Analyze related interface-level changes at commit_id      │
-│  │   └─ Method signatures, parameter types, return values, etc.│
-│  └─ Import Analysis: Analyze test file imports                 │
+│  ├─ Error Message: Test failure stack & error info from Step 2  │
+│  ├─ Error Line Number: Locate specific failure code position    │
+│  ├─ Dependency Analysis: Using Soot & Sootup                    │
+│  │   ├─ Line-level dependency analysis of error lines           │
+│  │   └─ Method-level dependency analysis of test function       │
+│  ├─ accessible or dependent Interface Change Analysis:          │
+│  │   Analyze related interface-level changes at commit_id       │
+│  │   └─ Method signatures, parameter types, return values, etc. │
+│  └─ Import Analysis: Analyze test file imports                  │
 │                                                                 │
 │  【Anomaly Sample Filtering】                                    │
-│  └─ Filter out anomalous samples like test_old == test_new     │
-│     from Reaccept and environment anomalies                    │
+│  └─ Filter out anomalous samples like test_old == test_new      │
+│     from Reaccept and environment anomalies                     │
 └─────────────────────────┬───────────────────────────────────────┘
                           ↓
 ┌─────────────────────────────────────────────────────────────────┐
-│  Output: processed_data/ (Final Experimental Dataset)            │
+│  Output: processed_data/ (Final Experimental Dataset)           │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
@@ -108,42 +108,42 @@ Systematically evaluate the independent contribution of each information source 
 ┌──────────────────────────────────────────────────────────────────┐
 │  Test Update Generation                                          │
 ├──────────────────────────────────────────────────────────────────┤
-│  ├─ main2.py: Reaccept Method (Control Group/Baseline)          │
-│  │   ├─ Input: Production function diff                         │
-│  │   ├─ Method: RAG retrieval of similar samples + few-shot     │
-│  │   └─ Iteration: Execution feedback iteration optimization    │
-│  │                                                                │
-│  └─ main3.py: Our Method (Experimental Group/Ours)              │
-│      ├─ Input: Multi-source information fusion                  │
-│      │   ├─ LLM output from identification stage                │
-│      │   ├─ Error info & error-line dependency analysis         │
-│      │   ├─ accessible interface change information             │
-│      │   └─ Production function diff, etc.                      │
-│      └─ Iteration: Execution feedback iteration optimization    │
+│  ├─ main2.py: Reaccept Method (Control Group/Baseline)           │
+│  │   ├─ Input: Production function diff                          │
+│  │   ├─ Method: RAG retrieval of similar samples + few-shot      │
+│  │   └─ Iteration: Execution feedback iteration optimization     │
+│  │                                                               │
+│  └─ main3.py: Our Method (Experimental Group/Ours)               │
+│      ├─ Input: Multi-source information fusion                   │
+│      │   ├─ LLM output from identification stage                 │
+│      │   ├─ Error info & error-line dependency analysis          │
+│      │   ├─ accessible interface change information              │
+│      │   └─ Production function diff, etc.                       │
+│      └─ Iteration: Execution feedback iteration optimization     │
 └────────────────────────┬─────────────────────────────────────────┘
                          ↓
 ┌──────────────────────────────────────────────────────────────────┐
 │  Ablation Studies                                                │
 ├──────────────────────────────────────────────────────────────────┤
 │  ├─ ablation_info.py                                             │
-│  │   └─ Remove LLM output from identification stage             │
-│  │                                                                │
+│  │   └─ Remove LLM output from identification stage              │
+│  │                                                               │
 │  ├─ ablation_error.py                                            │
-│  │   └─ Remove error info & error-line dependency analysis      │
-│  │                                                                │
+│  │   └─ Remove error info & error-line dependency analysis       │
+│  │                                                               │
 │  ├─ ablation_changes.py                                          │
-│  │   └─ Remove all interface change information                 │
-│  │                                                                │
+│  │   └─ Remove all interface change information                  │
+│  │                                                               │
 │  └─ ablation_as_dependency.py                                    │
-│      └─ Weaken from accessible interface changes to dependent   │
+│      └─ Weaken from accessible interface changes to dependent    │
 └────────────────────────┬─────────────────────────────────────────┘
                          ↓
 ┌──────────────────────────────────────────────────────────────┐
-│  Result Output                                                 │
-│  ├─ results_base/  (Control group update results)             │
-│  ├─ results/       (Experimental group update results)        │
-│  ├─ result_overview.md                                        │
-│  └─ ablation_result_overview.md                               │
+│  Result Output                                               │
+│  ├─ results_base/  (Control group update results)            │
+│  ├─ results/       (Experimental group update results)       │
+│  ├─ result_overview.md                                       │
+│  └─ ablation_result_overview.md                              │
 └──────────────────────────────────────────────────────────────┘
 ```
 

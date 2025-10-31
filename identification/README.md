@@ -22,33 +22,33 @@ Using LLMs (e.g., GPT-4, DeepSeek) to analyze the following scenario:
 ```
 ┌──────────────────────────────────────────────────────────────┐
 │  Input Data Source                                           │
-│  /reviewed_data_final/  (from build_dataset)                │
-│    ├── old_product.java                                     │
-│    ├── new_product.java                                     │
-│    └── old_test.java                                        │
+│  /reviewed_data_final/  (from build_dataset)                 │
+│    ├── old_product.java                                      │
+│    ├── new_product.java                                      │
+│    └── old_test.java                                         │
 └────────────────────────┬─────────────────────────────────────┘
                          ↓
 ┌──────────────────────────────────────────────────────────────┐
 │  Batch Processing                                            │
-│  batch_identification.py / batch_identification_new.py      │
-│    ├── Read all samples                                     │
-│    ├── Construct input data structures                      │
-│    └── Invoke LLM analysis chain                            │
+│  batch_identification.py / batch_identification_new.py       │
+│    ├── Read all samples                                      │
+│    ├── Construct input data structures                       │
+│    └── Invoke LLM analysis chain                             │
 └────────────────────────┬─────────────────────────────────────┘
                          ↓
 ┌──────────────────────────────────────────────────────────────┐
 │  LLM Analysis Chain                                          │
-│  core/chains.py                                             │
-│    ├── Fill prompt template                                 │
-│    ├── Invoke LLM inference                                 │
-│    └── Parse structured output                              │
+│  core/chains.py                                              │
+│    ├── Fill prompt template                                  │
+│    ├── Invoke LLM inference                                  │
+│    └── Parse structured output                               │
 └────────────────────────┬─────────────────────────────────────┘
                          ↓
 ┌──────────────────────────────────────────────────────────────┐
 │  Output Results                                              │
-│  identification_results_base/ | identification_results_new/ │
-│    ├── <project>_results.csv    (results & reasoning)      │
-│    └── <project>_results.json   (complete structured data) │
+│  identification_results_base/ | identification_results_new/  │
+│    ├── <project>_results.csv    (results & reasoning)        │
+│    └── <project>_results.json   (complete structured data)   │
 └──────────────────────────────────────────────────────────────┘
 ```
 
